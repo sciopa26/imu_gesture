@@ -1,0 +1,95 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/train/imu_cnn_weights_data.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_weights.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding test bench file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=125MHz' from hls_config.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=30%' from hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.4ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/archive' from hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+make: 'csim.exe' is up to date.
+BASE_DIR: /home/daniele/Documents/embedded_systems/imu_gesture/train/test
+SEQ: 6x64 (flat 384)
+Samples/class: ALL
+
+===== GT CLASS 0 (square) testing 7 files from /home/daniele/Documents/embedded_systems/imu_gesture/train/test/square =====
+File: circle_01.csv | PRED: 0 (square) | GT: 0 (square) | logits: [10.4727, -6.05078, -11.4258, -3.31641]
+File: circle_02.csv | PRED: 0 (square) | GT: 0 (square) | logits: [10.8711, -6.3125, -11.7734, -3.44141]
+File: circle_03.csv | PRED: 0 (square) | GT: 0 (square) | logits: [13.7031, -9.21484, -14.375, -3.54297]
+File: circle_04.csv | PRED: 0 (square) | GT: 0 (square) | logits: [11.0859, -5.27344, -13.0117, -4.125]
+File: circle_05.csv | PRED: 0 (square) | GT: 0 (square) | logits: [5.33594, -1.34375, -6.50391, -3.24609]
+File: circle_06.csv | PRED: 0 (square) | GT: 0 (square) | logits: [6.1875, -0.179688, -7.28516, -4.94141]
+File: circle_07.csv | PRED: 0 (square) | GT: 0 (square) | logits: [8.125, -7.29688, -9.3125, -0.160156]
+
+===== GT CLASS 1 (circle) testing 9 files from /home/daniele/Documents/embedded_systems/imu_gesture/train/test/circle =====
+File: circle_01.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-3.02734, 6.39844, -1.98828, -7.97656]
+File: circle_02.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-5.27344, 5.07031, 0.273438, -6.78125]
+File: circle_03.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.41797, 6.15625, -0.382812, -8.10547]
+File: circle_04.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-2.46875, 5.83203, -1.75781, -7.71094]
+File: circle_05.csv | PRED: 2 (inf) | GT: 1 (circle) | logits: [-5.27734, 2.13281, 2.98438, -6.45703]
+File: circle_06.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-1.79688, 6.9375, -3.65625, -8.66797]
+File: circle_07.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-1.25391, 4.88281, -2.58594, -6.13672]
+File: circle_08.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-3.5, 6.70312, -1.82812, -8.39453]
+File: circle_09.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-1.61328, 6.41406, -3.55859, -7.83594]
+
+===== GT CLASS 2 (inf) testing 9 files from /home/daniele/Documents/embedded_systems/imu_gesture/train/test/inf =====
+File: circle_01.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-9.99609, -2.25, 7.5, -4.25391]
+File: circle_02.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-9.17578, -1.48438, 6.85938, -4.71094]
+File: circle_03.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-7.94531, -2.60547, 6.92188, -4.32031]
+File: circle_04.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-8.83594, -2.95312, 7.28125, -3.74219]
+File: circle_05.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-7.23047, -0.671875, 5.4375, -4.65625]
+File: circle_06.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-11, -3.02344, 9.10156, -5.77734]
+File: circle_07.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-10.0625, -2.35547, 6.85156, -2.53125]
+File: circle_08.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-7.40625, 1.68359, 4.77344, -7.17188]
+File: circle_09.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-8.42969, -4.14844, 6.82812, -1.46094]
+
+===== GT CLASS 3 (tri) testing 9 files from /home/daniele/Documents/embedded_systems/imu_gesture/train/test/tri =====
+File: circle_01.csv | PRED: 3 (tri) | GT: 3 (tri) | logits: [0.113281, -2.76172, -3.45312, 1.95703]
+File: circle_02.csv | PRED: 0 (square) | GT: 3 (tri) | logits: [8.51172, -7.60156, -10.7656, 0.285156]
+File: circle_03.csv | PRED: 0 (square) | GT: 3 (tri) | logits: [6.83203, -5.42969, -6.84375, -1.57422]
+File: circle_04.csv | PRED: 0 (square) | GT: 3 (tri) | logits: [2.71484, 0.363281, -6.22656, -2.36719]
+File: circle_05.csv | PRED: 0 (square) | GT: 3 (tri) | logits: [6.25, -5.15625, -6.32031, -1.22656]
+File: circle_06.csv | PRED: 3 (tri) | GT: 3 (tri) | logits: [2.86328, -6.76562, -6.10938, 3.5]
+File: circle_07.csv | PRED: 0 (square) | GT: 3 (tri) | logits: [1.44141, -0.753906, -4.79688, -0.0117188]
+File: circle_08.csv | PRED: 1 (circle) | GT: 3 (tri) | logits: [-0.105469, 3.75, -2.80859, -5.29688]
+File: circle_09.csv | PRED: 0 (square) | GT: 3 (tri) | logits: [5.625, -5.49609, -5.73828, -0.253906]
+
+Finished testing IMU 1D-CNN.
+Total: 34  Correct: 26  Accuracy: 0.7647
+
+Confusion Matrix (rows=GT, cols=Pred) counts:
+
+       GT \ Pred          square          circle             inf             tri
+          square               7               0               0               0
+          circle               0               8               1               0
+             inf               0               0               9               0
+             tri               6               1               0               2
+
+Confusion Matrix (rows normalized):
+
+       GT \ Pred          square          circle             inf             tri
+          square           1.000           0.000           0.000           0.000
+          circle           0.000           0.889           0.111           0.000
+             inf           0.000           0.000           1.000           0.000
+             tri           0.667           0.111           0.000           0.222
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-112] Total CPU user time: 4.54 seconds. Total CPU system time: 0.47 seconds. Total elapsed time: 4.96 seconds; peak allocated memory: 249.016 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 9s

@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Dec 15 13:34:29 2026
+# Process ID         : 18118
+# Current directory  : /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/impl_1
+# Command line       : vivado -log design_1_wrapper.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source design_1_wrapper.tcl -notrace
+# Log file           : /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/impl_1/design_1_wrapper.vdi
+# Journal file       : /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/impl_1/vivado.jou
+# Running On         : daniele-Inspiron-5406-2n1
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 2400.000 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 12251 MB
+# Swap memory        : 17179 MB
+# Total Virtual      : 29431 MB
+# Available Virtual  : 18634 MB
+#-----------------------------------------------------------
+source design_1_wrapper.tcl -notrace

@@ -1,0 +1,37 @@
+<phyphox version="1.14" locale="en">
+  <title>IMU 6-Axis Gesture Recorder</title>
+  <category>Custom</category>
+  <description>Linear acceleration (no gravity) and gyroscope at 100 Hz</description>
+  <data-containers>
+    <container size="3000">t</container>
+    <container size="3000">ax</container>
+    <container size="3000">ay</container>
+    <container size="3000">az</container>
+    <container size="3000">wx</container>
+    <container size="3000">wy</container>
+    <container size="3000">wz</container>
+  </data-containers>
+  <input>
+    <sensor type="linear_acceleration" rate="100">
+      <output component="x">ax</output>
+      <output component="y">ay</output>
+      <output component="z">az</output>
+      <output component="t">t</output>
+    </sensor>
+    <sensor type="gyroscope" rate="100">
+      <output component="x">wx</output>
+      <output component="y">wy</output>
+      <output component="z">wz</output>
+    </sensor>
+  </input>
+  <views>
+    <view label="Live Sensors">
+      <value label="ax" unit="m/s^2"><input>ax</input></value>
+      <value label="ay" unit="m/s^2"><input>ay</input></value>
+      <value label="az" unit="m/s^2"><input>az</input></value>
+      <value label="wx" unit="rad/s"><input>wx</input></value>
+      <value label="wy" unit="rad/s"><input>wy</input></value>
+      <value label="wz" unit="rad/s"><input>wz</input></value>
+    </view>
+  </views>
+</phyphox>

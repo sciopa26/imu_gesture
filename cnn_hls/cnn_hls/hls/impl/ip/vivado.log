@@ -1,0 +1,46 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 22-sep-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Dec 15 13:21:38 2026
+# Process ID         : 15595
+# Current directory  : /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip
+# Command line       : vivado -notrace -mode batch -source run_ippack.tcl
+# Log file           : /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/vivado.log
+# Journal file       : /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/vivado.jou
+# Running On         : daniele-Inspiron-5406-2n1
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 2500.024 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 12251 MB
+# Swap memory        : 17179 MB
+# Total Virtual      : 29431 MB
+# Available Virtual  : 19734 MB
+#-----------------------------------------------------------
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/hls_data.json outdir=/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip srcdir=/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls ippack_options_dict= ippack_options_dict=
+INFO: Copied 1 ipmisc file(s) to /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/misc
+INFO: Copied 77 verilog file(s) to /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/hdl/verilog
+INFO: Copied 56 vhdl file(s) to /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/hdl/vhdl
+INFO: Copied 10 swdriver file(s) to /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/drivers
+ipx::create_core: Time (s): cpu = 00:00:28 ; elapsed = 00:00:06 . Memory (MB): peak = 1705.617 ; gain = 269.059 ; free physical = 161 ; free virtual = 18450
+INFO: Import ports from HDL: /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/hdl/vhdl/imu_cnn.vhd (imu_cnn)
+INFO: Add axi4lite interface s_axi_control
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst_n
+INFO: Add interrupt interface interrupt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/daniele/vivado/2026.1/data/ip'.
+INFO: Add axi4full interface m_axi_gmem
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/component.xml
+INFO: Created IP archive /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/xilinx_com_hls_imu_cnn_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 15 13:21:50 2026...

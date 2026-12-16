@@ -1,0 +1,27 @@
+[
+  {
+    "directory": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls",
+    "arguments": [
+      "/home/daniele/vivado/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/daniele/vivado/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "-fhls",
+      "-hls-syn-headers-dir=/home/daniele/vivado/2026.1/Vitis/common/technology/autopilot",
+      "-fhlstoplevel=imu_cnn",
+      "-c",
+      "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp"
+    ],
+    "file": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp"
+  },
+  {
+    "directory": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls",
+    "arguments": [
+      "/home/daniele/vivado/2026.1/Vitis/lnx64/tools/clang-16/bin/clang++",
+      "--gcc-toolchain=/home/daniele/vivado/2026.1/Vitis/tps/lnx64/gcc-8.3.0",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=/home/daniele/vivado/2026.1/Vitis/include",
+      "-c",
+      "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_tb.cpp"
+    ],
+    "file": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_tb.cpp"
+  }
+]

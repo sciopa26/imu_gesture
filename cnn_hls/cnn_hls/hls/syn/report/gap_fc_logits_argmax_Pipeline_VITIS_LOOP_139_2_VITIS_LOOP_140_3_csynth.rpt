@@ -1,0 +1,553 @@
+
+
+================================================================
+== Vitis HLS Report for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3'
+================================================================
+* Date:           Tue Dec 15 13:12:46 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        cnn_hls
+* Solution:       hls
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  6.321 ns|     2.40 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |     1030|     1030|  8.240 us|  8.240 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                                     |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |              Loop Name              |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_139_2_VITIS_LOOP_140_3  |     1028|     1028|         6|          1|          1|  1024|       yes|
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    282|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       0|    273|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|    950|    -|
+|Register         |        -|    -|     222|     32|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|     222|   1537|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|      2|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |           Instance          |         Module         | BRAM_18K| DSP| FF| LUT | URAM|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |sparsemux_129_6_24_1_1_U108  |sparsemux_129_6_24_1_1  |        0|   0|  0|  273|    0|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |Total                        |                        |        0|   0|  0|  273|    0|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |add_ln139_1_fu_1267_p2   |         +|   0|  0|  12|          11|           1|
+    |add_ln139_fu_1310_p2     |         +|   0|  0|  13|           5|           5|
+    |add_ln140_fu_1316_p2     |         +|   0|  0|  14|           7|           1|
+    |add_ln142_1_fu_1342_p2   |         +|   0|  0|  13|          10|          10|
+    |add_ln142_fu_1632_p2     |         +|   0|  0|  32|          25|          25|
+    |ap_condition_1273        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1277        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1281        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1285        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1289        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1293        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1297        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1301        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1305        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1309        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1313        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1317        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1321        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1325        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1329        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1333        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1337        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1341        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1345        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1349        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1353        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1357        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1361        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1365        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1369        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1373        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1377        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1381        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1385        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1389        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1393        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1397        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1401        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1405        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1409        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1413        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1417        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1421        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1425        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1429        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1433        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1437        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1441        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1445        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1449        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1453        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1457        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1461        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1465        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1469        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1473        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1477        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1481        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1485        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1489        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1493        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1497        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1501        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1505        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1509        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1513        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1517        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1521        |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1525        |       and|   0|  0|   2|           1|           1|
+    |icmp_ln139_fu_1261_p2    |      icmp|   0|  0|  12|          11|          12|
+    |icmp_ln140_fu_1284_p2    |      icmp|   0|  0|  15|           7|           8|
+    |icmp_ln142_fu_1638_p2    |      icmp|   0|  0|  32|          25|           1|
+    |empty_fu_1302_p3         |    select|   0|  0|   2|           1|           1|
+    |select_ln139_fu_1290_p3  |    select|   0|  0|   7|           1|           1|
+    |ap_enable_pp0            |       xor|   0|  0|   2|           1|           2|
+    +-------------------------+----------+----+---+----+------------+------------+
+    |Total                    |          |   0|  0| 282|         168|         131|
+    +-------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------------+----+-----------+-----+-----------+
+    |                 Name                 | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------------+----+-----------+-----+-----------+
+    |ap_done_int                           |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1               |   9|          2|    1|          2|
+    |ap_sig_allocacmp_indvar_flatten_load  |   9|          2|   11|         22|
+    |gap_10_o                              |  14|          3|   24|         72|
+    |gap_11_o                              |  14|          3|   24|         72|
+    |gap_12_o                              |  14|          3|   24|         72|
+    |gap_13_o                              |  14|          3|   24|         72|
+    |gap_14_o                              |  14|          3|   24|         72|
+    |gap_15_o                              |  14|          3|   24|         72|
+    |gap_16_o                              |  14|          3|   24|         72|
+    |gap_17_o                              |  14|          3|   24|         72|
+    |gap_18_o                              |  14|          3|   24|         72|
+    |gap_19_o                              |  14|          3|   24|         72|
+    |gap_1_o                               |  14|          3|   24|         72|
+    |gap_20_o                              |  14|          3|   24|         72|
+    |gap_21_o                              |  14|          3|   24|         72|
+    |gap_22_o                              |  14|          3|   24|         72|
+    |gap_23_o                              |  14|          3|   24|         72|
+    |gap_24_o                              |  14|          3|   24|         72|
+    |gap_25_o                              |  14|          3|   24|         72|
+    |gap_26_o                              |  14|          3|   24|         72|
+    |gap_27_o                              |  14|          3|   24|         72|
+    |gap_28_o                              |  14|          3|   24|         72|
+    |gap_29_o                              |  14|          3|   24|         72|
+    |gap_2_o                               |  14|          3|   24|         72|
+    |gap_30_o                              |  14|          3|   24|         72|
+    |gap_31_o                              |  14|          3|   24|         72|
+    |gap_32_o                              |  14|          3|   24|         72|
+    |gap_33_o                              |  14|          3|   24|         72|
+    |gap_34_o                              |  14|          3|   24|         72|
+    |gap_35_o                              |  14|          3|   24|         72|
+    |gap_36_o                              |  14|          3|   24|         72|
+    |gap_37_o                              |  14|          3|   24|         72|
+    |gap_38_o                              |  14|          3|   24|         72|
+    |gap_39_o                              |  14|          3|   24|         72|
+    |gap_3_o                               |  14|          3|   24|         72|
+    |gap_40_o                              |  14|          3|   24|         72|
+    |gap_41_o                              |  14|          3|   24|         72|
+    |gap_42_o                              |  14|          3|   24|         72|
+    |gap_43_o                              |  14|          3|   24|         72|
+    |gap_44_o                              |  14|          3|   24|         72|
+    |gap_45_o                              |  14|          3|   24|         72|
+    |gap_46_o                              |  14|          3|   24|         72|
+    |gap_47_o                              |  14|          3|   24|         72|
+    |gap_48_o                              |  14|          3|   24|         72|
+    |gap_49_o                              |  14|          3|   24|         72|
+    |gap_4_o                               |  14|          3|   24|         72|
+    |gap_50_o                              |  14|          3|   24|         72|
+    |gap_51_o                              |  14|          3|   24|         72|
+    |gap_52_o                              |  14|          3|   24|         72|
+    |gap_53_o                              |  14|          3|   24|         72|
+    |gap_54_o                              |  14|          3|   24|         72|
+    |gap_55_o                              |  14|          3|   24|         72|
+    |gap_56_o                              |  14|          3|   24|         72|
+    |gap_57_o                              |  14|          3|   24|         72|
+    |gap_58_o                              |  14|          3|   24|         72|
+    |gap_59_o                              |  14|          3|   24|         72|
+    |gap_5_o                               |  14|          3|   24|         72|
+    |gap_60_o                              |  14|          3|   24|         72|
+    |gap_61_o                              |  14|          3|   24|         72|
+    |gap_62_o                              |  14|          3|   24|         72|
+    |gap_63_o                              |  14|          3|   24|         72|
+    |gap_6_o                               |  14|          3|   24|         72|
+    |gap_7_o                               |  14|          3|   24|         72|
+    |gap_8_o                               |  14|          3|   24|         72|
+    |gap_9_o                               |  14|          3|   24|         72|
+    |gap_o                                 |  14|          3|   24|         72|
+    |ic_1_fu_322                           |   9|          2|    7|         14|
+    |indvar_flatten_fu_330                 |   9|          2|   11|         22|
+    |t_fu_326                              |   9|          2|    5|         10|
+    +--------------------------------------+----+-----------+-----+-----------+
+    |Total                                 | 950|        204| 1572|       4680|
+    +--------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+----+----+-----+-----------+
+    |               Name               | FF | LUT| Bits| Const Bits|
+    +----------------------------------+----+----+-----+-----------+
+    |add_ln139_reg_1937                |   5|   0|    5|          0|
+    |add_ln142_reg_1947                |  25|   0|   25|          0|
+    |ap_CS_fsm                         |   1|   0|    1|          0|
+    |ap_done_reg                       |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter4           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter5           |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter3_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter4_reg  |   1|   0|    1|          0|
+    |ap_predicate_pred1003_state6      |   1|   0|    1|          0|
+    |ap_predicate_pred1013_state6      |   1|   0|    1|          0|
+    |ap_predicate_pred1023_state6      |   1|   0|    1|          0|
+    |ap_predicate_pred389_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred403_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred413_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred423_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred433_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred443_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred453_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred463_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred473_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred483_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred493_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred503_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred513_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred523_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred533_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred543_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred553_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred563_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred573_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred583_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred593_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred603_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred613_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred623_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred633_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred643_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred653_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred663_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred673_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred683_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred693_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred703_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred713_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred723_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred733_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred743_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred753_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred763_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred773_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred783_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred793_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred803_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred813_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred823_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred833_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred843_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred853_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred863_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred873_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred883_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred893_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred903_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred913_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred923_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred933_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred943_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred953_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred963_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred973_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred983_state6       |   1|   0|    1|          0|
+    |ap_predicate_pred993_state6       |   1|   0|    1|          0|
+    |gap_65_reg_1957                   |  24|   0|   24|          0|
+    |ic_1_fu_322                       |   7|   0|    7|          0|
+    |indvar_flatten_fu_330             |  11|   0|   11|          0|
+    |t_fu_326                          |   5|   0|    5|          0|
+    |trunc_ln139_reg_1929              |   6|   0|    6|          0|
+    |trunc_ln139_reg_1929              |  64|  32|    6|          0|
+    +----------------------------------+----+----+-----+-----------+
+    |Total                             | 222|  32|  164|          0|
+    +----------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------+-----+-----+------------+-----------------------------------------------------------------+--------------+
+|    RTL Ports    | Dir | Bits|  Protocol  |                          Source Object                          |    C Type    |
++-----------------+-----+-----+------------+-----------------------------------------------------------------+--------------+
+|ap_clk           |   in|    1|  ap_ctrl_hs|  gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3|  return value|
+|ap_rst           |   in|    1|  ap_ctrl_hs|  gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3|  return value|
+|ap_start         |   in|    1|  ap_ctrl_hs|  gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3|  return value|
+|ap_done          |  out|    1|  ap_ctrl_hs|  gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3|  return value|
+|ap_idle          |  out|    1|  ap_ctrl_hs|  gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3|  return value|
+|ap_ready         |  out|    1|  ap_ctrl_hs|  gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3|  return value|
+|gap_i            |   in|   24|     ap_ovld|                                                              gap|       pointer|
+|gap_o            |  out|   24|     ap_ovld|                                                              gap|       pointer|
+|gap_o_ap_vld     |  out|    1|     ap_ovld|                                                              gap|       pointer|
+|gap_1_i          |   in|   24|     ap_ovld|                                                            gap_1|       pointer|
+|gap_1_o          |  out|   24|     ap_ovld|                                                            gap_1|       pointer|
+|gap_1_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_1|       pointer|
+|gap_2_i          |   in|   24|     ap_ovld|                                                            gap_2|       pointer|
+|gap_2_o          |  out|   24|     ap_ovld|                                                            gap_2|       pointer|
+|gap_2_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_2|       pointer|
+|gap_3_i          |   in|   24|     ap_ovld|                                                            gap_3|       pointer|
+|gap_3_o          |  out|   24|     ap_ovld|                                                            gap_3|       pointer|
+|gap_3_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_3|       pointer|
+|gap_4_i          |   in|   24|     ap_ovld|                                                            gap_4|       pointer|
+|gap_4_o          |  out|   24|     ap_ovld|                                                            gap_4|       pointer|
+|gap_4_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_4|       pointer|
+|gap_5_i          |   in|   24|     ap_ovld|                                                            gap_5|       pointer|
+|gap_5_o          |  out|   24|     ap_ovld|                                                            gap_5|       pointer|
+|gap_5_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_5|       pointer|
+|gap_6_i          |   in|   24|     ap_ovld|                                                            gap_6|       pointer|
+|gap_6_o          |  out|   24|     ap_ovld|                                                            gap_6|       pointer|
+|gap_6_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_6|       pointer|
+|gap_7_i          |   in|   24|     ap_ovld|                                                            gap_7|       pointer|
+|gap_7_o          |  out|   24|     ap_ovld|                                                            gap_7|       pointer|
+|gap_7_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_7|       pointer|
+|gap_8_i          |   in|   24|     ap_ovld|                                                            gap_8|       pointer|
+|gap_8_o          |  out|   24|     ap_ovld|                                                            gap_8|       pointer|
+|gap_8_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_8|       pointer|
+|gap_9_i          |   in|   24|     ap_ovld|                                                            gap_9|       pointer|
+|gap_9_o          |  out|   24|     ap_ovld|                                                            gap_9|       pointer|
+|gap_9_o_ap_vld   |  out|    1|     ap_ovld|                                                            gap_9|       pointer|
+|gap_10_i         |   in|   24|     ap_ovld|                                                           gap_10|       pointer|
+|gap_10_o         |  out|   24|     ap_ovld|                                                           gap_10|       pointer|
+|gap_10_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_10|       pointer|
+|gap_11_i         |   in|   24|     ap_ovld|                                                           gap_11|       pointer|
+|gap_11_o         |  out|   24|     ap_ovld|                                                           gap_11|       pointer|
+|gap_11_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_11|       pointer|
+|gap_12_i         |   in|   24|     ap_ovld|                                                           gap_12|       pointer|
+|gap_12_o         |  out|   24|     ap_ovld|                                                           gap_12|       pointer|
+|gap_12_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_12|       pointer|
+|gap_13_i         |   in|   24|     ap_ovld|                                                           gap_13|       pointer|
+|gap_13_o         |  out|   24|     ap_ovld|                                                           gap_13|       pointer|
+|gap_13_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_13|       pointer|
+|gap_14_i         |   in|   24|     ap_ovld|                                                           gap_14|       pointer|
+|gap_14_o         |  out|   24|     ap_ovld|                                                           gap_14|       pointer|
+|gap_14_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_14|       pointer|
+|gap_15_i         |   in|   24|     ap_ovld|                                                           gap_15|       pointer|
+|gap_15_o         |  out|   24|     ap_ovld|                                                           gap_15|       pointer|
+|gap_15_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_15|       pointer|
+|gap_16_i         |   in|   24|     ap_ovld|                                                           gap_16|       pointer|
+|gap_16_o         |  out|   24|     ap_ovld|                                                           gap_16|       pointer|
+|gap_16_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_16|       pointer|
+|gap_17_i         |   in|   24|     ap_ovld|                                                           gap_17|       pointer|
+|gap_17_o         |  out|   24|     ap_ovld|                                                           gap_17|       pointer|
+|gap_17_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_17|       pointer|
+|gap_18_i         |   in|   24|     ap_ovld|                                                           gap_18|       pointer|
+|gap_18_o         |  out|   24|     ap_ovld|                                                           gap_18|       pointer|
+|gap_18_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_18|       pointer|
+|gap_19_i         |   in|   24|     ap_ovld|                                                           gap_19|       pointer|
+|gap_19_o         |  out|   24|     ap_ovld|                                                           gap_19|       pointer|
+|gap_19_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_19|       pointer|
+|gap_20_i         |   in|   24|     ap_ovld|                                                           gap_20|       pointer|
+|gap_20_o         |  out|   24|     ap_ovld|                                                           gap_20|       pointer|
+|gap_20_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_20|       pointer|
+|gap_21_i         |   in|   24|     ap_ovld|                                                           gap_21|       pointer|
+|gap_21_o         |  out|   24|     ap_ovld|                                                           gap_21|       pointer|
+|gap_21_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_21|       pointer|
+|gap_22_i         |   in|   24|     ap_ovld|                                                           gap_22|       pointer|
+|gap_22_o         |  out|   24|     ap_ovld|                                                           gap_22|       pointer|
+|gap_22_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_22|       pointer|
+|gap_23_i         |   in|   24|     ap_ovld|                                                           gap_23|       pointer|
+|gap_23_o         |  out|   24|     ap_ovld|                                                           gap_23|       pointer|
+|gap_23_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_23|       pointer|
+|gap_24_i         |   in|   24|     ap_ovld|                                                           gap_24|       pointer|
+|gap_24_o         |  out|   24|     ap_ovld|                                                           gap_24|       pointer|
+|gap_24_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_24|       pointer|
+|gap_25_i         |   in|   24|     ap_ovld|                                                           gap_25|       pointer|
+|gap_25_o         |  out|   24|     ap_ovld|                                                           gap_25|       pointer|
+|gap_25_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_25|       pointer|
+|gap_26_i         |   in|   24|     ap_ovld|                                                           gap_26|       pointer|
+|gap_26_o         |  out|   24|     ap_ovld|                                                           gap_26|       pointer|
+|gap_26_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_26|       pointer|
+|gap_27_i         |   in|   24|     ap_ovld|                                                           gap_27|       pointer|
+|gap_27_o         |  out|   24|     ap_ovld|                                                           gap_27|       pointer|
+|gap_27_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_27|       pointer|
+|gap_28_i         |   in|   24|     ap_ovld|                                                           gap_28|       pointer|
+|gap_28_o         |  out|   24|     ap_ovld|                                                           gap_28|       pointer|
+|gap_28_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_28|       pointer|
+|gap_29_i         |   in|   24|     ap_ovld|                                                           gap_29|       pointer|
+|gap_29_o         |  out|   24|     ap_ovld|                                                           gap_29|       pointer|
+|gap_29_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_29|       pointer|
+|gap_30_i         |   in|   24|     ap_ovld|                                                           gap_30|       pointer|
+|gap_30_o         |  out|   24|     ap_ovld|                                                           gap_30|       pointer|
+|gap_30_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_30|       pointer|
+|gap_31_i         |   in|   24|     ap_ovld|                                                           gap_31|       pointer|
+|gap_31_o         |  out|   24|     ap_ovld|                                                           gap_31|       pointer|
+|gap_31_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_31|       pointer|
+|gap_32_i         |   in|   24|     ap_ovld|                                                           gap_32|       pointer|
+|gap_32_o         |  out|   24|     ap_ovld|                                                           gap_32|       pointer|
+|gap_32_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_32|       pointer|
+|gap_33_i         |   in|   24|     ap_ovld|                                                           gap_33|       pointer|
+|gap_33_o         |  out|   24|     ap_ovld|                                                           gap_33|       pointer|
+|gap_33_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_33|       pointer|
+|gap_34_i         |   in|   24|     ap_ovld|                                                           gap_34|       pointer|
+|gap_34_o         |  out|   24|     ap_ovld|                                                           gap_34|       pointer|
+|gap_34_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_34|       pointer|
+|gap_35_i         |   in|   24|     ap_ovld|                                                           gap_35|       pointer|
+|gap_35_o         |  out|   24|     ap_ovld|                                                           gap_35|       pointer|
+|gap_35_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_35|       pointer|
+|gap_36_i         |   in|   24|     ap_ovld|                                                           gap_36|       pointer|
+|gap_36_o         |  out|   24|     ap_ovld|                                                           gap_36|       pointer|
+|gap_36_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_36|       pointer|
+|gap_37_i         |   in|   24|     ap_ovld|                                                           gap_37|       pointer|
+|gap_37_o         |  out|   24|     ap_ovld|                                                           gap_37|       pointer|
+|gap_37_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_37|       pointer|
+|gap_38_i         |   in|   24|     ap_ovld|                                                           gap_38|       pointer|
+|gap_38_o         |  out|   24|     ap_ovld|                                                           gap_38|       pointer|
+|gap_38_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_38|       pointer|
+|gap_39_i         |   in|   24|     ap_ovld|                                                           gap_39|       pointer|
+|gap_39_o         |  out|   24|     ap_ovld|                                                           gap_39|       pointer|
+|gap_39_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_39|       pointer|
+|gap_40_i         |   in|   24|     ap_ovld|                                                           gap_40|       pointer|
+|gap_40_o         |  out|   24|     ap_ovld|                                                           gap_40|       pointer|
+|gap_40_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_40|       pointer|
+|gap_41_i         |   in|   24|     ap_ovld|                                                           gap_41|       pointer|
+|gap_41_o         |  out|   24|     ap_ovld|                                                           gap_41|       pointer|
+|gap_41_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_41|       pointer|
+|gap_42_i         |   in|   24|     ap_ovld|                                                           gap_42|       pointer|
+|gap_42_o         |  out|   24|     ap_ovld|                                                           gap_42|       pointer|
+|gap_42_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_42|       pointer|
+|gap_43_i         |   in|   24|     ap_ovld|                                                           gap_43|       pointer|
+|gap_43_o         |  out|   24|     ap_ovld|                                                           gap_43|       pointer|
+|gap_43_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_43|       pointer|
+|gap_44_i         |   in|   24|     ap_ovld|                                                           gap_44|       pointer|
+|gap_44_o         |  out|   24|     ap_ovld|                                                           gap_44|       pointer|
+|gap_44_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_44|       pointer|
+|gap_45_i         |   in|   24|     ap_ovld|                                                           gap_45|       pointer|
+|gap_45_o         |  out|   24|     ap_ovld|                                                           gap_45|       pointer|
+|gap_45_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_45|       pointer|
+|gap_46_i         |   in|   24|     ap_ovld|                                                           gap_46|       pointer|
+|gap_46_o         |  out|   24|     ap_ovld|                                                           gap_46|       pointer|
+|gap_46_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_46|       pointer|
+|gap_47_i         |   in|   24|     ap_ovld|                                                           gap_47|       pointer|
+|gap_47_o         |  out|   24|     ap_ovld|                                                           gap_47|       pointer|
+|gap_47_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_47|       pointer|
+|gap_48_i         |   in|   24|     ap_ovld|                                                           gap_48|       pointer|
+|gap_48_o         |  out|   24|     ap_ovld|                                                           gap_48|       pointer|
+|gap_48_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_48|       pointer|
+|gap_49_i         |   in|   24|     ap_ovld|                                                           gap_49|       pointer|
+|gap_49_o         |  out|   24|     ap_ovld|                                                           gap_49|       pointer|
+|gap_49_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_49|       pointer|
+|gap_50_i         |   in|   24|     ap_ovld|                                                           gap_50|       pointer|
+|gap_50_o         |  out|   24|     ap_ovld|                                                           gap_50|       pointer|
+|gap_50_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_50|       pointer|
+|gap_51_i         |   in|   24|     ap_ovld|                                                           gap_51|       pointer|
+|gap_51_o         |  out|   24|     ap_ovld|                                                           gap_51|       pointer|
+|gap_51_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_51|       pointer|
+|gap_52_i         |   in|   24|     ap_ovld|                                                           gap_52|       pointer|
+|gap_52_o         |  out|   24|     ap_ovld|                                                           gap_52|       pointer|
+|gap_52_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_52|       pointer|
+|gap_53_i         |   in|   24|     ap_ovld|                                                           gap_53|       pointer|
+|gap_53_o         |  out|   24|     ap_ovld|                                                           gap_53|       pointer|
+|gap_53_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_53|       pointer|
+|gap_54_i         |   in|   24|     ap_ovld|                                                           gap_54|       pointer|
+|gap_54_o         |  out|   24|     ap_ovld|                                                           gap_54|       pointer|
+|gap_54_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_54|       pointer|
+|gap_55_i         |   in|   24|     ap_ovld|                                                           gap_55|       pointer|
+|gap_55_o         |  out|   24|     ap_ovld|                                                           gap_55|       pointer|
+|gap_55_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_55|       pointer|
+|gap_56_i         |   in|   24|     ap_ovld|                                                           gap_56|       pointer|
+|gap_56_o         |  out|   24|     ap_ovld|                                                           gap_56|       pointer|
+|gap_56_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_56|       pointer|
+|gap_57_i         |   in|   24|     ap_ovld|                                                           gap_57|       pointer|
+|gap_57_o         |  out|   24|     ap_ovld|                                                           gap_57|       pointer|
+|gap_57_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_57|       pointer|
+|gap_58_i         |   in|   24|     ap_ovld|                                                           gap_58|       pointer|
+|gap_58_o         |  out|   24|     ap_ovld|                                                           gap_58|       pointer|
+|gap_58_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_58|       pointer|
+|gap_59_i         |   in|   24|     ap_ovld|                                                           gap_59|       pointer|
+|gap_59_o         |  out|   24|     ap_ovld|                                                           gap_59|       pointer|
+|gap_59_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_59|       pointer|
+|gap_60_i         |   in|   24|     ap_ovld|                                                           gap_60|       pointer|
+|gap_60_o         |  out|   24|     ap_ovld|                                                           gap_60|       pointer|
+|gap_60_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_60|       pointer|
+|gap_61_i         |   in|   24|     ap_ovld|                                                           gap_61|       pointer|
+|gap_61_o         |  out|   24|     ap_ovld|                                                           gap_61|       pointer|
+|gap_61_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_61|       pointer|
+|gap_62_i         |   in|   24|     ap_ovld|                                                           gap_62|       pointer|
+|gap_62_o         |  out|   24|     ap_ovld|                                                           gap_62|       pointer|
+|gap_62_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_62|       pointer|
+|gap_63_i         |   in|   24|     ap_ovld|                                                           gap_63|       pointer|
+|gap_63_o         |  out|   24|     ap_ovld|                                                           gap_63|       pointer|
+|gap_63_o_ap_vld  |  out|    1|     ap_ovld|                                                           gap_63|       pointer|
+|conv3_address0   |  out|   10|   ap_memory|                                                            conv3|         array|
+|conv3_ce0        |  out|    1|   ap_memory|                                                            conv3|         array|
+|conv3_q0         |   in|   15|   ap_memory|                                                            conv3|         array|
++-----------------+-----+-----+------------+-----------------------------------------------------------------+--------------+
+

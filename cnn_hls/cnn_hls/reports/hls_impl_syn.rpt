@@ -1,0 +1,276 @@
+================================================================
+== Vivado RTL Synthesis Results
+================================================================
++ General Information:
+    * Date:            Mon Dec 07 14:44:06 CET 2026
+    * Version:         2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:         cnn_hls
+    * Solution:        hls
+    * Product family:  zynq
+    * Target device:   xc7z020-clg400-1
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * RTL Synthesis target clock:  8 ns
+    * C-Synthesis target clock:    8 ns
+    * C-Synthesis uncertainty:     30%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     default
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== RTL Synthesis Resource Summary
+================================================================
+LUT:              9582
+FF:               5860
+DSP:              45
+BRAM:             20
+URAM:             0
+SRL:              157
+
+
+================================================================
+== RTL Synthesis Timing Summary
+================================================================
+* Timing was met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 8.000       |
+| Post-Synthesis | 7.636       |
++----------------+-------------+
+
+
+================================================================
+== RTL Synthesis Resources
+================================================================
++------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+| Name                                                                               | LUT | FF | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source |
++------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+| inst                                                                               |     |    |     |      |      | 157 |        |      |         |          |        |
+|   (inst)                                                                           |     |    |     |      |      | 1   |        |      |         |          |        |
+|   control_s_axi_U                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|     (control_s_axi_U)                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   conv3_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|   gmem_m_axi_U                                                                     |     |    |     |      |      | 67  |        |      |         |          |        |
+|   grp_conv1_relu_maxpool_fu_183                                                    |     |    |     |      |      | 17  |        |      |         |          |        |
+|     (grp_conv1_relu_maxpool_fu_183)                                                |     |    |     |      |      | 5   |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                       |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_8s_28s_28_4_1_U30                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_8s_28s_28_4_1_U31                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_8s_28s_28_4_1_U33                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_9s_28s_28_4_1_U29                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_16s_9s_28s_28_4_1_U32                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_3ns_5ns_7_1_1_U18                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_5ns_5ns_8_1_1_U26                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_64ns_66ns_129_5_1_U15                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_6ns_8ns_13_1_1_U28                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     p_ZN7weights7CONV1_WE_1_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     p_ZN7weights7CONV1_WE_2_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     p_ZN7weights7CONV1_WE_3_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     p_ZN7weights7CONV1_WE_4_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     urem_6ns_3ns_2_10_1_U16                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     urem_6ns_4ns_3_10_1_U17                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     weights_CONV1_B_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_conv2_relu_maxpool_fu_215                                                    |     |    |     |      |      | 26  |        |      |         |          |        |
+|     (grp_conv2_relu_maxpool_fu_215)                                                |     |    |     |      |      | 16  |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                       |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_15ns_9s_28s_28_4_1_U71                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_15ns_9s_28s_28_4_1_U72                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_15ns_9s_28s_28_4_1_U73                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_5ns_5ns_8_1_1_U64                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_5ns_7ns_11_1_1_U65                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_5ns_7ns_11_1_1_U70                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     urem_5ns_3ns_2_9_1_U62                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     urem_5ns_3ns_2_9_1_U63                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     weights_CONV2_B_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_conv3_relu_fu_239                                                            |     |    |     |      |      | 22  |        |      |         |          |        |
+|     (grp_conv3_relu_fu_239)                                                        |     |    |     |      |      | 17  |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                       |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_15ns_9s_28s_28_4_1_U97                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_15ns_9s_28s_28_4_1_U98                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_15ns_9s_28s_28_4_1_U99                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_5ns_7ns_11_1_1_U92                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_5ns_7ns_11_1_1_U93                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     p_ZN7weights7CONV3_WE_0_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     p_ZN7weights7CONV3_WE_1_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     urem_5ns_3ns_2_9_1_U91                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     weights_CONV3_B_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_gap_fc_logits_argmax_fu_259                                                  |     |    |     |      |      | 6   |        |      |         |          |        |
+|     (grp_gap_fc_logits_argmax_fu_259)                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533     |     |    |     |      |      | 1   |        |      |         |          |        |
+|       (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533) |     |    |     |      |      | 1   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                     |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603                      |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603)                  |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                     |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671     |     |    |     |      |      | 4   |        |      |         |          |        |
+|       (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671) |     |    |     |      |      | 4   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                     |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_24s_8s_32s_32_4_1_U241                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       weights_FC1_B_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|       weights_FC1_W_U                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775                      |     |    |     |      |      | 1   |        |      |         |          |        |
+|       (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775)                  |     |    |     |      |      | 1   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                     |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_16s_9s_28s_28_4_1_U342                                            |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816                      |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                     |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166                    |     |    |     |      |      | 18  |        |      |         |          |        |
+|     (grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166)                |     |    |     |      |      | 8   |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                       |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_4ns_3ns_5ns_7_4_1_U3                                                |     |    |     |      |      |     |        |      |         |          |        |
+|     urem_7ns_4ns_3_11_1_U2                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_U              |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_U              |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_U                |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_U              |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_U              |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_U                |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_U                |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_U                |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_U                |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_U                |     |    |     |      |      |     |        |      |         |          |        |
+|   imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_U                  |     |    |     |      |      |     |        |      |         |          |        |
+|   mul_64ns_66ns_129_5_1_U391                                                       |     |    |     |      |      |     |        |      |         |          |        |
++------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+
+
+================================================================
+== RTL Synthesis Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 18.01% | OK     |
+| FD                                                        | 50%       | 5.51%  | OK     |
+| LUTRAM+SRL                                                | 25%       | 1.27%  | OK     |
+| MUXF7                                                     | 15%       | 2.44%  | OK     |
+| DSP                                                       | 80%       | 20.45% | OK     |
+| RAMB/FIFO                                                 | 80%       | 7.14%  | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 13.79% | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 2      | REVIEW |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 998       | 187    | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 3.58   | OK     |
+| Max Average Fanout for modules > 100k cells               | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.575ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.403ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== RTL Synthesis Timing Paths
+================================================================
+* Timing was met
++-------+-------+--------------------------------------------------------+----------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path  | SLACK | STARTPOINT PIN                                         | ENDPOINT PIN                                             | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|       |       |                                                        |                                                          |              |            |                |          DELAY |        DELAY |
++-------+-------+--------------------------------------------------------+----------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1 | 0.364 | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]/C | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[0]/CE  |            6 |        100 |          7.383 |          1.433 |        5.950 |
+| Path2 | 0.364 | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]/C | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[10]/CE |            6 |        100 |          7.383 |          1.433 |        5.950 |
+| Path3 | 0.364 | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]/C | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[11]/CE |            6 |        100 |          7.383 |          1.433 |        5.950 |
+| Path4 | 0.364 | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]/C | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[12]/CE |            6 |        100 |          7.383 |          1.433 |        5.950 |
+| Path5 | 0.364 | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]/C | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[13]/CE |            6 |        100 |          7.383 |          1.433 |        5.950 |
++-------+-------+--------------------------------------------------------+----------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path1 Cells                                                                                                     | Primitive Type       |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]                                                            | FLOP_LATCH.flop.FDRE |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_92   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_46   | LUT.others.LUT5      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_21   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_11   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_8_fu_296[23]_i_3  | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_10_fu_304[23]_i_1 | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[0]                                                            | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path2 Cells                                                                                                     | Primitive Type       |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]                                                            | FLOP_LATCH.flop.FDRE |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_92   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_46   | LUT.others.LUT5      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_21   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_11   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_8_fu_296[23]_i_3  | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_10_fu_304[23]_i_1 | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[10]                                                           | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path3 Cells                                                                                                     | Primitive Type       |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]                                                            | FLOP_LATCH.flop.FDRE |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_92   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_46   | LUT.others.LUT5      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_21   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_11   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_8_fu_296[23]_i_3  | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_10_fu_304[23]_i_1 | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[11]                                                           | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path4 Cells                                                                                                     | Primitive Type       |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]                                                            | FLOP_LATCH.flop.FDRE |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_92   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_46   | LUT.others.LUT5      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_21   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_11   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_8_fu_296[23]_i_3  | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_10_fu_304[23]_i_1 | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[12]                                                           | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path5 Cells                                                                                                     | Primitive Type       |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+    | grp_gap_fc_logits_argmax_fu_259/gap_56_fu_488_reg[2]                                                            | FLOP_LATCH.flop.FDRE |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_92   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_46   | LUT.others.LUT5      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_21   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_fu_264[23]_i_11   | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_8_fu_296[23]_i_3  | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603/gap_10_fu_304[23]_i_1 | LUT.others.LUT6      |
+    | grp_gap_fc_logits_argmax_fu_259/gap_10_fu_304_reg[13]                                                           | FLOP_LATCH.flop.FDRE |
+    +-----------------------------------------------------------------------------------------------------------------+----------------------+
+
+
+================================================================
+== RTL Synthesis Vivado Reports
+================================================================
++--------------------------+----------------------------------------------------------------+
+| Report Type              | Report Location                                                |
++--------------------------+----------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/imu_cnn_design_analysis_synth.rpt          |
+| failfast                 | impl/verilog/report/imu_cnn_failfast_synth.rpt                 |
+| power                    | impl/verilog/report/imu_cnn_power_synth.rpt                    |
+| timing                   | impl/verilog/report/imu_cnn_timing_synth.rpt                   |
+| timing_paths             | impl/verilog/report/imu_cnn_timing_paths_synth.rpt             |
+| utilization              | impl/verilog/report/imu_cnn_utilization_synth.rpt              |
+| utilization_hierarchical | impl/verilog/report/imu_cnn_utilization_hierarchical_synth.rpt |
++--------------------------+----------------------------------------------------------------+
+
+

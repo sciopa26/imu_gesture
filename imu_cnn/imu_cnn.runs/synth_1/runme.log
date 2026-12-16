@@ -1,0 +1,281 @@
+
+*** Running vivado
+    with args -log design_1_wrapper.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 22-sep-2027.
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Tue Dec 15 13:33:14 2026
+# Process ID         : 17544
+# Current directory  : /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1
+# Command line       : vivado -log design_1_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
+# Log file           : /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/design_1_wrapper.vds
+# Journal file       : /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/vivado.jou
+# Running On         : daniele-Inspiron-5406-2n1
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz
+# CPU Frequency      : 2534.414 MHz
+# CPU Physical cores : 4
+# CPU Logical cores  : 8
+# Host memory        : 12251 MB
+# Swap memory        : 17179 MB
+# Total Virtual      : 29431 MB
+# Available Virtual  : 19046 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Dec 15 13:33:14 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source design_1_wrapper.tcl -notrace
+create_project: Time (s): cpu = 00:00:29 ; elapsed = 00:00:08 . Memory (MB): peak = 1703.555 ; gain = 270.059 ; free physical = 197 ; free virtual = 17509
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/daniele/vivado/2026.1/data/ip'.
+Command: synth_design -top design_1_wrapper -part xc7z020clg400-1
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 17800
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:08 ; elapsed = 00:00:08 . Memory (MB): peak = 2442.922 ; gain = 521.977 ; free physical = 152 ; free virtual = 16321
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'design_1_wrapper' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd:41]
+INFO: [Synth 8-3491] module 'design_1' declared at '/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:328' bound to instance 'design_1_i' of component 'design_1' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd:68]
+INFO: [Synth 8-638] synthesizing module 'design_1' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:358]
+INFO: [Synth 8-638] synthesizing module 'design_1_axi_mem_intercon_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:281]
+INFO: [Synth 8-638] synthesizing module 's00_couplers_imp_7HNO1D' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:57]
+INFO: [Synth 8-3491] module 'design_1_axi_mem_intercon_imp_auto_pc_0' declared at '/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_axi_mem_intercon_imp_auto_pc_0_stub.vhdl:6' bound to instance 'auto_pc' of component 'design_1_axi_mem_intercon_imp_auto_pc_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:155]
+INFO: [Synth 8-638] synthesizing module 'design_1_axi_mem_intercon_imp_auto_pc_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_axi_mem_intercon_imp_auto_pc_0_stub.vhdl:55]
+INFO: [Synth 8-3491] module 'design_1_axi_mem_intercon_imp_auto_us_0' declared at '/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_axi_mem_intercon_imp_auto_us_0_stub.vhdl:6' bound to instance 'auto_us' of component 'design_1_axi_mem_intercon_imp_auto_us_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:195]
+INFO: [Synth 8-638] synthesizing module 'design_1_axi_mem_intercon_imp_auto_us_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_axi_mem_intercon_imp_auto_us_0_stub.vhdl:52]
+INFO: [Synth 8-256] done synthesizing module 's00_couplers_imp_7HNO1D' (0#1) [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:57]
+INFO: [Synth 8-256] done synthesizing module 'design_1_axi_mem_intercon_0' (0#1) [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:281]
+INFO: [Synth 8-3491] module 'design_1_imu_cnn_0_0' declared at '/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_imu_cnn_0_0_stub.vhdl:6' bound to instance 'imu_cnn_0' of component 'design_1_imu_cnn_0_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:870]
+INFO: [Synth 8-638] synthesizing module 'design_1_imu_cnn_0_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_imu_cnn_0_0_stub.vhdl:80]
+INFO: [Synth 8-3491] module 'design_1_proc_sys_reset_0_0' declared at '/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_proc_sys_reset_0_0_stub.vhdl:6' bound to instance 'proc_sys_reset_0' of component 'design_1_proc_sys_reset_0_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:933]
+INFO: [Synth 8-638] synthesizing module 'design_1_proc_sys_reset_0_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_proc_sys_reset_0_0_stub.vhdl:28]
+INFO: [Synth 8-3491] module 'design_1_processing_system7_0_0' declared at '/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_processing_system7_0_0_stub.vhdl:6' bound to instance 'processing_system7_0' of component 'design_1_processing_system7_0_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:946]
+INFO: [Synth 8-638] synthesizing module 'design_1_processing_system7_0_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_processing_system7_0_0_stub.vhdl:128]
+INFO: [Synth 8-3491] module 'design_1_smartconnect_0_0' declared at '/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_smartconnect_0_0_stub.vhdl:6' bound to instance 'smartconnect_0' of component 'design_1_smartconnect_0_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:1059]
+INFO: [Synth 8-638] synthesizing module 'design_1_smartconnect_0_0' [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/.Xil/Vivado-17544-daniele-Inspiron-5406-2n1/realtime/design_1_smartconnect_0_0_stub.vhdl:122]
+INFO: [Synth 8-256] done synthesizing module 'design_1' (0#1) [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/synth/design_1.vhd:358]
+INFO: [Synth 8-256] done synthesizing module 'design_1_wrapper' (0#1) [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/hdl/design_1_wrapper.vhd:41]
+WARNING: [Synth 8-7129] Port M_ACLK in module s00_couplers_imp_7HNO1D is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M_ARESETN in module s00_couplers_imp_7HNO1D is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S_AXI_arlock[1] in module s00_couplers_imp_7HNO1D is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ACLK in module design_1_axi_mem_intercon_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESETN in module design_1_axi_mem_intercon_0 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2538.891 ; gain = 617.945 ; free physical = 218 ; free virtual = 16319
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2541.859 ; gain = 620.914 ; free physical = 189 ; free virtual = 16296
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 2541.859 ; gain = 620.914 ; free physical = 185 ; free virtual = 16292
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2541.859 ; gain = 0.000 ; free physical = 166 ; free virtual = 16263
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Finished Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_processing_system7_0_0/design_1_processing_system7_0_0/design_1_processing_system7_0_0_in_context.xdc] for cell 'design_1_i/processing_system7_0'
+Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0/design_1_imu_cnn_0_0/design_1_imu_cnn_0_0_in_context.xdc] for cell 'design_1_i/imu_cnn_0'
+Finished Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0/design_1_imu_cnn_0_0/design_1_imu_cnn_0_0_in_context.xdc] for cell 'design_1_i/imu_cnn_0'
+Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/design_1_smartconnect_0_0/design_1_smartconnect_0_0_in_context.xdc] for cell 'design_1_i/smartconnect_0'
+Finished Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_smartconnect_0_0/design_1_smartconnect_0_0/design_1_smartconnect_0_0_in_context.xdc] for cell 'design_1_i/smartconnect_0'
+Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0_in_context.xdc] for cell 'design_1_i/proc_sys_reset_0'
+Finished Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0_in_context.xdc] for cell 'design_1_i/proc_sys_reset_0'
+Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_axi_mem_intercon_imp_auto_pc_0/design_1_axi_mem_intercon_imp_auto_pc_0/design_1_axi_mem_intercon_imp_auto_pc_0_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/s00_couplers/auto_pc'
+Finished Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_axi_mem_intercon_imp_auto_pc_0/design_1_axi_mem_intercon_imp_auto_pc_0/design_1_axi_mem_intercon_imp_auto_pc_0_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/s00_couplers/auto_pc'
+Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_axi_mem_intercon_imp_auto_us_0/design_1_axi_mem_intercon_imp_auto_us_0/design_1_axi_mem_intercon_imp_auto_us_0_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/s00_couplers/auto_us'
+Finished Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_axi_mem_intercon_imp_auto_us_0/design_1_axi_mem_intercon_imp_auto_us_0/design_1_axi_mem_intercon_imp_auto_us_0_in_context.xdc] for cell 'design_1_i/axi_mem_intercon/s00_couplers/auto_us'
+Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/dont_touch.xdc]
+Finished Parsing XDC File [/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/dont_touch.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2587.816 ; gain = 0.000 ; free physical = 239 ; free virtual = 16265
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2587.852 ; gain = 0.000 ; free physical = 246 ; free virtual = 16266
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2587.852 ; gain = 666.906 ; free physical = 466 ; free virtual = 16339
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 2595.820 ; gain = 674.875 ; free physical = 459 ; free virtual = 16331
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 2595.820 ; gain = 674.875 ; free physical = 447 ; free virtual = 16283
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 2595.820 ; gain = 674.875 ; free physical = 429 ; free virtual = 16284
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port ACLK in module design_1_axi_mem_intercon_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port ARESETN in module design_1_axi_mem_intercon_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M00_ACLK in module design_1_axi_mem_intercon_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port M00_ARESETN in module design_1_axi_mem_intercon_0 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port S00_AXI_arlock[1] in module design_1_axi_mem_intercon_0 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 2595.820 ; gain = 674.875 ; free physical = 543 ; free virtual = 16368
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:31 ; elapsed = 00:00:32 . Memory (MB): peak = 2710.820 ; gain = 789.875 ; free physical = 366 ; free virtual = 16249
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:31 ; elapsed = 00:00:32 . Memory (MB): peak = 2710.820 ; gain = 789.875 ; free physical = 364 ; free virtual = 16249
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:31 ; elapsed = 00:00:32 . Memory (MB): peak = 2720.836 ; gain = 799.891 ; free physical = 354 ; free virtual = 16241
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2926.648 ; gain = 1005.703 ; free physical = 418 ; free virtual = 16007
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2926.648 ; gain = 1005.703 ; free physical = 418 ; free virtual = 16007
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2926.648 ; gain = 1005.703 ; free physical = 416 ; free virtual = 16007
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2926.648 ; gain = 1005.703 ; free physical = 416 ; free virtual = 16007
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2926.648 ; gain = 1005.703 ; free physical = 416 ; free virtual = 16007
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2926.648 ; gain = 1005.703 ; free physical = 416 ; free virtual = 16007
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+----------------------------------------+----------+
+|      |BlackBox name                           |Instances |
++------+----------------------------------------+----------+
+|1     |design_1_axi_mem_intercon_imp_auto_pc_0 |         1|
+|2     |design_1_axi_mem_intercon_imp_auto_us_0 |         1|
+|3     |design_1_imu_cnn_0_0                    |         1|
+|4     |design_1_proc_sys_reset_0_0             |         1|
+|5     |design_1_processing_system7_0_0         |         1|
+|6     |design_1_smartconnect_0_0               |         1|
++------+----------------------------------------+----------+
+
+Report Cell Usage: 
++------+---------------------------------------------+------+
+|      |Cell                                         |Count |
++------+---------------------------------------------+------+
+|1     |design_1_axi_mem_intercon_imp_auto_pc_0_bbox |     1|
+|2     |design_1_axi_mem_intercon_imp_auto_us_0_bbox |     1|
+|3     |design_1_imu_cnn_0_0_bbox                    |     1|
+|4     |design_1_proc_sys_reset_0_0_bbox             |     1|
+|5     |design_1_processing_system7_0_0_bbox         |     1|
+|6     |design_1_smartconnect_0_0_bbox               |     1|
++------+---------------------------------------------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2926.648 ; gain = 1005.703 ; free physical = 416 ; free virtual = 16007
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 5 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:36 ; elapsed = 00:00:37 . Memory (MB): peak = 2926.648 ; gain = 959.711 ; free physical = 406 ; free virtual = 16005
+Synthesis Optimization Complete : Time (s): cpu = 00:00:39 ; elapsed = 00:00:40 . Memory (MB): peak = 2926.656 ; gain = 1005.703 ; free physical = 406 ; free virtual = 16005
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2926.656 ; gain = 0.000 ; free physical = 400 ; free virtual = 16008
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2926.656 ; gain = 0.000 ; free physical = 459 ; free virtual = 16084
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 3c9c5b4d
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+37 Infos, 10 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:58 ; elapsed = 00:00:55 . Memory (MB): peak = 2926.684 ; gain = 1223.129 ; free physical = 564 ; free virtual = 16160
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2218.184; main = 1993.392; forked = 286.887
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3963.984; main = 2926.652; forked = 1037.348
+INFO: [Common 17-1381] The checkpoint '/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.runs/synth_1/design_1_wrapper.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Tue Dec 15 13:34:26 2026...

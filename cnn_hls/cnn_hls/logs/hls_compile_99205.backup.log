@@ -1,0 +1,29 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/train/imu_cnn_weights_data.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_weights.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding test bench file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=125MHz' from hls_config.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=30%' from hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.4ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 2.79 seconds. CPU system time: 0.63 seconds. Elapsed time: 5.24 seconds; current allocated memory: 248.969 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'imu_cnn.cpp' ... 
+ERROR: [HLS 207-974] 'imu_cnn_weights_data.h' file not found (imu_cnn.cpp:3:10)
+ERROR: compilation failed: {imu_cnn.cpp:3:10: fatal error: 'imu_cnn_weights_data.h' file not found} {#include "imu_cnn_weights_data.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~} {1 error generated.}
+INFO: [HLS 200-112] Total CPU user time: 3.08 seconds. Total CPU system time: 0.76 seconds. Total elapsed time: 5.77 seconds; peak allocated memory: 250.180 MB.

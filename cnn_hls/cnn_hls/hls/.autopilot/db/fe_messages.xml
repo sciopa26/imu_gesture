@@ -1,0 +1,233 @@
+<xilinx:hls_fe_msgs>
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-7023" msg_severity="WARNING" msg_loc="imu_cnn.cpp:24:1" msg_body="missing argument for 'variable'">
+        <args ClangWarningOption="invalid-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-7023" msg_severity="WARNING" msg_loc="imu_cnn.cpp:62:1" msg_body="missing argument for 'variable'">
+        <args ClangWarningOption="invalid-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-7023" msg_severity="WARNING" msg_loc="imu_cnn.cpp:100:1" msg_body="missing argument for 'variable'">
+        <args ClangWarningOption="invalid-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_INVALID" msg_id="207-7023" msg_severity="WARNING" msg_loc="imu_cnn.cpp:129:1" msg_body="missing argument for 'variable'">
+        <args ClangWarningOption="invalid-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:12:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="relu_dt" ARG_PragmaIsValid="1" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:23:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv1_relu_maxpool" ARG_PragmaIsValid="1" ARG_PragmaOptions="off" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:24:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv1_relu_maxpool" ARG_PragmaIsValid="0" ARG_PragmaOptions="op=mul impl=dsp" ARG_PragmaType="bind_op" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:36:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv1_relu_maxpool" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:61:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv2_relu_maxpool" ARG_PragmaIsValid="1" ARG_PragmaOptions="off" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:62:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv2_relu_maxpool" ARG_PragmaIsValid="0" ARG_PragmaOptions="op=mul impl=dsp" ARG_PragmaType="bind_op" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:74:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv2_relu_maxpool" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:99:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv3_relu" ARG_PragmaIsValid="1" ARG_PragmaOptions="off" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:100:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv3_relu" ARG_PragmaIsValid="0" ARG_PragmaOptions="op=mul impl=dsp" ARG_PragmaType="bind_op" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:107:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="conv3_relu" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:128:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="off" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:129:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="0" ARG_PragmaOptions="op=mul impl=dsp" ARG_PragmaType="bind_op" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:132:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=gap complete dim=1" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:135:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaType="unroll" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:141:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:148:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:154:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=dense1 complete dim=1" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:159:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:167:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=logits complete dim=1" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:172:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="gap_fc_logits_argmax" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="directive:1:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=imu_cnn" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:200:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=input_seq offset=slave bundle=gmem depth=384" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:201:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=input_seq bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:202:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=pred_out bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:203:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=logits_out bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:204:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=return bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:211:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=seq type=ram_2p impl=bram" ARG_PragmaType="bind_storage" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:212:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=pool1 type=ram_2p impl=bram" ARG_PragmaType="bind_storage" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:213:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=pool2 type=ram_2p impl=bram" ARG_PragmaType="bind_storage" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:214:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=conv3 type=ram_2p impl=bram" ARG_PragmaType="bind_storage" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-6999" msg_severity="WARNING" msg_loc="imu_cnn.cpp:218:1" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="hls" ARG_PragmaFunction="imu_cnn" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_INLINE" msg_id="214-131" msg_severity="INFO" msg_loc="imu_cnn.cpp:46:28" msg_body="Inlining function 'relu_dt(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;)' into 'conv1_relu_maxpool(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [64], ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [32])'">
+        <args Callee="relu_dt(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;)" Callee-DebugLoc="File imu_cnn.cpp Line 11 Column 0" Caller="conv1_relu_maxpool(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [64], ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [32])" Caller-DebugLoc="File imu_cnn.cpp Line 22 Column 0"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-490" msg_severity="INFO" msg_loc="imu_cnn.cpp:12:1" msg_body="inline   false _ZL7relu_dt8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EE imu_cnn.cpp:12:1">
+        <args PragmaFunction="_ZL7relu_dt8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EE" PragmaIsAuto="false" PragmaSrcLoc="imu_cnn.cpp:12:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 12 Column 1" PragmaType="inline"/>
+    </msg>
+    <msg msg_groups="PRAGMA_INLINE" msg_id="214-131" msg_severity="INFO" msg_loc="imu_cnn.cpp:84:28" msg_body="Inlining function 'relu_dt(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;)' into 'conv2_relu_maxpool(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [32], ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [16])'">
+        <args Callee="relu_dt(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;)" Callee-DebugLoc="File imu_cnn.cpp Line 11 Column 0" Caller="conv2_relu_maxpool(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [32], ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [16])" Caller-DebugLoc="File imu_cnn.cpp Line 60 Column 0"/>
+    </msg>
+    <msg msg_groups="PRAGMA_INLINE" msg_id="214-131" msg_severity="INFO" msg_loc="imu_cnn.cpp:116:27" msg_body="Inlining function 'relu_dt(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;)' into 'conv3_relu(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [16], ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [16])'">
+        <args Callee="relu_dt(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;)" Callee-DebugLoc="File imu_cnn.cpp Line 11 Column 0" Caller="conv3_relu(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [16], ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [16])" Caller-DebugLoc="File imu_cnn.cpp Line 98 Column 0"/>
+    </msg>
+    <msg msg_groups="PRAGMA_INLINE" msg_id="214-131" msg_severity="INFO" msg_loc="imu_cnn.cpp:162:21" msg_body="Inlining function 'relu_dt(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;)' into 'gap_fc_logits_argmax(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [16], ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)'">
+        <args Callee="relu_dt(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;)" Callee-DebugLoc="File imu_cnn.cpp Line 11 Column 0" Caller="gap_fc_logits_argmax(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; (*) [16], ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)" Caller-DebugLoc="File imu_cnn.cpp Line 127 Column 0"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="imu_cnn.cpp:108:35" msg_body="Loop 'VITIS_LOOP_108_4' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_108_4"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="imu_cnn.cpp:75:38" msg_body="Loop 'VITIS_LOOP_75_5' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_75_5"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-291" msg_severity="INFO" msg_loc="imu_cnn.cpp:37:38" msg_body="Loop 'VITIS_LOOP_37_5' is marked as complete unroll implied by the pipeline pragma">
+        <args LoopName="VITIS_LOOP_37_5"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="imu_cnn.cpp:127:0" msg_body="Unrolling loop 'VITIS_LOOP_134_1' (imu_cnn.cpp:134:23) in function 'gap_fc_logits_argmax' completely with a factor of 64">
+        <args Factor="64" LoopLoc="imu_cnn.cpp:134:23" LoopName="VITIS_LOOP_134_1"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-487" msg_severity="INFO" msg_loc="imu_cnn.cpp:135:1" msg_body="unroll  false gap_fc_logits_argmax imu_cnn.cpp:135:1">
+        <args PragmaFunction="gap_fc_logits_argmax" PragmaIsAuto="false" PragmaSrcLoc="imu_cnn.cpp:135:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 135 Column 1" PragmaType="unroll"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="imu_cnn.cpp:98:0" msg_body="Unrolling loop 'VITIS_LOOP_108_4' (imu_cnn.cpp:108:35) in function 'conv3_relu' completely with a factor of 3">
+        <args Factor="3" LoopLoc="imu_cnn.cpp:108:35" LoopName="VITIS_LOOP_108_4"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="imu_cnn.cpp:60:0" msg_body="Unrolling loop 'VITIS_LOOP_75_5' (imu_cnn.cpp:75:38) in function 'conv2_relu_maxpool' completely with a factor of 3">
+        <args Factor="3" LoopLoc="imu_cnn.cpp:75:38" LoopName="VITIS_LOOP_75_5"/>
+    </msg>
+    <msg msg_groups="PRAGMA_UNROLL" msg_id="214-186" msg_severity="INFO" msg_loc="imu_cnn.cpp:22:0" msg_body="Unrolling loop 'VITIS_LOOP_37_5' (imu_cnn.cpp:37:38) in function 'conv1_relu_maxpool' completely with a factor of 5">
+        <args Factor="5" LoopLoc="imu_cnn.cpp:37:38" LoopName="VITIS_LOOP_37_5"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-487" msg_severity="INFO" msg_loc="imu_cnn.cpp:23:1" msg_body="inline off  false conv1_relu_maxpool imu_cnn.cpp:23:1">
+        <args PragmaFunction="conv1_relu_maxpool" PragmaIsAuto="false" PragmaOptions="off" PragmaSrcLoc="imu_cnn.cpp:23:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 23 Column 1" PragmaType="inline"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-487" msg_severity="INFO" msg_loc="imu_cnn.cpp:61:1" msg_body="inline off  false conv2_relu_maxpool imu_cnn.cpp:61:1">
+        <args PragmaFunction="conv2_relu_maxpool" PragmaIsAuto="false" PragmaOptions="off" PragmaSrcLoc="imu_cnn.cpp:61:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 61 Column 1" PragmaType="inline"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-487" msg_severity="INFO" msg_loc="imu_cnn.cpp:99:1" msg_body="inline off  false conv3_relu imu_cnn.cpp:99:1">
+        <args PragmaFunction="conv3_relu" PragmaIsAuto="false" PragmaOptions="off" PragmaSrcLoc="imu_cnn.cpp:99:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 99 Column 1" PragmaType="inline"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-487" msg_severity="INFO" msg_loc="imu_cnn.cpp:128:1" msg_body="inline off  false gap_fc_logits_argmax imu_cnn.cpp:128:1">
+        <args PragmaFunction="gap_fc_logits_argmax" PragmaIsAuto="false" PragmaOptions="off" PragmaSrcLoc="imu_cnn.cpp:128:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 128 Column 1" PragmaType="inline"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="imu_cnn.cpp:131:11" msg_body="Applying array_partition to 'gap': Complete partitioning on dimension 1.">
+        <args Dim="1" Mode="Complete" UOName="gap"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-487" msg_severity="INFO" msg_loc="imu_cnn.cpp:132:1" msg_body="array_partition dim=1 type=complete variable=gap false gap_fc_logits_argmax imu_cnn.cpp:132:1 gap imu_cnn.cpp:131:11">
+        <args PragmaFunction="gap_fc_logits_argmax" PragmaIsAuto="false" PragmaOptions="dim=1 type=complete variable=gap" PragmaSrcLoc="imu_cnn.cpp:132:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 132 Column 1" PragmaType="array_partition" VarLoc="imu_cnn.cpp:131:11" VarName="gap"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="imu_cnn.cpp:153:12" msg_body="Applying array_partition to 'dense1': Complete partitioning on dimension 1.">
+        <args Dim="1" Mode="Complete" UOName="dense1"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-487" msg_severity="INFO" msg_loc="imu_cnn.cpp:154:1" msg_body="array_partition dim=1 type=complete variable=dense1 false gap_fc_logits_argmax imu_cnn.cpp:154:1 dense1 imu_cnn.cpp:153:12">
+        <args PragmaFunction="gap_fc_logits_argmax" PragmaIsAuto="false" PragmaOptions="dim=1 type=complete variable=dense1" PragmaSrcLoc="imu_cnn.cpp:154:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 154 Column 1" PragmaType="array_partition" VarLoc="imu_cnn.cpp:153:12" VarName="dense1"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="imu_cnn.cpp:166:11" msg_body="Applying array_partition to 'logits': Complete partitioning on dimension 1.">
+        <args Dim="1" Mode="Complete" UOName="logits"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_ACK" msg_id="214-487" msg_severity="INFO" msg_loc="imu_cnn.cpp:167:1" msg_body="array_partition dim=1 type=complete variable=logits false gap_fc_logits_argmax imu_cnn.cpp:167:1 logits imu_cnn.cpp:166:11">
+        <args PragmaFunction="gap_fc_logits_argmax" PragmaIsAuto="false" PragmaOptions="dim=1 type=complete variable=logits" PragmaSrcLoc="imu_cnn.cpp:167:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 167 Column 1" PragmaType="array_partition" VarLoc="imu_cnn.cpp:166:11" VarName="logits"/>
+    </msg>
+    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="imu_cnn.cpp:182:23" msg_body="pipeline   1 gap_fc_logits_argmax config_compile -pipeline_loops 64VITIS_LOOP_182_9 imu_cnn.cpp:182:23">
+        <args LoopLoc="imu_cnn.cpp:182:23" LoopLoc-DebugLoc="File imu_cnn.cpp Line 182 Column 23" LoopName="VITIS_LOOP_182_9" PragmaFunction="gap_fc_logits_argmax" PragmaInferReason="config_compile -pipeline_loops 64" PragmaIsAuto="1" PragmaType="pipeline"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-449" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:12:0" msg_body="Partitioning array 'weights::CONV1_W' dimension 3 due to constant index.">
+        <args Dim="3" Value="weights::CONV1_W"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-449" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:16:0" msg_body="Partitioning array 'weights::CONV2_W' dimension 3 due to constant index.">
+        <args Dim="3" Value="weights::CONV2_W"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-449" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:20:0" msg_body="Partitioning array 'weights::CONV3_W' dimension 3 due to constant index.">
+        <args Dim="3" Value="weights::CONV3_W"/>
+    </msg>
+    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:30:0" msg_body="array_partition dim=1 type=complete variable=weights::FC2_B 1 imu_cnn ./imu_cnn_weights_data.h:30:0 config_array_partition -complete_threshold 4weights::FC2_B">
+        <args PragmaFunction="imu_cnn" PragmaInferReason="config_array_partition -complete_threshold 4" PragmaIsAuto="1" PragmaOptions="dim=1 type=complete variable=weights::FC2_B" PragmaType="array_partition" VarLoc="./imu_cnn_weights_data.h:30:0" VarName="weights::FC2_B"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-421" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:30:0" msg_body="Partitioning small array 'weights::FC2_B' due to array size.">
+        <args Value="weights::FC2_B"/>
+    </msg>
+    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="imu_cnn.cpp:206:0" msg_body="array_partition dim=2 type=cyclic factor=5 variable=imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::seq 1 imu_cnn imu_cnn.cpp:206:0 imu_cnn.cpp:36:1imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::seq">
+        <args PragmaFunction="imu_cnn" PragmaIsAuto="1" PragmaOptions="dim=2 type=cyclic factor=5 variable=imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::seq" PragmaSrcLoc="imu_cnn.cpp:36:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 36 Column 1" PragmaType="array_partition" VarLoc="imu_cnn.cpp:206:0" VarName="imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::seq"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-270" msg_severity="INFO" msg_loc="imu_cnn.cpp:36:1" msg_body="Inferring pragma 'array_partition type=cyclic factor=5 dim=2' for array 'imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::seq' due to pipeline pragma">
+        <args Dim="2" Factor="5" Mode="cyclic" Name="imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::seq" PragmaType="array_partition"/>
+    </msg>
+    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="imu_cnn.cpp:207:0" msg_body="array_partition dim=2 type=cyclic factor=3 variable=imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool1 1 imu_cnn imu_cnn.cpp:207:0 imu_cnn.cpp:74:1imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool1">
+        <args PragmaFunction="imu_cnn" PragmaIsAuto="1" PragmaOptions="dim=2 type=cyclic factor=3 variable=imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool1" PragmaSrcLoc="imu_cnn.cpp:74:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 74 Column 1" PragmaType="array_partition" VarLoc="imu_cnn.cpp:207:0" VarName="imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool1"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-270" msg_severity="INFO" msg_loc="imu_cnn.cpp:74:1" msg_body="Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool1' due to pipeline pragma">
+        <args Dim="2" Factor="3" Mode="cyclic" Name="imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool1" PragmaType="array_partition"/>
+    </msg>
+    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="imu_cnn.cpp:208:0" msg_body="array_partition dim=2 type=cyclic factor=3 variable=imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool2 1 imu_cnn imu_cnn.cpp:208:0 imu_cnn.cpp:107:1imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool2">
+        <args PragmaFunction="imu_cnn" PragmaIsAuto="1" PragmaOptions="dim=2 type=cyclic factor=3 variable=imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool2" PragmaSrcLoc="imu_cnn.cpp:107:1" PragmaSrcLoc-DebugLoc="File imu_cnn.cpp Line 107 Column 1" PragmaType="array_partition" VarLoc="imu_cnn.cpp:208:0" VarName="imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool2"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-270" msg_severity="INFO" msg_loc="imu_cnn.cpp:107:1" msg_body="Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool2' due to pipeline pragma">
+        <args Dim="2" Factor="3" Mode="cyclic" Name="imu_cnn(ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt; const*, int*, ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*)::pool2" PragmaType="array_partition"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="imu_cnn.cpp:208:0" msg_body="Applying array_partition to '_ZZ7imu_cnnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5pool2': Cyclic partitioning with factor 3 on dimension 2.">
+        <args Dim="2" Factor="3" Mode="Cyclic" UOName="_ZZ7imu_cnnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5pool2"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="imu_cnn.cpp:207:0" msg_body="Applying array_partition to '_ZZ7imu_cnnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5pool1': Cyclic partitioning with factor 3 on dimension 2.">
+        <args Dim="2" Factor="3" Mode="Cyclic" UOName="_ZZ7imu_cnnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5pool1"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="imu_cnn.cpp:206:0" msg_body="Applying array_partition to '_ZZ7imu_cnnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E3seq': Cyclic partitioning with factor 5 on dimension 2.">
+        <args Dim="2" Factor="5" Mode="Cyclic" UOName="_ZZ7imu_cnnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E3seq"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:20:0" msg_body="Applying array_partition to '_ZN7weights7CONV3_WE': Complete partitioning on dimension 3.">
+        <args Dim="3" Mode="Complete" UOName="_ZN7weights7CONV3_WE"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:16:0" msg_body="Applying array_partition to '_ZN7weights7CONV2_WE': Complete partitioning on dimension 3.">
+        <args Dim="3" Mode="Complete" UOName="_ZN7weights7CONV2_WE"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:12:0" msg_body="Applying array_partition to '_ZN7weights7CONV1_WE': Complete partitioning on dimension 3.">
+        <args Dim="3" Mode="Complete" UOName="_ZN7weights7CONV1_WE"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="./imu_cnn_weights_data.h:30:0" msg_body="Applying array_partition to '_ZN7weights5FC2_BE': Complete partitioning on dimension 1.">
+        <args Dim="1" Mode="Complete" UOName="_ZN7weights5FC2_BE"/>
+    </msg>
+</xilinx:hls_fe_msgs>

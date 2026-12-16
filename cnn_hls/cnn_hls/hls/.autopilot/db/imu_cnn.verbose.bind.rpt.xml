@@ -1,0 +1,50 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'imu_cnn'" level="0">
+<item name = "Date">Tue Dec 15 13:12:45 2026
+</item>
+<item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
+<item name = "Project">cnn_hls</item>
+<item name = "Solution">hls</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z020-clg400-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">8.00 ns, 7.111 ns, 2.40 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">181974, 181974, 1.456 ms, 1.456 ms, 181975, 181975, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166">imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2, 397, 397, 3.176 us, 3.176 us, 0, 0, loop pipeline stp</column>
+<column name="grp_conv1_relu_maxpool_fu_183">conv1_relu_maxpool, 30737, 30737, 0.246 ms, 0.246 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_conv2_relu_maxpool_fu_215">conv2_relu_maxpool, 49167, 49167, 0.393 ms, 0.393 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_conv3_relu_fu_239">conv3_relu, 98319, 98319, 0.787 ms, 0.787 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_gap_fc_logits_argmax_fu_259">gap_fc_logits_argmax, 3336, 3336, 26.688 us, 26.688 us, 3336, 3336, no</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+</profile>

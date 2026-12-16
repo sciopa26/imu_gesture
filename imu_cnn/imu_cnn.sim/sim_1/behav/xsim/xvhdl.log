@@ -1,0 +1,2 @@
+INFO: [VRFC 10-163] Analyzing VHDL file "/home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.srcs/sim_1/new/cnn_tb.vhd" into library xil_defaultlib
+INFO: [VRFC 10-3107] analyzing entity 'tb_imu_cnn'
