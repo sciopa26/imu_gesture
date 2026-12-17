@@ -1,0 +1,3 @@
+relativeroot=/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls
+original_argv=--mode hls --package --config /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/hls_config.cfg --work_dir snn_hls 
+

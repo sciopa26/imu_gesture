@@ -2,10 +2,10 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
--- Date        : Tue Dec  8 00:02:31 2026
+-- Date        : Wed Dec 16 18:56:32 2026
 -- Host        : daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS
--- Command     : write_vhdl -force -mode synth_stub -rename_top design_1_imu_cnn_0_0 -prefix
---               design_1_imu_cnn_0_0_ design_1_imu_cnn_0_0_stub.vhdl
+-- Command     : write_vhdl -force -mode synth_stub
+--               /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0/design_1_imu_cnn_0_0_stub.vhdl
 -- Design      : design_1_imu_cnn_0_0
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7z020clg400-1
@@ -80,7 +80,7 @@ entity design_1_imu_cnn_0_0 is
   attribute CHECK_LICENSE_TYPE : string;
   attribute CHECK_LICENSE_TYPE of design_1_imu_cnn_0_0 : entity is "design_1_imu_cnn_0_0,imu_cnn,{}";
   attribute core_generation_info : string;
-  attribute core_generation_info of design_1_imu_cnn_0_0 : entity is "design_1_imu_cnn_0_0,imu_cnn,{x_ipProduct=Vivado 2026.1,x_ipVendor=xilinx.com,x_ipLibrary=hls,x_ipName=imu_cnn,x_ipVersion=1.0,x_ipCoreRevision=2114906686,x_ipLanguage=VHDL,x_ipSimLanguage=VHDL,C_S_AXI_CONTROL_ADDR_WIDTH=6,C_S_AXI_CONTROL_DATA_WIDTH=32,C_M_AXI_GMEM_ID_WIDTH=1,C_M_AXI_GMEM_ADDR_WIDTH=64,C_M_AXI_GMEM_DATA_WIDTH=32,C_M_AXI_GMEM_AWUSER_WIDTH=1,C_M_AXI_GMEM_ARUSER_WIDTH=1,C_M_AXI_GMEM_WUSER_WIDTH=1,C_M_AXI_GMEM_RUSER_WIDTH=1,C_M_AXI_GMEM_BUSER_WIDTH=1,C_M_AXI_GMEM_USER_VALUE=0x00000000,C_M_AXI_GMEM_PROT_VALUE=000,C_M_AXI_GMEM_CACHE_VALUE=0011}";
+  attribute core_generation_info of design_1_imu_cnn_0_0 : entity is "design_1_imu_cnn_0_0,imu_cnn,{x_ipProduct=Vivado 2026.1,x_ipVendor=xilinx.com,x_ipLibrary=hls,x_ipName=imu_cnn,x_ipVersion=1.0,x_ipCoreRevision=2114919892,x_ipLanguage=VHDL,x_ipSimLanguage=VHDL,C_S_AXI_CONTROL_ADDR_WIDTH=6,C_S_AXI_CONTROL_DATA_WIDTH=32,C_M_AXI_GMEM_ID_WIDTH=1,C_M_AXI_GMEM_ADDR_WIDTH=64,C_M_AXI_GMEM_DATA_WIDTH=32,C_M_AXI_GMEM_AWUSER_WIDTH=1,C_M_AXI_GMEM_ARUSER_WIDTH=1,C_M_AXI_GMEM_WUSER_WIDTH=1,C_M_AXI_GMEM_RUSER_WIDTH=1,C_M_AXI_GMEM_BUSER_WIDTH=1,C_M_AXI_GMEM_USER_VALUE=0x00000000,C_M_AXI_GMEM_PROT_VALUE=000,C_M_AXI_GMEM_CACHE_VALUE=0011}";
   attribute downgradeipidentifiedwarnings : string;
   attribute downgradeipidentifiedwarnings of design_1_imu_cnn_0_0 : entity is "yes";
   attribute ip_definition_source : string;

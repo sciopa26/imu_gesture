@@ -8,25 +8,25 @@ target triple = "fpga64-xilinx-none"
 %"struct.ssdm_int<16, true>" = type { i16 }
 
 ; Function Attrs: noinline willreturn
-define void @apatb_imu_cnn_ir(%"struct.ap_fixed<16, 8>"* noalias nocapture nonnull readonly "maxi" %input_seq, i32* noalias nocapture nonnull %pred_out, %"struct.ap_fixed<16, 8>"* noalias nocapture nonnull "fpga.decayed.dim.hint"="4" %logits_out) local_unnamed_addr #0 {
+define void @apatb_imu_cnn_ir(%"struct.ap_fixed<16, 8>"* noalias nocapture nonnull readonly "maxi" %input_seq, i32* noalias nocapture nonnull %pred_out, %"struct.ap_fixed<16, 8>"* noalias nocapture nonnull "fpga.decayed.dim.hint"="5" %logits_out) local_unnamed_addr #0 {
 entry:
   %0 = bitcast %"struct.ap_fixed<16, 8>"* %input_seq to [384 x %"struct.ap_fixed<16, 8>"]*
   %input_seq_copy = alloca [384 x i16], align 512
   %pred_out_copy = alloca i32, align 512
-  %1 = bitcast %"struct.ap_fixed<16, 8>"* %logits_out to [4 x %"struct.ap_fixed<16, 8>"]*
-  %logits_out_copy = alloca [4 x i16], align 512
-  call fastcc void @copy_in([384 x %"struct.ap_fixed<16, 8>"]* nonnull %0, [384 x i16]* nonnull align 512 %input_seq_copy, i32* nonnull %pred_out, i32* nonnull align 512 %pred_out_copy, [4 x %"struct.ap_fixed<16, 8>"]* nonnull %1, [4 x i16]* nonnull align 512 %logits_out_copy)
-  call void @apatb_imu_cnn_hw([384 x i16]* %input_seq_copy, i32* %pred_out_copy, [4 x i16]* %logits_out_copy)
-  call void @copy_back([384 x %"struct.ap_fixed<16, 8>"]* %0, [384 x i16]* %input_seq_copy, i32* %pred_out, i32* %pred_out_copy, [4 x %"struct.ap_fixed<16, 8>"]* %1, [4 x i16]* %logits_out_copy)
+  %1 = bitcast %"struct.ap_fixed<16, 8>"* %logits_out to [5 x %"struct.ap_fixed<16, 8>"]*
+  %logits_out_copy = alloca [5 x i16], align 512
+  call fastcc void @copy_in([384 x %"struct.ap_fixed<16, 8>"]* nonnull %0, [384 x i16]* nonnull align 512 %input_seq_copy, i32* nonnull %pred_out, i32* nonnull align 512 %pred_out_copy, [5 x %"struct.ap_fixed<16, 8>"]* nonnull %1, [5 x i16]* nonnull align 512 %logits_out_copy)
+  call void @apatb_imu_cnn_hw([384 x i16]* %input_seq_copy, i32* %pred_out_copy, [5 x i16]* %logits_out_copy)
+  call void @copy_back([384 x %"struct.ap_fixed<16, 8>"]* %0, [384 x i16]* %input_seq_copy, i32* %pred_out, i32* %pred_out_copy, [5 x %"struct.ap_fixed<16, 8>"]* %1, [5 x i16]* %logits_out_copy)
   ret void
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @copy_in([384 x %"struct.ap_fixed<16, 8>"]* noalias readonly "unpacked"="0", [384 x i16]* noalias nocapture align 512 "unpacked"="1.0", i32* noalias readonly "unpacked"="2", i32* noalias align 512 "unpacked"="3", [4 x %"struct.ap_fixed<16, 8>"]* noalias readonly "unpacked"="4", [4 x i16]* noalias nocapture align 512 "unpacked"="5.0") unnamed_addr #1 {
+define internal fastcc void @copy_in([384 x %"struct.ap_fixed<16, 8>"]* noalias readonly "unpacked"="0", [384 x i16]* noalias nocapture align 512 "unpacked"="1.0", i32* noalias readonly "unpacked"="2", i32* noalias align 512 "unpacked"="3", [5 x %"struct.ap_fixed<16, 8>"]* noalias readonly "unpacked"="4", [5 x i16]* noalias nocapture align 512 "unpacked"="5.0") unnamed_addr #1 {
 entry:
   call fastcc void @"onebyonecpy_hls.p0a384struct.ap_fixed<16, 8>.55"([384 x i16]* align 512 %1, [384 x %"struct.ap_fixed<16, 8>"]* %0)
   call fastcc void @onebyonecpy_hls.p0i32(i32* align 512 %3, i32* %2)
-  call fastcc void @"onebyonecpy_hls.p0a4struct.ap_fixed<16, 8>"([4 x i16]* align 512 %5, [4 x %"struct.ap_fixed<16, 8>"]* %4)
+  call fastcc void @"onebyonecpy_hls.p0a5struct.ap_fixed<16, 8>"([5 x i16]* align 512 %5, [5 x %"struct.ap_fixed<16, 8>"]* %4)
   ret void
 }
 
@@ -92,13 +92,13 @@ ret:                                              ; preds = %copy, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @"onebyonecpy_hls.p0a4struct.ap_fixed<16, 8>"([4 x i16]* noalias nocapture align 512 "unpacked"="0.0" %dst, [4 x %"struct.ap_fixed<16, 8>"]* noalias readonly "unpacked"="1" %src) unnamed_addr #2 {
+define internal fastcc void @"onebyonecpy_hls.p0a5struct.ap_fixed<16, 8>"([5 x i16]* noalias nocapture align 512 "unpacked"="0.0" %dst, [5 x %"struct.ap_fixed<16, 8>"]* noalias readonly "unpacked"="1" %src) unnamed_addr #2 {
 entry:
-  %0 = icmp eq [4 x %"struct.ap_fixed<16, 8>"]* %src, null
+  %0 = icmp eq [5 x %"struct.ap_fixed<16, 8>"]* %src, null
   br i1 %0, label %ret, label %copy
 
 copy:                                             ; preds = %entry
-  call void @"arraycpy_hls.p0a4struct.ap_fixed<16, 8>"([4 x i16]* %dst, [4 x %"struct.ap_fixed<16, 8>"]* nonnull %src, i64 4)
+  call void @"arraycpy_hls.p0a5struct.ap_fixed<16, 8>"([5 x i16]* %dst, [5 x %"struct.ap_fixed<16, 8>"]* nonnull %src, i64 5)
   br label %ret
 
 ret:                                              ; preds = %copy, %entry
@@ -106,9 +106,9 @@ ret:                                              ; preds = %copy, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define void @"arraycpy_hls.p0a4struct.ap_fixed<16, 8>"([4 x i16]* nocapture "unpacked"="0.0" %dst, [4 x %"struct.ap_fixed<16, 8>"]* readonly "unpacked"="1" %src, i64 "unpacked"="2" %num) local_unnamed_addr #3 {
+define void @"arraycpy_hls.p0a5struct.ap_fixed<16, 8>"([5 x i16]* nocapture "unpacked"="0.0" %dst, [5 x %"struct.ap_fixed<16, 8>"]* readonly "unpacked"="1" %src, i64 "unpacked"="2" %num) local_unnamed_addr #3 {
 entry:
-  %0 = icmp eq [4 x %"struct.ap_fixed<16, 8>"]* %src, null
+  %0 = icmp eq [5 x %"struct.ap_fixed<16, 8>"]* %src, null
   br i1 %0, label %ret, label %copy
 
 copy:                                             ; preds = %entry
@@ -120,8 +120,8 @@ for.loop.lr.ph:                                   ; preds = %copy
 
 for.loop:                                         ; preds = %for.loop, %for.loop.lr.ph
   %for.loop.idx2 = phi i64 [ 0, %for.loop.lr.ph ], [ %for.loop.idx.next, %for.loop ]
-  %src.addr.0.0.05 = getelementptr [4 x %"struct.ap_fixed<16, 8>"], [4 x %"struct.ap_fixed<16, 8>"]* %src, i64 0, i64 %for.loop.idx2, i32 0, i32 0, i32 0
-  %dst.addr.0.0.06 = getelementptr [4 x i16], [4 x i16]* %dst, i64 0, i64 %for.loop.idx2
+  %src.addr.0.0.05 = getelementptr [5 x %"struct.ap_fixed<16, 8>"], [5 x %"struct.ap_fixed<16, 8>"]* %src, i64 0, i64 %for.loop.idx2, i32 0, i32 0, i32 0
+  %dst.addr.0.0.06 = getelementptr [5 x i16], [5 x i16]* %dst, i64 0, i64 %for.loop.idx2
   %1 = load i16, i16* %src.addr.0.0.05, align 2
   store i16 %1, i16* %dst.addr.0.0.06, align 2
   %for.loop.idx.next = add nuw nsw i64 %for.loop.idx2, 1
@@ -136,22 +136,22 @@ ret:                                              ; preds = %copy.split, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @copy_out([384 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="0", [384 x i16]* noalias nocapture readonly align 512 "unpacked"="1.0", i32* noalias "unpacked"="2", i32* noalias readonly align 512 "unpacked"="3", [4 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="4", [4 x i16]* noalias nocapture readonly align 512 "unpacked"="5.0") unnamed_addr #4 {
+define internal fastcc void @copy_out([384 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="0", [384 x i16]* noalias nocapture readonly align 512 "unpacked"="1.0", i32* noalias "unpacked"="2", i32* noalias readonly align 512 "unpacked"="3", [5 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="4", [5 x i16]* noalias nocapture readonly align 512 "unpacked"="5.0") unnamed_addr #4 {
 entry:
   call fastcc void @"onebyonecpy_hls.p0a384struct.ap_fixed<16, 8>"([384 x %"struct.ap_fixed<16, 8>"]* %0, [384 x i16]* align 512 %1)
   call fastcc void @onebyonecpy_hls.p0i32(i32* %2, i32* align 512 %3)
-  call fastcc void @"onebyonecpy_hls.p0a4struct.ap_fixed<16, 8>.45"([4 x %"struct.ap_fixed<16, 8>"]* %4, [4 x i16]* align 512 %5)
+  call fastcc void @"onebyonecpy_hls.p0a5struct.ap_fixed<16, 8>.45"([5 x %"struct.ap_fixed<16, 8>"]* %4, [5 x i16]* align 512 %5)
   ret void
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @"onebyonecpy_hls.p0a4struct.ap_fixed<16, 8>.45"([4 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="0" %dst, [4 x i16]* noalias nocapture readonly align 512 "unpacked"="1.0" %src) unnamed_addr #2 {
+define internal fastcc void @"onebyonecpy_hls.p0a5struct.ap_fixed<16, 8>.45"([5 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="0" %dst, [5 x i16]* noalias nocapture readonly align 512 "unpacked"="1.0" %src) unnamed_addr #2 {
 entry:
-  %0 = icmp eq [4 x %"struct.ap_fixed<16, 8>"]* %dst, null
+  %0 = icmp eq [5 x %"struct.ap_fixed<16, 8>"]* %dst, null
   br i1 %0, label %ret, label %copy
 
 copy:                                             ; preds = %entry
-  call void @"arraycpy_hls.p0a4struct.ap_fixed<16, 8>.48"([4 x %"struct.ap_fixed<16, 8>"]* nonnull %dst, [4 x i16]* %src, i64 4)
+  call void @"arraycpy_hls.p0a5struct.ap_fixed<16, 8>.48"([5 x %"struct.ap_fixed<16, 8>"]* nonnull %dst, [5 x i16]* %src, i64 5)
   br label %ret
 
 ret:                                              ; preds = %copy, %entry
@@ -159,9 +159,9 @@ ret:                                              ; preds = %copy, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define void @"arraycpy_hls.p0a4struct.ap_fixed<16, 8>.48"([4 x %"struct.ap_fixed<16, 8>"]* "unpacked"="0" %dst, [4 x i16]* nocapture readonly "unpacked"="1.0" %src, i64 "unpacked"="2" %num) local_unnamed_addr #3 {
+define void @"arraycpy_hls.p0a5struct.ap_fixed<16, 8>.48"([5 x %"struct.ap_fixed<16, 8>"]* "unpacked"="0" %dst, [5 x i16]* nocapture readonly "unpacked"="1.0" %src, i64 "unpacked"="2" %num) local_unnamed_addr #3 {
 entry:
-  %0 = icmp eq [4 x %"struct.ap_fixed<16, 8>"]* %dst, null
+  %0 = icmp eq [5 x %"struct.ap_fixed<16, 8>"]* %dst, null
   br i1 %0, label %ret, label %copy
 
 copy:                                             ; preds = %entry
@@ -173,8 +173,8 @@ for.loop.lr.ph:                                   ; preds = %copy
 
 for.loop:                                         ; preds = %for.loop, %for.loop.lr.ph
   %for.loop.idx2 = phi i64 [ 0, %for.loop.lr.ph ], [ %for.loop.idx.next, %for.loop ]
-  %src.addr.0.0.05 = getelementptr [4 x i16], [4 x i16]* %src, i64 0, i64 %for.loop.idx2
-  %dst.addr.0.0.06 = getelementptr [4 x %"struct.ap_fixed<16, 8>"], [4 x %"struct.ap_fixed<16, 8>"]* %dst, i64 0, i64 %for.loop.idx2, i32 0, i32 0, i32 0
+  %src.addr.0.0.05 = getelementptr [5 x i16], [5 x i16]* %src, i64 0, i64 %for.loop.idx2
+  %dst.addr.0.0.06 = getelementptr [5 x %"struct.ap_fixed<16, 8>"], [5 x %"struct.ap_fixed<16, 8>"]* %dst, i64 0, i64 %for.loop.idx2, i32 0, i32 0, i32 0
   %1 = load i16, i16* %src.addr.0.0.05, align 2
   store i16 %1, i16* %dst.addr.0.0.06, align 2
   %for.loop.idx.next = add nuw nsw i64 %for.loop.idx2, 1
@@ -236,29 +236,29 @@ declare i8* @malloc(i64)
 
 declare void @free(i8*)
 
-declare void @apatb_imu_cnn_hw([384 x i16]* %input_seq, i32* %pred_out, [4 x i16]* %logits_out)
+declare void @apatb_imu_cnn_hw([384 x i16]* %input_seq, i32* %pred_out, [5 x i16]* %logits_out)
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @copy_back([384 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="0", [384 x i16]* noalias nocapture readonly align 512 "unpacked"="1.0", i32* noalias "unpacked"="2", i32* noalias readonly align 512 "unpacked"="3", [4 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="4", [4 x i16]* noalias nocapture readonly align 512 "unpacked"="5.0") unnamed_addr #4 {
+define internal fastcc void @copy_back([384 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="0", [384 x i16]* noalias nocapture readonly align 512 "unpacked"="1.0", i32* noalias "unpacked"="2", i32* noalias readonly align 512 "unpacked"="3", [5 x %"struct.ap_fixed<16, 8>"]* noalias "unpacked"="4", [5 x i16]* noalias nocapture readonly align 512 "unpacked"="5.0") unnamed_addr #4 {
 entry:
   call fastcc void @onebyonecpy_hls.p0i32(i32* %2, i32* align 512 %3)
-  call fastcc void @"onebyonecpy_hls.p0a4struct.ap_fixed<16, 8>.45"([4 x %"struct.ap_fixed<16, 8>"]* %4, [4 x i16]* align 512 %5)
+  call fastcc void @"onebyonecpy_hls.p0a5struct.ap_fixed<16, 8>.45"([5 x %"struct.ap_fixed<16, 8>"]* %4, [5 x i16]* align 512 %5)
   ret void
 }
 
 declare void @imu_cnn_hw_stub(%"struct.ap_fixed<16, 8>"* noalias nocapture nonnull readonly, i32* noalias nocapture nonnull, %"struct.ap_fixed<16, 8>"* noalias nocapture nonnull)
 
-define void @imu_cnn_hw_stub_wrapper([384 x i16]* %input_seq, i32* %pred_out, [4 x i16]* %logits_out) #5 {
+define void @imu_cnn_hw_stub_wrapper([384 x i16]* %input_seq, i32* %pred_out, [5 x i16]* %logits_out) #5 {
 entry:
   %0 = call i8* @malloc(i64 768)
   %1 = bitcast i8* %0 to [384 x %"struct.ap_fixed<16, 8>"]*
-  %2 = call i8* @malloc(i64 8)
-  %3 = bitcast i8* %2 to [4 x %"struct.ap_fixed<16, 8>"]*
-  call void @copy_out([384 x %"struct.ap_fixed<16, 8>"]* %1, [384 x i16]* %input_seq, i32* null, i32* %pred_out, [4 x %"struct.ap_fixed<16, 8>"]* %3, [4 x i16]* %logits_out)
+  %2 = call i8* @malloc(i64 10)
+  %3 = bitcast i8* %2 to [5 x %"struct.ap_fixed<16, 8>"]*
+  call void @copy_out([384 x %"struct.ap_fixed<16, 8>"]* %1, [384 x i16]* %input_seq, i32* null, i32* %pred_out, [5 x %"struct.ap_fixed<16, 8>"]* %3, [5 x i16]* %logits_out)
   %4 = bitcast [384 x %"struct.ap_fixed<16, 8>"]* %1 to %"struct.ap_fixed<16, 8>"*
-  %5 = bitcast [4 x %"struct.ap_fixed<16, 8>"]* %3 to %"struct.ap_fixed<16, 8>"*
+  %5 = bitcast [5 x %"struct.ap_fixed<16, 8>"]* %3 to %"struct.ap_fixed<16, 8>"*
   call void @imu_cnn_hw_stub(%"struct.ap_fixed<16, 8>"* %4, i32* %pred_out, %"struct.ap_fixed<16, 8>"* %5)
-  call void @copy_in([384 x %"struct.ap_fixed<16, 8>"]* %1, [384 x i16]* %input_seq, i32* null, i32* %pred_out, [4 x %"struct.ap_fixed<16, 8>"]* %3, [4 x i16]* %logits_out)
+  call void @copy_in([384 x %"struct.ap_fixed<16, 8>"]* %1, [384 x i16]* %input_seq, i32* null, i32* %pred_out, [5 x %"struct.ap_fixed<16, 8>"]* %3, [5 x i16]* %logits_out)
   call void @free(i8* %0)
   call void @free(i8* %2)
   ret void

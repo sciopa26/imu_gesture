@@ -16,8 +16,8 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    sext_ln170 : IN STD_LOGIC_VECTOR (9 downto 0);
-    zext_ln173 : IN STD_LOGIC_VECTOR (6 downto 0);
+    zext_ln170 : IN STD_LOGIC_VECTOR (8 downto 0);
+    zext_ln173 : IN STD_LOGIC_VECTOR (7 downto 0);
     dense1_333_reload : IN STD_LOGIC_VECTOR (15 downto 0);
     dense1_345_reload : IN STD_LOGIC_VECTOR (15 downto 0);
     dense1_357_reload : IN STD_LOGIC_VECTOR (15 downto 0);
@@ -91,7 +91,7 @@ attribute shreg_extract : string;
     signal ap_condition_exit_pp0_iter0_stage0 : STD_LOGIC;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
-    signal weights_FC2_W_address0 : STD_LOGIC_VECTOR (6 downto 0);
+    signal weights_FC2_W_address0 : STD_LOGIC_VECTOR (7 downto 0);
     signal weights_FC2_W_q0 : STD_LOGIC_VECTOR (8 downto 0);
     signal ap_block_pp0_stage0_11001 : BOOLEAN;
     signal i_1_reg_682 : STD_LOGIC_VECTOR (5 downto 0);
@@ -99,9 +99,9 @@ attribute shreg_extract : string;
     signal icmp_ln171_reg_687_pp0_iter1_reg : STD_LOGIC_VECTOR (0 downto 0);
     signal icmp_ln171_reg_687_pp0_iter2_reg : STD_LOGIC_VECTOR (0 downto 0);
     signal icmp_ln171_reg_687_pp0_iter3_reg : STD_LOGIC_VECTOR (0 downto 0);
-    signal tmp_5_fu_453_p67 : STD_LOGIC_VECTOR (15 downto 0);
-    signal tmp_5_reg_691 : STD_LOGIC_VECTOR (15 downto 0);
-    signal tmp_5_reg_691_pp0_iter1_reg : STD_LOGIC_VECTOR (15 downto 0);
+    signal tmp_4_fu_453_p67 : STD_LOGIC_VECTOR (15 downto 0);
+    signal tmp_4_reg_691 : STD_LOGIC_VECTOR (15 downto 0);
+    signal tmp_4_reg_691_pp0_iter1_reg : STD_LOGIC_VECTOR (15 downto 0);
     signal zext_ln173_2_fu_602_p1 : STD_LOGIC_VECTOR (63 downto 0);
     signal ap_block_pp0_stage0 : BOOLEAN;
     signal add_i_i_phi_fu_184 : STD_LOGIC_VECTOR (27 downto 0) := "0000000000000000000000000000";
@@ -111,7 +111,7 @@ attribute shreg_extract : string;
     signal ap_loop_exit_ready_pp0_iter2_reg : STD_LOGIC;
     signal ap_loop_exit_ready_pp0_iter3_reg : STD_LOGIC;
     signal acc_fu_188 : STD_LOGIC_VECTOR (23 downto 0) := "000000000000000000000000";
-    signal sext_ln170_cast_fu_420_p1 : STD_LOGIC_VECTOR (23 downto 0);
+    signal zext_ln170_cast_fu_420_p1 : STD_LOGIC_VECTOR (23 downto 0);
     signal ap_sig_allocacmp_acc_load : STD_LOGIC_VECTOR (23 downto 0);
     signal ap_loop_init : STD_LOGIC;
     signal i_fu_192 : STD_LOGIC_VECTOR (5 downto 0) := "000000";
@@ -119,10 +119,10 @@ attribute shreg_extract : string;
     signal ap_sig_allocacmp_i_1 : STD_LOGIC_VECTOR (5 downto 0);
     signal ap_block_pp0_stage0_01001 : BOOLEAN;
     signal weights_FC2_W_ce0_local : STD_LOGIC;
-    signal tmp_5_fu_453_p65 : STD_LOGIC_VECTOR (15 downto 0);
-    signal tmp_5_fu_453_p66 : STD_LOGIC_VECTOR (4 downto 0);
-    signal zext_ln173_1_fu_594_p1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal add_ln173_1_fu_597_p2 : STD_LOGIC_VECTOR (6 downto 0);
+    signal tmp_4_fu_453_p65 : STD_LOGIC_VECTOR (15 downto 0);
+    signal tmp_4_fu_453_p66 : STD_LOGIC_VECTOR (4 downto 0);
+    signal zext_ln173_1_fu_594_p1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal add_ln173_1_fu_597_p2 : STD_LOGIC_VECTOR (7 downto 0);
     signal grp_fu_647_p2 : STD_LOGIC_VECTOR (27 downto 0);
     signal ap_done_reg : STD_LOGIC := '0';
     signal ap_continue_int : STD_LOGIC;
@@ -132,38 +132,38 @@ attribute shreg_extract : string;
     signal ap_start_int : STD_LOGIC;
     signal ap_ready_sig : STD_LOGIC;
     signal ap_done_sig : STD_LOGIC;
-    signal tmp_5_fu_453_p1 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p3 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p5 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p7 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p9 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p11 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p13 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p15 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p17 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p19 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p21 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p23 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p25 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p27 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p29 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p31 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p33 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p35 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p37 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p39 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p41 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p43 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p45 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p47 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p49 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p51 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p53 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p55 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p57 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p59 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p61 : STD_LOGIC_VECTOR (4 downto 0);
-    signal tmp_5_fu_453_p63 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p1 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p3 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p5 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p7 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p9 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p11 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p13 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p15 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p17 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p19 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p21 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p23 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p25 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p27 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p29 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p31 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p33 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p35 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p37 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p39 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p41 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p43 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p45 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p47 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p49 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p51 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p53 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p55 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p57 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p59 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p61 : STD_LOGIC_VECTOR (4 downto 0);
+    signal tmp_4_fu_453_p63 : STD_LOGIC_VECTOR (4 downto 0);
     signal ap_ce_reg : STD_LOGIC;
 
     component imu_cnn_sparsemux_65_5_16_1_1 IS
@@ -303,7 +303,7 @@ attribute shreg_extract : string;
     port (
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
-        address0 : IN STD_LOGIC_VECTOR (6 downto 0);
+        address0 : IN STD_LOGIC_VECTOR (7 downto 0);
         ce0 : IN STD_LOGIC;
         q0 : OUT STD_LOGIC_VECTOR (8 downto 0) );
     end component;
@@ -331,8 +331,8 @@ begin
     weights_FC2_W_U : component imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R
     generic map (
         DataWidth => 9,
-        AddressRange => 128,
-        AddressWidth => 7)
+        AddressRange => 160,
+        AddressWidth => 8)
     port map (
         clk => ap_clk,
         reset => ap_rst,
@@ -444,9 +444,9 @@ begin
         din29 => dense1_6261_reload,
         din30 => dense1_6363_reload,
         din31 => dense1_6465_reload,
-        def => tmp_5_fu_453_p65,
-        sel => tmp_5_fu_453_p66,
-        dout => tmp_5_fu_453_p67);
+        def => tmp_4_fu_453_p65,
+        sel => tmp_4_fu_453_p66,
+        dout => tmp_4_fu_453_p67);
 
     mac_muladd_16s_9s_28s_28_4_1_U342 : component imu_cnn_mac_muladd_16s_9s_28s_28_4_1
     generic map (
@@ -459,7 +459,7 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst,
-        din0 => tmp_5_reg_691_pp0_iter1_reg,
+        din0 => tmp_4_reg_691_pp0_iter1_reg,
         din1 => weights_FC2_W_q0,
         din2 => grp_fu_647_p2,
         ce => ap_const_logic_1,
@@ -589,7 +589,7 @@ begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_boolean_0 = ap_block_pp0_stage0_11001)) then
                 if (((ap_const_logic_1 = ap_CS_fsm_pp0_stage0) and (ap_loop_init = ap_const_logic_1))) then 
-                    acc_fu_188 <= sext_ln170_cast_fu_420_p1;
+                    acc_fu_188 <= zext_ln170_cast_fu_420_p1;
                 elsif ((ap_enable_reg_pp0_iter5 = ap_const_logic_1)) then 
                     acc_fu_188 <= grp_fu_647_p3(27 downto 4);
                 end if;
@@ -626,8 +626,8 @@ begin
                 i_1_reg_682 <= ap_sig_allocacmp_i_1;
                 icmp_ln171_reg_687 <= icmp_ln171_fu_437_p2;
                 icmp_ln171_reg_687_pp0_iter1_reg <= icmp_ln171_reg_687;
-                tmp_5_reg_691 <= tmp_5_fu_453_p67;
-                tmp_5_reg_691_pp0_iter1_reg <= tmp_5_reg_691;
+                tmp_4_reg_691 <= tmp_4_fu_453_p67;
+                tmp_4_reg_691_pp0_iter1_reg <= tmp_4_reg_691;
             end if;
         end if;
     end process;
@@ -747,11 +747,9 @@ begin
 
     grp_fu_647_p2 <= (ap_sig_allocacmp_acc_load & ap_const_lv4_0);
     icmp_ln171_fu_437_p2 <= "1" when (ap_sig_allocacmp_i_1 = ap_const_lv6_20) else "0";
-        sext_ln170_cast_fu_420_p1 <= std_logic_vector(IEEE.numeric_std.resize(signed(sext_ln170),24));
-
-    tmp_5_fu_453_p65 <= "XXXXXXXXXXXXXXXX";
-    tmp_5_fu_453_p66 <= ap_sig_allocacmp_i_1(5 - 1 downto 0);
-    weights_FC2_W_address0 <= zext_ln173_2_fu_602_p1(7 - 1 downto 0);
+    tmp_4_fu_453_p65 <= "XXXXXXXXXXXXXXXX";
+    tmp_4_fu_453_p66 <= ap_sig_allocacmp_i_1(5 - 1 downto 0);
+    weights_FC2_W_address0 <= zext_ln173_2_fu_602_p1(8 - 1 downto 0);
 
     weights_FC2_W_ce0_local_assign_proc : process(ap_CS_fsm_pp0_stage0, ap_enable_reg_pp0_iter1, ap_block_pp0_stage0_11001)
     begin
@@ -762,6 +760,7 @@ begin
         end if; 
     end process;
 
-    zext_ln173_1_fu_594_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(i_1_reg_682),7));
+    zext_ln170_cast_fu_420_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(zext_ln170),24));
+    zext_ln173_1_fu_594_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(i_1_reg_682),8));
     zext_ln173_2_fu_602_p1 <= std_logic_vector(IEEE.numeric_std.resize(unsigned(add_ln173_1_fu_597_p2),64));
 end behav;

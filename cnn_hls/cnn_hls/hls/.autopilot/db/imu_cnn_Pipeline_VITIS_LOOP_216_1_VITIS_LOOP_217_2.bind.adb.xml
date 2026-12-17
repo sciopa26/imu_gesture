@@ -241,7 +241,7 @@ newFuncRoot:9 %specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i16 %im
 
 <Node id="18" bw="0" op_0_bw="0" op_1_bw="16" op_2_bw="0" op_3_bw="32" op_4_bw="32" op_5_bw="0" op_6_bw="32" op_7_bw="32" op_8_bw="0" op_9_bw="0" op_10_bw="0" op_11_bw="32" op_12_bw="32" op_13_bw="32" op_14_bw="32" op_15_bw="0" op_16_bw="0" op_17_bw="32" op_18_bw="32" op_19_bw="32" op_20_bw="32">
 <![CDATA[
-newFuncRoot:10 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %gmem, void @empty_15, i32 0, i32 0, void @empty_14, i32 0, i32 384, void @empty_9, void @empty_0, void @empty_14, i32 16, i32 16, i32 16, i32 16, void @empty_14, void @empty_14, i32 4294967295, i32 0, i32 0, i32 2
+newFuncRoot:10 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %gmem, void @empty, i32 0, i32 0, void @empty_6, i32 0, i32 384, void @empty_7, void @empty_1, void @empty_6, i32 16, i32 16, i32 16, i32 16, void @empty_6, void @empty_6, i32 4294967295, i32 0, i32 0, i32 2
 
 ]]></Node>
 <StgValue><ssdm name="specinterface_ln0"/></StgValue>
@@ -967,7 +967,7 @@ for.inc9:7 %speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTri
 
 <Node id="37" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="0">
 <![CDATA[
-for.inc9:13 %specpipeline_ln218 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_14
+for.inc9:13 %specpipeline_ln218 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_6
 
 ]]></Node>
 <StgValue><ssdm name="specpipeline_ln218"/></StgValue>
@@ -1386,23 +1386,23 @@ for.end11.exitStub:0 %ret_ln0 = ret
 </dataflow>
 <dataflow id="175" from="gmem" to="specinterface_ln0" fromId="123" toId="26">
 </dataflow>
-<dataflow id="177" from="empty_15" to="specinterface_ln0" fromId="176" toId="26">
+<dataflow id="177" from="empty" to="specinterface_ln0" fromId="176" toId="26">
 </dataflow>
 <dataflow id="179" from="StgValue_178" to="specinterface_ln0" fromId="178" toId="26">
 </dataflow>
 <dataflow id="180" from="StgValue_178" to="specinterface_ln0" fromId="178" toId="26">
 </dataflow>
-<dataflow id="182" from="empty_14" to="specinterface_ln0" fromId="181" toId="26">
+<dataflow id="182" from="empty_6" to="specinterface_ln0" fromId="181" toId="26">
 </dataflow>
 <dataflow id="183" from="StgValue_178" to="specinterface_ln0" fromId="178" toId="26">
 </dataflow>
 <dataflow id="185" from="StgValue_184" to="specinterface_ln0" fromId="184" toId="26">
 </dataflow>
-<dataflow id="187" from="empty_9" to="specinterface_ln0" fromId="186" toId="26">
+<dataflow id="187" from="empty_7" to="specinterface_ln0" fromId="186" toId="26">
 </dataflow>
-<dataflow id="189" from="empty_0" to="specinterface_ln0" fromId="188" toId="26">
+<dataflow id="189" from="empty_1" to="specinterface_ln0" fromId="188" toId="26">
 </dataflow>
-<dataflow id="190" from="empty_14" to="specinterface_ln0" fromId="181" toId="26">
+<dataflow id="190" from="empty_6" to="specinterface_ln0" fromId="181" toId="26">
 </dataflow>
 <dataflow id="192" from="StgValue_191" to="specinterface_ln0" fromId="191" toId="26">
 </dataflow>
@@ -1412,9 +1412,9 @@ for.end11.exitStub:0 %ret_ln0 = ret
 </dataflow>
 <dataflow id="195" from="StgValue_191" to="specinterface_ln0" fromId="191" toId="26">
 </dataflow>
-<dataflow id="196" from="empty_14" to="specinterface_ln0" fromId="181" toId="26">
+<dataflow id="196" from="empty_6" to="specinterface_ln0" fromId="181" toId="26">
 </dataflow>
-<dataflow id="197" from="empty_14" to="specinterface_ln0" fromId="181" toId="26">
+<dataflow id="197" from="empty_6" to="specinterface_ln0" fromId="181" toId="26">
 </dataflow>
 <dataflow id="199" from="StgValue_198" to="specinterface_ln0" fromId="198" toId="26">
 </dataflow>
@@ -1625,7 +1625,7 @@ for.end11.exitStub:0 %ret_ln0 = ret
 </dataflow>
 <dataflow id="320" from="StgValue_198" to="specpipeline_ln218" fromId="198" toId="72">
 </dataflow>
-<dataflow id="321" from="empty_14" to="specpipeline_ln218" fromId="181" toId="72">
+<dataflow id="321" from="empty_6" to="specpipeline_ln218" fromId="181" toId="72">
 </dataflow>
 <dataflow id="322" from="add_ln219" to="zext_ln219_1" fromId="58" toId="73">
 </dataflow>

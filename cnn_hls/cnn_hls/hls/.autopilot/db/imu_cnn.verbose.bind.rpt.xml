@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'imu_cnn'" level="0">
-<item name = "Date">Tue Dec 15 13:12:45 2026
+<item name = "Date">Wed Dec 16 18:26:45 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>
@@ -24,18 +24,18 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">181974, 181974, 1.456 ms, 1.456 ms, 181975, 181975, no</column>
+<column name="">182022, 182022, 1.456 ms, 1.456 ms, 182023, 182023, no</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166">imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2, 397, 397, 3.176 us, 3.176 us, 0, 0, loop pipeline stp</column>
-<column name="grp_conv1_relu_maxpool_fu_183">conv1_relu_maxpool, 30737, 30737, 0.246 ms, 0.246 ms, 0, 0, loop pipeline stp</column>
-<column name="grp_conv2_relu_maxpool_fu_215">conv2_relu_maxpool, 49167, 49167, 0.393 ms, 0.393 ms, 0, 0, loop pipeline stp</column>
-<column name="grp_conv3_relu_fu_239">conv3_relu, 98319, 98319, 0.787 ms, 0.787 ms, 0, 0, loop pipeline stp</column>
-<column name="grp_gap_fc_logits_argmax_fu_259">gap_fc_logits_argmax, 3336, 3336, 26.688 us, 26.688 us, 3336, 3336, no</column>
+<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168">imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2, 397, 397, 3.176 us, 3.176 us, 0, 0, loop pipeline stp</column>
+<column name="grp_conv1_relu_maxpool_fu_185">conv1_relu_maxpool, 30737, 30737, 0.246 ms, 0.246 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_conv2_relu_maxpool_fu_217">conv2_relu_maxpool, 49167, 49167, 0.393 ms, 0.393 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_conv3_relu_fu_241">conv3_relu, 98319, 98319, 0.787 ms, 0.787 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_gap_fc_logits_argmax_fu_261">gap_fc_logits_argmax, 3384, 3384, 27.072 us, 27.072 us, 3384, 3384, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">

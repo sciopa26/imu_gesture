@@ -12,7 +12,7 @@
 -- Detecting CXX compile features - done
 -- The ASM compiler identification is GNU
 -- Found assembler: /home/daniele/vivado/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc
--- Configuring done (1.3s)
+-- Configuring done (1.1s)
 -- Generating done (0.1s)
 -- Build files have been written to: /home/daniele/Documents/embedded_systems/imu_gesture/cnn_ps/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/libsrc/build_configs/gen_bsp
 -- Cache values

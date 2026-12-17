@@ -1,0 +1,261 @@
+
+
+================================================================
+== Vitis HLS Report for 'gap_fc_lif_logits_argmax'
+================================================================
+* Date:           Wed Dec 16 13:53:09 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        snn_hls
+* Solution:       hls
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+-----------+------------+
+    |  Clock |  Target | Estimated | Uncertainty|
+    +--------+---------+-----------+------------+
+    |ap_clk  |  8.00 ns|  11.507 ns|     2.40 ns|
+    +--------+---------+-----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+------+------+---------+
+    |  Latency (cycles) |   Latency (absolute)  |   Interval  | Pipeline|
+    |   min   |   max   |    min    |    max    |  min |  max |   Type  |
+    +---------+---------+-----------+-----------+------+------+---------+
+    |     4076|     4076|  46.900 us|  46.900 us|  4076|  4076|       no|
+    +---------+---------+-----------+-----------+------+------+---------+
+
+    + Detail: 
+        * Instance: 
+        +--------------------------------------------------------------------------------+---------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+        |                                                                                |                                                                     |  Latency (cycles) |   Latency (absolute)  |  Interval |      Pipeline     |
+        |                                    Instance                                    |                                Module                               |   min   |   max   |    min    |    max    | min | max |        Type       |
+        +--------------------------------------------------------------------------------+---------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+        |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3_fu_895  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3  |     1029|     1029|  11.840 us|  11.840 us|    0|    0|  loop pipeline stp|
+        |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4_fu_965                   |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4                   |       66|       66|   0.759 us|   0.759 us|    0|    0|  loop pipeline stp|
+        |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_fu_1097                  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6                   |       70|       70|   0.805 us|   0.805 us|    0|    0|  loop pipeline stp|
+        |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170                  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7                   |       10|       10|   0.115 us|   0.115 us|    0|    0|  loop pipeline stp|
+        |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10_fu_1176                 |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10                  |        6|        6|  69.039 ns|  69.039 ns|    0|    0|  loop pipeline stp|
+        |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_fu_1186                  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9                   |       38|       38|   0.437 us|   0.437 us|    0|    0|  loop pipeline stp|
+        +--------------------------------------------------------------------------------+---------------------------------------------------------------------+---------+---------+-----------+-----------+-----+-----+-------------------+
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_212_5  |     2752|     2752|        86|          -|          -|    32|        no|
+        |- VITIS_LOOP_236_8  |      215|      215|        43|          -|          -|     5|        no|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     50|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        2|    3|    1924|   3138|    -|
+|Memory           |        0|    -|      14|      5|    -|
+|Multiplexer      |        -|    -|       0|    111|    -|
+|Register         |        -|    -|     699|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        2|    3|    2637|   3304|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       ~0|    1|       2|      6|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------------------------------------------------------------+---------------------------------------------------------------------+---------+----+-----+------+-----+
+    |                                    Instance                                    |                                Module                               | BRAM_18K| DSP|  FF |  LUT | URAM|
+    +--------------------------------------------------------------------------------+---------------------------------------------------------------------+---------+----+-----+------+-----+
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3_fu_895  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3  |        0|   0|  693|  1776|    0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4_fu_965                   |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4                   |        0|   0|  777|   329|    0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_fu_1097                  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6                   |        1|   1|  170|   411|    0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170                  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7                   |        0|   1|   39|   180|    0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_fu_1186                  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9                   |        1|   1|  172|   273|    0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10_fu_1176                 |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10                  |        0|   0|   73|   169|    0|
+    +--------------------------------------------------------------------------------+---------------------------------------------------------------------+---------+----+-----+------+-----+
+    |Total                                                                           |                                                                     |        2|   3| 1924|  3138|    0|
+    +--------------------------------------------------------------------------------+---------------------------------------------------------------------+---------+----+-----+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +-----------------+----------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |      Memory     |                       Module                       | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +-----------------+----------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |weights_FC1_B_U  |gap_fc_lif_logits_argmax_weights_FC1_B_ROM_AUTO_1R  |        0|  7|   4|    0|    32|    7|     1|          224|
+    |weights_FC2_B_U  |gap_fc_lif_logits_argmax_weights_FC2_B_ROM_AUTO_1R  |        0|  7|   1|    0|     5|    7|     1|           35|
+    +-----------------+----------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total            |                                                    |        0| 14|   5|    0|    37|   14|     2|          259|
+    +-----------------+----------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |add_ln212_fu_1689_p2   |         +|   0|  0|  14|           6|           1|
+    |add_ln236_fu_1991_p2   |         +|   0|  0|  11|           3|           1|
+    |icmp_ln212_fu_1683_p2  |      icmp|   0|  0|  14|           6|           7|
+    |icmp_ln236_fu_1985_p2  |      icmp|   0|  0|  11|           3|           3|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |Total                  |          |   0|  0|  50|          18|          12|
+    +-----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------+----+-----------+-----+-----------+
+    |    Name    | LUT| Input Size| Bits| Total Bits|
+    +------------+----+-----------+-----+-----------+
+    |ap_NS_fsm   |  93|         19|    1|         19|
+    |o_1_fu_832  |   9|          2|    3|          6|
+    |o_fu_172    |   9|          2|    6|         12|
+    +------------+----+-----------+-----+-----------+
+    |Total       | 111|         23|   10|         37|
+    +------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |                                             Name                                            | FF | LUT| Bits| Const Bits|
+    +---------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |acc_reg_3854                                                                                 |   7|   0|   11|          4|
+    |add_ln212_reg_3638                                                                           |   6|   0|    6|          0|
+    |add_ln236_reg_3713                                                                           |   3|   0|    3|          0|
+    |ap_CS_fsm                                                                                    |  18|   0|   18|          0|
+    |ap_predicate_pred1244_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1254_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1261_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1268_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1275_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1282_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1289_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1296_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1303_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1310_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1317_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1324_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1331_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1338_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1345_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1352_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1359_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1366_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1373_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1380_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1387_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1394_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1401_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1408_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1415_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1422_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1429_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1436_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1443_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1450_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1457_state11                                                                |   1|   0|    1|          0|
+    |ap_predicate_pred1464_state11                                                                |   1|   0|    1|          0|
+    |current_reg_3696                                                                             |   7|   0|   11|          4|
+    |dense1_10_fu_216                                                                             |  11|   0|   16|          5|
+    |dense1_11_fu_220                                                                             |  11|   0|   16|          5|
+    |dense1_12_fu_224                                                                             |  11|   0|   16|          5|
+    |dense1_13_fu_228                                                                             |  11|   0|   16|          5|
+    |dense1_14_fu_232                                                                             |  11|   0|   16|          5|
+    |dense1_15_fu_236                                                                             |  11|   0|   16|          5|
+    |dense1_16_fu_240                                                                             |  11|   0|   16|          5|
+    |dense1_17_fu_244                                                                             |  11|   0|   16|          5|
+    |dense1_18_fu_248                                                                             |  11|   0|   16|          5|
+    |dense1_19_fu_252                                                                             |  11|   0|   16|          5|
+    |dense1_1_fu_180                                                                              |  11|   0|   16|          5|
+    |dense1_20_fu_256                                                                             |  11|   0|   16|          5|
+    |dense1_21_fu_260                                                                             |  11|   0|   16|          5|
+    |dense1_22_fu_264                                                                             |  11|   0|   16|          5|
+    |dense1_23_fu_268                                                                             |  11|   0|   16|          5|
+    |dense1_24_fu_272                                                                             |  11|   0|   16|          5|
+    |dense1_25_fu_276                                                                             |  11|   0|   16|          5|
+    |dense1_26_fu_280                                                                             |  11|   0|   16|          5|
+    |dense1_27_fu_284                                                                             |  11|   0|   16|          5|
+    |dense1_28_fu_288                                                                             |  11|   0|   16|          5|
+    |dense1_29_fu_292                                                                             |  11|   0|   16|          5|
+    |dense1_2_fu_184                                                                              |  11|   0|   16|          5|
+    |dense1_30_fu_296                                                                             |  11|   0|   16|          5|
+    |dense1_31_fu_300                                                                             |  11|   0|   16|          5|
+    |dense1_3_fu_188                                                                              |  11|   0|   16|          5|
+    |dense1_4_fu_192                                                                              |  11|   0|   16|          5|
+    |dense1_5_fu_196                                                                              |  11|   0|   16|          5|
+    |dense1_6_fu_200                                                                              |  11|   0|   16|          5|
+    |dense1_7_fu_204                                                                              |  11|   0|   16|          5|
+    |dense1_8_fu_208                                                                              |  11|   0|   16|          5|
+    |dense1_9_fu_212                                                                              |  11|   0|   16|          5|
+    |dense1_fu_176                                                                                |  11|   0|   16|          5|
+    |empty_fu_836                                                                                 |  24|   0|   24|          0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3_fu_895_ap_start_reg  |   1|   0|    1|          0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4_fu_965_ap_start_reg                   |   1|   0|    1|          0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_fu_1097_ap_start_reg                  |   1|   0|    1|          0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170_ap_start_reg                  |   1|   0|    1|          0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_fu_1186_ap_start_reg                  |   1|   0|    1|          0|
+    |grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10_fu_1176_ap_start_reg                 |   1|   0|    1|          0|
+    |logits_1_fu_844                                                                              |  24|   0|   24|          0|
+    |logits_2_fu_848                                                                              |  24|   0|   24|          0|
+    |logits_3_fu_852                                                                              |  24|   0|   24|          0|
+    |logits_fu_840                                                                                |  24|   0|   24|          0|
+    |maxv_reg_3748                                                                                |  16|   0|   16|          0|
+    |o_1_fu_832                                                                                   |   3|   0|    3|          0|
+    |o_3_reg_3706                                                                                 |   3|   0|    3|          0|
+    |o_fu_172                                                                                     |   6|   0|    6|          0|
+    |shl_ln_reg_3701                                                                              |  24|   0|   36|         12|
+    |tmp_6_reg_3691                                                                               |   5|   0|   11|          6|
+    |tmp_7_reg_3849                                                                               |   3|   0|    8|          5|
+    |trunc_ln212_reg_3643                                                                         |   5|   0|    5|          0|
+    |trunc_ln236_1_reg_3733                                                                       |  20|   0|   20|          0|
+    |trunc_ln236_2_reg_3738                                                                       |  20|   0|   20|          0|
+    |trunc_ln236_3_reg_3743                                                                       |  20|   0|   20|          0|
+    |trunc_ln236_reg_3728                                                                         |  20|   0|   20|          0|
+    |zext_ln236_reg_3718                                                                          |   3|   0|   64|         61|
+    +---------------------------------------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                                                        | 699|   0|  951|        252|
+    +---------------------------------------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++---------------------+-----+-----+------------+--------------------------+--------------+
+|      RTL Ports      | Dir | Bits|  Protocol  |       Source Object      |    C Type    |
++---------------------+-----+-----+------------+--------------------------+--------------+
+|ap_clk               |   in|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax|  return value|
+|ap_rst               |   in|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax|  return value|
+|ap_start             |   in|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax|  return value|
+|ap_done              |  out|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax|  return value|
+|ap_idle              |  out|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax|  return value|
+|ap_ready             |  out|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax|  return value|
+|ap_return            |  out|   32|  ap_ctrl_hs|  gap_fc_lif_logits_argmax|  return value|
+|logits_out_address0  |  out|    3|   ap_memory|                logits_out|         array|
+|logits_out_ce0       |  out|    1|   ap_memory|                logits_out|         array|
+|logits_out_we0       |  out|    1|   ap_memory|                logits_out|         array|
+|logits_out_d0        |  out|   16|   ap_memory|                logits_out|         array|
+|conv3_address0       |  out|   10|   ap_memory|                     conv3|         array|
+|conv3_ce0            |  out|    1|   ap_memory|                     conv3|         array|
+|conv3_q0             |   in|    1|   ap_memory|                     conv3|         array|
++---------------------+-----+-----+------------+--------------------------+--------------+
+

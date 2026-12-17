@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3'
 ================================================================
-* Date:           Tue Dec 15 13:12:47 2026
+* Date:           Wed Dec 16 18:26:46 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        cnn_hls
@@ -625,8 +625,8 @@ ST_2 : Operation 32 [1/1] (0.00ns)   --->   "%br_ln140 = br void %for.body9" [im
 
 State 3 <SV = 2> <Delay = 4.98>
 ST_3 : Operation 33 [1/1] (0.00ns)   --->   "%zext_ln142_1 = zext i5 %add_ln139" [imu_cnn.cpp:142]   --->   Operation 33 'zext' 'zext_ln142_1' <Predicate = true> <Delay = 0.00>
-ST_3 : Operation 34 [1/1] (0.00ns)   --->   "%tmp_6 = bitconcatenate i10 @_ssdm_op_BitConcatenate.i10.i6.i4, i6 %trunc_ln139, i4 0" [imu_cnn.cpp:142]   --->   Operation 34 'bitconcatenate' 'tmp_6' <Predicate = true> <Delay = 0.00>
-ST_3 : Operation 35 [1/1] (1.73ns)   --->   "%add_ln142_1 = add i10 %tmp_6, i10 %zext_ln142_1" [imu_cnn.cpp:142]   --->   Operation 35 'add' 'add_ln142_1' <Predicate = true> <Delay = 1.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 34 [1/1] (0.00ns)   --->   "%tmp_5 = bitconcatenate i10 @_ssdm_op_BitConcatenate.i10.i6.i4, i6 %trunc_ln139, i4 0" [imu_cnn.cpp:142]   --->   Operation 34 'bitconcatenate' 'tmp_5' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 35 [1/1] (1.73ns)   --->   "%add_ln142_1 = add i10 %tmp_5, i10 %zext_ln142_1" [imu_cnn.cpp:142]   --->   Operation 35 'add' 'add_ln142_1' <Predicate = true> <Delay = 1.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
 ST_3 : Operation 36 [1/1] (0.00ns)   --->   "%zext_ln142_2 = zext i10 %add_ln142_1" [imu_cnn.cpp:142]   --->   Operation 36 'zext' 'zext_ln142_2' <Predicate = true> <Delay = 0.00>
 ST_3 : Operation 37 [1/1] (0.00ns)   --->   "%conv3_addr = getelementptr i15 %conv3, i64 0, i64 %zext_ln142_2" [imu_cnn.cpp:142]   --->   Operation 37 'getelementptr' 'conv3_addr' <Predicate = true> <Delay = 0.00>
 ST_3 : Operation 38 [2/2] (3.25ns)   --->   "%conv3_load = load i10 %conv3_addr" [imu_cnn.cpp:142]   --->   Operation 38 'load' 'conv3_load' <Predicate = true> <Delay = 3.25> <CoreInst = "RAM_2P_BRAM">   --->   Core 90 'RAM_2P_BRAM' <Latency = 1> <II = 1> <Delay = 3.25> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 15> <Depth = 1024> <RAM>
@@ -706,7 +706,7 @@ ST_4 : Operation 108 [1/1] (2.31ns)   --->   "%add_ln142 = add i25 %zext_ln142, 
 State 5 <SV = 4> <Delay = 2.34>
 ST_5 : Operation 109 [1/1] (0.00ns)   --->   "%specloopname_ln0 = specloopname void @_ssdm_op_SpecLoopName, void @VITIS_LOOP_139_2_VITIS_LOOP_140_3_str"   --->   Operation 109 'specloopname' 'specloopname_ln0' <Predicate = true> <Delay = 0.00>
 ST_5 : Operation 110 [1/1] (0.00ns)   --->   "%speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 1024, i64 1024, i64 1024"   --->   Operation 110 'speclooptripcount' 'speclooptripcount_ln0' <Predicate = true> <Delay = 0.00>
-ST_5 : Operation 111 [1/1] (0.00ns)   --->   "%specpipeline_ln141 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_14" [imu_cnn.cpp:141]   --->   Operation 111 'specpipeline' 'specpipeline_ln141' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 111 [1/1] (0.00ns)   --->   "%specpipeline_ln141 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_6" [imu_cnn.cpp:141]   --->   Operation 111 'specpipeline' 'specpipeline_ln141' <Predicate = true> <Delay = 0.00>
 ST_5 : Operation 112 [1/1] (2.34ns)   --->   "%icmp_ln142 = icmp_eq  i25 %add_ln142, i25 0" [imu_cnn.cpp:142]   --->   Operation 112 'icmp' 'icmp_ln142' <Predicate = true> <Delay = 2.34> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 2.34> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
 ST_5 : Operation 113 [1/1] (0.00ns)   --->   "%br_ln142 = br i1 %icmp_ln142, void %if.end.i.i304, void %if.then.i.i302" [imu_cnn.cpp:142]   --->   Operation 113 'br' 'br_ln142' <Predicate = true> <Delay = 0.00>
 ST_5 : Operation 114 [1/1] (1.82ns)   --->   "%switch_ln142 = switch i6 %trunc_ln139, void %V32.i.i.i.i289406.case.63234, i6 0, void %V32.i.i.i.i289406.case.0171, i6 1, void %V32.i.i.i.i289406.case.1172, i6 2, void %V32.i.i.i.i289406.case.2173, i6 3, void %V32.i.i.i.i289406.case.3174, i6 4, void %V32.i.i.i.i289406.case.4175, i6 5, void %V32.i.i.i.i289406.case.5176, i6 6, void %V32.i.i.i.i289406.case.6177, i6 7, void %V32.i.i.i.i289406.case.7178, i6 8, void %V32.i.i.i.i289406.case.8179, i6 9, void %V32.i.i.i.i289406.case.9180, i6 10, void %V32.i.i.i.i289406.case.10181, i6 11, void %V32.i.i.i.i289406.case.11182, i6 12, void %V32.i.i.i.i289406.case.12183, i6 13, void %V32.i.i.i.i289406.case.13184, i6 14, void %V32.i.i.i.i289406.case.14185, i6 15, void %V32.i.i.i.i289406.case.15186, i6 16, void %V32.i.i.i.i289406.case.16187, i6 17, void %V32.i.i.i.i289406.case.17188, i6 18, void %V32.i.i.i.i289406.case.18189, i6 19, void %V32.i.i.i.i289406.case.19190, i6 20, void %V32.i.i.i.i289406.case.20191, i6 21, void %V32.i.i.i.i289406.case.21192, i6 22, void %V32.i.i.i.i289406.case.22193, i6 23, void %V32.i.i.i.i289406.case.23194, i6 24, void %V32.i.i.i.i289406.case.24195, i6 25, void %V32.i.i.i.i289406.case.25196, i6 26, void %V32.i.i.i.i289406.case.26197, i6 27, void %V32.i.i.i.i289406.case.27198, i6 28, void %V32.i.i.i.i289406.case.28199, i6 29, void %V32.i.i.i.i289406.case.29200, i6 30, void %V32.i.i.i.i289406.case.30201, i6 31, void %V32.i.i.i.i289406.case.31202, i6 32, void %V32.i.i.i.i289406.case.32203, i6 33, void %V32.i.i.i.i289406.case.33204, i6 34, void %V32.i.i.i.i289406.case.34205, i6 35, void %V32.i.i.i.i289406.case.35206, i6 36, void %V32.i.i.i.i289406.case.36207, i6 37, void %V32.i.i.i.i289406.case.37208, i6 38, void %V32.i.i.i.i289406.case.38209, i6 39, void %V32.i.i.i.i289406.case.39210, i6 40, void %V32.i.i.i.i289406.case.40211, i6 41, void %V32.i.i.i.i289406.case.41212, i6 42, void %V32.i.i.i.i289406.case.42213, i6 43, void %V32.i.i.i.i289406.case.43214, i6 44, void %V32.i.i.i.i289406.case.44215, i6 45, void %V32.i.i.i.i289406.case.45216, i6 46, void %V32.i.i.i.i289406.case.46217, i6 47, void %V32.i.i.i.i289406.case.47218, i6 48, void %V32.i.i.i.i289406.case.48219, i6 49, void %V32.i.i.i.i289406.case.49220, i6 50, void %V32.i.i.i.i289406.case.50221, i6 51, void %V32.i.i.i.i289406.case.51222, i6 52, void %V32.i.i.i.i289406.case.52223, i6 53, void %V32.i.i.i.i289406.case.53224, i6 54, void %V32.i.i.i.i289406.case.54225, i6 55, void %V32.i.i.i.i289406.case.55226, i6 56, void %V32.i.i.i.i289406.case.56227, i6 57, void %V32.i.i.i.i289406.case.57228, i6 58, void %V32.i.i.i.i289406.case.58229, i6 59, void %V32.i.i.i.i289406.case.59230, i6 60, void %V32.i.i.i.i289406.case.60231, i6 61, void %V32.i.i.i.i289406.case.61232, i6 62, void %V32.i.i.i.i289406.case.62233" [imu_cnn.cpp:142]   --->   Operation 114 'switch' 'switch_ln142' <Predicate = (icmp_ln142)> <Delay = 1.82>
@@ -1081,7 +1081,7 @@ store_ln139           (store            ) [ 0000000]
 store_ln140           (store            ) [ 0000000]
 br_ln140              (br               ) [ 0000000]
 zext_ln142_1          (zext             ) [ 0000000]
-tmp_6                 (bitconcatenate   ) [ 0000000]
+tmp_5                 (bitconcatenate   ) [ 0000000]
 add_ln142_1           (add              ) [ 0000000]
 zext_ln142_2          (zext             ) [ 0000000]
 conv3_addr            (getelementptr    ) [ 0100100]
@@ -2845,7 +2845,7 @@ ret_ln0               (ret              ) [ 0000000]
 <pin id="315" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_14"/></StgValue>
+<StgValue><ssdm name="empty_6"/></StgValue>
 </bind>
 </comp>
 
@@ -4748,7 +4748,7 @@ ret_ln0               (ret              ) [ 0000000]
 </bind>
 </comp>
 
-<comp id="1335" class="1004" name="tmp_6_fu_1335">
+<comp id="1335" class="1004" name="tmp_5_fu_1335">
 <pin_list>
 <pin id="1336" dir="0" index="0" bw="10" slack="0"/>
 <pin id="1337" dir="0" index="1" bw="6" slack="1"/>
@@ -4757,7 +4757,7 @@ ret_ln0               (ret              ) [ 0000000]
 </pin_list>
 <bind>
 <opcode="bitconcatenate(1004) " fcode="bitconcatenate"/>
-<opset="tmp_6/3 "/>
+<opset="tmp_5/3 "/>
 </bind>
 </comp>
 
@@ -6998,7 +6998,7 @@ ret_ln0               (ret              ) [ 0000000]
 |   zext   |   zext_ln142_2_fu_1348  |    0    |    0    |
 |          |    zext_ln142_fu_1628   |    0    |    0    |
 |----------|-------------------------|---------|---------|
-|bitconcatenate|      tmp_6_fu_1335      |    0    |    0    |
+|bitconcatenate|      tmp_5_fu_1335      |    0    |    0    |
 |          |      shl_ln_fu_1616     |    0    |    0    |
 |----------|-------------------------|---------|---------|
 |   sext   |    sext_ln142_fu_1624   |    0    |    0    |

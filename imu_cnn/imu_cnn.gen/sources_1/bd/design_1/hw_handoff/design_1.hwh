@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Dec 15 13:32:05 2026" VIVADOVERSION="2026.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec 16 18:53:43 2026" VIVADOVERSION="2026.1">
 
   <SYSTEMINFO ARCH="zynq" BOARD="tul.com.tw:pynq-z2:part0:1.0" DEVICE="7z020" NAME="design_1" PACKAGE="clg400" SPEEDGRADE="-1"/>
 
@@ -722,7 +722,7 @@
         </BUSINTERFACE>
       </BUSINTERFACES>
     </MODULE>
-    <MODULE COREREVISION="2114918121" FULLNAME="/imu_cnn_0" HWVERSION="1.0" INSTANCE="imu_cnn_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="imu_cnn" VLNV="xilinx.com:hls:imu_cnn:1.0">
+    <MODULE COREREVISION="2114919892" FULLNAME="/imu_cnn_0" HWVERSION="1.0" INSTANCE="imu_cnn_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="imu_cnn" VLNV="xilinx.com:hls:imu_cnn:1.0">
       <DOCUMENTS>
         <DOCUMENT SOURCE="https://support.amd.com/documentation/ipcores/imu_cnn/1_0"/>
       </DOCUMENTS>
@@ -1032,7 +1032,7 @@
             <REGISTER NAME="Memory_logits_out">
               <PROPERTY NAME="DESCRIPTION" VALUE="Memory logits_out"/>
               <PROPERTY NAME="ADDRESS_OFFSET" VALUE="48"/>
-              <PROPERTY NAME="SIZE" VALUE="8"/>
+              <PROPERTY NAME="SIZE" VALUE="16"/>
               <PROPERTY NAME="ACCESS" VALUE="read-write"/>
               <PROPERTY NAME="IS_ENABLED" VALUE="true"/>
               <PROPERTY NAME="RESET_VALUE" VALUE="0"/>
@@ -1057,10 +1057,10 @@
         <PARAMETER NAME="C_M_AXI_GMEM_ENABLE_ID_PORTS" VALUE="true"/>
         <PARAMETER NAME="C_M_AXI_GMEM_ENABLE_USER_PORTS" VALUE="false"/>
         <PARAMETER NAME="Component_Name" VALUE="design_1_imu_cnn_0_0"/>
-        <PARAMETER NAME="II" VALUE="181975"/>
+        <PARAMETER NAME="II" VALUE="182023"/>
         <PARAMETER NAME="clk_period" VALUE="8"/>
         <PARAMETER NAME="combinational" VALUE="0"/>
-        <PARAMETER NAME="latency" VALUE="181974"/>
+        <PARAMETER NAME="latency" VALUE="182022"/>
         <PARAMETER NAME="machine" VALUE="64"/>
         <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
         <PARAMETER NAME="C_S_AXI_CONTROL_BASEADDR" VALUE="0x40000000"/>

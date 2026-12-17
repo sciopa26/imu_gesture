@@ -1993,7 +1993,7 @@
 					<Obj>
 						<type>0</type>
 						<id>49</id>
-						<name>empty_40</name>
+						<name>empty_41</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>102</lineNumber>
@@ -2112,7 +2112,7 @@
 					<Obj>
 						<type>0</type>
 						<id>51</id>
-						<name>empty_41</name>
+						<name>empty_42</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>103</lineNumber>
@@ -2347,7 +2347,7 @@
 					<Obj>
 						<type>0</type>
 						<id>55</id>
-						<name>tmp_s</name>
+						<name>tmp_9</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>116</lineNumber>
@@ -2502,7 +2502,7 @@
 						<coreId>94</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>11</bitwidth>
+					<bitwidth>10</bitwidth>
 				</Value>
 				<Asap>11</Asap>
 				<Alap>11</Alap>
@@ -2560,7 +2560,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>15</bitwidth>
+					<bitwidth>14</bitwidth>
 				</Value>
 				<Asap>12</Asap>
 				<Alap>13</Alap>
@@ -2995,7 +2995,7 @@
 					<Obj>
 						<type>0</type>
 						<id>66</id>
-						<name>tmp_3</name>
+						<name>tmp_5</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>102</lineNumber>
@@ -3526,7 +3526,7 @@
 					<Obj>
 						<type>0</type>
 						<id>75</id>
-						<name>tmp_4</name>
+						<name>tmp_6</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>110</lineNumber>
@@ -3703,7 +3703,7 @@
 					<Obj>
 						<type>0</type>
 						<id>78</id>
-						<name>tmp_5</name>
+						<name>tmp_7</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>110</lineNumber>
@@ -3822,7 +3822,7 @@
 					<Obj>
 						<type>0</type>
 						<id>80</id>
-						<name>tmp_6</name>
+						<name>tmp_8</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>110</lineNumber>
@@ -4295,7 +4295,7 @@
 					<Obj>
 						<type>0</type>
 						<id>88</id>
-						<name>tmp_7</name>
+						<name>tmp_13</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>111</lineNumber>
@@ -4355,7 +4355,7 @@
 					<Obj>
 						<type>0</type>
 						<id>89</id>
-						<name>tmp_8</name>
+						<name>tmp_14</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>111</lineNumber>
@@ -6672,7 +6672,7 @@
 					<Obj>
 						<type>0</type>
 						<id>129</id>
-						<name>tmp_1</name>
+						<name>tmp_s</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>113</lineNumber>
@@ -7446,7 +7446,7 @@
 					<Obj>
 						<type>0</type>
 						<id>142</id>
-						<name>tmp_2</name>
+						<name>tmp_1</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>113</lineNumber>
@@ -7804,7 +7804,7 @@
 					<Obj>
 						<type>0</type>
 						<id>148</id>
-						<name>trunc_ln9</name>
+						<name>trunc_ln8</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>106</lineNumber>
@@ -7924,7 +7924,7 @@
 					<Obj>
 						<type>0</type>
 						<id>150</id>
-						<name>tmp_9</name>
+						<name>tmp_2</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>106</lineNumber>
@@ -16446,7 +16446,7 @@
 			</second>
 		</item>
 		<item>
-			<first>empty_40_fu_558</first>
+			<first>empty_41_fu_558</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -16454,7 +16454,7 @@
 			</second>
 		</item>
 		<item>
-			<first>empty_41_fu_571</first>
+			<first>empty_42_fu_571</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -16838,55 +16838,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_1_fu_844</first>
-			<second>
-				<count>1</count>
-				<item_version>0</item_version>
-				<item>129</item>
-			</second>
-		</item>
-		<item>
-			<first>tmp_2_fu_861</first>
-			<second>
-				<count>1</count>
-				<item_version>0</item_version>
-				<item>142</item>
-			</second>
-		</item>
-		<item>
-			<first>tmp_3_fu_584</first>
-			<second>
-				<count>1</count>
-				<item_version>0</item_version>
-				<item>66</item>
-			</second>
-		</item>
-		<item>
-			<first>tmp_4_fu_448</first>
-			<second>
-				<count>1</count>
-				<item_version>0</item_version>
-				<item>75</item>
-			</second>
-		</item>
-		<item>
-			<first>tmp_5_fu_697</first>
-			<second>
-				<count>1</count>
-				<item_version>0</item_version>
-				<item>78</item>
-			</second>
-		</item>
-		<item>
-			<first>tmp_6_fu_456</first>
-			<second>
-				<count>1</count>
-				<item_version>0</item_version>
-				<item>80</item>
-			</second>
-		</item>
-		<item>
-			<first>tmp_7_fu_522</first>
+			<first>tmp_13_fu_522</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -16894,7 +16846,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_8_fu_530</first>
+			<first>tmp_14_fu_530</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -16902,11 +16854,59 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_9_fu_900</first>
+			<first>tmp_1_fu_861</first>
+			<second>
+				<count>1</count>
+				<item_version>0</item_version>
+				<item>142</item>
+			</second>
+		</item>
+		<item>
+			<first>tmp_2_fu_900</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
 				<item>150</item>
+			</second>
+		</item>
+		<item>
+			<first>tmp_5_fu_584</first>
+			<second>
+				<count>1</count>
+				<item_version>0</item_version>
+				<item>66</item>
+			</second>
+		</item>
+		<item>
+			<first>tmp_6_fu_448</first>
+			<second>
+				<count>1</count>
+				<item_version>0</item_version>
+				<item>75</item>
+			</second>
+		</item>
+		<item>
+			<first>tmp_7_fu_697</first>
+			<second>
+				<count>1</count>
+				<item_version>0</item_version>
+				<item>78</item>
+			</second>
+		</item>
+		<item>
+			<first>tmp_8_fu_456</first>
+			<second>
+				<count>1</count>
+				<item_version>0</item_version>
+				<item>80</item>
+			</second>
+		</item>
+		<item>
+			<first>tmp_9_fu_638</first>
+			<second>
+				<count>1</count>
+				<item_version>0</item_version>
+				<item>55</item>
 			</second>
 		</item>
 		<item>
@@ -16918,11 +16918,11 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_s_fu_638</first>
+			<first>tmp_s_fu_844</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
-				<item>55</item>
+				<item>129</item>
 			</second>
 		</item>
 		<item>
@@ -16942,7 +16942,7 @@
 			</second>
 		</item>
 		<item>
-			<first>trunc_ln9_fu_891</first>
+			<first>trunc_ln8_fu_891</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -18042,7 +18042,7 @@
 			</second>
 		</item>
 		<item>
-			<first>empty_41_reg_1094</first>
+			<first>empty_42_reg_1094</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -18394,7 +18394,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_3_reg_1100</first>
+			<first>tmp_5_reg_1100</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -18402,7 +18402,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_4_reg_1040</first>
+			<first>tmp_6_reg_1040</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -18410,7 +18410,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_5_reg_1184</first>
+			<first>tmp_7_reg_1184</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -18418,7 +18418,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_6_reg_1045</first>
+			<first>tmp_8_reg_1045</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>

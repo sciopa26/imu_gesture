@@ -1,0 +1,1659 @@
+
+
+================================================================
+== Vitis HLS Report for 'imu_snn'
+================================================================
+* Date:           Wed Dec 16 13:53:07 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        snn_hls
+* Solution:       hls
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+-----------+------------+
+    |  Clock |  Target | Estimated | Uncertainty|
+    +--------+---------+-----------+------------+
+    |ap_clk  |  8.00 ns|  11.507 ns|     2.40 ns|
+    +--------+---------+-----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+--------+--------+---------+
+    |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
+    |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
+    +---------+---------+----------+----------+--------+--------+---------+
+    |   123057|   123057|  1.416 ms|  1.416 ms|  123058|  123058|       no|
+    +---------+---------+----------+----------+--------+--------+---------+
+
+    + Detail: 
+        * Instance: 
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+-------+-------+-------------------+
+        |                                                               |                                                    |  Latency (cycles) |   Latency (absolute)  |    Interval   |      Pipeline     |
+        |                            Instance                           |                       Module                       |   min   |   max   |    min    |    max    |  min  |  max  |        Type       |
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+-------+-------+-------------------+
+        |grp_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2_fu_182  |imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2  |      387|      387|   4.453 us|   4.453 us|      0|      0|  loop pipeline stp|
+        |grp_delta_encode_fu_191                                        |delta_encode                                        |      475|      475|   5.466 us|   5.466 us|    475|    475|                 no|
+        |grp_conv1_lif_maxpool_fu_217                                   |conv1_lif_maxpool                                   |    33329|    33329|   0.384 ms|   0.384 ms|  33329|  33329|                 no|
+        |grp_conv2_lif_maxpool_fu_259                                   |conv2_lif_maxpool                                   |    35425|    35425|   0.408 ms|   0.408 ms|  35425|  35425|                 no|
+        |grp_conv3_lif_fu_283                                           |conv3_lif                                           |    49345|    49345|   0.568 ms|   0.568 ms|  49345|  49345|                 no|
+        |grp_gap_fc_lif_logits_argmax_fu_303                            |gap_fc_lif_logits_argmax                            |     4076|     4076|  46.900 us|  46.900 us|   4076|   4076|                 no|
+        +---------------------------------------------------------------+----------------------------------------------------+---------+---------+-----------+-----------+-------+-------+-------------------+
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 1
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 21
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 13 
+13 --> 14 
+14 --> 15 
+15 --> 16 
+16 --> 17 
+17 --> 18 
+18 --> 19 
+19 --> 20 
+20 --> 21 
+21 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 1.00>
+ST_1 : Operation 22 [1/1] (1.00ns)   --->   "%input_seq_read = read i64 @_ssdm_op_Read.s_axilite.i64, i64 %input_seq" [imu_snn.cpp:263]   --->   Operation 22 'read' 'input_seq_read' <Predicate = true> <Delay = 1.00> <CoreInst = "s_axilite">   --->   Core 112 's_axilite' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write'>
+ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%trunc_ln = partselect i63 @_ssdm_op_PartSelect.i63.i64.i32.i32, i64 %input_seq_read, i32 1, i32 63" [imu_snn.cpp:285]   --->   Operation 23 'partselect' 'trunc_ln' <Predicate = true> <Delay = 0.00>
+
+State 2 <SV = 1> <Delay = 5.60>
+ST_2 : Operation 24 [1/1] (0.00ns)   --->   "%sext_ln285 = sext i63 %trunc_ln" [imu_snn.cpp:285]   --->   Operation 24 'sext' 'sext_ln285' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 25 [1/1] (0.00ns)   --->   "%gmem_addr = getelementptr i16 %gmem, i64 %sext_ln285" [imu_snn.cpp:285]   --->   Operation 25 'getelementptr' 'gmem_addr' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 26 [8/8] (5.60ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i16, i16 %gmem_addr, i64 384" [imu_snn.cpp:285]   --->   Operation 26 'readreq' 'empty' <Predicate = true> <Delay = 5.60> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 3 <SV = 2> <Delay = 0.00>
+ST_3 : Operation 27 [7/8] (5.60ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i16, i16 %gmem_addr, i64 384" [imu_snn.cpp:285]   --->   Operation 27 'readreq' 'empty' <Predicate = true> <Delay = 5.60> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 4 <SV = 3> <Delay = 0.00>
+ST_4 : Operation 28 [6/8] (5.60ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i16, i16 %gmem_addr, i64 384" [imu_snn.cpp:285]   --->   Operation 28 'readreq' 'empty' <Predicate = true> <Delay = 5.60> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 5 <SV = 4> <Delay = 0.00>
+ST_5 : Operation 29 [5/8] (5.60ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i16, i16 %gmem_addr, i64 384" [imu_snn.cpp:285]   --->   Operation 29 'readreq' 'empty' <Predicate = true> <Delay = 5.60> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 6 <SV = 5> <Delay = 0.00>
+ST_6 : Operation 30 [4/8] (5.60ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i16, i16 %gmem_addr, i64 384" [imu_snn.cpp:285]   --->   Operation 30 'readreq' 'empty' <Predicate = true> <Delay = 5.60> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 7 <SV = 6> <Delay = 0.00>
+ST_7 : Operation 31 [3/8] (5.60ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i16, i16 %gmem_addr, i64 384" [imu_snn.cpp:285]   --->   Operation 31 'readreq' 'empty' <Predicate = true> <Delay = 5.60> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 8 <SV = 7> <Delay = 0.00>
+ST_8 : Operation 32 [2/8] (5.60ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i16, i16 %gmem_addr, i64 384" [imu_snn.cpp:285]   --->   Operation 32 'readreq' 'empty' <Predicate = true> <Delay = 5.60> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 9 <SV = 8> <Delay = 5.60>
+ST_9 : Operation 33 [1/8] ( I:5.60ns O:5.60ns )   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i16, i16 %gmem_addr, i64 384" [imu_snn.cpp:285]   --->   Operation 33 'readreq' 'empty' <Predicate = true> <Delay = 5.60> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'readrequnaligned' 'writerequnaligned' 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 10 <SV = 9> <Delay = 0.00>
+ST_10 : Operation 34 [2/2] (0.00ns)   --->   "%call_ln285 = call void @imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2, i16 %gmem, i63 %trunc_ln, i16 %seq" [imu_snn.cpp:285]   --->   Operation 34 'call' 'call_ln285' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 11 <SV = 10> <Delay = 0.00>
+ST_11 : Operation 35 [1/2] (0.00ns)   --->   "%call_ln285 = call void @imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2, i16 %gmem, i63 %trunc_ln, i16 %seq" [imu_snn.cpp:285]   --->   Operation 35 'call' 'call_ln285' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 12 <SV = 11> <Delay = 0.00>
+ST_12 : Operation 36 [2/2] (0.00ns)   --->   "%call_ln292 = call void @delta_encode, i16 %seq, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8" [imu_snn.cpp:292]   --->   Operation 36 'call' 'call_ln292' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 13 <SV = 12> <Delay = 1.65>
+ST_13 : Operation 37 [1/2] (1.65ns)   --->   "%call_ln292 = call void @delta_encode, i16 %seq, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8" [imu_snn.cpp:292]   --->   Operation 37 'call' 'call_ln292' <Predicate = true> <Delay = 1.65> <CoreType = "Generic">   --->   Generic Core
+
+State 14 <SV = 13> <Delay = 0.00>
+ST_14 : Operation 38 [2/2] (0.00ns)   --->   "%call_ln293 = call void @conv1_lif_maxpool, i9 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2" [imu_snn.cpp:293]   --->   Operation 38 'call' 'call_ln293' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 15 <SV = 14> <Delay = 1.78>
+ST_15 : Operation 39 [1/2] (1.78ns)   --->   "%call_ln293 = call void @conv1_lif_maxpool, i9 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2" [imu_snn.cpp:293]   --->   Operation 39 'call' 'call_ln293' <Predicate = true> <Delay = 1.78> <CoreType = "Generic">   --->   Generic Core
+
+State 16 <SV = 15> <Delay = 0.00>
+ST_16 : Operation 40 [2/2] (0.00ns)   --->   "%call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i9 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4" [imu_snn.cpp:294]   --->   Operation 40 'call' 'call_ln294' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 17 <SV = 16> <Delay = 1.82>
+ST_17 : Operation 41 [1/2] (1.82ns)   --->   "%call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i9 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4" [imu_snn.cpp:294]   --->   Operation 41 'call' 'call_ln294' <Predicate = true> <Delay = 1.82> <CoreType = "Generic">   --->   Generic Core
+
+State 18 <SV = 17> <Delay = 0.00>
+ST_18 : Operation 42 [2/2] (0.00ns)   --->   "%call_ln295 = call void @conv3_lif, i10 %weights_CONV3_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4, i9 %p_ZN7weights7CONV3_WE_0, i9 %p_ZN7weights7CONV3_WE_1, i9 %p_ZN7weights7CONV3_WE_2, i1 %conv3" [imu_snn.cpp:295]   --->   Operation 42 'call' 'call_ln295' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 19 <SV = 18> <Delay = 1.87>
+ST_19 : Operation 43 [1/2] (1.87ns)   --->   "%call_ln295 = call void @conv3_lif, i10 %weights_CONV3_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4, i9 %p_ZN7weights7CONV3_WE_0, i9 %p_ZN7weights7CONV3_WE_1, i9 %p_ZN7weights7CONV3_WE_2, i1 %conv3" [imu_snn.cpp:295]   --->   Operation 43 'call' 'call_ln295' <Predicate = true> <Delay = 1.87> <CoreType = "Generic">   --->   Generic Core
+
+State 20 <SV = 19> <Delay = 0.00>
+ST_20 : Operation 44 [2/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i7 %weights_FC2_B, i9 %weights_FC2_W" [imu_snn.cpp:297]   --->   Operation 44 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 21 <SV = 20> <Delay = 1.00>
+ST_21 : Operation 45 [1/1] (0.00ns)   --->   "%spectopmodule_ln262 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_14" [imu_snn.cpp:262]   --->   Operation 45 'spectopmodule' 'spectopmodule_ln262' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 46 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %gmem, void @empty_16, i32 0, i32 0, void @empty_28, i32 0, i32 384, void @empty_26, void @empty_18, void @empty_28, i32 16, i32 16, i32 16, i32 16, void @empty_28, void @empty_28, i32 4294967295, i32 0, i32 0, i32 2"   --->   Operation 46 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 47 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i16 %gmem"   --->   Operation 47 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 48 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %input_seq, void @empty, i32 0, i32 0, void @empty_28, i32 0, i32 0, void @empty_23, void @empty_15, void @empty_28, i32 0, i32 0, i32 0, i32 0, void @empty_28, void @empty_12, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 48 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 49 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %input_seq, void @empty_30, i32 0, i32 0, void @empty_28, i32 0, i32 0, void @empty_28, void @empty_28, void @empty_28, i32 0, i32 0, i32 0, i32 0, void @empty_28, void @empty_12, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 49 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 50 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i32 %pred_out"   --->   Operation 50 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 51 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %pred_out, void @empty, i32 0, i32 0, void @empty_28, i32 0, i32 0, void @empty_23, void @empty_35, void @empty_28, i32 0, i32 0, i32 0, i32 0, void @empty_28, void @empty_28, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 51 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 52 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %pred_out, void @empty_30, i32 0, i32 0, void @empty_28, i32 0, i32 0, void @empty_28, void @empty_28, void @empty_28, i32 0, i32 0, i32 0, i32 0, void @empty_28, void @empty_28, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 52 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 53 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %logits_out, void @empty, i32 0, i32 0, void @empty_28, i32 0, i32 0, void @empty_23, void @empty_19, void @empty_28, i32 0, i32 0, i32 0, i32 0, void @empty_28, void @empty_28, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 53 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 54 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %logits_out, void @empty_25, i32 0, i32 0, void @empty_28, i32 1, i32 0, void @empty_28, void @empty_28, void @empty_28, i32 0, i32 0, i32 0, i32 0, void @empty_28, void @empty_28, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 54 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 55 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i16 %logits_out, i64 666, i64 207, i64 1, i1 0"   --->   Operation 55 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 56 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i16 %logits_out"   --->   Operation 56 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 57 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty, i32 0, i32 0, void @empty_28, i32 0, i32 0, void @empty_23, void @empty_28, void @empty_28, i32 0, i32 0, i32 0, i32 0, void @empty_28, void @empty_28, i32 0, i32 0, i32 0, i32 0"   --->   Operation 57 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 58 [1/1] (0.00ns)   --->   "%specmemcore_ln279 = specmemcore void @_ssdm_op_SpecMemCore, i16 %seq, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:279]   --->   Operation 58 'specmemcore' 'specmemcore_ln279' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 59 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 59 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 60 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 60 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 61 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 61 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 62 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 62 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 63 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 63 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 64 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 64 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 65 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 65 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 66 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 66 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 67 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 67 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 68 [1/1] (0.00ns)   --->   "%specmemcore_ln280 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:280]   --->   Operation 68 'specmemcore' 'specmemcore_ln280' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 69 [1/1] (0.00ns)   --->   "%specmemcore_ln281 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:281]   --->   Operation 69 'specmemcore' 'specmemcore_ln281' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 70 [1/1] (0.00ns)   --->   "%specmemcore_ln281 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:281]   --->   Operation 70 'specmemcore' 'specmemcore_ln281' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 71 [1/1] (0.00ns)   --->   "%specmemcore_ln281 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:281]   --->   Operation 71 'specmemcore' 'specmemcore_ln281' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 72 [1/1] (0.00ns)   --->   "%specmemcore_ln282 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:282]   --->   Operation 72 'specmemcore' 'specmemcore_ln282' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 73 [1/1] (0.00ns)   --->   "%specmemcore_ln282 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:282]   --->   Operation 73 'specmemcore' 'specmemcore_ln282' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 74 [1/1] (0.00ns)   --->   "%specmemcore_ln282 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:282]   --->   Operation 74 'specmemcore' 'specmemcore_ln282' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 75 [1/1] (0.00ns)   --->   "%specmemcore_ln283 = specmemcore void @_ssdm_op_SpecMemCore, i1 %conv3, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:283]   --->   Operation 75 'specmemcore' 'specmemcore_ln283' <Predicate = true> <Delay = 0.00>
+ST_21 : Operation 76 [1/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i7 %weights_FC2_B, i9 %weights_FC2_W" [imu_snn.cpp:297]   --->   Operation 76 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_21 : Operation 77 [1/1] (1.00ns)   --->   "%write_ln297 = write void @_ssdm_op_Write.s_axilite.i32P0A, i32 %pred_out, i32 %tmp" [imu_snn.cpp:297]   --->   Operation 77 'write' 'write_ln297' <Predicate = true> <Delay = 1.00> <CoreInst = "s_axilite">   --->   Core 112 's_axilite' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write'>
+ST_21 : Operation 78 [1/1] (0.00ns)   --->   "%ret_ln298 = ret" [imu_snn.cpp:298]   --->   Operation 78 'ret' 'ret_ln298' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+STG Binding: 
+---------------- STG Properties BEGIN ----------------
+- Is combinational: 0
+- Is one-state seq: 0
+- Is datapath-only: 0
+- Is pipelined: 0
+- Is top level: 1
+Port [ Return ] is wired: 1; IO mode=ap_ctrl_hs:ce=0
+Port [ gmem]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=4; pingpong=0; private_global=0; IO mode=m_axi:ce=0
+Port [ input_seq]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ pred_out]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=1; type=0; pingpong=0; private_global=0; IO mode=ap_vld:ce=0
+Port [ logits_out]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=1; type=1; pingpong=0; private_global=0; MemPort=[0]; IO mode=ap_memory:ce=0
+Port [ seq]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[10]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[12]; IO mode=ap_memory:ce=0
+Port [ weights_CONV1_B]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV1_WE_0]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV1_WE_1]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV1_WE_2]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV1_WE_3]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV1_WE_4]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[10]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[10]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[10]; IO mode=ap_memory:ce=0
+Port [ weights_CONV2_B]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV2_WE_0]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV2_WE_1]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV2_WE_2]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[10]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[10]; IO mode=ap_memory:ce=0
+Port [ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[10]; IO mode=ap_memory:ce=0
+Port [ weights_CONV3_B]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV3_WE_0]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV3_WE_1]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ p_ZN7weights7CONV3_WE_2]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ conv3]:  wired=0; compound=1; hidden=1; nouse=0; global=1; static=1; extern=0; dir=2; type=1; pingpong=0; private_global=1; MemPort=[10]; IO mode=ap_memory:ce=0
+Port [ weights_FC1_B]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ weights_FC1_W]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ weights_FC2_B]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+Port [ weights_FC2_W]:  wired=0; compound=1; hidden=1; nouse=1; global=1; static=1; extern=0; dir=0; type=1; pingpong=0; private_global=0; MemPort=[1]; IO mode=ap_memory:ce=0
+---------------- STG Properties END ------------------
+
+---------------- Datapath Model BEGIN ----------------
+
+<LifeTime>
+<method=bitvector/>
+input_seq_read      (read         ) [ 0000000000000000000000]
+trunc_ln            (partselect   ) [ 0011111111110000000000]
+sext_ln285          (sext         ) [ 0000000000000000000000]
+gmem_addr           (getelementptr) [ 0001111111000000000000]
+empty               (readreq      ) [ 0000000000000000000000]
+call_ln285          (call         ) [ 0000000000000000000000]
+call_ln292          (call         ) [ 0000000000000000000000]
+call_ln293          (call         ) [ 0000000000000000000000]
+call_ln294          (call         ) [ 0000000000000000000000]
+call_ln295          (call         ) [ 0000000000000000000000]
+spectopmodule_ln262 (spectopmodule) [ 0000000000000000000000]
+specinterface_ln0   (specinterface) [ 0000000000000000000000]
+specbitsmap_ln0     (specbitsmap  ) [ 0000000000000000000000]
+specinterface_ln0   (specinterface) [ 0000000000000000000000]
+specinterface_ln0   (specinterface) [ 0000000000000000000000]
+specbitsmap_ln0     (specbitsmap  ) [ 0000000000000000000000]
+specinterface_ln0   (specinterface) [ 0000000000000000000000]
+specinterface_ln0   (specinterface) [ 0000000000000000000000]
+specinterface_ln0   (specinterface) [ 0000000000000000000000]
+specinterface_ln0   (specinterface) [ 0000000000000000000000]
+specmemcore_ln0     (specmemcore  ) [ 0000000000000000000000]
+specbitsmap_ln0     (specbitsmap  ) [ 0000000000000000000000]
+specinterface_ln0   (specinterface) [ 0000000000000000000000]
+specmemcore_ln279   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln280   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln281   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln281   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln281   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln282   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln282   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln282   (specmemcore  ) [ 0000000000000000000000]
+specmemcore_ln283   (specmemcore  ) [ 0000000000000000000000]
+tmp                 (call         ) [ 0000000000000000000000]
+write_ln297         (write        ) [ 0000000000000000000000]
+ret_ln298           (ret          ) [ 0000000000000000000000]
+</LifeTime>
+
+<model>
+
+<comp_list>
+<comp id="0" class="1000" name="gmem">
+<pin_list>
+<pin id="1" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="gmem"/><MemPortTyVec>0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="2" class="1000" name="input_seq">
+<pin_list>
+<pin id="3" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="input_seq"/></StgValue>
+</bind>
+</comp>
+
+<comp id="4" class="1000" name="pred_out">
+<pin_list>
+<pin id="5" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="pred_out"/></StgValue>
+</bind>
+</comp>
+
+<comp id="6" class="1000" name="logits_out">
+<pin_list>
+<pin id="7" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="logits_out"/><MemPortTyVec>0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="8" class="1000" name="seq">
+<pin_list>
+<pin id="9" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="seq"/><MemPortTyVec>1 0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="10" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in">
+<pin_list>
+<pin id="11" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="12" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4">
+<pin_list>
+<pin id="13" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="14" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0">
+<pin_list>
+<pin id="15" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="16" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5">
+<pin_list>
+<pin id="17" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="18" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1">
+<pin_list>
+<pin id="19" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="20" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6">
+<pin_list>
+<pin id="21" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="22" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2">
+<pin_list>
+<pin id="23" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="24" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7">
+<pin_list>
+<pin id="25" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="26" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3">
+<pin_list>
+<pin id="27" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="28" class="1000" name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8">
+<pin_list>
+<pin id="29" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8"/><MemPortTyVec>1 2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="30" class="1000" name="weights_CONV1_B">
+<pin_list>
+<pin id="31" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="weights_CONV1_B"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="32" class="1000" name="p_ZN7weights7CONV1_WE_0">
+<pin_list>
+<pin id="33" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV1_WE_0"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="34" class="1000" name="p_ZN7weights7CONV1_WE_1">
+<pin_list>
+<pin id="35" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV1_WE_1"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="36" class="1000" name="p_ZN7weights7CONV1_WE_2">
+<pin_list>
+<pin id="37" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV1_WE_2"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="38" class="1000" name="p_ZN7weights7CONV1_WE_3">
+<pin_list>
+<pin id="39" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV1_WE_3"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="40" class="1000" name="p_ZN7weights7CONV1_WE_4">
+<pin_list>
+<pin id="41" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV1_WE_4"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="42" class="1000" name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1">
+<pin_list>
+<pin id="43" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1"/><MemPortTyVec>1 0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="44" class="1000" name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1">
+<pin_list>
+<pin id="45" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1"/><MemPortTyVec>1 0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="46" class="1000" name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2">
+<pin_list>
+<pin id="47" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2"/><MemPortTyVec>1 0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="48" class="1000" name="weights_CONV2_B">
+<pin_list>
+<pin id="49" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="weights_CONV2_B"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="50" class="1000" name="p_ZN7weights7CONV2_WE_0">
+<pin_list>
+<pin id="51" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV2_WE_0"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="52" class="1000" name="p_ZN7weights7CONV2_WE_1">
+<pin_list>
+<pin id="53" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV2_WE_1"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="54" class="1000" name="p_ZN7weights7CONV2_WE_2">
+<pin_list>
+<pin id="55" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV2_WE_2"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="56" class="1000" name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2">
+<pin_list>
+<pin id="57" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2"/><MemPortTyVec>1 0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="58" class="1000" name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3">
+<pin_list>
+<pin id="59" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3"/><MemPortTyVec>1 0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="60" class="1000" name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4">
+<pin_list>
+<pin id="61" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4"/><MemPortTyVec>1 0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="62" class="1000" name="weights_CONV3_B">
+<pin_list>
+<pin id="63" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="weights_CONV3_B"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="64" class="1000" name="p_ZN7weights7CONV3_WE_0">
+<pin_list>
+<pin id="65" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV3_WE_0"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="66" class="1000" name="p_ZN7weights7CONV3_WE_1">
+<pin_list>
+<pin id="67" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV3_WE_1"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="68" class="1000" name="p_ZN7weights7CONV3_WE_2">
+<pin_list>
+<pin id="69" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="p_ZN7weights7CONV3_WE_2"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="70" class="1000" name="conv3">
+<pin_list>
+<pin id="71" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="conv3"/><MemPortTyVec>1 0 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="72" class="1000" name="weights_FC1_B">
+<pin_list>
+<pin id="73" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="weights_FC1_B"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="74" class="1000" name="weights_FC1_W">
+<pin_list>
+<pin id="75" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="weights_FC1_W"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="76" class="1000" name="weights_FC2_B">
+<pin_list>
+<pin id="77" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="weights_FC2_B"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="78" class="1000" name="weights_FC2_W">
+<pin_list>
+<pin id="79" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="weights_FC2_W"/><MemPortTyVec>1 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="80" class="1001" name="const_80">
+<pin_list>
+<pin id="81" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Read.s_axilite.i64"/></StgValue>
+</bind>
+</comp>
+
+<comp id="82" class="1001" name="const_82">
+<pin_list>
+<pin id="83" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_PartSelect.i63.i64.i32.i32"/></StgValue>
+</bind>
+</comp>
+
+<comp id="84" class="1001" name="const_84">
+<pin_list>
+<pin id="85" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="86" class="1001" name="const_86">
+<pin_list>
+<pin id="87" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="88" class="1001" name="const_88">
+<pin_list>
+<pin id="89" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_ReadReq.m_axi.p1i16"/></StgValue>
+</bind>
+</comp>
+
+<comp id="90" class="1001" name="const_90">
+<pin_list>
+<pin id="91" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="92" class="1001" name="const_92">
+<pin_list>
+<pin id="93" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2"/></StgValue>
+</bind>
+</comp>
+
+<comp id="94" class="1001" name="const_94">
+<pin_list>
+<pin id="95" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="delta_encode"/></StgValue>
+</bind>
+</comp>
+
+<comp id="96" class="1001" name="const_96">
+<pin_list>
+<pin id="97" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="conv1_lif_maxpool"/></StgValue>
+</bind>
+</comp>
+
+<comp id="98" class="1001" name="const_98">
+<pin_list>
+<pin id="99" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="conv2_lif_maxpool"/></StgValue>
+</bind>
+</comp>
+
+<comp id="100" class="1001" name="const_100">
+<pin_list>
+<pin id="101" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="conv3_lif"/></StgValue>
+</bind>
+</comp>
+
+<comp id="102" class="1001" name="const_102">
+<pin_list>
+<pin id="103" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="gap_fc_lif_logits_argmax"/></StgValue>
+</bind>
+</comp>
+
+<comp id="104" class="1001" name="const_104">
+<pin_list>
+<pin id="105" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecTopModule"/></StgValue>
+</bind>
+</comp>
+
+<comp id="106" class="1001" name="const_106">
+<pin_list>
+<pin id="107" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_14"/></StgValue>
+</bind>
+</comp>
+
+<comp id="108" class="1001" name="const_108">
+<pin_list>
+<pin id="109" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecInterface"/></StgValue>
+</bind>
+</comp>
+
+<comp id="110" class="1001" name="const_110">
+<pin_list>
+<pin id="111" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_16"/></StgValue>
+</bind>
+</comp>
+
+<comp id="112" class="1001" name="const_112">
+<pin_list>
+<pin id="113" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="114" class="1001" name="const_114">
+<pin_list>
+<pin id="115" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_28"/></StgValue>
+</bind>
+</comp>
+
+<comp id="116" class="1001" name="const_116">
+<pin_list>
+<pin id="117" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="118" class="1001" name="const_118">
+<pin_list>
+<pin id="119" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_26"/></StgValue>
+</bind>
+</comp>
+
+<comp id="120" class="1001" name="const_120">
+<pin_list>
+<pin id="121" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_18"/></StgValue>
+</bind>
+</comp>
+
+<comp id="122" class="1001" name="const_122">
+<pin_list>
+<pin id="123" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="124" class="1001" name="const_124">
+<pin_list>
+<pin id="125" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="126" class="1001" name="const_126">
+<pin_list>
+<pin id="127" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="128" class="1001" name="const_128">
+<pin_list>
+<pin id="129" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecBitsMap"/></StgValue>
+</bind>
+</comp>
+
+<comp id="130" class="1001" name="const_130">
+<pin_list>
+<pin id="131" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty"/></StgValue>
+</bind>
+</comp>
+
+<comp id="132" class="1001" name="const_132">
+<pin_list>
+<pin id="133" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_23"/></StgValue>
+</bind>
+</comp>
+
+<comp id="134" class="1001" name="const_134">
+<pin_list>
+<pin id="135" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_15"/></StgValue>
+</bind>
+</comp>
+
+<comp id="136" class="1001" name="const_136">
+<pin_list>
+<pin id="137" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_12"/></StgValue>
+</bind>
+</comp>
+
+<comp id="138" class="1001" name="const_138">
+<pin_list>
+<pin id="139" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_30"/></StgValue>
+</bind>
+</comp>
+
+<comp id="140" class="1001" name="const_140">
+<pin_list>
+<pin id="141" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_35"/></StgValue>
+</bind>
+</comp>
+
+<comp id="142" class="1001" name="const_142">
+<pin_list>
+<pin id="143" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_19"/></StgValue>
+</bind>
+</comp>
+
+<comp id="144" class="1001" name="const_144">
+<pin_list>
+<pin id="145" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_25"/></StgValue>
+</bind>
+</comp>
+
+<comp id="146" class="1001" name="const_146">
+<pin_list>
+<pin id="147" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecMemCore"/></StgValue>
+</bind>
+</comp>
+
+<comp id="148" class="1001" name="const_148">
+<pin_list>
+<pin id="149" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="150" class="1001" name="const_150">
+<pin_list>
+<pin id="151" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="152" class="1001" name="const_152">
+<pin_list>
+<pin id="153" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="154" class="1001" name="const_154">
+<pin_list>
+<pin id="155" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="156" class="1001" name="const_156">
+<pin_list>
+<pin id="157" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="158" class="1001" name="const_158">
+<pin_list>
+<pin id="159" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="160" class="1001" name="const_160">
+<pin_list>
+<pin id="161" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Write.s_axilite.i32P0A"/></StgValue>
+</bind>
+</comp>
+
+<comp id="162" class="1004" name="input_seq_read_read_fu_162">
+<pin_list>
+<pin id="163" dir="0" index="0" bw="64" slack="0"/>
+<pin id="164" dir="0" index="1" bw="64" slack="0"/>
+<pin id="165" dir="1" index="2" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="input_seq_read/1 "/>
+</bind>
+</comp>
+
+<comp id="168" class="1004" name="write_ln297_write_fu_168">
+<pin_list>
+<pin id="169" dir="0" index="0" bw="0" slack="0"/>
+<pin id="170" dir="0" index="1" bw="32" slack="0"/>
+<pin id="171" dir="0" index="2" bw="32" slack="0"/>
+<pin id="172" dir="1" index="3" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="write(1151) " fcode="write"/>
+<opset="write_ln297/21 "/>
+</bind>
+</comp>
+
+<comp id="175" class="1004" name="grp_readreq_fu_175">
+<pin_list>
+<pin id="176" dir="0" index="0" bw="1" slack="0"/>
+<pin id="177" dir="0" index="1" bw="16" slack="0"/>
+<pin id="178" dir="0" index="2" bw="10" slack="0"/>
+<pin id="179" dir="1" index="3" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="readreq(1154) " fcode="readreq"/>
+<opset="empty/2 "/>
+</bind>
+</comp>
+
+<comp id="182" class="1004" name="grp_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2_fu_182">
+<pin_list>
+<pin id="183" dir="0" index="0" bw="0" slack="0"/>
+<pin id="184" dir="0" index="1" bw="16" slack="0"/>
+<pin id="185" dir="0" index="2" bw="63" slack="9"/>
+<pin id="186" dir="0" index="3" bw="16" slack="0"/>
+<pin id="187" dir="1" index="4" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln285/10 "/>
+</bind>
+</comp>
+
+<comp id="191" class="1004" name="grp_delta_encode_fu_191">
+<pin_list>
+<pin id="192" dir="0" index="0" bw="0" slack="0"/>
+<pin id="193" dir="0" index="1" bw="16" slack="0"/>
+<pin id="194" dir="0" index="2" bw="1" slack="0"/>
+<pin id="195" dir="0" index="3" bw="1" slack="0"/>
+<pin id="196" dir="0" index="4" bw="1" slack="0"/>
+<pin id="197" dir="0" index="5" bw="1" slack="0"/>
+<pin id="198" dir="0" index="6" bw="1" slack="0"/>
+<pin id="199" dir="0" index="7" bw="1" slack="0"/>
+<pin id="200" dir="0" index="8" bw="1" slack="0"/>
+<pin id="201" dir="0" index="9" bw="1" slack="0"/>
+<pin id="202" dir="0" index="10" bw="1" slack="0"/>
+<pin id="203" dir="0" index="11" bw="1" slack="0"/>
+<pin id="204" dir="1" index="12" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln292/12 "/>
+</bind>
+</comp>
+
+<comp id="217" class="1004" name="grp_conv1_lif_maxpool_fu_217">
+<pin_list>
+<pin id="218" dir="0" index="0" bw="0" slack="0"/>
+<pin id="219" dir="0" index="1" bw="9" slack="0"/>
+<pin id="220" dir="0" index="2" bw="1" slack="0"/>
+<pin id="221" dir="0" index="3" bw="1" slack="0"/>
+<pin id="222" dir="0" index="4" bw="1" slack="0"/>
+<pin id="223" dir="0" index="5" bw="1" slack="0"/>
+<pin id="224" dir="0" index="6" bw="1" slack="0"/>
+<pin id="225" dir="0" index="7" bw="1" slack="0"/>
+<pin id="226" dir="0" index="8" bw="1" slack="0"/>
+<pin id="227" dir="0" index="9" bw="1" slack="0"/>
+<pin id="228" dir="0" index="10" bw="1" slack="0"/>
+<pin id="229" dir="0" index="11" bw="1" slack="0"/>
+<pin id="230" dir="0" index="12" bw="9" slack="0"/>
+<pin id="231" dir="0" index="13" bw="9" slack="0"/>
+<pin id="232" dir="0" index="14" bw="9" slack="0"/>
+<pin id="233" dir="0" index="15" bw="9" slack="0"/>
+<pin id="234" dir="0" index="16" bw="9" slack="0"/>
+<pin id="235" dir="0" index="17" bw="1" slack="0"/>
+<pin id="236" dir="0" index="18" bw="1" slack="0"/>
+<pin id="237" dir="0" index="19" bw="1" slack="0"/>
+<pin id="238" dir="1" index="20" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln293/14 "/>
+</bind>
+</comp>
+
+<comp id="259" class="1004" name="grp_conv2_lif_maxpool_fu_259">
+<pin_list>
+<pin id="260" dir="0" index="0" bw="0" slack="0"/>
+<pin id="261" dir="0" index="1" bw="10" slack="0"/>
+<pin id="262" dir="0" index="2" bw="1" slack="0"/>
+<pin id="263" dir="0" index="3" bw="1" slack="0"/>
+<pin id="264" dir="0" index="4" bw="1" slack="0"/>
+<pin id="265" dir="0" index="5" bw="9" slack="0"/>
+<pin id="266" dir="0" index="6" bw="9" slack="0"/>
+<pin id="267" dir="0" index="7" bw="9" slack="0"/>
+<pin id="268" dir="0" index="8" bw="1" slack="0"/>
+<pin id="269" dir="0" index="9" bw="1" slack="0"/>
+<pin id="270" dir="0" index="10" bw="1" slack="0"/>
+<pin id="271" dir="1" index="11" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln294/16 "/>
+</bind>
+</comp>
+
+<comp id="283" class="1004" name="grp_conv3_lif_fu_283">
+<pin_list>
+<pin id="284" dir="0" index="0" bw="0" slack="0"/>
+<pin id="285" dir="0" index="1" bw="10" slack="0"/>
+<pin id="286" dir="0" index="2" bw="1" slack="0"/>
+<pin id="287" dir="0" index="3" bw="1" slack="0"/>
+<pin id="288" dir="0" index="4" bw="1" slack="0"/>
+<pin id="289" dir="0" index="5" bw="9" slack="0"/>
+<pin id="290" dir="0" index="6" bw="9" slack="0"/>
+<pin id="291" dir="0" index="7" bw="9" slack="0"/>
+<pin id="292" dir="0" index="8" bw="1" slack="0"/>
+<pin id="293" dir="1" index="9" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln295/18 "/>
+</bind>
+</comp>
+
+<comp id="303" class="1004" name="grp_gap_fc_lif_logits_argmax_fu_303">
+<pin_list>
+<pin id="304" dir="0" index="0" bw="32" slack="0"/>
+<pin id="305" dir="0" index="1" bw="16" slack="0"/>
+<pin id="306" dir="0" index="2" bw="1" slack="0"/>
+<pin id="307" dir="0" index="3" bw="7" slack="0"/>
+<pin id="308" dir="0" index="4" bw="8" slack="0"/>
+<pin id="309" dir="0" index="5" bw="7" slack="0"/>
+<pin id="310" dir="0" index="6" bw="9" slack="0"/>
+<pin id="311" dir="1" index="7" bw="32" slack="0"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="tmp/20 "/>
+</bind>
+</comp>
+
+<comp id="320" class="1004" name="trunc_ln_fu_320">
+<pin_list>
+<pin id="321" dir="0" index="0" bw="63" slack="0"/>
+<pin id="322" dir="0" index="1" bw="64" slack="0"/>
+<pin id="323" dir="0" index="2" bw="1" slack="0"/>
+<pin id="324" dir="0" index="3" bw="7" slack="0"/>
+<pin id="325" dir="1" index="4" bw="63" slack="1"/>
+</pin_list>
+<bind>
+<opcode="partselect(1002) " fcode="partselect"/>
+<opset="trunc_ln/1 "/>
+</bind>
+</comp>
+
+<comp id="330" class="1004" name="sext_ln285_fu_330">
+<pin_list>
+<pin id="331" dir="0" index="0" bw="63" slack="1"/>
+<pin id="332" dir="1" index="1" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="sext(35) " fcode="sext"/>
+<opset="sext_ln285/2 "/>
+</bind>
+</comp>
+
+<comp id="333" class="1004" name="gmem_addr_fu_333">
+<pin_list>
+<pin id="334" dir="0" index="0" bw="16" slack="0"/>
+<pin id="335" dir="0" index="1" bw="63" slack="0"/>
+<pin id="336" dir="1" index="2" bw="16" slack="0"/>
+</pin_list>
+<bind>
+<opcode="getelementptr(29) " fcode="getelementptr"/>
+<opset="gmem_addr/2 "/>
+</bind>
+</comp>
+
+<comp id="340" class="1005" name="trunc_ln_reg_340">
+<pin_list>
+<pin id="341" dir="0" index="0" bw="63" slack="1"/>
+<pin id="342" dir="1" index="1" bw="63" slack="1"/>
+</pin_list>
+<bind>
+<opset="trunc_ln "/>
+</bind>
+</comp>
+
+<comp id="346" class="1005" name="gmem_addr_reg_346">
+<pin_list>
+<pin id="347" dir="0" index="0" bw="16" slack="1"/>
+<pin id="348" dir="1" index="1" bw="16" slack="1"/>
+</pin_list>
+<bind>
+<opset="gmem_addr "/>
+</bind>
+</comp>
+
+</comp_list>
+
+<net_list>
+<net id="166"><net_src comp="80" pin="0"/><net_sink comp="162" pin=0"/></net>
+
+<net id="167"><net_src comp="2" pin="0"/><net_sink comp="162" pin=1"/></net>
+
+<net id="173"><net_src comp="160" pin="0"/><net_sink comp="168" pin=0"/></net>
+
+<net id="174"><net_src comp="4" pin="0"/><net_sink comp="168" pin=1"/></net>
+
+<net id="180"><net_src comp="88" pin="0"/><net_sink comp="175" pin=0"/></net>
+
+<net id="181"><net_src comp="90" pin="0"/><net_sink comp="175" pin=2"/></net>
+
+<net id="188"><net_src comp="92" pin="0"/><net_sink comp="182" pin=0"/></net>
+
+<net id="189"><net_src comp="0" pin="0"/><net_sink comp="182" pin=1"/></net>
+
+<net id="190"><net_src comp="8" pin="0"/><net_sink comp="182" pin=3"/></net>
+
+<net id="205"><net_src comp="94" pin="0"/><net_sink comp="191" pin=0"/></net>
+
+<net id="206"><net_src comp="8" pin="0"/><net_sink comp="191" pin=1"/></net>
+
+<net id="207"><net_src comp="10" pin="0"/><net_sink comp="191" pin=2"/></net>
+
+<net id="208"><net_src comp="12" pin="0"/><net_sink comp="191" pin=3"/></net>
+
+<net id="209"><net_src comp="14" pin="0"/><net_sink comp="191" pin=4"/></net>
+
+<net id="210"><net_src comp="16" pin="0"/><net_sink comp="191" pin=5"/></net>
+
+<net id="211"><net_src comp="18" pin="0"/><net_sink comp="191" pin=6"/></net>
+
+<net id="212"><net_src comp="20" pin="0"/><net_sink comp="191" pin=7"/></net>
+
+<net id="213"><net_src comp="22" pin="0"/><net_sink comp="191" pin=8"/></net>
+
+<net id="214"><net_src comp="24" pin="0"/><net_sink comp="191" pin=9"/></net>
+
+<net id="215"><net_src comp="26" pin="0"/><net_sink comp="191" pin=10"/></net>
+
+<net id="216"><net_src comp="28" pin="0"/><net_sink comp="191" pin=11"/></net>
+
+<net id="239"><net_src comp="96" pin="0"/><net_sink comp="217" pin=0"/></net>
+
+<net id="240"><net_src comp="30" pin="0"/><net_sink comp="217" pin=1"/></net>
+
+<net id="241"><net_src comp="10" pin="0"/><net_sink comp="217" pin=2"/></net>
+
+<net id="242"><net_src comp="14" pin="0"/><net_sink comp="217" pin=3"/></net>
+
+<net id="243"><net_src comp="18" pin="0"/><net_sink comp="217" pin=4"/></net>
+
+<net id="244"><net_src comp="22" pin="0"/><net_sink comp="217" pin=5"/></net>
+
+<net id="245"><net_src comp="26" pin="0"/><net_sink comp="217" pin=6"/></net>
+
+<net id="246"><net_src comp="12" pin="0"/><net_sink comp="217" pin=7"/></net>
+
+<net id="247"><net_src comp="16" pin="0"/><net_sink comp="217" pin=8"/></net>
+
+<net id="248"><net_src comp="20" pin="0"/><net_sink comp="217" pin=9"/></net>
+
+<net id="249"><net_src comp="24" pin="0"/><net_sink comp="217" pin=10"/></net>
+
+<net id="250"><net_src comp="28" pin="0"/><net_sink comp="217" pin=11"/></net>
+
+<net id="251"><net_src comp="32" pin="0"/><net_sink comp="217" pin=12"/></net>
+
+<net id="252"><net_src comp="34" pin="0"/><net_sink comp="217" pin=13"/></net>
+
+<net id="253"><net_src comp="36" pin="0"/><net_sink comp="217" pin=14"/></net>
+
+<net id="254"><net_src comp="38" pin="0"/><net_sink comp="217" pin=15"/></net>
+
+<net id="255"><net_src comp="40" pin="0"/><net_sink comp="217" pin=16"/></net>
+
+<net id="256"><net_src comp="42" pin="0"/><net_sink comp="217" pin=17"/></net>
+
+<net id="257"><net_src comp="44" pin="0"/><net_sink comp="217" pin=18"/></net>
+
+<net id="258"><net_src comp="46" pin="0"/><net_sink comp="217" pin=19"/></net>
+
+<net id="272"><net_src comp="98" pin="0"/><net_sink comp="259" pin=0"/></net>
+
+<net id="273"><net_src comp="48" pin="0"/><net_sink comp="259" pin=1"/></net>
+
+<net id="274"><net_src comp="42" pin="0"/><net_sink comp="259" pin=2"/></net>
+
+<net id="275"><net_src comp="44" pin="0"/><net_sink comp="259" pin=3"/></net>
+
+<net id="276"><net_src comp="46" pin="0"/><net_sink comp="259" pin=4"/></net>
+
+<net id="277"><net_src comp="50" pin="0"/><net_sink comp="259" pin=5"/></net>
+
+<net id="278"><net_src comp="52" pin="0"/><net_sink comp="259" pin=6"/></net>
+
+<net id="279"><net_src comp="54" pin="0"/><net_sink comp="259" pin=7"/></net>
+
+<net id="280"><net_src comp="56" pin="0"/><net_sink comp="259" pin=8"/></net>
+
+<net id="281"><net_src comp="58" pin="0"/><net_sink comp="259" pin=9"/></net>
+
+<net id="282"><net_src comp="60" pin="0"/><net_sink comp="259" pin=10"/></net>
+
+<net id="294"><net_src comp="100" pin="0"/><net_sink comp="283" pin=0"/></net>
+
+<net id="295"><net_src comp="62" pin="0"/><net_sink comp="283" pin=1"/></net>
+
+<net id="296"><net_src comp="56" pin="0"/><net_sink comp="283" pin=2"/></net>
+
+<net id="297"><net_src comp="58" pin="0"/><net_sink comp="283" pin=3"/></net>
+
+<net id="298"><net_src comp="60" pin="0"/><net_sink comp="283" pin=4"/></net>
+
+<net id="299"><net_src comp="64" pin="0"/><net_sink comp="283" pin=5"/></net>
+
+<net id="300"><net_src comp="66" pin="0"/><net_sink comp="283" pin=6"/></net>
+
+<net id="301"><net_src comp="68" pin="0"/><net_sink comp="283" pin=7"/></net>
+
+<net id="302"><net_src comp="70" pin="0"/><net_sink comp="283" pin=8"/></net>
+
+<net id="312"><net_src comp="303" pin="7"/><net_sink comp="168" pin=2"/></net>
+
+<net id="313"><net_src comp="102" pin="0"/><net_sink comp="303" pin=0"/></net>
+
+<net id="314"><net_src comp="6" pin="0"/><net_sink comp="303" pin=1"/></net>
+
+<net id="315"><net_src comp="70" pin="0"/><net_sink comp="303" pin=2"/></net>
+
+<net id="316"><net_src comp="72" pin="0"/><net_sink comp="303" pin=3"/></net>
+
+<net id="317"><net_src comp="74" pin="0"/><net_sink comp="303" pin=4"/></net>
+
+<net id="318"><net_src comp="76" pin="0"/><net_sink comp="303" pin=5"/></net>
+
+<net id="319"><net_src comp="78" pin="0"/><net_sink comp="303" pin=6"/></net>
+
+<net id="326"><net_src comp="82" pin="0"/><net_sink comp="320" pin=0"/></net>
+
+<net id="327"><net_src comp="162" pin="2"/><net_sink comp="320" pin=1"/></net>
+
+<net id="328"><net_src comp="84" pin="0"/><net_sink comp="320" pin=2"/></net>
+
+<net id="329"><net_src comp="86" pin="0"/><net_sink comp="320" pin=3"/></net>
+
+<net id="337"><net_src comp="0" pin="0"/><net_sink comp="333" pin=0"/></net>
+
+<net id="338"><net_src comp="330" pin="1"/><net_sink comp="333" pin=1"/></net>
+
+<net id="339"><net_src comp="333" pin="2"/><net_sink comp="175" pin=1"/></net>
+
+<net id="343"><net_src comp="320" pin="4"/><net_sink comp="340" pin=0"/></net>
+
+<net id="344"><net_src comp="340" pin="1"/><net_sink comp="330" pin=0"/></net>
+
+<net id="345"><net_src comp="340" pin="1"/><net_sink comp="182" pin=2"/></net>
+
+<net id="349"><net_src comp="333" pin="2"/><net_sink comp="346" pin=0"/></net>
+
+<net id="350"><net_src comp="346" pin="1"/><net_sink comp="175" pin=1"/></net>
+
+</net_list>
+
+</model> 
+---------------- Datapath Model END ------------------
+
+* FSMD analyzer results:
+  - Output states:
+	Port: pred_out | {21 }
+	Port: logits_out | {20 21 }
+	Port: seq | {10 11 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8 | {12 13 }
+	Port: imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1 | {14 15 }
+	Port: imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1 | {14 15 }
+	Port: imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2 | {14 15 }
+	Port: imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2 | {16 17 }
+	Port: imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3 | {16 17 }
+	Port: imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4 | {16 17 }
+	Port: conv3 | {18 19 }
+ - Input state : 
+	Port: imu_snn : gmem | {2 3 4 5 6 7 8 9 10 11 }
+	Port: imu_snn : input_seq | {1 }
+	Port: imu_snn : seq | {12 13 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8 | {14 15 }
+	Port: imu_snn : weights_CONV1_B | {14 15 }
+	Port: imu_snn : p_ZN7weights7CONV1_WE_0 | {14 15 }
+	Port: imu_snn : p_ZN7weights7CONV1_WE_1 | {14 15 }
+	Port: imu_snn : p_ZN7weights7CONV1_WE_2 | {14 15 }
+	Port: imu_snn : p_ZN7weights7CONV1_WE_3 | {14 15 }
+	Port: imu_snn : p_ZN7weights7CONV1_WE_4 | {14 15 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1 | {16 17 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1 | {16 17 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2 | {16 17 }
+	Port: imu_snn : weights_CONV2_B | {16 17 }
+	Port: imu_snn : p_ZN7weights7CONV2_WE_0 | {16 17 }
+	Port: imu_snn : p_ZN7weights7CONV2_WE_1 | {16 17 }
+	Port: imu_snn : p_ZN7weights7CONV2_WE_2 | {16 17 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2 | {18 19 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3 | {18 19 }
+	Port: imu_snn : imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4 | {18 19 }
+	Port: imu_snn : weights_CONV3_B | {18 19 }
+	Port: imu_snn : p_ZN7weights7CONV3_WE_0 | {18 19 }
+	Port: imu_snn : p_ZN7weights7CONV3_WE_1 | {18 19 }
+	Port: imu_snn : p_ZN7weights7CONV3_WE_2 | {18 19 }
+	Port: imu_snn : conv3 | {20 21 }
+	Port: imu_snn : weights_FC1_B | {20 21 }
+	Port: imu_snn : weights_FC1_W | {20 21 }
+	Port: imu_snn : weights_FC2_B | {20 21 }
+	Port: imu_snn : weights_FC2_W | {20 21 }
+  - Chain level:
+	State 1
+	State 2
+		gmem_addr : 1
+		empty : 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+	State 13
+	State 14
+	State 15
+	State 16
+	State 17
+	State 18
+	State 19
+	State 20
+	State 21
+		write_ln297 : 1
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+
+* Functional unit list:
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+| Operation|                        Functional Unit                        |   DSP   |  Delay  |    FF   |   LUT   |
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+|          | grp_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2_fu_182 |    0    |    0    |   111   |    90   |
+|          |                    grp_delta_encode_fu_191                    |    0    |  4.764  |   292   |   401   |
+|   call   |                  grp_conv1_lif_maxpool_fu_217                 |    33   | 66.0333 |   2170  |   2245  |
+|          |                  grp_conv2_lif_maxpool_fu_259                 |    17   | 28.5469 |   1162  |   1088  |
+|          |                      grp_conv3_lif_fu_283                     |    17   | 20.6069 |   1071  |   898   |
+|          |              grp_gap_fc_lif_logits_argmax_fu_303              |    3    | 35.2939 |   4677  |   1660  |
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+|   read   |                   input_seq_read_read_fu_162                  |    0    |    0    |    0    |    0    |
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+|   write  |                    write_ln297_write_fu_168                   |    0    |    0    |    0    |    0    |
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+|  readreq |                       grp_readreq_fu_175                      |    0    |    0    |    0    |    0    |
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+|partselect|                        trunc_ln_fu_320                        |    0    |    0    |    0    |    0    |
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+|   sext   |                       sext_ln285_fu_330                       |    0    |    0    |    0    |    0    |
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+|   Total  |                                                               |    70   | 155.245 |   9483  |   6382  |
+|----------|---------------------------------------------------------------|---------|---------|---------|---------|
+
+Memories:
++-------------------------------------------------------------------------------------------------------------+--------+--------+--------+
+|                                                                                                             |  BRAM  |   FF   |   LUT  |
++-------------------------------------------------------------------------------------------------------------+--------+--------+--------+
+|                                                    conv3                                                    |    1   |    0   |    0   |
+|                       imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1                       |    1   |    0   |    0   |
+|                      imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1                      |    1   |    0   |    0   |
+|                      imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2                      |    1   |    0   |    0   |
+|                       imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2                       |    1   |    0   |    0   |
+|                      imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3                      |    1   |    0   |    0   |
+|                      imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4                      |    1   |    0   |    0   |
+| imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in |    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0|    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1|    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2|    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3|    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4|    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5|    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6|    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7|    1   |    0   |    0   |
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8|    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV1_WE_0                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV1_WE_1                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV1_WE_2                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV1_WE_3                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV1_WE_4                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV2_WE_0                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV2_WE_1                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV2_WE_2                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV3_WE_0                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV3_WE_1                                           |    1   |    0   |    0   |
+|                                           p_ZN7weights7CONV3_WE_2                                           |    1   |    0   |    0   |
+|                                                     seq                                                     |    1   |    0   |    0   |
+|                                               weights_CONV1_B                                               |    0   |    9   |    3   |
+|                                               weights_CONV2_B                                               |    0   |   10   |    5   |
+|                                               weights_CONV3_B                                               |    0   |   10   |   10   |
+|                                                weights_FC1_B                                                |    0   |    7   |    4   |
+|                                                weights_FC1_W                                                |    1   |    0   |    0   |
+|                                                weights_FC2_B                                                |    0   |    7   |    1   |
+|                                                weights_FC2_W                                                |    1   |    0   |    0   |
++-------------------------------------------------------------------------------------------------------------+--------+--------+--------+
+|                                                    Total                                                    |   31   |   43   |   23   |
++-------------------------------------------------------------------------------------------------------------+--------+--------+--------+
+
+* Register list:
++-----------------+--------+
+|                 |   FF   |
++-----------------+--------+
+|gmem_addr_reg_346|   16   |
+| trunc_ln_reg_340|   63   |
++-----------------+--------+
+|      Total      |   79   |
++-----------------+--------+
+
+* Multiplexer (MUX) list: 
+|--------------------|------|------|------|--------||---------||---------||---------|
+|        Comp        |  Pin | Size |  BW  | S x BW ||  Delay  ||    FF   ||   LUT   |
+|--------------------|------|------|------|--------||---------||---------||---------|
+| grp_readreq_fu_175 |  p1  |   2  |  16  |   32   ||    0    ||    9    |
+|--------------------|------|------|------|--------||---------||---------||---------|
+|        Total       |      |      |      |   32   ||  1.588  ||    0    ||    9    |
+|--------------------|------|------|------|--------||---------||---------||---------|
+
+
+
+* Summary:
++-----------+--------+--------+--------+--------+--------+
+|           |  BRAM  |   DSP  |  Delay |   FF   |   LUT  |
++-----------+--------+--------+--------+--------+--------+
+|  Function |    -   |   70   |   155  |  9483  |  6382  |
+|   Memory  |   31   |    -   |    -   |   43   |   23   |
+|Multiplexer|    -   |    -   |    1   |    0   |    9   |
+|  Register |    -   |    -   |    -   |   79   |    -   |
++-----------+--------+--------+--------+--------+--------+
+|   Total   |   31   |   70   |   156  |  9605  |  6414  |
++-----------+--------+--------+--------+--------+--------+

@@ -1,0 +1,4 @@
+domain_path: /home/daniele/Documents/embedded_systems/imu_gesture/snn_ps/zynq_fsbl/zynq_fsbl_bsp
+app_src_dir: /home/daniele/vivado/2026.1/Vitis/data/embeddedsw/lib/sw_apps/zynq_fsbl
+template: zynq_fsbl
+lang: c

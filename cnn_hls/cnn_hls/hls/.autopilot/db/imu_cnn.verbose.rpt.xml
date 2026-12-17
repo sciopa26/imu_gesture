@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'imu_cnn'" level="0">
-<item name = "Date">Tue Dec 15 13:12:49 2026
+<item name = "Date">Wed Dec 16 18:26:48 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>
@@ -24,18 +24,18 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">181974, 181974, 1.456 ms, 1.456 ms, 181975, 181975, no</column>
+<column name="">182022, 182022, 1.456 ms, 1.456 ms, 182023, 182023, no</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166">imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2, 397, 397, 3.176 us, 3.176 us, 0, 0, loop pipeline stp</column>
-<column name="grp_conv1_relu_maxpool_fu_183">conv1_relu_maxpool, 30737, 30737, 0.246 ms, 0.246 ms, 0, 0, loop pipeline stp</column>
-<column name="grp_conv2_relu_maxpool_fu_215">conv2_relu_maxpool, 49167, 49167, 0.393 ms, 0.393 ms, 0, 0, loop pipeline stp</column>
-<column name="grp_conv3_relu_fu_239">conv3_relu, 98319, 98319, 0.787 ms, 0.787 ms, 0, 0, loop pipeline stp</column>
-<column name="grp_gap_fc_logits_argmax_fu_259">gap_fc_logits_argmax, 3336, 3336, 26.688 us, 26.688 us, 3336, 3336, no</column>
+<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168">imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2, 397, 397, 3.176 us, 3.176 us, 0, 0, loop pipeline stp</column>
+<column name="grp_conv1_relu_maxpool_fu_185">conv1_relu_maxpool, 30737, 30737, 0.246 ms, 0.246 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_conv2_relu_maxpool_fu_217">conv2_relu_maxpool, 49167, 49167, 0.393 ms, 0.393 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_conv3_relu_fu_241">conv3_relu, 98319, 98319, 0.787 ms, 0.787 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_gap_fc_logits_argmax_fu_261">gap_fc_logits_argmax, 3384, 3384, 27.072 us, 27.072 us, 3384, 3384, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
@@ -54,7 +54,7 @@
 <column name="DSP">-, -, -, -, -</column>
 <column name="Expression">-, -, -, -, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">10, 46, 10017, 12255, -</column>
+<column name="Instance">10, 46, 10073, 12241, -</column>
 <column name="Memory">12, -, 0, 0, -</column>
 <column name="Multiplexer">-, -, 0, 753, -</column>
 <column name="Register">-, -, 87, -, -</column>
@@ -66,13 +66,13 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="control_s_axi_U">control_s_axi, 0, 0, 256, 303, 0</column>
-<column name="grp_conv1_relu_maxpool_fu_183">conv1_relu_maxpool, 0, 21, 2034, 2198, 0</column>
-<column name="grp_conv2_relu_maxpool_fu_215">conv2_relu_maxpool, 3, 3, 1420, 1479, 0</column>
-<column name="grp_conv3_relu_fu_239">conv3_relu, 3, 3, 899, 933, 0</column>
-<column name="grp_gap_fc_logits_argmax_fu_259">gap_fc_logits_argmax, 2, 2, 3896, 5962, 0</column>
+<column name="control_s_axi_U">control_s_axi, 0, 0, 256, 304, 0</column>
+<column name="grp_conv1_relu_maxpool_fu_185">conv1_relu_maxpool, 0, 21, 2037, 2200, 0</column>
+<column name="grp_conv2_relu_maxpool_fu_217">conv2_relu_maxpool, 3, 3, 1420, 1479, 0</column>
+<column name="grp_conv3_relu_fu_241">conv3_relu, 3, 3, 897, 932, 0</column>
+<column name="grp_gap_fc_logits_argmax_fu_261">gap_fc_logits_argmax, 2, 2, 3951, 5946, 0</column>
 <column name="gmem_m_axi_U">gmem_m_axi, 2, 0, 696, 754, 0</column>
-<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166">imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2, 0, 1, 375, 370, 0</column>
+<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168">imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2, 0, 1, 375, 370, 0</column>
 <column name="mul_64ns_66ns_129_5_1_U391">mul_64ns_66ns_129_5_1, 0, 16, 441, 256, 0</column>
 </table>
 </item>
@@ -115,9 +115,9 @@
 <column name="gmem_0_ARVALID">14, 3, 1, 3</column>
 <column name="gmem_0_RREADY">9, 2, 1, 2</column>
 <column name="gmem_blk_n_AR">9, 2, 1, 2</column>
-<column name="grp_fu_305_ce">20, 4, 1, 4</column>
-<column name="grp_fu_305_p0">20, 4, 64, 256</column>
-<column name="grp_fu_305_p1">20, 4, 66, 264</column>
+<column name="grp_fu_309_ce">20, 4, 1, 4</column>
+<column name="grp_fu_309_p0">20, 4, 64, 256</column>
+<column name="grp_fu_309_p1">20, 4, 66, 264</column>
 <column name="imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1">14, 3, 8, 24</column>
 <column name="imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0">9, 2, 1, 2</column>
 <column name="imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1">14, 3, 1, 3</column>
@@ -167,12 +167,12 @@
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
 <column name="ap_CS_fsm">19, 0, 19, 0</column>
-<column name="grp_conv1_relu_maxpool_fu_183_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_conv2_relu_maxpool_fu_215_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_conv3_relu_fu_239_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_gap_fc_logits_argmax_fu_259_ap_start_reg">1, 0, 1, 0</column>
-<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start_reg">1, 0, 1, 0</column>
-<column name="trunc_ln_reg_294">63, 0, 63, 0</column>
+<column name="grp_conv1_relu_maxpool_fu_185_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_conv2_relu_maxpool_fu_217_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_conv3_relu_fu_241_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_gap_fc_logits_argmax_fu_261_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start_reg">1, 0, 1, 0</column>
+<column name="trunc_ln_reg_298">63, 0, 63, 0</column>
 </table>
 </item>
 </section>

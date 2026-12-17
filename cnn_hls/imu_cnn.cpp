@@ -119,7 +119,7 @@ static void conv3_relu(
 }
 
 // ============================================================
-// GAP -> FC1 -> FC2 -> LOGITS & ARGMAX
+// GAP -> FC1 -> FC2 -> LOGITS & ARGMAX (5 CLASSES)
 // ============================================================
 static int gap_fc_logits_argmax(
     data_t feat[C3][P3_LEN],
@@ -162,7 +162,7 @@ static int gap_fc_logits_argmax(
         dense1[o] = relu_dt((data_t)acc);
     }
 
-    // FC2 (32 -> 4) -> Logits
+    // FC2 (32 -> 5) -> Logits
     acc_t logits[N_CLASSES];
 #pragma HLS ARRAY_PARTITION variable=logits complete dim=1
 
@@ -176,7 +176,7 @@ static int gap_fc_logits_argmax(
         logits_out[o] = (data_t)acc;
     }
 
-    // Argmax
+    // Argmax over 5 classes
     int argmax = 0;
     data_t maxv = (data_t)logits[0];
     for (int o = 1; o < N_CLASSES; o++) {

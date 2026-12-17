@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2'
 ================================================================
-* Date:           Tue Dec 15 13:12:30 2026
+* Date:           Wed Dec 16 18:26:37 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        cnn_hls
@@ -106,7 +106,7 @@ ST_1 : Operation 22 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void
 ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2, i64 666, i64 22, i64 18446744073709551615, i1 0"   --->   Operation 23 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 24 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3, i64 666, i64 22, i64 18446744073709551615, i1 0"   --->   Operation 24 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 25 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4, i64 666, i64 22, i64 18446744073709551615, i1 0"   --->   Operation 25 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
-ST_1 : Operation 26 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %gmem, void @empty_15, i32 0, i32 0, void @empty_14, i32 0, i32 384, void @empty_9, void @empty_0, void @empty_14, i32 16, i32 16, i32 16, i32 16, void @empty_14, void @empty_14, i32 4294967295, i32 0, i32 0, i32 2"   --->   Operation 26 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 26 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %gmem, void @empty, i32 0, i32 0, void @empty_6, i32 0, i32 384, void @empty_7, void @empty_1, void @empty_6, i32 16, i32 16, i32 16, i32 16, void @empty_6, void @empty_6, i32 4294967295, i32 0, i32 0, i32 2"   --->   Operation 26 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_1 : Operation 27 [1/1] (1.58ns)   --->   "%store_ln217 = store i7 0, i7 %t" [imu_cnn.cpp:217]   --->   Operation 27 'store' 'store_ln217' <Predicate = true> <Delay = 1.58>
 ST_1 : Operation 28 [1/1] (1.58ns)   --->   "%store_ln216 = store i3 0, i3 %ic" [imu_cnn.cpp:216]   --->   Operation 28 'store' 'store_ln216' <Predicate = true> <Delay = 1.58>
 ST_1 : Operation 29 [1/1] (1.58ns)   --->   "%store_ln0 = store i9 0, i9 %indvar_flatten2"   --->   Operation 29 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
@@ -176,7 +176,7 @@ State 13 <SV = 12> <Delay = 4.90>
 ST_13 : Operation 69 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i16 %gmem"   --->   Operation 69 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
 ST_13 : Operation 70 [1/1] (0.00ns)   --->   "%specloopname_ln0 = specloopname void @_ssdm_op_SpecLoopName, void @VITIS_LOOP_216_1_VITIS_LOOP_217_2_str"   --->   Operation 70 'specloopname' 'specloopname_ln0' <Predicate = true> <Delay = 0.00>
 ST_13 : Operation 71 [1/1] (0.00ns)   --->   "%speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 384, i64 384, i64 384"   --->   Operation 71 'speclooptripcount' 'speclooptripcount_ln0' <Predicate = true> <Delay = 0.00>
-ST_13 : Operation 72 [1/1] (0.00ns)   --->   "%specpipeline_ln218 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_14" [imu_cnn.cpp:218]   --->   Operation 72 'specpipeline' 'specpipeline_ln218' <Predicate = true> <Delay = 0.00>
+ST_13 : Operation 72 [1/1] (0.00ns)   --->   "%specpipeline_ln218 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_6" [imu_cnn.cpp:218]   --->   Operation 72 'specpipeline' 'specpipeline_ln218' <Predicate = true> <Delay = 0.00>
 ST_13 : Operation 73 [1/1] (0.00ns)   --->   "%zext_ln219_1 = zext i7 %add_ln219" [imu_cnn.cpp:219]   --->   Operation 73 'zext' 'zext_ln219_1' <Predicate = true> <Delay = 0.00>
 ST_13 : Operation 74 [1/1] (0.00ns)   --->   "%imu_cnn_ap_fixed_const_int_ap_fixed_16_8_5_3_0_seq_addr = getelementptr i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq, i64 0, i64 %zext_ln219_1" [imu_cnn.cpp:219]   --->   Operation 74 'getelementptr' 'imu_cnn_ap_fixed_const_int_ap_fixed_16_8_5_3_0_seq_addr' <Predicate = true> <Delay = 0.00>
 ST_13 : Operation 75 [1/1] (0.00ns)   --->   "%imu_cnn_ap_fixed_const_int_ap_fixed_16_8_5_3_0_seq_1_addr = getelementptr i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1, i64 0, i64 %zext_ln219_1" [imu_cnn.cpp:219]   --->   Operation 75 'getelementptr' 'imu_cnn_ap_fixed_const_int_ap_fixed_16_8_5_3_0_seq_1_addr' <Predicate = true> <Delay = 0.00>

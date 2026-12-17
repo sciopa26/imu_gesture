@@ -17,6 +17,7 @@ module imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 (
         maxv,
         empty_37,
         empty_38,
+        empty_39,
         empty,
         argmax_out,
         argmax_out_ap_vld
@@ -33,6 +34,7 @@ output   ap_ready;
 input  [15:0] maxv;
 input  [19:0] empty_37;
 input  [19:0] empty_38;
+input  [19:0] empty_39;
 input  [19:0] empty;
 output  [31:0] argmax_out;
 output   argmax_out_ap_vld;
@@ -46,29 +48,27 @@ wire    ap_enable_reg_pp0_iter0;
 reg    ap_enable_reg_pp0_iter1;
 reg    ap_idle_pp0;
 wire    ap_block_pp0_stage0_subdone;
-wire   [0:0] icmp_ln182_fu_115_p2;
+wire   [0:0] icmp_ln182_fu_123_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-wire   [1:0] trunc_ln182_fu_121_p1;
-reg   [1:0] trunc_ln182_reg_234;
+reg   [2:0] o_reg_239;
 wire    ap_block_pp0_stage0_11001;
-reg   [15:0] v_reg_239;
-reg   [15:0] maxv_1_fu_54;
-wire   [15:0] maxv_3_fu_177_p3;
+reg   [15:0] v_reg_247;
+reg   [15:0] maxv_1_fu_56;
+wire   [15:0] maxv_3_fu_185_p3;
 wire    ap_loop_init;
 wire    ap_block_pp0_stage0;
-reg   [31:0] argmax_fu_58;
-wire   [31:0] argmax_4_fu_187_p3;
-reg   [2:0] argmax_1_fu_62;
-wire   [2:0] add_ln182_fu_155_p2;
+reg   [31:0] argmax_fu_60;
+wire   [31:0] argmax_4_fu_195_p3;
+reg   [2:0] argmax_1_fu_64;
+wire   [2:0] add_ln182_fu_163_p2;
 reg   [2:0] ap_sig_allocacmp_o;
 wire    ap_block_pp0_stage0_01001;
-wire   [19:0] tmp_4_fu_125_p7;
-wire   [1:0] tmp_4_fu_125_p8;
-wire   [19:0] tmp_4_fu_125_p9;
-wire   [0:0] icmp_ln184_fu_172_p2;
-wire   [31:0] zext_ln184_fu_184_p1;
+wire   [19:0] tmp_3_fu_129_p9;
+wire   [19:0] tmp_3_fu_129_p11;
+wire   [0:0] icmp_ln184_fu_180_p2;
+wire   [31:0] zext_ln184_fu_192_p1;
 reg    ap_done_reg;
 wire    ap_continue_int;
 reg    ap_done_int;
@@ -77,40 +77,44 @@ wire    ap_enable_pp0;
 wire    ap_start_int;
 wire    ap_ready_sig;
 wire    ap_done_sig;
-wire   [1:0] tmp_4_fu_125_p1;
-wire  signed [1:0] tmp_4_fu_125_p3;
-wire  signed [1:0] tmp_4_fu_125_p5;
+wire   [2:0] tmp_3_fu_129_p1;
+wire   [2:0] tmp_3_fu_129_p3;
+wire   [2:0] tmp_3_fu_129_p5;
+wire  signed [2:0] tmp_3_fu_129_p7;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
 #0 ap_CS_fsm = 1'd1;
 #0 ap_enable_reg_pp0_iter1 = 1'b0;
-#0 maxv_1_fu_54 = 16'd0;
-#0 argmax_fu_58 = 32'd0;
-#0 argmax_1_fu_62 = 3'd0;
+#0 maxv_1_fu_56 = 16'd0;
+#0 argmax_fu_60 = 32'd0;
+#0 argmax_1_fu_64 = 3'd0;
 #0 ap_done_reg = 1'b0;
 end
 
-(* dissolve_hierarchy = "yes" *) imu_cnn_sparsemux_7_2_20_1_1 #(
+(* dissolve_hierarchy = "yes" *) imu_cnn_sparsemux_9_3_20_1_1 #(
     .ID( 1 ),
     .NUM_STAGE( 1 ),
-    .CASE0( 2'h1 ),
+    .CASE0( 3'h1 ),
     .din0_WIDTH( 20 ),
-    .CASE1( 2'h2 ),
+    .CASE1( 3'h2 ),
     .din1_WIDTH( 20 ),
-    .CASE2( 2'h3 ),
+    .CASE2( 3'h3 ),
     .din2_WIDTH( 20 ),
+    .CASE3( 3'h4 ),
+    .din3_WIDTH( 20 ),
     .def_WIDTH( 20 ),
-    .sel_WIDTH( 2 ),
+    .sel_WIDTH( 3 ),
     .dout_WIDTH( 20 ))
-sparsemux_7_2_20_1_1_U380(
+sparsemux_9_3_20_1_1_U380(
     .din0(empty_37),
     .din1(empty_38),
-    .din2(empty),
-    .def(tmp_4_fu_125_p7),
-    .sel(tmp_4_fu_125_p8),
-    .dout(tmp_4_fu_125_p9)
+    .din2(empty_39),
+    .din3(empty),
+    .def(tmp_3_fu_129_p9),
+    .sel(ap_sig_allocacmp_o),
+    .dout(tmp_3_fu_129_p11)
 );
 
 imu_cnn_flow_control_loop_pipe_sequential_init flow_control_loop_pipe_sequential_init_U(
@@ -162,10 +166,10 @@ end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        if (((icmp_ln182_fu_115_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
-            argmax_1_fu_62 <= add_ln182_fu_155_p2;
+        if (((icmp_ln182_fu_123_p2 == 1'd0) & (ap_enable_reg_pp0_iter0 == 1'b1))) begin
+            argmax_1_fu_64 <= add_ln182_fu_163_p2;
         end else if ((ap_loop_init == 1'b1)) begin
-            argmax_1_fu_62 <= 3'd1;
+            argmax_1_fu_64 <= 3'd1;
         end
     end
 end
@@ -173,9 +177,9 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if ((ap_loop_init == 1'b1)) begin
-            argmax_fu_58 <= 32'd0;
+            argmax_fu_60 <= 32'd0;
         end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
-            argmax_fu_58 <= argmax_4_fu_187_p3;
+            argmax_fu_60 <= argmax_4_fu_195_p3;
         end
     end
 end
@@ -183,22 +187,22 @@ end
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         if ((ap_loop_init == 1'b1)) begin
-            maxv_1_fu_54 <= maxv;
+            maxv_1_fu_56 <= maxv;
         end else if ((ap_enable_reg_pp0_iter1 == 1'b1)) begin
-            maxv_1_fu_54 <= maxv_3_fu_177_p3;
+            maxv_1_fu_56 <= maxv_3_fu_185_p3;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (((1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
-        trunc_ln182_reg_234 <= trunc_ln182_fu_121_p1;
-        v_reg_239 <= {{tmp_4_fu_125_p9[19:4]}};
+        o_reg_239 <= ap_sig_allocacmp_o;
+        v_reg_247 <= {{tmp_3_fu_129_p11[19:4]}};
     end
 end
 
 always @ (*) begin
-    if (((icmp_ln182_fu_115_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((icmp_ln182_fu_123_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_subdone) & (ap_enable_reg_pp0_iter0 == 1'b1) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b1;
     end else begin
         ap_condition_exit_pp0_iter0_stage0 = 1'b0;
@@ -241,12 +245,12 @@ always @ (*) begin
     if (((ap_loop_init == 1'b1) & (1'b0 == ap_block_pp0_stage0) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         ap_sig_allocacmp_o = 3'd1;
     end else begin
-        ap_sig_allocacmp_o = argmax_1_fu_62;
+        ap_sig_allocacmp_o = argmax_1_fu_64;
     end
 end
 
 always @ (*) begin
-    if (((ap_loop_exit_ready == 1'b1) & (icmp_ln182_fu_115_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
+    if (((ap_loop_exit_ready == 1'b1) & (icmp_ln182_fu_123_p2 == 1'd1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))) begin
         argmax_out_ap_vld = 1'b1;
     end else begin
         argmax_out_ap_vld = 1'b0;
@@ -264,7 +268,7 @@ always @ (*) begin
     endcase
 end
 
-assign add_ln182_fu_155_p2 = (ap_sig_allocacmp_o + 3'd1);
+assign add_ln182_fu_163_p2 = (ap_sig_allocacmp_o + 3'd1);
 
 assign ap_CS_fsm_pp0_stage0 = ap_CS_fsm[32'd0];
 
@@ -286,22 +290,18 @@ assign ap_loop_exit_ready = ap_condition_exit_pp0_iter0_stage0;
 
 assign ap_ready = ap_ready_sig;
 
-assign argmax_4_fu_187_p3 = ((icmp_ln184_fu_172_p2[0:0] == 1'b1) ? zext_ln184_fu_184_p1 : argmax_fu_58);
+assign argmax_4_fu_195_p3 = ((icmp_ln184_fu_180_p2[0:0] == 1'b1) ? zext_ln184_fu_192_p1 : argmax_fu_60);
 
-assign argmax_out = argmax_fu_58;
+assign argmax_out = argmax_fu_60;
 
-assign icmp_ln182_fu_115_p2 = ((ap_sig_allocacmp_o == 3'd4) ? 1'b1 : 1'b0);
+assign icmp_ln182_fu_123_p2 = ((ap_sig_allocacmp_o == 3'd5) ? 1'b1 : 1'b0);
 
-assign icmp_ln184_fu_172_p2 = (($signed(v_reg_239) > $signed(maxv_1_fu_54)) ? 1'b1 : 1'b0);
+assign icmp_ln184_fu_180_p2 = (($signed(v_reg_247) > $signed(maxv_1_fu_56)) ? 1'b1 : 1'b0);
 
-assign maxv_3_fu_177_p3 = ((icmp_ln184_fu_172_p2[0:0] == 1'b1) ? v_reg_239 : maxv_1_fu_54);
+assign maxv_3_fu_185_p3 = ((icmp_ln184_fu_180_p2[0:0] == 1'b1) ? v_reg_247 : maxv_1_fu_56);
 
-assign tmp_4_fu_125_p7 = 'bx;
+assign tmp_3_fu_129_p9 = 'bx;
 
-assign tmp_4_fu_125_p8 = ap_sig_allocacmp_o[1:0];
-
-assign trunc_ln182_fu_121_p1 = ap_sig_allocacmp_o[1:0];
-
-assign zext_ln184_fu_184_p1 = trunc_ln182_reg_234;
+assign zext_ln184_fu_192_p1 = o_reg_239;
 
 endmodule //imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9

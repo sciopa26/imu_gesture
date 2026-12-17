@@ -28,7 +28,7 @@
 //        bit 0  - pred_out_ap_vld (Read/COR)
 //        others - reserved
 // 0x30 ~
-// 0x37 : Memory 'logits_out' (4 * 16b)
+// 0x3f : Memory 'logits_out' (5 * 16b)
 //        Word n : bit [15: 0] - logits_out[2n]
 //                 bit [31:16] - logits_out[2n+1]
 // (SC = Self Clear, COR = Clear on Read, TOW = Toggle on Write, COH = Clear on Handshake)
@@ -43,6 +43,6 @@
 #define CONTROL_BITS_PRED_OUT_DATA   32
 #define CONTROL_ADDR_PRED_OUT_CTRL   0x20
 #define CONTROL_ADDR_LOGITS_OUT_BASE 0x30
-#define CONTROL_ADDR_LOGITS_OUT_HIGH 0x37
+#define CONTROL_ADDR_LOGITS_OUT_HIGH 0x3f
 #define CONTROL_WIDTH_LOGITS_OUT     16
-#define CONTROL_DEPTH_LOGITS_OUT     4
+#define CONTROL_DEPTH_LOGITS_OUT     5

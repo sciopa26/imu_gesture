@@ -1,0 +1,238 @@
+
+
+================================================================
+== Vitis HLS Report for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6'
+================================================================
+* Date:           Wed Dec 16 13:53:09 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        snn_hls
+* Solution:       hls
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  5.788 ns|     2.40 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |       70|       70|  0.805 us|  0.805 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_214_6  |       68|       68|         6|          1|          1|    64|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    1|       -|      -|    -|
+|Expression       |        -|    -|       0|     43|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       0|    273|    -|
+|Memory           |        1|    -|       0|      0|    -|
+|Multiplexer      |        -|    -|       0|     63|    -|
+|Register         |        -|    -|     170|     32|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        1|    1|     170|    411|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       ~0|   ~0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |           Instance          |         Module         | BRAM_18K| DSP| FF| LUT | URAM|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |sparsemux_129_6_16_1_1_U364  |sparsemux_129_6_16_1_1  |        0|   0|  0|  273|    0|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |Total                        |                        |        0|   0|  0|  273|    0|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+
+    * DSP: 
+    +-----------------------------------+------------------------------+--------------+
+    |              Instance             |            Module            |  Expression  |
+    +-----------------------------------+------------------------------+--------------+
+    |mac_muladd_16s_8s_28s_28_4_1_U365  |mac_muladd_16s_8s_28s_28_4_1  |  i0 + i1 * i2|
+    +-----------------------------------+------------------------------+--------------+
+
+    * Memory: 
+    +-----------------+------------------------------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |      Memory     |                                    Module                                    | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +-----------------+------------------------------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |weights_FC1_W_U  |gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R  |        1|  0|   0|    0|  2048|    8|     1|        16384|
+    +-----------------+------------------------------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total            |                                                                              |        1|  0|   0|    0|  2048|    8|     1|        16384|
+    +-----------------+------------------------------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +------------------------+----------+----+---+----+------------+------------+
+    |      Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +------------------------+----------+----+---+----+------------+------------+
+    |add_ln214_fu_768_p2     |         +|   0|  0|  14|           7|           1|
+    |add_ln216_1_fu_1050_p2  |         +|   0|  0|  12|          11|          11|
+    |icmp_ln214_fu_762_p2    |      icmp|   0|  0|  15|           7|           8|
+    |ap_enable_pp0           |       xor|   0|  0|   2|           1|           2|
+    +------------------------+----------+----+---+----+------------+------------+
+    |Total                   |          |   0|  0|  43|          26|          22|
+    +------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------------+----+-----------+-----+-----------+
+    |              Name             | LUT| Input Size| Bits| Total Bits|
+    +-------------------------------+----+-----------+-----+-----------+
+    |ap_done_int                    |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1        |   9|          2|    1|          2|
+    |ap_sig_allocacmp_current_load  |   9|          2|   24|         48|
+    |ap_sig_allocacmp_ic            |   9|          2|    7|         14|
+    |current_fu_316                 |   9|          2|   24|         48|
+    |ic_2_fu_320                    |   9|          2|    7|         14|
+    |phi_ln216_fu_312               |   9|          2|   24|         48|
+    +-------------------------------+----+-----------+-----+-----------+
+    |Total                          |  63|         14|   88|        176|
+    +-------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+----+----+-----+-----------+
+    |               Name               | FF | LUT| Bits| Const Bits|
+    +----------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                         |   1|   0|    1|          0|
+    |ap_done_reg                       |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter4           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter5           |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter3_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter4_reg  |   1|   0|    1|          0|
+    |current_fu_316                    |  24|   0|   24|          0|
+    |ic_2_fu_320                       |   7|   0|    7|          0|
+    |ic_reg_1136                       |   7|   0|    7|          0|
+    |icmp_ln214_reg_1141               |   1|   0|    1|          0|
+    |phi_ln216_fu_312                  |  24|   0|   24|          0|
+    |tmp_2_reg_1145                    |  16|   0|   16|          0|
+    |tmp_2_reg_1145_pp0_iter1_reg      |  16|   0|   16|          0|
+    |icmp_ln214_reg_1141               |  64|  32|    1|          0|
+    +----------------------------------+----+----+-----+-----------+
+    |Total                             | 170|  32|  107|          0|
+    +----------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------+-----+-----+------------+----------------------------------------------------+--------------+
+|       RTL Ports      | Dir | Bits|  Protocol  |                    Source Object                   |    C Type    |
++----------------------+-----+-----+------------+----------------------------------------------------+--------------+
+|ap_clk                |   in|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6|  return value|
+|ap_rst                |   in|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6|  return value|
+|ap_start              |   in|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6|  return value|
+|ap_done               |  out|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6|  return value|
+|ap_idle               |  out|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6|  return value|
+|ap_ready              |  out|    1|  ap_ctrl_hs|  gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6|  return value|
+|sext_ln213            |   in|   11|     ap_none|                                          sext_ln213|        scalar|
+|zext_ln216            |   in|   11|     ap_none|                                          zext_ln216|        scalar|
+|gap_reload            |   in|   16|     ap_none|                                          gap_reload|        scalar|
+|gap_1_reload          |   in|   16|     ap_none|                                        gap_1_reload|        scalar|
+|gap_2_reload          |   in|   16|     ap_none|                                        gap_2_reload|        scalar|
+|gap_3_reload          |   in|   16|     ap_none|                                        gap_3_reload|        scalar|
+|gap_4_reload          |   in|   16|     ap_none|                                        gap_4_reload|        scalar|
+|gap_5_reload          |   in|   16|     ap_none|                                        gap_5_reload|        scalar|
+|gap_6_reload          |   in|   16|     ap_none|                                        gap_6_reload|        scalar|
+|gap_7_reload          |   in|   16|     ap_none|                                        gap_7_reload|        scalar|
+|gap_8_reload          |   in|   16|     ap_none|                                        gap_8_reload|        scalar|
+|gap_9_reload          |   in|   16|     ap_none|                                        gap_9_reload|        scalar|
+|gap_10_reload         |   in|   16|     ap_none|                                       gap_10_reload|        scalar|
+|gap_11_reload         |   in|   16|     ap_none|                                       gap_11_reload|        scalar|
+|gap_12_reload         |   in|   16|     ap_none|                                       gap_12_reload|        scalar|
+|gap_13_reload         |   in|   16|     ap_none|                                       gap_13_reload|        scalar|
+|gap_14_reload         |   in|   16|     ap_none|                                       gap_14_reload|        scalar|
+|gap_15_reload         |   in|   16|     ap_none|                                       gap_15_reload|        scalar|
+|gap_16_reload         |   in|   16|     ap_none|                                       gap_16_reload|        scalar|
+|gap_17_reload         |   in|   16|     ap_none|                                       gap_17_reload|        scalar|
+|gap_18_reload         |   in|   16|     ap_none|                                       gap_18_reload|        scalar|
+|gap_19_reload         |   in|   16|     ap_none|                                       gap_19_reload|        scalar|
+|gap_20_reload         |   in|   16|     ap_none|                                       gap_20_reload|        scalar|
+|gap_21_reload         |   in|   16|     ap_none|                                       gap_21_reload|        scalar|
+|gap_22_reload         |   in|   16|     ap_none|                                       gap_22_reload|        scalar|
+|gap_23_reload         |   in|   16|     ap_none|                                       gap_23_reload|        scalar|
+|gap_24_reload         |   in|   16|     ap_none|                                       gap_24_reload|        scalar|
+|gap_25_reload         |   in|   16|     ap_none|                                       gap_25_reload|        scalar|
+|gap_26_reload         |   in|   16|     ap_none|                                       gap_26_reload|        scalar|
+|gap_27_reload         |   in|   16|     ap_none|                                       gap_27_reload|        scalar|
+|gap_28_reload         |   in|   16|     ap_none|                                       gap_28_reload|        scalar|
+|gap_29_reload         |   in|   16|     ap_none|                                       gap_29_reload|        scalar|
+|gap_30_reload         |   in|   16|     ap_none|                                       gap_30_reload|        scalar|
+|gap_31_reload         |   in|   16|     ap_none|                                       gap_31_reload|        scalar|
+|gap_32_reload         |   in|   16|     ap_none|                                       gap_32_reload|        scalar|
+|gap_33_reload         |   in|   16|     ap_none|                                       gap_33_reload|        scalar|
+|gap_34_reload         |   in|   16|     ap_none|                                       gap_34_reload|        scalar|
+|gap_35_reload         |   in|   16|     ap_none|                                       gap_35_reload|        scalar|
+|gap_36_reload         |   in|   16|     ap_none|                                       gap_36_reload|        scalar|
+|gap_37_reload         |   in|   16|     ap_none|                                       gap_37_reload|        scalar|
+|gap_38_reload         |   in|   16|     ap_none|                                       gap_38_reload|        scalar|
+|gap_39_reload         |   in|   16|     ap_none|                                       gap_39_reload|        scalar|
+|gap_40_reload         |   in|   16|     ap_none|                                       gap_40_reload|        scalar|
+|gap_41_reload         |   in|   16|     ap_none|                                       gap_41_reload|        scalar|
+|gap_42_reload         |   in|   16|     ap_none|                                       gap_42_reload|        scalar|
+|gap_43_reload         |   in|   16|     ap_none|                                       gap_43_reload|        scalar|
+|gap_44_reload         |   in|   16|     ap_none|                                       gap_44_reload|        scalar|
+|gap_45_reload         |   in|   16|     ap_none|                                       gap_45_reload|        scalar|
+|gap_46_reload         |   in|   16|     ap_none|                                       gap_46_reload|        scalar|
+|gap_47_reload         |   in|   16|     ap_none|                                       gap_47_reload|        scalar|
+|gap_48_reload         |   in|   16|     ap_none|                                       gap_48_reload|        scalar|
+|gap_49_reload         |   in|   16|     ap_none|                                       gap_49_reload|        scalar|
+|gap_50_reload         |   in|   16|     ap_none|                                       gap_50_reload|        scalar|
+|gap_51_reload         |   in|   16|     ap_none|                                       gap_51_reload|        scalar|
+|gap_52_reload         |   in|   16|     ap_none|                                       gap_52_reload|        scalar|
+|gap_53_reload         |   in|   16|     ap_none|                                       gap_53_reload|        scalar|
+|gap_54_reload         |   in|   16|     ap_none|                                       gap_54_reload|        scalar|
+|gap_55_reload         |   in|   16|     ap_none|                                       gap_55_reload|        scalar|
+|gap_56_reload         |   in|   16|     ap_none|                                       gap_56_reload|        scalar|
+|gap_57_reload         |   in|   16|     ap_none|                                       gap_57_reload|        scalar|
+|gap_58_reload         |   in|   16|     ap_none|                                       gap_58_reload|        scalar|
+|gap_59_reload         |   in|   16|     ap_none|                                       gap_59_reload|        scalar|
+|gap_60_reload         |   in|   16|     ap_none|                                       gap_60_reload|        scalar|
+|gap_61_reload         |   in|   16|     ap_none|                                       gap_61_reload|        scalar|
+|gap_62_reload         |   in|   16|     ap_none|                                       gap_62_reload|        scalar|
+|gap_63_reload         |   in|   16|     ap_none|                                       gap_63_reload|        scalar|
+|phi_ln216_out         |  out|   24|      ap_vld|                                       phi_ln216_out|       pointer|
+|phi_ln216_out_ap_vld  |  out|    1|      ap_vld|                                       phi_ln216_out|       pointer|
++----------------------+-----+-----+------------+----------------------------------------------------+--------------+
+

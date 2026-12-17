@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'conv3_relu'" level="0">
-<item name = "Date">Tue Dec 15 13:12:46 2026
+<item name = "Date">Wed Dec 16 18:26:46 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>
@@ -51,9 +51,9 @@
 <column name="Expression">-, -, 0, 407, -</column>
 <column name="FIFO">-, -, -, -, -</column>
 <column name="Instance">-, 0, 99, 148, -</column>
-<column name="Memory">3, -, 11, 11, -</column>
+<column name="Memory">3, -, 10, 10, -</column>
 <column name="Multiplexer">-, -, 0, 143, -</column>
-<column name="Register">-, -, 789, 224, -</column>
+<column name="Register">-, -, 788, 224, -</column>
 <specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
 <specialColumn name="Utilization (%)">1, 1, ~0, 1, 0</specialColumn>
 </table>
@@ -82,7 +82,7 @@
 <column name="p_ZN7weights7CONV3_WE_0_U">conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R, 1, 0, 0, 0, 2048, 9, 1, 18432</column>
 <column name="p_ZN7weights7CONV3_WE_1_U">conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R, 1, 0, 0, 0, 2048, 9, 1, 18432</column>
 <column name="p_ZN7weights7CONV3_WE_2_U">conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R, 1, 0, 0, 0, 2048, 9, 1, 18432</column>
-<column name="weights_CONV3_B_U">conv3_relu_weights_CONV3_B_ROM_AUTO_1R, 0, 11, 11, 0, 64, 11, 1, 704</column>
+<column name="weights_CONV3_B_U">conv3_relu_weights_CONV3_B_ROM_AUTO_1R, 0, 10, 10, 0, 64, 10, 1, 640</column>
 </table>
 </item>
 <item name = "FIFO"><table name="" hasTotal="1">
@@ -112,7 +112,7 @@
 <column name="icmp_ln106_fu_480_p2">icmp, 0, 0, 14, 6, 7</column>
 <column name="icmp_ln13_fu_909_p2">icmp, 0, 0, 23, 16, 1</column>
 <column name="empty_fu_496_p2">or, 0, 0, 2, 1, 1</column>
-<column name="empty_40_fu_558_p3">select, 0, 0, 2, 1, 1</column>
+<column name="empty_41_fu_558_p3">select, 0, 0, 2, 1, 1</column>
 <column name="ic_mid2_fu_501_p3">select, 0, 0, 6, 1, 1</column>
 <column name="inval_1_fu_724_p3">select, 0, 0, 15, 1, 1</column>
 <column name="inval_4_fu_801_p3">select, 0, 0, 15, 1, 1</column>
@@ -164,7 +164,7 @@
 <column name="ap_loop_exit_ready_pp0_iter3_reg">1, 0, 1, 0</column>
 <column name="ap_loop_exit_ready_pp0_iter4_reg">1, 0, 1, 0</column>
 <column name="conv3_addr_reg_1289">10, 0, 10, 0</column>
-<column name="empty_41_reg_1094">6, 0, 6, 0</column>
+<column name="empty_42_reg_1094">6, 0, 6, 0</column>
 <column name="first_iter_0_reg_1124">1, 0, 1, 0</column>
 <column name="first_iter_0_reg_1124_pp0_iter4_reg">1, 0, 1, 0</column>
 <column name="ic_fu_146">6, 0, 6, 0</column>
@@ -192,21 +192,21 @@
 <column name="select_ln13_reg_1294">15, 0, 15, 0</column>
 <column name="sub_ln111_reg_1082">7, 0, 8, 1</column>
 <column name="sub_ln111_reg_1082_pp0_iter3_reg">7, 0, 8, 1</column>
-<column name="tmp_3_reg_1100">4, 0, 4, 0</column>
-<column name="tmp_4_reg_1040">1, 0, 1, 0</column>
-<column name="tmp_5_reg_1184">4, 0, 4, 0</column>
-<column name="tmp_6_reg_1045">1, 0, 1, 0</column>
+<column name="tmp_5_reg_1100">4, 0, 4, 0</column>
+<column name="tmp_6_reg_1040">1, 0, 1, 0</column>
+<column name="tmp_7_reg_1184">4, 0, 4, 0</column>
+<column name="tmp_8_reg_1045">1, 0, 1, 0</column>
 <column name="trunc_ln102_reg_1179">2, 0, 2, 0</column>
 <column name="udiv_ln1_cast_reg_1077">8, 0, 8, 0</column>
-<column name="weights_CONV3_B_load_reg_1239">11, 0, 11, 0</column>
+<column name="weights_CONV3_B_load_reg_1239">10, 0, 10, 0</column>
 <column name="zext_ln113_4_reg_1134">11, 0, 64, 53</column>
 <column name="add_ln116_reg_1129">64, 32, 10, 0</column>
 <column name="icmp_ln103_reg_1008">64, 32, 1, 0</column>
 <column name="icmp_ln106_1_reg_1120">64, 32, 1, 0</column>
 <column name="select_ln102_1_reg_1023">64, 32, 5, 0</column>
 <column name="select_ln102_2_reg_1028">64, 32, 5, 0</column>
-<column name="tmp_4_reg_1040">64, 32, 1, 0</column>
-<column name="tmp_6_reg_1045">64, 32, 1, 0</column>
+<column name="tmp_6_reg_1040">64, 32, 1, 0</column>
+<column name="tmp_8_reg_1045">64, 32, 1, 0</column>
 </table>
 </item>
 </section>
@@ -222,10 +222,10 @@
 <column name="ap_done">out, 1, ap_ctrl_hs, conv3_relu, return value</column>
 <column name="ap_idle">out, 1, ap_ctrl_hs, conv3_relu, return value</column>
 <column name="ap_ready">out, 1, ap_ctrl_hs, conv3_relu, return value</column>
-<column name="grp_fu_305_p_din0">out, 64, ap_ctrl_hs, conv3_relu, return value</column>
-<column name="grp_fu_305_p_din1">out, 66, ap_ctrl_hs, conv3_relu, return value</column>
-<column name="grp_fu_305_p_dout0">in, 129, ap_ctrl_hs, conv3_relu, return value</column>
-<column name="grp_fu_305_p_ce">out, 1, ap_ctrl_hs, conv3_relu, return value</column>
+<column name="grp_fu_309_p_din0">out, 64, ap_ctrl_hs, conv3_relu, return value</column>
+<column name="grp_fu_309_p_din1">out, 66, ap_ctrl_hs, conv3_relu, return value</column>
+<column name="grp_fu_309_p_dout0">in, 129, ap_ctrl_hs, conv3_relu, return value</column>
+<column name="grp_fu_309_p_ce">out, 1, ap_ctrl_hs, conv3_relu, return value</column>
 <column name="conv3_address1">out, 10, ap_memory, conv3, array</column>
 <column name="conv3_ce1">out, 1, ap_memory, conv3, array</column>
 <column name="conv3_we1">out, 1, ap_memory, conv3, array</column>

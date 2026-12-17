@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2'" level="0">
-<item name = "Date">Tue Dec 15 13:12:30 2026
+<item name = "Date">Wed Dec 16 18:26:37 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>

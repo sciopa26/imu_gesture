@@ -21,14 +21,14 @@ if {${::AESL::PGuard_autoexp_gen}} {
 if {${::AESL::PGuard_autoexp_gen}} {
 eval "cg_default_interface_gen_dc { \
     id 345 \
-    name sext_ln170 \
+    name zext_ln170 \
     type other \
     dir I \
     reset_level 1 \
     sync_rst true \
-    corename dc_sext_ln170 \
+    corename dc_zext_ln170 \
     op interface \
-    ports { sext_ln170 { I 10 vector } } \
+    ports { zext_ln170 { I 9 vector } } \
 } "
 }
 
@@ -43,7 +43,7 @@ eval "cg_default_interface_gen_dc { \
     sync_rst true \
     corename dc_zext_ln173 \
     op interface \
-    ports { zext_ln173 { I 7 vector } } \
+    ports { zext_ln173 { I 8 vector } } \
 } "
 }
 

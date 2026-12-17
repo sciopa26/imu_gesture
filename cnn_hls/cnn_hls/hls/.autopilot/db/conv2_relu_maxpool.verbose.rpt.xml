@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'conv2_relu_maxpool'" level="0">
-<item name = "Date">Tue Dec 15 13:12:46 2026
+<item name = "Date">Wed Dec 16 18:26:46 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>
@@ -126,15 +126,15 @@
 <column name="icmp_ln77_fu_859_p2">icmp, 0, 0, 13, 5, 1</column>
 <column name="icmp_ln85_1_fu_1251_p2">icmp, 0, 0, 20, 15, 15</column>
 <column name="icmp_ln85_fu_696_p2">icmp, 0, 0, 10, 2, 1</column>
-<column name="empty_42_fu_508_p2">or, 0, 0, 2, 1, 1</column>
-<column name="empty_44_fu_610_p2">or, 0, 0, 2, 1, 1</column>
-<column name="empty_45_fu_614_p2">or, 0, 0, 2, 1, 1</column>
+<column name="empty_43_fu_508_p2">or, 0, 0, 2, 1, 1</column>
+<column name="empty_45_fu_610_p2">or, 0, 0, 2, 1, 1</column>
+<column name="empty_46_fu_614_p2">or, 0, 0, 2, 1, 1</column>
 <column name="first_iter_1_mid222_fu_599_p2">or, 0, 0, 2, 1, 1</column>
 <column name="not_exitcond_flatten_mid257_fu_520_p2">or, 0, 0, 2, 1, 1</column>
 <column name="or_ln64_fu_574_p2">or, 0, 0, 2, 1, 1</column>
 <column name="or_ln85_fu_1255_p2">or, 0, 0, 2, 1, 1</column>
 <column name="acc_03_mid2_fu_1060_p3">select, 0, 0, 24, 1, 24</column>
-<column name="empty_43_fu_772_p3">select, 0, 0, 2, 1, 1</column>
+<column name="empty_44_fu_772_p3">select, 0, 0, 2, 1, 1</column>
 <column name="empty_fu_579_p3">select, 0, 0, 2, 1, 1</column>
 <column name="first_iter_1_mid2_fu_632_p3">select, 0, 0, 2, 1, 1</column>
 <column name="ic_mid2_fu_619_p3">select, 0, 0, 5, 1, 1</column>
@@ -202,7 +202,7 @@
 <column name="ap_loop_exit_ready_pp0_iter2_reg">1, 0, 1, 0</column>
 <column name="ap_loop_exit_ready_pp0_iter3_reg">1, 0, 1, 0</column>
 <column name="ap_loop_exit_ready_pp0_iter4_reg">1, 0, 1, 0</column>
-<column name="empty_42_reg_1406">1, 0, 1, 0</column>
+<column name="empty_43_reg_1406">1, 0, 1, 0</column>
 <column name="first_iter_0_reg_1440">1, 0, 1, 0</column>
 <column name="first_iter_1_mid2_reg_1434">1, 0, 1, 0</column>
 <column name="ic_fu_158">5, 0, 5, 0</column>
@@ -239,10 +239,10 @@
 <column name="sext_ln695_fu_194">24, 0, 24, 0</column>
 <column name="sub_ln71_reg_1597">7, 0, 8, 1</column>
 <column name="sub_ln71_reg_1597_pp0_iter4_reg">7, 0, 8, 1</column>
-<column name="tmp_11_reg_1692">4, 0, 4, 0</column>
-<column name="tmp_12_reg_1533">4, 0, 4, 0</column>
-<column name="tmp_13_reg_1577">5, 0, 5, 0</column>
-<column name="tmp_14_reg_1548">1, 0, 1, 0</column>
+<column name="tmp_19_reg_1692">4, 0, 4, 0</column>
+<column name="tmp_20_reg_1533">4, 0, 4, 0</column>
+<column name="tmp_21_reg_1577">5, 0, 5, 0</column>
+<column name="tmp_22_reg_1548">1, 0, 1, 0</column>
 <column name="trunc_ln64_reg_1573">2, 0, 2, 0</column>
 <column name="trunc_ln71_reg_1607">2, 0, 2, 0</column>
 <column name="trunc_ln87_reg_1492">5, 0, 5, 0</column>
@@ -254,7 +254,7 @@
 <column name="zext_ln80_4_reg_1507">9, 0, 64, 55</column>
 <column name="add_ln64_reg_1422">64, 32, 5, 0</column>
 <column name="add_ln70_reg_1444">64, 32, 5, 0</column>
-<column name="empty_42_reg_1406">64, 32, 1, 0</column>
+<column name="empty_43_reg_1406">64, 32, 1, 0</column>
 <column name="first_iter_0_reg_1440">64, 32, 1, 0</column>
 <column name="first_iter_1_mid2_reg_1434">64, 32, 1, 0</column>
 <column name="icmp_ln64_reg_1382">64, 32, 1, 0</column>
@@ -279,10 +279,10 @@
 <column name="ap_done">out, 1, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
 <column name="ap_idle">out, 1, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
 <column name="ap_ready">out, 1, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
-<column name="grp_fu_305_p_din0">out, 64, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
-<column name="grp_fu_305_p_din1">out, 66, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
-<column name="grp_fu_305_p_dout0">in, 129, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
-<column name="grp_fu_305_p_ce">out, 1, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
+<column name="grp_fu_309_p_din0">out, 64, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
+<column name="grp_fu_309_p_din1">out, 66, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
+<column name="grp_fu_309_p_dout0">in, 129, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
+<column name="grp_fu_309_p_ce">out, 1, ap_ctrl_hs, conv2_relu_maxpool, return value</column>
 <column name="imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0">out, 8, ap_memory, imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, array</column>
 <column name="imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0">out, 1, ap_memory, imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, array</column>
 <column name="imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q0">in, 15, ap_memory, imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, array</column>

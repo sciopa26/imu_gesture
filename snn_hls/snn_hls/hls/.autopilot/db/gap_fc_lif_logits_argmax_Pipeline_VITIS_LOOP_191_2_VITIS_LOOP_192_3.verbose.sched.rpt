@@ -1,0 +1,644 @@
+
+
+================================================================
+== Vitis HLS Report for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3'
+================================================================
+* Date:           Wed Dec 16 13:53:07 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        snn_hls
+* Solution:       hls
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  6.321 ns|     2.40 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |     1029|     1029|  8.232 us|  8.232 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                                     |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |              Loop Name              |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_191_2_VITIS_LOOP_192_3  |     1027|     1027|         5|          1|          1|  1024|       yes|
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 5
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 5
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 5, States = { 1 2 3 4 5 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 4.81>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%ic_1 = alloca i32 1" [imu_snn.cpp:192]   --->   Operation 8 'alloca' 'ic_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%t = alloca i32 1" [imu_snn.cpp:191]   --->   Operation 9 'alloca' 't' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%indvar_flatten = alloca i32 1"   --->   Operation 10 'alloca' 'indvar_flatten' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i1 %conv3, i64 666, i64 22, i64 18446744073709551615, i1 0"   --->   Operation 11 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%spk_sum_63 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 12 'alloca' 'spk_sum_63' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%spk_sum_62 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 13 'alloca' 'spk_sum_62' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%spk_sum_61 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 14 'alloca' 'spk_sum_61' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%spk_sum_60 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 15 'alloca' 'spk_sum_60' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%spk_sum_59 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 16 'alloca' 'spk_sum_59' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%spk_sum_58 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 17 'alloca' 'spk_sum_58' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%spk_sum_57 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 18 'alloca' 'spk_sum_57' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%spk_sum_56 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 19 'alloca' 'spk_sum_56' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%spk_sum_55 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 20 'alloca' 'spk_sum_55' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 21 [1/1] (0.00ns)   --->   "%spk_sum_54 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 21 'alloca' 'spk_sum_54' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 22 [1/1] (0.00ns)   --->   "%spk_sum_53 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 22 'alloca' 'spk_sum_53' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%spk_sum_52 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 23 'alloca' 'spk_sum_52' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 24 [1/1] (0.00ns)   --->   "%spk_sum_51 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 24 'alloca' 'spk_sum_51' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 25 [1/1] (0.00ns)   --->   "%spk_sum_50 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 25 'alloca' 'spk_sum_50' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 26 [1/1] (0.00ns)   --->   "%spk_sum_49 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 26 'alloca' 'spk_sum_49' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 27 [1/1] (0.00ns)   --->   "%spk_sum_48 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 27 'alloca' 'spk_sum_48' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 28 [1/1] (0.00ns)   --->   "%spk_sum_47 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 28 'alloca' 'spk_sum_47' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 29 [1/1] (0.00ns)   --->   "%spk_sum_46 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 29 'alloca' 'spk_sum_46' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 30 [1/1] (0.00ns)   --->   "%spk_sum_45 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 30 'alloca' 'spk_sum_45' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 31 [1/1] (0.00ns)   --->   "%spk_sum_44 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 31 'alloca' 'spk_sum_44' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 32 [1/1] (0.00ns)   --->   "%spk_sum_43 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 32 'alloca' 'spk_sum_43' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 33 [1/1] (0.00ns)   --->   "%spk_sum_42 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 33 'alloca' 'spk_sum_42' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 34 [1/1] (0.00ns)   --->   "%spk_sum_41 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 34 'alloca' 'spk_sum_41' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 35 [1/1] (0.00ns)   --->   "%spk_sum_40 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 35 'alloca' 'spk_sum_40' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 36 [1/1] (0.00ns)   --->   "%spk_sum_39 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 36 'alloca' 'spk_sum_39' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 37 [1/1] (0.00ns)   --->   "%spk_sum_38 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 37 'alloca' 'spk_sum_38' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 38 [1/1] (0.00ns)   --->   "%spk_sum_37 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 38 'alloca' 'spk_sum_37' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 39 [1/1] (0.00ns)   --->   "%spk_sum_36 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 39 'alloca' 'spk_sum_36' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 40 [1/1] (0.00ns)   --->   "%spk_sum_35 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 40 'alloca' 'spk_sum_35' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 41 [1/1] (0.00ns)   --->   "%spk_sum_34 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 41 'alloca' 'spk_sum_34' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 42 [1/1] (0.00ns)   --->   "%spk_sum_33 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 42 'alloca' 'spk_sum_33' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 43 [1/1] (0.00ns)   --->   "%spk_sum_32 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 43 'alloca' 'spk_sum_32' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 44 [1/1] (0.00ns)   --->   "%spk_sum_31 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 44 'alloca' 'spk_sum_31' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 45 [1/1] (0.00ns)   --->   "%spk_sum_30 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 45 'alloca' 'spk_sum_30' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 46 [1/1] (0.00ns)   --->   "%spk_sum_29 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 46 'alloca' 'spk_sum_29' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 47 [1/1] (0.00ns)   --->   "%spk_sum_28 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 47 'alloca' 'spk_sum_28' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 48 [1/1] (0.00ns)   --->   "%spk_sum_27 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 48 'alloca' 'spk_sum_27' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 49 [1/1] (0.00ns)   --->   "%spk_sum_26 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 49 'alloca' 'spk_sum_26' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 50 [1/1] (0.00ns)   --->   "%spk_sum_25 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 50 'alloca' 'spk_sum_25' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 51 [1/1] (0.00ns)   --->   "%spk_sum_24 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 51 'alloca' 'spk_sum_24' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 52 [1/1] (0.00ns)   --->   "%spk_sum_23 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 52 'alloca' 'spk_sum_23' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 53 [1/1] (0.00ns)   --->   "%spk_sum_22 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 53 'alloca' 'spk_sum_22' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 54 [1/1] (0.00ns)   --->   "%spk_sum_21 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 54 'alloca' 'spk_sum_21' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 55 [1/1] (0.00ns)   --->   "%spk_sum_20 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 55 'alloca' 'spk_sum_20' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 56 [1/1] (0.00ns)   --->   "%spk_sum_19 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 56 'alloca' 'spk_sum_19' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 57 [1/1] (0.00ns)   --->   "%spk_sum_18 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 57 'alloca' 'spk_sum_18' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 58 [1/1] (0.00ns)   --->   "%spk_sum_17 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 58 'alloca' 'spk_sum_17' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 59 [1/1] (0.00ns)   --->   "%spk_sum_16 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 59 'alloca' 'spk_sum_16' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 60 [1/1] (0.00ns)   --->   "%spk_sum_15 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 60 'alloca' 'spk_sum_15' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 61 [1/1] (0.00ns)   --->   "%spk_sum_14 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 61 'alloca' 'spk_sum_14' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 62 [1/1] (0.00ns)   --->   "%spk_sum_13 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 62 'alloca' 'spk_sum_13' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 63 [1/1] (0.00ns)   --->   "%spk_sum_12 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 63 'alloca' 'spk_sum_12' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 64 [1/1] (0.00ns)   --->   "%spk_sum_11 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 64 'alloca' 'spk_sum_11' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 65 [1/1] (0.00ns)   --->   "%spk_sum_10 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 65 'alloca' 'spk_sum_10' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 66 [1/1] (0.00ns)   --->   "%spk_sum_9 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 66 'alloca' 'spk_sum_9' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 67 [1/1] (0.00ns)   --->   "%spk_sum_8 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 67 'alloca' 'spk_sum_8' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 68 [1/1] (0.00ns)   --->   "%spk_sum_7 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 68 'alloca' 'spk_sum_7' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 69 [1/1] (0.00ns)   --->   "%spk_sum_6 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 69 'alloca' 'spk_sum_6' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 70 [1/1] (0.00ns)   --->   "%spk_sum_5 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 70 'alloca' 'spk_sum_5' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 71 [1/1] (0.00ns)   --->   "%spk_sum_4 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 71 'alloca' 'spk_sum_4' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 72 [1/1] (0.00ns)   --->   "%spk_sum_3 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 72 'alloca' 'spk_sum_3' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 73 [1/1] (0.00ns)   --->   "%spk_sum_2 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 73 'alloca' 'spk_sum_2' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 74 [1/1] (0.00ns)   --->   "%spk_sum_1 = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 74 'alloca' 'spk_sum_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 75 [1/1] (0.00ns)   --->   "%spk_sum = alloca i64 1" [imu_snn.cpp:183]   --->   Operation 75 'alloca' 'spk_sum' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 76 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum" [imu_snn.cpp:188]   --->   Operation 76 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 77 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_1" [imu_snn.cpp:188]   --->   Operation 77 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 78 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_2" [imu_snn.cpp:188]   --->   Operation 78 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 79 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_3" [imu_snn.cpp:188]   --->   Operation 79 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 80 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_4" [imu_snn.cpp:188]   --->   Operation 80 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 81 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_5" [imu_snn.cpp:188]   --->   Operation 81 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 82 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_6" [imu_snn.cpp:188]   --->   Operation 82 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 83 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_7" [imu_snn.cpp:188]   --->   Operation 83 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 84 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_8" [imu_snn.cpp:188]   --->   Operation 84 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 85 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_9" [imu_snn.cpp:188]   --->   Operation 85 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 86 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_10" [imu_snn.cpp:188]   --->   Operation 86 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 87 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_11" [imu_snn.cpp:188]   --->   Operation 87 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 88 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_12" [imu_snn.cpp:188]   --->   Operation 88 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 89 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_13" [imu_snn.cpp:188]   --->   Operation 89 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 90 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_14" [imu_snn.cpp:188]   --->   Operation 90 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 91 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_15" [imu_snn.cpp:188]   --->   Operation 91 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 92 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_16" [imu_snn.cpp:188]   --->   Operation 92 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 93 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_17" [imu_snn.cpp:188]   --->   Operation 93 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 94 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_18" [imu_snn.cpp:188]   --->   Operation 94 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 95 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_19" [imu_snn.cpp:188]   --->   Operation 95 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 96 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_20" [imu_snn.cpp:188]   --->   Operation 96 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 97 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_21" [imu_snn.cpp:188]   --->   Operation 97 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 98 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_22" [imu_snn.cpp:188]   --->   Operation 98 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 99 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_23" [imu_snn.cpp:188]   --->   Operation 99 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 100 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_24" [imu_snn.cpp:188]   --->   Operation 100 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 101 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_25" [imu_snn.cpp:188]   --->   Operation 101 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 102 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_26" [imu_snn.cpp:188]   --->   Operation 102 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 103 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_27" [imu_snn.cpp:188]   --->   Operation 103 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 104 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_28" [imu_snn.cpp:188]   --->   Operation 104 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 105 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_29" [imu_snn.cpp:188]   --->   Operation 105 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 106 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_30" [imu_snn.cpp:188]   --->   Operation 106 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 107 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_31" [imu_snn.cpp:188]   --->   Operation 107 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 108 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_32" [imu_snn.cpp:188]   --->   Operation 108 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 109 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_33" [imu_snn.cpp:188]   --->   Operation 109 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 110 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_34" [imu_snn.cpp:188]   --->   Operation 110 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 111 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_35" [imu_snn.cpp:188]   --->   Operation 111 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 112 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_36" [imu_snn.cpp:188]   --->   Operation 112 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 113 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_37" [imu_snn.cpp:188]   --->   Operation 113 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 114 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_38" [imu_snn.cpp:188]   --->   Operation 114 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 115 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_39" [imu_snn.cpp:188]   --->   Operation 115 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 116 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_40" [imu_snn.cpp:188]   --->   Operation 116 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 117 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_41" [imu_snn.cpp:188]   --->   Operation 117 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 118 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_42" [imu_snn.cpp:188]   --->   Operation 118 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 119 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_43" [imu_snn.cpp:188]   --->   Operation 119 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 120 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_44" [imu_snn.cpp:188]   --->   Operation 120 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 121 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_45" [imu_snn.cpp:188]   --->   Operation 121 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 122 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_46" [imu_snn.cpp:188]   --->   Operation 122 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 123 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_47" [imu_snn.cpp:188]   --->   Operation 123 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 124 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_48" [imu_snn.cpp:188]   --->   Operation 124 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 125 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_49" [imu_snn.cpp:188]   --->   Operation 125 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 126 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_50" [imu_snn.cpp:188]   --->   Operation 126 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 127 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_51" [imu_snn.cpp:188]   --->   Operation 127 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 128 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_52" [imu_snn.cpp:188]   --->   Operation 128 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 129 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_53" [imu_snn.cpp:188]   --->   Operation 129 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 130 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_54" [imu_snn.cpp:188]   --->   Operation 130 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 131 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_55" [imu_snn.cpp:188]   --->   Operation 131 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 132 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_56" [imu_snn.cpp:188]   --->   Operation 132 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 133 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_57" [imu_snn.cpp:188]   --->   Operation 133 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 134 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_58" [imu_snn.cpp:188]   --->   Operation 134 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 135 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_59" [imu_snn.cpp:188]   --->   Operation 135 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 136 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_60" [imu_snn.cpp:188]   --->   Operation 136 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 137 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_61" [imu_snn.cpp:188]   --->   Operation 137 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 138 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_62" [imu_snn.cpp:188]   --->   Operation 138 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 139 [1/1] (1.58ns)   --->   "%store_ln188 = store i8 0, i8 %spk_sum_63" [imu_snn.cpp:188]   --->   Operation 139 'store' 'store_ln188' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 140 [1/1] (1.58ns)   --->   "%store_ln0 = store i11 0, i11 %indvar_flatten"   --->   Operation 140 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 141 [1/1] (1.58ns)   --->   "%store_ln191 = store i5 0, i5 %t" [imu_snn.cpp:191]   --->   Operation 141 'store' 'store_ln191' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 142 [1/1] (1.58ns)   --->   "%store_ln192 = store i7 0, i7 %ic_1" [imu_snn.cpp:192]   --->   Operation 142 'store' 'store_ln192' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 143 [1/1] (0.00ns)   --->   "%br_ln191 = br void %for.body13" [imu_snn.cpp:191]   --->   Operation 143 'br' 'br_ln191' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 144 [1/1] (0.00ns)   --->   "%indvar_flatten_load = load i11 %indvar_flatten" [imu_snn.cpp:191]   --->   Operation 144 'load' 'indvar_flatten_load' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 145 [1/1] (1.63ns)   --->   "%icmp_ln191 = icmp_eq  i11 %indvar_flatten_load, i11 1024" [imu_snn.cpp:191]   --->   Operation 145 'icmp' 'icmp_ln191' <Predicate = true> <Delay = 1.63> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 1.63> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 146 [1/1] (1.63ns)   --->   "%add_ln191_1 = add i11 %indvar_flatten_load, i11 1" [imu_snn.cpp:191]   --->   Operation 146 'add' 'add_ln191_1' <Predicate = true> <Delay = 1.63> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.63> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 147 [1/1] (0.00ns)   --->   "%br_ln191 = br i1 %icmp_ln191, void %for.inc23, void %for.end25" [imu_snn.cpp:191]   --->   Operation 147 'br' 'br_ln191' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 148 [1/1] (1.58ns)   --->   "%store_ln191 = store i11 %add_ln191_1, i11 %indvar_flatten" [imu_snn.cpp:191]   --->   Operation 148 'store' 'store_ln191' <Predicate = (!icmp_ln191)> <Delay = 1.58>
+
+State 2 <SV = 1> <Delay = 6.32>
+ST_2 : Operation 149 [1/1] (0.00ns)   --->   "%ic_1_load = load i7 %ic_1" [imu_snn.cpp:192]   --->   Operation 149 'load' 'ic_1_load' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 150 [1/1] (0.00ns)   --->   "%t_load = load i5 %t" [imu_snn.cpp:191]   --->   Operation 150 'load' 't_load' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 151 [1/1] (1.87ns)   --->   "%icmp_ln192 = icmp_eq  i7 %ic_1_load, i7 64" [imu_snn.cpp:192]   --->   Operation 151 'icmp' 'icmp_ln192' <Predicate = true> <Delay = 1.87> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 1.87> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 152 [1/1] (0.99ns)   --->   "%select_ln191 = select i1 %icmp_ln192, i7 0, i7 %ic_1_load" [imu_snn.cpp:191]   --->   Operation 152 'select' 'select_ln191' <Predicate = true> <Delay = 0.99> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.99> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_2 : Operation 153 [1/1] (0.00ns)   --->   "%trunc_ln191 = trunc i7 %select_ln191" [imu_snn.cpp:191]   --->   Operation 153 'trunc' 'trunc_ln191' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 154 [1/1] (0.00ns) (grouped into LUT with out node add_ln191)   --->   "%empty = select i1 %icmp_ln192, i5 1, i5 0" [imu_snn.cpp:192]   --->   Operation 154 'select' 'empty' <Predicate = true> <Delay = 0.00> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.99> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_2 : Operation 155 [1/1] (1.78ns) (out node of the LUT)   --->   "%add_ln191 = add i5 %t_load, i5 %empty" [imu_snn.cpp:191]   --->   Operation 155 'add' 'add_ln191' <Predicate = true> <Delay = 1.78> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.78> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 156 [1/1] (1.87ns)   --->   "%add_ln192 = add i7 %select_ln191, i7 1" [imu_snn.cpp:192]   --->   Operation 156 'add' 'add_ln192' <Predicate = true> <Delay = 1.87> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.87> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 157 [1/1] (1.58ns)   --->   "%store_ln191 = store i5 %add_ln191, i5 %t" [imu_snn.cpp:191]   --->   Operation 157 'store' 'store_ln191' <Predicate = true> <Delay = 1.58>
+ST_2 : Operation 158 [1/1] (1.58ns)   --->   "%store_ln192 = store i7 %add_ln192, i7 %ic_1" [imu_snn.cpp:192]   --->   Operation 158 'store' 'store_ln192' <Predicate = true> <Delay = 1.58>
+ST_2 : Operation 159 [1/1] (0.00ns)   --->   "%br_ln192 = br void %for.body13" [imu_snn.cpp:192]   --->   Operation 159 'br' 'br_ln192' <Predicate = true> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 4.98>
+ST_3 : Operation 160 [1/1] (0.00ns)   --->   "%zext_ln194 = zext i5 %add_ln191" [imu_snn.cpp:194]   --->   Operation 160 'zext' 'zext_ln194' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 161 [1/1] (0.00ns)   --->   "%tmp_5 = bitconcatenate i10 @_ssdm_op_BitConcatenate.i10.i6.i4, i6 %trunc_ln191, i4 0" [imu_snn.cpp:194]   --->   Operation 161 'bitconcatenate' 'tmp_5' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 162 [1/1] (1.73ns)   --->   "%add_ln194 = add i10 %tmp_5, i10 %zext_ln194" [imu_snn.cpp:194]   --->   Operation 162 'add' 'add_ln194' <Predicate = true> <Delay = 1.73> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.73> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 163 [1/1] (0.00ns)   --->   "%zext_ln194_1 = zext i10 %add_ln194" [imu_snn.cpp:194]   --->   Operation 163 'zext' 'zext_ln194_1' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 164 [1/1] (0.00ns)   --->   "%conv3_addr = getelementptr i1 %conv3, i64 0, i64 %zext_ln194_1" [imu_snn.cpp:194]   --->   Operation 164 'getelementptr' 'conv3_addr' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 165 [2/2] (3.25ns)   --->   "%conv3_load = load i10 %conv3_addr" [imu_snn.cpp:194]   --->   Operation 165 'load' 'conv3_load' <Predicate = true> <Delay = 3.25> <CoreInst = "RAM_2P_BRAM">   --->   Core 90 'RAM_2P_BRAM' <Latency = 1> <II = 1> <Delay = 3.25> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 1024> <RAM>
+
+State 4 <SV = 3> <Delay = 5.05>
+ST_4 : Operation 166 [1/1] (0.00ns)   --->   "%specloopname_ln0 = specloopname void @_ssdm_op_SpecLoopName, void @VITIS_LOOP_191_2_VITIS_LOOP_192_3_str"   --->   Operation 166 'specloopname' 'specloopname_ln0' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 167 [1/1] (0.00ns)   --->   "%speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 1024, i64 1024, i64 1024"   --->   Operation 167 'speclooptripcount' 'speclooptripcount_ln0' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 168 [1/1] (0.00ns)   --->   "%specpipeline_ln193 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_28" [imu_snn.cpp:193]   --->   Operation 168 'specpipeline' 'specpipeline_ln193' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 169 [1/2] ( I:3.25ns O:3.25ns )   --->   "%conv3_load = load i10 %conv3_addr" [imu_snn.cpp:194]   --->   Operation 169 'load' 'conv3_load' <Predicate = true> <Delay = 3.25> <CoreInst = "RAM_2P_BRAM">   --->   Core 90 'RAM_2P_BRAM' <Latency = 1> <II = 1> <Delay = 3.25> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 1> <Depth = 1024> <RAM>
+ST_4 : Operation 170 [1/1] (0.00ns)   --->   "%br_ln194 = br i1 %conv3_load, void %for.inc20, void %if.then" [imu_snn.cpp:194]   --->   Operation 170 'br' 'br_ln194' <Predicate = true> <Delay = 0.00>
+ST_4 : Operation 171 [1/1] (0.00ns)   --->   "%spk_sum_load_1 = load i8 %spk_sum" [imu_snn.cpp:195]   --->   Operation 171 'load' 'spk_sum_load_1' <Predicate = (conv3_load & trunc_ln191 == 0)> <Delay = 0.00>
+ST_4 : Operation 172 [1/1] (0.00ns)   --->   "%spk_sum_1_load_1 = load i8 %spk_sum_1" [imu_snn.cpp:195]   --->   Operation 172 'load' 'spk_sum_1_load_1' <Predicate = (conv3_load & trunc_ln191 == 1)> <Delay = 0.00>
+ST_4 : Operation 173 [1/1] (0.00ns)   --->   "%spk_sum_2_load_1 = load i8 %spk_sum_2" [imu_snn.cpp:195]   --->   Operation 173 'load' 'spk_sum_2_load_1' <Predicate = (conv3_load & trunc_ln191 == 2)> <Delay = 0.00>
+ST_4 : Operation 174 [1/1] (0.00ns)   --->   "%spk_sum_3_load_1 = load i8 %spk_sum_3" [imu_snn.cpp:195]   --->   Operation 174 'load' 'spk_sum_3_load_1' <Predicate = (conv3_load & trunc_ln191 == 3)> <Delay = 0.00>
+ST_4 : Operation 175 [1/1] (0.00ns)   --->   "%spk_sum_4_load_1 = load i8 %spk_sum_4" [imu_snn.cpp:195]   --->   Operation 175 'load' 'spk_sum_4_load_1' <Predicate = (conv3_load & trunc_ln191 == 4)> <Delay = 0.00>
+ST_4 : Operation 176 [1/1] (0.00ns)   --->   "%spk_sum_5_load_1 = load i8 %spk_sum_5" [imu_snn.cpp:195]   --->   Operation 176 'load' 'spk_sum_5_load_1' <Predicate = (conv3_load & trunc_ln191 == 5)> <Delay = 0.00>
+ST_4 : Operation 177 [1/1] (0.00ns)   --->   "%spk_sum_6_load_1 = load i8 %spk_sum_6" [imu_snn.cpp:195]   --->   Operation 177 'load' 'spk_sum_6_load_1' <Predicate = (conv3_load & trunc_ln191 == 6)> <Delay = 0.00>
+ST_4 : Operation 178 [1/1] (0.00ns)   --->   "%spk_sum_7_load_1 = load i8 %spk_sum_7" [imu_snn.cpp:195]   --->   Operation 178 'load' 'spk_sum_7_load_1' <Predicate = (conv3_load & trunc_ln191 == 7)> <Delay = 0.00>
+ST_4 : Operation 179 [1/1] (0.00ns)   --->   "%spk_sum_8_load_1 = load i8 %spk_sum_8" [imu_snn.cpp:195]   --->   Operation 179 'load' 'spk_sum_8_load_1' <Predicate = (conv3_load & trunc_ln191 == 8)> <Delay = 0.00>
+ST_4 : Operation 180 [1/1] (0.00ns)   --->   "%spk_sum_9_load_1 = load i8 %spk_sum_9" [imu_snn.cpp:195]   --->   Operation 180 'load' 'spk_sum_9_load_1' <Predicate = (conv3_load & trunc_ln191 == 9)> <Delay = 0.00>
+ST_4 : Operation 181 [1/1] (0.00ns)   --->   "%spk_sum_10_load_1 = load i8 %spk_sum_10" [imu_snn.cpp:195]   --->   Operation 181 'load' 'spk_sum_10_load_1' <Predicate = (conv3_load & trunc_ln191 == 10)> <Delay = 0.00>
+ST_4 : Operation 182 [1/1] (0.00ns)   --->   "%spk_sum_11_load_1 = load i8 %spk_sum_11" [imu_snn.cpp:195]   --->   Operation 182 'load' 'spk_sum_11_load_1' <Predicate = (conv3_load & trunc_ln191 == 11)> <Delay = 0.00>
+ST_4 : Operation 183 [1/1] (0.00ns)   --->   "%spk_sum_12_load_1 = load i8 %spk_sum_12" [imu_snn.cpp:195]   --->   Operation 183 'load' 'spk_sum_12_load_1' <Predicate = (conv3_load & trunc_ln191 == 12)> <Delay = 0.00>
+ST_4 : Operation 184 [1/1] (0.00ns)   --->   "%spk_sum_13_load_1 = load i8 %spk_sum_13" [imu_snn.cpp:195]   --->   Operation 184 'load' 'spk_sum_13_load_1' <Predicate = (conv3_load & trunc_ln191 == 13)> <Delay = 0.00>
+ST_4 : Operation 185 [1/1] (0.00ns)   --->   "%spk_sum_14_load_1 = load i8 %spk_sum_14" [imu_snn.cpp:195]   --->   Operation 185 'load' 'spk_sum_14_load_1' <Predicate = (conv3_load & trunc_ln191 == 14)> <Delay = 0.00>
+ST_4 : Operation 186 [1/1] (0.00ns)   --->   "%spk_sum_15_load_1 = load i8 %spk_sum_15" [imu_snn.cpp:195]   --->   Operation 186 'load' 'spk_sum_15_load_1' <Predicate = (conv3_load & trunc_ln191 == 15)> <Delay = 0.00>
+ST_4 : Operation 187 [1/1] (0.00ns)   --->   "%spk_sum_16_load_1 = load i8 %spk_sum_16" [imu_snn.cpp:195]   --->   Operation 187 'load' 'spk_sum_16_load_1' <Predicate = (conv3_load & trunc_ln191 == 16)> <Delay = 0.00>
+ST_4 : Operation 188 [1/1] (0.00ns)   --->   "%spk_sum_17_load_1 = load i8 %spk_sum_17" [imu_snn.cpp:195]   --->   Operation 188 'load' 'spk_sum_17_load_1' <Predicate = (conv3_load & trunc_ln191 == 17)> <Delay = 0.00>
+ST_4 : Operation 189 [1/1] (0.00ns)   --->   "%spk_sum_18_load_1 = load i8 %spk_sum_18" [imu_snn.cpp:195]   --->   Operation 189 'load' 'spk_sum_18_load_1' <Predicate = (conv3_load & trunc_ln191 == 18)> <Delay = 0.00>
+ST_4 : Operation 190 [1/1] (0.00ns)   --->   "%spk_sum_19_load_1 = load i8 %spk_sum_19" [imu_snn.cpp:195]   --->   Operation 190 'load' 'spk_sum_19_load_1' <Predicate = (conv3_load & trunc_ln191 == 19)> <Delay = 0.00>
+ST_4 : Operation 191 [1/1] (0.00ns)   --->   "%spk_sum_20_load_1 = load i8 %spk_sum_20" [imu_snn.cpp:195]   --->   Operation 191 'load' 'spk_sum_20_load_1' <Predicate = (conv3_load & trunc_ln191 == 20)> <Delay = 0.00>
+ST_4 : Operation 192 [1/1] (0.00ns)   --->   "%spk_sum_21_load_1 = load i8 %spk_sum_21" [imu_snn.cpp:195]   --->   Operation 192 'load' 'spk_sum_21_load_1' <Predicate = (conv3_load & trunc_ln191 == 21)> <Delay = 0.00>
+ST_4 : Operation 193 [1/1] (0.00ns)   --->   "%spk_sum_22_load_1 = load i8 %spk_sum_22" [imu_snn.cpp:195]   --->   Operation 193 'load' 'spk_sum_22_load_1' <Predicate = (conv3_load & trunc_ln191 == 22)> <Delay = 0.00>
+ST_4 : Operation 194 [1/1] (0.00ns)   --->   "%spk_sum_23_load_1 = load i8 %spk_sum_23" [imu_snn.cpp:195]   --->   Operation 194 'load' 'spk_sum_23_load_1' <Predicate = (conv3_load & trunc_ln191 == 23)> <Delay = 0.00>
+ST_4 : Operation 195 [1/1] (0.00ns)   --->   "%spk_sum_24_load_1 = load i8 %spk_sum_24" [imu_snn.cpp:195]   --->   Operation 195 'load' 'spk_sum_24_load_1' <Predicate = (conv3_load & trunc_ln191 == 24)> <Delay = 0.00>
+ST_4 : Operation 196 [1/1] (0.00ns)   --->   "%spk_sum_25_load_1 = load i8 %spk_sum_25" [imu_snn.cpp:195]   --->   Operation 196 'load' 'spk_sum_25_load_1' <Predicate = (conv3_load & trunc_ln191 == 25)> <Delay = 0.00>
+ST_4 : Operation 197 [1/1] (0.00ns)   --->   "%spk_sum_26_load_1 = load i8 %spk_sum_26" [imu_snn.cpp:195]   --->   Operation 197 'load' 'spk_sum_26_load_1' <Predicate = (conv3_load & trunc_ln191 == 26)> <Delay = 0.00>
+ST_4 : Operation 198 [1/1] (0.00ns)   --->   "%spk_sum_27_load_1 = load i8 %spk_sum_27" [imu_snn.cpp:195]   --->   Operation 198 'load' 'spk_sum_27_load_1' <Predicate = (conv3_load & trunc_ln191 == 27)> <Delay = 0.00>
+ST_4 : Operation 199 [1/1] (0.00ns)   --->   "%spk_sum_28_load_1 = load i8 %spk_sum_28" [imu_snn.cpp:195]   --->   Operation 199 'load' 'spk_sum_28_load_1' <Predicate = (conv3_load & trunc_ln191 == 28)> <Delay = 0.00>
+ST_4 : Operation 200 [1/1] (0.00ns)   --->   "%spk_sum_29_load_1 = load i8 %spk_sum_29" [imu_snn.cpp:195]   --->   Operation 200 'load' 'spk_sum_29_load_1' <Predicate = (conv3_load & trunc_ln191 == 29)> <Delay = 0.00>
+ST_4 : Operation 201 [1/1] (0.00ns)   --->   "%spk_sum_30_load_1 = load i8 %spk_sum_30" [imu_snn.cpp:195]   --->   Operation 201 'load' 'spk_sum_30_load_1' <Predicate = (conv3_load & trunc_ln191 == 30)> <Delay = 0.00>
+ST_4 : Operation 202 [1/1] (0.00ns)   --->   "%spk_sum_31_load_1 = load i8 %spk_sum_31" [imu_snn.cpp:195]   --->   Operation 202 'load' 'spk_sum_31_load_1' <Predicate = (conv3_load & trunc_ln191 == 31)> <Delay = 0.00>
+ST_4 : Operation 203 [1/1] (0.00ns)   --->   "%spk_sum_32_load_1 = load i8 %spk_sum_32" [imu_snn.cpp:195]   --->   Operation 203 'load' 'spk_sum_32_load_1' <Predicate = (conv3_load & trunc_ln191 == 32)> <Delay = 0.00>
+ST_4 : Operation 204 [1/1] (0.00ns)   --->   "%spk_sum_33_load_1 = load i8 %spk_sum_33" [imu_snn.cpp:195]   --->   Operation 204 'load' 'spk_sum_33_load_1' <Predicate = (conv3_load & trunc_ln191 == 33)> <Delay = 0.00>
+ST_4 : Operation 205 [1/1] (0.00ns)   --->   "%spk_sum_34_load_1 = load i8 %spk_sum_34" [imu_snn.cpp:195]   --->   Operation 205 'load' 'spk_sum_34_load_1' <Predicate = (conv3_load & trunc_ln191 == 34)> <Delay = 0.00>
+ST_4 : Operation 206 [1/1] (0.00ns)   --->   "%spk_sum_35_load_1 = load i8 %spk_sum_35" [imu_snn.cpp:195]   --->   Operation 206 'load' 'spk_sum_35_load_1' <Predicate = (conv3_load & trunc_ln191 == 35)> <Delay = 0.00>
+ST_4 : Operation 207 [1/1] (0.00ns)   --->   "%spk_sum_36_load_1 = load i8 %spk_sum_36" [imu_snn.cpp:195]   --->   Operation 207 'load' 'spk_sum_36_load_1' <Predicate = (conv3_load & trunc_ln191 == 36)> <Delay = 0.00>
+ST_4 : Operation 208 [1/1] (0.00ns)   --->   "%spk_sum_37_load_1 = load i8 %spk_sum_37" [imu_snn.cpp:195]   --->   Operation 208 'load' 'spk_sum_37_load_1' <Predicate = (conv3_load & trunc_ln191 == 37)> <Delay = 0.00>
+ST_4 : Operation 209 [1/1] (0.00ns)   --->   "%spk_sum_38_load_1 = load i8 %spk_sum_38" [imu_snn.cpp:195]   --->   Operation 209 'load' 'spk_sum_38_load_1' <Predicate = (conv3_load & trunc_ln191 == 38)> <Delay = 0.00>
+ST_4 : Operation 210 [1/1] (0.00ns)   --->   "%spk_sum_39_load_1 = load i8 %spk_sum_39" [imu_snn.cpp:195]   --->   Operation 210 'load' 'spk_sum_39_load_1' <Predicate = (conv3_load & trunc_ln191 == 39)> <Delay = 0.00>
+ST_4 : Operation 211 [1/1] (0.00ns)   --->   "%spk_sum_40_load_1 = load i8 %spk_sum_40" [imu_snn.cpp:195]   --->   Operation 211 'load' 'spk_sum_40_load_1' <Predicate = (conv3_load & trunc_ln191 == 40)> <Delay = 0.00>
+ST_4 : Operation 212 [1/1] (0.00ns)   --->   "%spk_sum_41_load_1 = load i8 %spk_sum_41" [imu_snn.cpp:195]   --->   Operation 212 'load' 'spk_sum_41_load_1' <Predicate = (conv3_load & trunc_ln191 == 41)> <Delay = 0.00>
+ST_4 : Operation 213 [1/1] (0.00ns)   --->   "%spk_sum_42_load_1 = load i8 %spk_sum_42" [imu_snn.cpp:195]   --->   Operation 213 'load' 'spk_sum_42_load_1' <Predicate = (conv3_load & trunc_ln191 == 42)> <Delay = 0.00>
+ST_4 : Operation 214 [1/1] (0.00ns)   --->   "%spk_sum_43_load_1 = load i8 %spk_sum_43" [imu_snn.cpp:195]   --->   Operation 214 'load' 'spk_sum_43_load_1' <Predicate = (conv3_load & trunc_ln191 == 43)> <Delay = 0.00>
+ST_4 : Operation 215 [1/1] (0.00ns)   --->   "%spk_sum_44_load_1 = load i8 %spk_sum_44" [imu_snn.cpp:195]   --->   Operation 215 'load' 'spk_sum_44_load_1' <Predicate = (conv3_load & trunc_ln191 == 44)> <Delay = 0.00>
+ST_4 : Operation 216 [1/1] (0.00ns)   --->   "%spk_sum_45_load_1 = load i8 %spk_sum_45" [imu_snn.cpp:195]   --->   Operation 216 'load' 'spk_sum_45_load_1' <Predicate = (conv3_load & trunc_ln191 == 45)> <Delay = 0.00>
+ST_4 : Operation 217 [1/1] (0.00ns)   --->   "%spk_sum_46_load_1 = load i8 %spk_sum_46" [imu_snn.cpp:195]   --->   Operation 217 'load' 'spk_sum_46_load_1' <Predicate = (conv3_load & trunc_ln191 == 46)> <Delay = 0.00>
+ST_4 : Operation 218 [1/1] (0.00ns)   --->   "%spk_sum_47_load_1 = load i8 %spk_sum_47" [imu_snn.cpp:195]   --->   Operation 218 'load' 'spk_sum_47_load_1' <Predicate = (conv3_load & trunc_ln191 == 47)> <Delay = 0.00>
+ST_4 : Operation 219 [1/1] (0.00ns)   --->   "%spk_sum_48_load_1 = load i8 %spk_sum_48" [imu_snn.cpp:195]   --->   Operation 219 'load' 'spk_sum_48_load_1' <Predicate = (conv3_load & trunc_ln191 == 48)> <Delay = 0.00>
+ST_4 : Operation 220 [1/1] (0.00ns)   --->   "%spk_sum_49_load_1 = load i8 %spk_sum_49" [imu_snn.cpp:195]   --->   Operation 220 'load' 'spk_sum_49_load_1' <Predicate = (conv3_load & trunc_ln191 == 49)> <Delay = 0.00>
+ST_4 : Operation 221 [1/1] (0.00ns)   --->   "%spk_sum_50_load_1 = load i8 %spk_sum_50" [imu_snn.cpp:195]   --->   Operation 221 'load' 'spk_sum_50_load_1' <Predicate = (conv3_load & trunc_ln191 == 50)> <Delay = 0.00>
+ST_4 : Operation 222 [1/1] (0.00ns)   --->   "%spk_sum_51_load_1 = load i8 %spk_sum_51" [imu_snn.cpp:195]   --->   Operation 222 'load' 'spk_sum_51_load_1' <Predicate = (conv3_load & trunc_ln191 == 51)> <Delay = 0.00>
+ST_4 : Operation 223 [1/1] (0.00ns)   --->   "%spk_sum_52_load_1 = load i8 %spk_sum_52" [imu_snn.cpp:195]   --->   Operation 223 'load' 'spk_sum_52_load_1' <Predicate = (conv3_load & trunc_ln191 == 52)> <Delay = 0.00>
+ST_4 : Operation 224 [1/1] (0.00ns)   --->   "%spk_sum_53_load_1 = load i8 %spk_sum_53" [imu_snn.cpp:195]   --->   Operation 224 'load' 'spk_sum_53_load_1' <Predicate = (conv3_load & trunc_ln191 == 53)> <Delay = 0.00>
+ST_4 : Operation 225 [1/1] (0.00ns)   --->   "%spk_sum_54_load_1 = load i8 %spk_sum_54" [imu_snn.cpp:195]   --->   Operation 225 'load' 'spk_sum_54_load_1' <Predicate = (conv3_load & trunc_ln191 == 54)> <Delay = 0.00>
+ST_4 : Operation 226 [1/1] (0.00ns)   --->   "%spk_sum_55_load_1 = load i8 %spk_sum_55" [imu_snn.cpp:195]   --->   Operation 226 'load' 'spk_sum_55_load_1' <Predicate = (conv3_load & trunc_ln191 == 55)> <Delay = 0.00>
+ST_4 : Operation 227 [1/1] (0.00ns)   --->   "%spk_sum_56_load_1 = load i8 %spk_sum_56" [imu_snn.cpp:195]   --->   Operation 227 'load' 'spk_sum_56_load_1' <Predicate = (conv3_load & trunc_ln191 == 56)> <Delay = 0.00>
+ST_4 : Operation 228 [1/1] (0.00ns)   --->   "%spk_sum_57_load_1 = load i8 %spk_sum_57" [imu_snn.cpp:195]   --->   Operation 228 'load' 'spk_sum_57_load_1' <Predicate = (conv3_load & trunc_ln191 == 57)> <Delay = 0.00>
+ST_4 : Operation 229 [1/1] (0.00ns)   --->   "%spk_sum_58_load_1 = load i8 %spk_sum_58" [imu_snn.cpp:195]   --->   Operation 229 'load' 'spk_sum_58_load_1' <Predicate = (conv3_load & trunc_ln191 == 58)> <Delay = 0.00>
+ST_4 : Operation 230 [1/1] (0.00ns)   --->   "%spk_sum_59_load_1 = load i8 %spk_sum_59" [imu_snn.cpp:195]   --->   Operation 230 'load' 'spk_sum_59_load_1' <Predicate = (conv3_load & trunc_ln191 == 59)> <Delay = 0.00>
+ST_4 : Operation 231 [1/1] (0.00ns)   --->   "%spk_sum_60_load_1 = load i8 %spk_sum_60" [imu_snn.cpp:195]   --->   Operation 231 'load' 'spk_sum_60_load_1' <Predicate = (conv3_load & trunc_ln191 == 60)> <Delay = 0.00>
+ST_4 : Operation 232 [1/1] (0.00ns)   --->   "%spk_sum_61_load_1 = load i8 %spk_sum_61" [imu_snn.cpp:195]   --->   Operation 232 'load' 'spk_sum_61_load_1' <Predicate = (conv3_load & trunc_ln191 == 61)> <Delay = 0.00>
+ST_4 : Operation 233 [1/1] (0.00ns)   --->   "%spk_sum_62_load_1 = load i8 %spk_sum_62" [imu_snn.cpp:195]   --->   Operation 233 'load' 'spk_sum_62_load_1' <Predicate = (conv3_load & trunc_ln191 == 62)> <Delay = 0.00>
+ST_4 : Operation 234 [1/1] (0.00ns)   --->   "%spk_sum_63_load_1 = load i8 %spk_sum_63" [imu_snn.cpp:195]   --->   Operation 234 'load' 'spk_sum_63_load_1' <Predicate = (conv3_load & trunc_ln191 == 63)> <Delay = 0.00>
+ST_4 : Operation 235 [1/1] (3.13ns)   --->   "%tmp_1 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.64i8.i8.i6, i6 0, i8 %spk_sum_load_1, i6 1, i8 %spk_sum_1_load_1, i6 2, i8 %spk_sum_2_load_1, i6 3, i8 %spk_sum_3_load_1, i6 4, i8 %spk_sum_4_load_1, i6 5, i8 %spk_sum_5_load_1, i6 6, i8 %spk_sum_6_load_1, i6 7, i8 %spk_sum_7_load_1, i6 8, i8 %spk_sum_8_load_1, i6 9, i8 %spk_sum_9_load_1, i6 10, i8 %spk_sum_10_load_1, i6 11, i8 %spk_sum_11_load_1, i6 12, i8 %spk_sum_12_load_1, i6 13, i8 %spk_sum_13_load_1, i6 14, i8 %spk_sum_14_load_1, i6 15, i8 %spk_sum_15_load_1, i6 16, i8 %spk_sum_16_load_1, i6 17, i8 %spk_sum_17_load_1, i6 18, i8 %spk_sum_18_load_1, i6 19, i8 %spk_sum_19_load_1, i6 20, i8 %spk_sum_20_load_1, i6 21, i8 %spk_sum_21_load_1, i6 22, i8 %spk_sum_22_load_1, i6 23, i8 %spk_sum_23_load_1, i6 24, i8 %spk_sum_24_load_1, i6 25, i8 %spk_sum_25_load_1, i6 26, i8 %spk_sum_26_load_1, i6 27, i8 %spk_sum_27_load_1, i6 28, i8 %spk_sum_28_load_1, i6 29, i8 %spk_sum_29_load_1, i6 30, i8 %spk_sum_30_load_1, i6 31, i8 %spk_sum_31_load_1, i6 32, i8 %spk_sum_32_load_1, i6 33, i8 %spk_sum_33_load_1, i6 34, i8 %spk_sum_34_load_1, i6 35, i8 %spk_sum_35_load_1, i6 36, i8 %spk_sum_36_load_1, i6 37, i8 %spk_sum_37_load_1, i6 38, i8 %spk_sum_38_load_1, i6 39, i8 %spk_sum_39_load_1, i6 40, i8 %spk_sum_40_load_1, i6 41, i8 %spk_sum_41_load_1, i6 42, i8 %spk_sum_42_load_1, i6 43, i8 %spk_sum_43_load_1, i6 44, i8 %spk_sum_44_load_1, i6 45, i8 %spk_sum_45_load_1, i6 46, i8 %spk_sum_46_load_1, i6 47, i8 %spk_sum_47_load_1, i6 48, i8 %spk_sum_48_load_1, i6 49, i8 %spk_sum_49_load_1, i6 50, i8 %spk_sum_50_load_1, i6 51, i8 %spk_sum_51_load_1, i6 52, i8 %spk_sum_52_load_1, i6 53, i8 %spk_sum_53_load_1, i6 54, i8 %spk_sum_54_load_1, i6 55, i8 %spk_sum_55_load_1, i6 56, i8 %spk_sum_56_load_1, i6 57, i8 %spk_sum_57_load_1, i6 58, i8 %spk_sum_58_load_1, i6 59, i8 %spk_sum_59_load_1, i6 60, i8 %spk_sum_60_load_1, i6 61, i8 %spk_sum_61_load_1, i6 62, i8 %spk_sum_62_load_1, i6 63, i8 %spk_sum_63_load_1, i8 0, i6 %trunc_ln191" [imu_snn.cpp:195]   --->   Operation 235 'sparsemux' 'tmp_1' <Predicate = (conv3_load)> <Delay = 3.13> <CoreInst = "BinarySparseMux_DontCare">   --->   Core 137 'BinarySparseMux_DontCare' <Latency = 0> <II = 1> <Delay = 3.13> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 236 [1/1] (1.91ns)   --->   "%spk_sum_64 = add i8 %tmp_1, i8 1" [imu_snn.cpp:195]   --->   Operation 236 'add' 'spk_sum_64' <Predicate = (conv3_load)> <Delay = 1.91> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.91> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_4 : Operation 237 [1/1] (1.82ns)   --->   "%switch_ln195 = switch i6 %trunc_ln191, void %V22.i.i476727.case.63, i6 0, void %V22.i.i476727.case.0, i6 1, void %V22.i.i476727.case.1, i6 2, void %V22.i.i476727.case.2, i6 3, void %V22.i.i476727.case.3, i6 4, void %V22.i.i476727.case.4, i6 5, void %V22.i.i476727.case.5, i6 6, void %V22.i.i476727.case.6, i6 7, void %V22.i.i476727.case.7, i6 8, void %V22.i.i476727.case.8, i6 9, void %V22.i.i476727.case.9, i6 10, void %V22.i.i476727.case.10, i6 11, void %V22.i.i476727.case.11, i6 12, void %V22.i.i476727.case.12, i6 13, void %V22.i.i476727.case.13, i6 14, void %V22.i.i476727.case.14, i6 15, void %V22.i.i476727.case.15, i6 16, void %V22.i.i476727.case.16, i6 17, void %V22.i.i476727.case.17, i6 18, void %V22.i.i476727.case.18, i6 19, void %V22.i.i476727.case.19, i6 20, void %V22.i.i476727.case.20, i6 21, void %V22.i.i476727.case.21, i6 22, void %V22.i.i476727.case.22, i6 23, void %V22.i.i476727.case.23, i6 24, void %V22.i.i476727.case.24, i6 25, void %V22.i.i476727.case.25, i6 26, void %V22.i.i476727.case.26, i6 27, void %V22.i.i476727.case.27, i6 28, void %V22.i.i476727.case.28, i6 29, void %V22.i.i476727.case.29, i6 30, void %V22.i.i476727.case.30, i6 31, void %V22.i.i476727.case.31, i6 32, void %V22.i.i476727.case.32, i6 33, void %V22.i.i476727.case.33, i6 34, void %V22.i.i476727.case.34, i6 35, void %V22.i.i476727.case.35, i6 36, void %V22.i.i476727.case.36, i6 37, void %V22.i.i476727.case.37, i6 38, void %V22.i.i476727.case.38, i6 39, void %V22.i.i476727.case.39, i6 40, void %V22.i.i476727.case.40, i6 41, void %V22.i.i476727.case.41, i6 42, void %V22.i.i476727.case.42, i6 43, void %V22.i.i476727.case.43, i6 44, void %V22.i.i476727.case.44, i6 45, void %V22.i.i476727.case.45, i6 46, void %V22.i.i476727.case.46, i6 47, void %V22.i.i476727.case.47, i6 48, void %V22.i.i476727.case.48, i6 49, void %V22.i.i476727.case.49, i6 50, void %V22.i.i476727.case.50, i6 51, void %V22.i.i476727.case.51, i6 52, void %V22.i.i476727.case.52, i6 53, void %V22.i.i476727.case.53, i6 54, void %V22.i.i476727.case.54, i6 55, void %V22.i.i476727.case.55, i6 56, void %V22.i.i476727.case.56, i6 57, void %V22.i.i476727.case.57, i6 58, void %V22.i.i476727.case.58, i6 59, void %V22.i.i476727.case.59, i6 60, void %V22.i.i476727.case.60, i6 61, void %V22.i.i476727.case.61, i6 62, void %V22.i.i476727.case.62" [imu_snn.cpp:195]   --->   Operation 237 'switch' 'switch_ln195' <Predicate = (conv3_load)> <Delay = 1.82>
+ST_4 : Operation 238 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 238 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 62)> <Delay = 0.00>
+ST_4 : Operation 239 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 239 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 61)> <Delay = 0.00>
+ST_4 : Operation 240 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 240 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 60)> <Delay = 0.00>
+ST_4 : Operation 241 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 241 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 59)> <Delay = 0.00>
+ST_4 : Operation 242 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 242 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 58)> <Delay = 0.00>
+ST_4 : Operation 243 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 243 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 57)> <Delay = 0.00>
+ST_4 : Operation 244 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 244 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 56)> <Delay = 0.00>
+ST_4 : Operation 245 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 245 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 55)> <Delay = 0.00>
+ST_4 : Operation 246 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 246 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 54)> <Delay = 0.00>
+ST_4 : Operation 247 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 247 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 53)> <Delay = 0.00>
+ST_4 : Operation 248 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 248 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 52)> <Delay = 0.00>
+ST_4 : Operation 249 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 249 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 51)> <Delay = 0.00>
+ST_4 : Operation 250 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 250 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 50)> <Delay = 0.00>
+ST_4 : Operation 251 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 251 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 49)> <Delay = 0.00>
+ST_4 : Operation 252 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 252 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 48)> <Delay = 0.00>
+ST_4 : Operation 253 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 253 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 47)> <Delay = 0.00>
+ST_4 : Operation 254 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 254 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 46)> <Delay = 0.00>
+ST_4 : Operation 255 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 255 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 45)> <Delay = 0.00>
+ST_4 : Operation 256 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 256 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 44)> <Delay = 0.00>
+ST_4 : Operation 257 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 257 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 43)> <Delay = 0.00>
+ST_4 : Operation 258 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 258 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 42)> <Delay = 0.00>
+ST_4 : Operation 259 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 259 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 41)> <Delay = 0.00>
+ST_4 : Operation 260 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 260 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 40)> <Delay = 0.00>
+ST_4 : Operation 261 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 261 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 39)> <Delay = 0.00>
+ST_4 : Operation 262 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 262 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 38)> <Delay = 0.00>
+ST_4 : Operation 263 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 263 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 37)> <Delay = 0.00>
+ST_4 : Operation 264 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 264 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 36)> <Delay = 0.00>
+ST_4 : Operation 265 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 265 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 35)> <Delay = 0.00>
+ST_4 : Operation 266 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 266 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 34)> <Delay = 0.00>
+ST_4 : Operation 267 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 267 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 33)> <Delay = 0.00>
+ST_4 : Operation 268 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 268 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 32)> <Delay = 0.00>
+ST_4 : Operation 269 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 269 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 31)> <Delay = 0.00>
+ST_4 : Operation 270 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 270 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 30)> <Delay = 0.00>
+ST_4 : Operation 271 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 271 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 29)> <Delay = 0.00>
+ST_4 : Operation 272 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 272 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 28)> <Delay = 0.00>
+ST_4 : Operation 273 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 273 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 27)> <Delay = 0.00>
+ST_4 : Operation 274 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 274 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 26)> <Delay = 0.00>
+ST_4 : Operation 275 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 275 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 25)> <Delay = 0.00>
+ST_4 : Operation 276 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 276 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 24)> <Delay = 0.00>
+ST_4 : Operation 277 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 277 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 23)> <Delay = 0.00>
+ST_4 : Operation 278 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 278 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 22)> <Delay = 0.00>
+ST_4 : Operation 279 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 279 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 21)> <Delay = 0.00>
+ST_4 : Operation 280 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 280 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 20)> <Delay = 0.00>
+ST_4 : Operation 281 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 281 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 19)> <Delay = 0.00>
+ST_4 : Operation 282 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 282 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 18)> <Delay = 0.00>
+ST_4 : Operation 283 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 283 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 17)> <Delay = 0.00>
+ST_4 : Operation 284 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 284 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 16)> <Delay = 0.00>
+ST_4 : Operation 285 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 285 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 15)> <Delay = 0.00>
+ST_4 : Operation 286 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 286 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 14)> <Delay = 0.00>
+ST_4 : Operation 287 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 287 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 13)> <Delay = 0.00>
+ST_4 : Operation 288 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 288 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 12)> <Delay = 0.00>
+ST_4 : Operation 289 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 289 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 11)> <Delay = 0.00>
+ST_4 : Operation 290 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 290 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 10)> <Delay = 0.00>
+ST_4 : Operation 291 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 291 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 9)> <Delay = 0.00>
+ST_4 : Operation 292 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 292 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 8)> <Delay = 0.00>
+ST_4 : Operation 293 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 293 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 7)> <Delay = 0.00>
+ST_4 : Operation 294 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 294 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 6)> <Delay = 0.00>
+ST_4 : Operation 295 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 295 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 5)> <Delay = 0.00>
+ST_4 : Operation 296 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 296 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 4)> <Delay = 0.00>
+ST_4 : Operation 297 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 297 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 3)> <Delay = 0.00>
+ST_4 : Operation 298 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 298 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 2)> <Delay = 0.00>
+ST_4 : Operation 299 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 299 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 1)> <Delay = 0.00>
+ST_4 : Operation 300 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 300 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 0)> <Delay = 0.00>
+ST_4 : Operation 301 [1/1] (0.00ns)   --->   "%br_ln195 = br void %V22.i.i476727.exit" [imu_snn.cpp:195]   --->   Operation 301 'br' 'br_ln195' <Predicate = (conv3_load & trunc_ln191 == 63)> <Delay = 0.00>
+ST_4 : Operation 367 [1/1] (0.00ns)   --->   "%spk_sum_load = load i8 %spk_sum" [imu_snn.cpp:205]   --->   Operation 367 'load' 'spk_sum_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 368 [1/1] (0.00ns)   --->   "%spk_sum_1_load = load i8 %spk_sum_1" [imu_snn.cpp:205]   --->   Operation 368 'load' 'spk_sum_1_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 369 [1/1] (0.00ns)   --->   "%spk_sum_2_load = load i8 %spk_sum_2" [imu_snn.cpp:205]   --->   Operation 369 'load' 'spk_sum_2_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 370 [1/1] (0.00ns)   --->   "%spk_sum_3_load = load i8 %spk_sum_3" [imu_snn.cpp:205]   --->   Operation 370 'load' 'spk_sum_3_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 371 [1/1] (0.00ns)   --->   "%spk_sum_4_load = load i8 %spk_sum_4" [imu_snn.cpp:205]   --->   Operation 371 'load' 'spk_sum_4_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 372 [1/1] (0.00ns)   --->   "%spk_sum_5_load = load i8 %spk_sum_5" [imu_snn.cpp:205]   --->   Operation 372 'load' 'spk_sum_5_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 373 [1/1] (0.00ns)   --->   "%spk_sum_6_load = load i8 %spk_sum_6" [imu_snn.cpp:205]   --->   Operation 373 'load' 'spk_sum_6_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 374 [1/1] (0.00ns)   --->   "%spk_sum_7_load = load i8 %spk_sum_7" [imu_snn.cpp:205]   --->   Operation 374 'load' 'spk_sum_7_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 375 [1/1] (0.00ns)   --->   "%spk_sum_8_load = load i8 %spk_sum_8" [imu_snn.cpp:205]   --->   Operation 375 'load' 'spk_sum_8_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 376 [1/1] (0.00ns)   --->   "%spk_sum_9_load = load i8 %spk_sum_9" [imu_snn.cpp:205]   --->   Operation 376 'load' 'spk_sum_9_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 377 [1/1] (0.00ns)   --->   "%spk_sum_10_load = load i8 %spk_sum_10" [imu_snn.cpp:205]   --->   Operation 377 'load' 'spk_sum_10_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 378 [1/1] (0.00ns)   --->   "%spk_sum_11_load = load i8 %spk_sum_11" [imu_snn.cpp:205]   --->   Operation 378 'load' 'spk_sum_11_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 379 [1/1] (0.00ns)   --->   "%spk_sum_12_load = load i8 %spk_sum_12" [imu_snn.cpp:205]   --->   Operation 379 'load' 'spk_sum_12_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 380 [1/1] (0.00ns)   --->   "%spk_sum_13_load = load i8 %spk_sum_13" [imu_snn.cpp:205]   --->   Operation 380 'load' 'spk_sum_13_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 381 [1/1] (0.00ns)   --->   "%spk_sum_14_load = load i8 %spk_sum_14" [imu_snn.cpp:205]   --->   Operation 381 'load' 'spk_sum_14_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 382 [1/1] (0.00ns)   --->   "%spk_sum_15_load = load i8 %spk_sum_15" [imu_snn.cpp:205]   --->   Operation 382 'load' 'spk_sum_15_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 383 [1/1] (0.00ns)   --->   "%spk_sum_16_load = load i8 %spk_sum_16" [imu_snn.cpp:205]   --->   Operation 383 'load' 'spk_sum_16_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 384 [1/1] (0.00ns)   --->   "%spk_sum_17_load = load i8 %spk_sum_17" [imu_snn.cpp:205]   --->   Operation 384 'load' 'spk_sum_17_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 385 [1/1] (0.00ns)   --->   "%spk_sum_18_load = load i8 %spk_sum_18" [imu_snn.cpp:205]   --->   Operation 385 'load' 'spk_sum_18_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 386 [1/1] (0.00ns)   --->   "%spk_sum_19_load = load i8 %spk_sum_19" [imu_snn.cpp:205]   --->   Operation 386 'load' 'spk_sum_19_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 387 [1/1] (0.00ns)   --->   "%spk_sum_20_load = load i8 %spk_sum_20" [imu_snn.cpp:205]   --->   Operation 387 'load' 'spk_sum_20_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 388 [1/1] (0.00ns)   --->   "%spk_sum_21_load = load i8 %spk_sum_21" [imu_snn.cpp:205]   --->   Operation 388 'load' 'spk_sum_21_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 389 [1/1] (0.00ns)   --->   "%spk_sum_22_load = load i8 %spk_sum_22" [imu_snn.cpp:205]   --->   Operation 389 'load' 'spk_sum_22_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 390 [1/1] (0.00ns)   --->   "%spk_sum_23_load = load i8 %spk_sum_23" [imu_snn.cpp:205]   --->   Operation 390 'load' 'spk_sum_23_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 391 [1/1] (0.00ns)   --->   "%spk_sum_24_load = load i8 %spk_sum_24" [imu_snn.cpp:205]   --->   Operation 391 'load' 'spk_sum_24_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 392 [1/1] (0.00ns)   --->   "%spk_sum_25_load = load i8 %spk_sum_25" [imu_snn.cpp:205]   --->   Operation 392 'load' 'spk_sum_25_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 393 [1/1] (0.00ns)   --->   "%spk_sum_26_load = load i8 %spk_sum_26" [imu_snn.cpp:205]   --->   Operation 393 'load' 'spk_sum_26_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 394 [1/1] (0.00ns)   --->   "%spk_sum_27_load = load i8 %spk_sum_27" [imu_snn.cpp:205]   --->   Operation 394 'load' 'spk_sum_27_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 395 [1/1] (0.00ns)   --->   "%spk_sum_28_load = load i8 %spk_sum_28" [imu_snn.cpp:205]   --->   Operation 395 'load' 'spk_sum_28_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 396 [1/1] (0.00ns)   --->   "%spk_sum_29_load = load i8 %spk_sum_29" [imu_snn.cpp:205]   --->   Operation 396 'load' 'spk_sum_29_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 397 [1/1] (0.00ns)   --->   "%spk_sum_30_load = load i8 %spk_sum_30" [imu_snn.cpp:205]   --->   Operation 397 'load' 'spk_sum_30_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 398 [1/1] (0.00ns)   --->   "%spk_sum_31_load = load i8 %spk_sum_31" [imu_snn.cpp:205]   --->   Operation 398 'load' 'spk_sum_31_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 399 [1/1] (0.00ns)   --->   "%spk_sum_32_load = load i8 %spk_sum_32" [imu_snn.cpp:205]   --->   Operation 399 'load' 'spk_sum_32_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 400 [1/1] (0.00ns)   --->   "%spk_sum_33_load = load i8 %spk_sum_33" [imu_snn.cpp:205]   --->   Operation 400 'load' 'spk_sum_33_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 401 [1/1] (0.00ns)   --->   "%spk_sum_34_load = load i8 %spk_sum_34" [imu_snn.cpp:205]   --->   Operation 401 'load' 'spk_sum_34_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 402 [1/1] (0.00ns)   --->   "%spk_sum_35_load = load i8 %spk_sum_35" [imu_snn.cpp:205]   --->   Operation 402 'load' 'spk_sum_35_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 403 [1/1] (0.00ns)   --->   "%spk_sum_36_load = load i8 %spk_sum_36" [imu_snn.cpp:205]   --->   Operation 403 'load' 'spk_sum_36_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 404 [1/1] (0.00ns)   --->   "%spk_sum_37_load = load i8 %spk_sum_37" [imu_snn.cpp:205]   --->   Operation 404 'load' 'spk_sum_37_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 405 [1/1] (0.00ns)   --->   "%spk_sum_38_load = load i8 %spk_sum_38" [imu_snn.cpp:205]   --->   Operation 405 'load' 'spk_sum_38_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 406 [1/1] (0.00ns)   --->   "%spk_sum_39_load = load i8 %spk_sum_39" [imu_snn.cpp:205]   --->   Operation 406 'load' 'spk_sum_39_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 407 [1/1] (0.00ns)   --->   "%spk_sum_40_load = load i8 %spk_sum_40" [imu_snn.cpp:205]   --->   Operation 407 'load' 'spk_sum_40_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 408 [1/1] (0.00ns)   --->   "%spk_sum_41_load = load i8 %spk_sum_41" [imu_snn.cpp:205]   --->   Operation 408 'load' 'spk_sum_41_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 409 [1/1] (0.00ns)   --->   "%spk_sum_42_load = load i8 %spk_sum_42" [imu_snn.cpp:205]   --->   Operation 409 'load' 'spk_sum_42_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 410 [1/1] (0.00ns)   --->   "%spk_sum_43_load = load i8 %spk_sum_43" [imu_snn.cpp:205]   --->   Operation 410 'load' 'spk_sum_43_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 411 [1/1] (0.00ns)   --->   "%spk_sum_44_load = load i8 %spk_sum_44" [imu_snn.cpp:205]   --->   Operation 411 'load' 'spk_sum_44_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 412 [1/1] (0.00ns)   --->   "%spk_sum_45_load = load i8 %spk_sum_45" [imu_snn.cpp:205]   --->   Operation 412 'load' 'spk_sum_45_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 413 [1/1] (0.00ns)   --->   "%spk_sum_46_load = load i8 %spk_sum_46" [imu_snn.cpp:205]   --->   Operation 413 'load' 'spk_sum_46_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 414 [1/1] (0.00ns)   --->   "%spk_sum_47_load = load i8 %spk_sum_47" [imu_snn.cpp:205]   --->   Operation 414 'load' 'spk_sum_47_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 415 [1/1] (0.00ns)   --->   "%spk_sum_48_load = load i8 %spk_sum_48" [imu_snn.cpp:205]   --->   Operation 415 'load' 'spk_sum_48_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 416 [1/1] (0.00ns)   --->   "%spk_sum_49_load = load i8 %spk_sum_49" [imu_snn.cpp:205]   --->   Operation 416 'load' 'spk_sum_49_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 417 [1/1] (0.00ns)   --->   "%spk_sum_50_load = load i8 %spk_sum_50" [imu_snn.cpp:205]   --->   Operation 417 'load' 'spk_sum_50_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 418 [1/1] (0.00ns)   --->   "%spk_sum_51_load = load i8 %spk_sum_51" [imu_snn.cpp:205]   --->   Operation 418 'load' 'spk_sum_51_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 419 [1/1] (0.00ns)   --->   "%spk_sum_52_load = load i8 %spk_sum_52" [imu_snn.cpp:205]   --->   Operation 419 'load' 'spk_sum_52_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 420 [1/1] (0.00ns)   --->   "%spk_sum_53_load = load i8 %spk_sum_53" [imu_snn.cpp:205]   --->   Operation 420 'load' 'spk_sum_53_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 421 [1/1] (0.00ns)   --->   "%spk_sum_54_load = load i8 %spk_sum_54" [imu_snn.cpp:205]   --->   Operation 421 'load' 'spk_sum_54_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 422 [1/1] (0.00ns)   --->   "%spk_sum_55_load = load i8 %spk_sum_55" [imu_snn.cpp:205]   --->   Operation 422 'load' 'spk_sum_55_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 423 [1/1] (0.00ns)   --->   "%spk_sum_56_load = load i8 %spk_sum_56" [imu_snn.cpp:205]   --->   Operation 423 'load' 'spk_sum_56_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 424 [1/1] (0.00ns)   --->   "%spk_sum_57_load = load i8 %spk_sum_57" [imu_snn.cpp:205]   --->   Operation 424 'load' 'spk_sum_57_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 425 [1/1] (0.00ns)   --->   "%spk_sum_58_load = load i8 %spk_sum_58" [imu_snn.cpp:205]   --->   Operation 425 'load' 'spk_sum_58_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 426 [1/1] (0.00ns)   --->   "%spk_sum_59_load = load i8 %spk_sum_59" [imu_snn.cpp:205]   --->   Operation 426 'load' 'spk_sum_59_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 427 [1/1] (0.00ns)   --->   "%spk_sum_60_load = load i8 %spk_sum_60" [imu_snn.cpp:205]   --->   Operation 427 'load' 'spk_sum_60_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 428 [1/1] (0.00ns)   --->   "%spk_sum_61_load = load i8 %spk_sum_61" [imu_snn.cpp:205]   --->   Operation 428 'load' 'spk_sum_61_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 429 [1/1] (0.00ns)   --->   "%spk_sum_62_load = load i8 %spk_sum_62" [imu_snn.cpp:205]   --->   Operation 429 'load' 'spk_sum_62_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 430 [1/1] (0.00ns)   --->   "%spk_sum_63_load = load i8 %spk_sum_63" [imu_snn.cpp:205]   --->   Operation 430 'load' 'spk_sum_63_load' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 431 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_load_out, i8 %spk_sum_load" [imu_snn.cpp:205]   --->   Operation 431 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 432 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_1_load_out, i8 %spk_sum_1_load" [imu_snn.cpp:205]   --->   Operation 432 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 433 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_2_load_out, i8 %spk_sum_2_load" [imu_snn.cpp:205]   --->   Operation 433 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 434 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_3_load_out, i8 %spk_sum_3_load" [imu_snn.cpp:205]   --->   Operation 434 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 435 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_4_load_out, i8 %spk_sum_4_load" [imu_snn.cpp:205]   --->   Operation 435 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 436 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_5_load_out, i8 %spk_sum_5_load" [imu_snn.cpp:205]   --->   Operation 436 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 437 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_6_load_out, i8 %spk_sum_6_load" [imu_snn.cpp:205]   --->   Operation 437 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 438 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_7_load_out, i8 %spk_sum_7_load" [imu_snn.cpp:205]   --->   Operation 438 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 439 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_8_load_out, i8 %spk_sum_8_load" [imu_snn.cpp:205]   --->   Operation 439 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 440 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_9_load_out, i8 %spk_sum_9_load" [imu_snn.cpp:205]   --->   Operation 440 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 441 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_10_load_out, i8 %spk_sum_10_load" [imu_snn.cpp:205]   --->   Operation 441 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 442 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_11_load_out, i8 %spk_sum_11_load" [imu_snn.cpp:205]   --->   Operation 442 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 443 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_12_load_out, i8 %spk_sum_12_load" [imu_snn.cpp:205]   --->   Operation 443 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 444 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_13_load_out, i8 %spk_sum_13_load" [imu_snn.cpp:205]   --->   Operation 444 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 445 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_14_load_out, i8 %spk_sum_14_load" [imu_snn.cpp:205]   --->   Operation 445 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 446 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_15_load_out, i8 %spk_sum_15_load" [imu_snn.cpp:205]   --->   Operation 446 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 447 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_16_load_out, i8 %spk_sum_16_load" [imu_snn.cpp:205]   --->   Operation 447 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 448 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_17_load_out, i8 %spk_sum_17_load" [imu_snn.cpp:205]   --->   Operation 448 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 449 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_18_load_out, i8 %spk_sum_18_load" [imu_snn.cpp:205]   --->   Operation 449 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 450 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_19_load_out, i8 %spk_sum_19_load" [imu_snn.cpp:205]   --->   Operation 450 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 451 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_20_load_out, i8 %spk_sum_20_load" [imu_snn.cpp:205]   --->   Operation 451 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 452 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_21_load_out, i8 %spk_sum_21_load" [imu_snn.cpp:205]   --->   Operation 452 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 453 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_22_load_out, i8 %spk_sum_22_load" [imu_snn.cpp:205]   --->   Operation 453 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 454 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_23_load_out, i8 %spk_sum_23_load" [imu_snn.cpp:205]   --->   Operation 454 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 455 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_24_load_out, i8 %spk_sum_24_load" [imu_snn.cpp:205]   --->   Operation 455 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 456 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_25_load_out, i8 %spk_sum_25_load" [imu_snn.cpp:205]   --->   Operation 456 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 457 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_26_load_out, i8 %spk_sum_26_load" [imu_snn.cpp:205]   --->   Operation 457 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 458 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_27_load_out, i8 %spk_sum_27_load" [imu_snn.cpp:205]   --->   Operation 458 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 459 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_28_load_out, i8 %spk_sum_28_load" [imu_snn.cpp:205]   --->   Operation 459 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 460 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_29_load_out, i8 %spk_sum_29_load" [imu_snn.cpp:205]   --->   Operation 460 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 461 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_30_load_out, i8 %spk_sum_30_load" [imu_snn.cpp:205]   --->   Operation 461 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 462 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_31_load_out, i8 %spk_sum_31_load" [imu_snn.cpp:205]   --->   Operation 462 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 463 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_32_load_out, i8 %spk_sum_32_load" [imu_snn.cpp:205]   --->   Operation 463 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 464 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_33_load_out, i8 %spk_sum_33_load" [imu_snn.cpp:205]   --->   Operation 464 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 465 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_34_load_out, i8 %spk_sum_34_load" [imu_snn.cpp:205]   --->   Operation 465 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 466 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_35_load_out, i8 %spk_sum_35_load" [imu_snn.cpp:205]   --->   Operation 466 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 467 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_36_load_out, i8 %spk_sum_36_load" [imu_snn.cpp:205]   --->   Operation 467 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 468 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_37_load_out, i8 %spk_sum_37_load" [imu_snn.cpp:205]   --->   Operation 468 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 469 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_38_load_out, i8 %spk_sum_38_load" [imu_snn.cpp:205]   --->   Operation 469 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 470 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_39_load_out, i8 %spk_sum_39_load" [imu_snn.cpp:205]   --->   Operation 470 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 471 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_40_load_out, i8 %spk_sum_40_load" [imu_snn.cpp:205]   --->   Operation 471 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 472 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_41_load_out, i8 %spk_sum_41_load" [imu_snn.cpp:205]   --->   Operation 472 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 473 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_42_load_out, i8 %spk_sum_42_load" [imu_snn.cpp:205]   --->   Operation 473 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 474 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_43_load_out, i8 %spk_sum_43_load" [imu_snn.cpp:205]   --->   Operation 474 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 475 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_44_load_out, i8 %spk_sum_44_load" [imu_snn.cpp:205]   --->   Operation 475 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 476 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_45_load_out, i8 %spk_sum_45_load" [imu_snn.cpp:205]   --->   Operation 476 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 477 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_46_load_out, i8 %spk_sum_46_load" [imu_snn.cpp:205]   --->   Operation 477 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 478 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_47_load_out, i8 %spk_sum_47_load" [imu_snn.cpp:205]   --->   Operation 478 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 479 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_48_load_out, i8 %spk_sum_48_load" [imu_snn.cpp:205]   --->   Operation 479 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 480 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_49_load_out, i8 %spk_sum_49_load" [imu_snn.cpp:205]   --->   Operation 480 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 481 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_50_load_out, i8 %spk_sum_50_load" [imu_snn.cpp:205]   --->   Operation 481 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 482 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_51_load_out, i8 %spk_sum_51_load" [imu_snn.cpp:205]   --->   Operation 482 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 483 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_52_load_out, i8 %spk_sum_52_load" [imu_snn.cpp:205]   --->   Operation 483 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 484 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_53_load_out, i8 %spk_sum_53_load" [imu_snn.cpp:205]   --->   Operation 484 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 485 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_54_load_out, i8 %spk_sum_54_load" [imu_snn.cpp:205]   --->   Operation 485 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 486 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_55_load_out, i8 %spk_sum_55_load" [imu_snn.cpp:205]   --->   Operation 486 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 487 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_56_load_out, i8 %spk_sum_56_load" [imu_snn.cpp:205]   --->   Operation 487 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 488 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_57_load_out, i8 %spk_sum_57_load" [imu_snn.cpp:205]   --->   Operation 488 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 489 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_58_load_out, i8 %spk_sum_58_load" [imu_snn.cpp:205]   --->   Operation 489 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 490 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_59_load_out, i8 %spk_sum_59_load" [imu_snn.cpp:205]   --->   Operation 490 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 491 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_60_load_out, i8 %spk_sum_60_load" [imu_snn.cpp:205]   --->   Operation 491 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 492 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_61_load_out, i8 %spk_sum_61_load" [imu_snn.cpp:205]   --->   Operation 492 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 493 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_62_load_out, i8 %spk_sum_62_load" [imu_snn.cpp:205]   --->   Operation 493 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 494 [1/1] (0.00ns)   --->   "%write_ln205 = write void @_ssdm_op_Write.ap_auto.i8P0A, i8 %spk_sum_63_load_out, i8 %spk_sum_63_load" [imu_snn.cpp:205]   --->   Operation 494 'write' 'write_ln205' <Predicate = (icmp_ln191)> <Delay = 0.00>
+ST_4 : Operation 495 [1/1] (1.58ns)   --->   "%ret_ln0 = ret"   --->   Operation 495 'ret' 'ret_ln0' <Predicate = (icmp_ln191)> <Delay = 1.58>
+
+State 5 <SV = 4> <Delay = 1.58>
+ST_5 : Operation 302 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_62" [imu_snn.cpp:195]   --->   Operation 302 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 62)> <Delay = 1.58>
+ST_5 : Operation 303 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_61" [imu_snn.cpp:195]   --->   Operation 303 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 61)> <Delay = 1.58>
+ST_5 : Operation 304 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_60" [imu_snn.cpp:195]   --->   Operation 304 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 60)> <Delay = 1.58>
+ST_5 : Operation 305 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_59" [imu_snn.cpp:195]   --->   Operation 305 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 59)> <Delay = 1.58>
+ST_5 : Operation 306 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_58" [imu_snn.cpp:195]   --->   Operation 306 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 58)> <Delay = 1.58>
+ST_5 : Operation 307 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_57" [imu_snn.cpp:195]   --->   Operation 307 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 57)> <Delay = 1.58>
+ST_5 : Operation 308 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_56" [imu_snn.cpp:195]   --->   Operation 308 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 56)> <Delay = 1.58>
+ST_5 : Operation 309 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_55" [imu_snn.cpp:195]   --->   Operation 309 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 55)> <Delay = 1.58>
+ST_5 : Operation 310 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_54" [imu_snn.cpp:195]   --->   Operation 310 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 54)> <Delay = 1.58>
+ST_5 : Operation 311 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_53" [imu_snn.cpp:195]   --->   Operation 311 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 53)> <Delay = 1.58>
+ST_5 : Operation 312 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_52" [imu_snn.cpp:195]   --->   Operation 312 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 52)> <Delay = 1.58>
+ST_5 : Operation 313 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_51" [imu_snn.cpp:195]   --->   Operation 313 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 51)> <Delay = 1.58>
+ST_5 : Operation 314 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_50" [imu_snn.cpp:195]   --->   Operation 314 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 50)> <Delay = 1.58>
+ST_5 : Operation 315 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_49" [imu_snn.cpp:195]   --->   Operation 315 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 49)> <Delay = 1.58>
+ST_5 : Operation 316 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_48" [imu_snn.cpp:195]   --->   Operation 316 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 48)> <Delay = 1.58>
+ST_5 : Operation 317 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_47" [imu_snn.cpp:195]   --->   Operation 317 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 47)> <Delay = 1.58>
+ST_5 : Operation 318 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_46" [imu_snn.cpp:195]   --->   Operation 318 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 46)> <Delay = 1.58>
+ST_5 : Operation 319 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_45" [imu_snn.cpp:195]   --->   Operation 319 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 45)> <Delay = 1.58>
+ST_5 : Operation 320 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_44" [imu_snn.cpp:195]   --->   Operation 320 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 44)> <Delay = 1.58>
+ST_5 : Operation 321 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_43" [imu_snn.cpp:195]   --->   Operation 321 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 43)> <Delay = 1.58>
+ST_5 : Operation 322 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_42" [imu_snn.cpp:195]   --->   Operation 322 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 42)> <Delay = 1.58>
+ST_5 : Operation 323 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_41" [imu_snn.cpp:195]   --->   Operation 323 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 41)> <Delay = 1.58>
+ST_5 : Operation 324 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_40" [imu_snn.cpp:195]   --->   Operation 324 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 40)> <Delay = 1.58>
+ST_5 : Operation 325 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_39" [imu_snn.cpp:195]   --->   Operation 325 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 39)> <Delay = 1.58>
+ST_5 : Operation 326 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_38" [imu_snn.cpp:195]   --->   Operation 326 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 38)> <Delay = 1.58>
+ST_5 : Operation 327 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_37" [imu_snn.cpp:195]   --->   Operation 327 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 37)> <Delay = 1.58>
+ST_5 : Operation 328 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_36" [imu_snn.cpp:195]   --->   Operation 328 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 36)> <Delay = 1.58>
+ST_5 : Operation 329 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_35" [imu_snn.cpp:195]   --->   Operation 329 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 35)> <Delay = 1.58>
+ST_5 : Operation 330 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_34" [imu_snn.cpp:195]   --->   Operation 330 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 34)> <Delay = 1.58>
+ST_5 : Operation 331 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_33" [imu_snn.cpp:195]   --->   Operation 331 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 33)> <Delay = 1.58>
+ST_5 : Operation 332 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_32" [imu_snn.cpp:195]   --->   Operation 332 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 32)> <Delay = 1.58>
+ST_5 : Operation 333 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_31" [imu_snn.cpp:195]   --->   Operation 333 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 31)> <Delay = 1.58>
+ST_5 : Operation 334 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_30" [imu_snn.cpp:195]   --->   Operation 334 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 30)> <Delay = 1.58>
+ST_5 : Operation 335 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_29" [imu_snn.cpp:195]   --->   Operation 335 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 29)> <Delay = 1.58>
+ST_5 : Operation 336 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_28" [imu_snn.cpp:195]   --->   Operation 336 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 28)> <Delay = 1.58>
+ST_5 : Operation 337 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_27" [imu_snn.cpp:195]   --->   Operation 337 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 27)> <Delay = 1.58>
+ST_5 : Operation 338 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_26" [imu_snn.cpp:195]   --->   Operation 338 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 26)> <Delay = 1.58>
+ST_5 : Operation 339 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_25" [imu_snn.cpp:195]   --->   Operation 339 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 25)> <Delay = 1.58>
+ST_5 : Operation 340 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_24" [imu_snn.cpp:195]   --->   Operation 340 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 24)> <Delay = 1.58>
+ST_5 : Operation 341 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_23" [imu_snn.cpp:195]   --->   Operation 341 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 23)> <Delay = 1.58>
+ST_5 : Operation 342 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_22" [imu_snn.cpp:195]   --->   Operation 342 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 22)> <Delay = 1.58>
+ST_5 : Operation 343 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_21" [imu_snn.cpp:195]   --->   Operation 343 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 21)> <Delay = 1.58>
+ST_5 : Operation 344 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_20" [imu_snn.cpp:195]   --->   Operation 344 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 20)> <Delay = 1.58>
+ST_5 : Operation 345 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_19" [imu_snn.cpp:195]   --->   Operation 345 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 19)> <Delay = 1.58>
+ST_5 : Operation 346 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_18" [imu_snn.cpp:195]   --->   Operation 346 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 18)> <Delay = 1.58>
+ST_5 : Operation 347 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_17" [imu_snn.cpp:195]   --->   Operation 347 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 17)> <Delay = 1.58>
+ST_5 : Operation 348 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_16" [imu_snn.cpp:195]   --->   Operation 348 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 16)> <Delay = 1.58>
+ST_5 : Operation 349 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_15" [imu_snn.cpp:195]   --->   Operation 349 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 15)> <Delay = 1.58>
+ST_5 : Operation 350 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_14" [imu_snn.cpp:195]   --->   Operation 350 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 14)> <Delay = 1.58>
+ST_5 : Operation 351 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_13" [imu_snn.cpp:195]   --->   Operation 351 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 13)> <Delay = 1.58>
+ST_5 : Operation 352 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_12" [imu_snn.cpp:195]   --->   Operation 352 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 12)> <Delay = 1.58>
+ST_5 : Operation 353 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_11" [imu_snn.cpp:195]   --->   Operation 353 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 11)> <Delay = 1.58>
+ST_5 : Operation 354 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_10" [imu_snn.cpp:195]   --->   Operation 354 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 10)> <Delay = 1.58>
+ST_5 : Operation 355 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_9" [imu_snn.cpp:195]   --->   Operation 355 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 9)> <Delay = 1.58>
+ST_5 : Operation 356 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_8" [imu_snn.cpp:195]   --->   Operation 356 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 8)> <Delay = 1.58>
+ST_5 : Operation 357 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_7" [imu_snn.cpp:195]   --->   Operation 357 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 7)> <Delay = 1.58>
+ST_5 : Operation 358 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_6" [imu_snn.cpp:195]   --->   Operation 358 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 6)> <Delay = 1.58>
+ST_5 : Operation 359 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_5" [imu_snn.cpp:195]   --->   Operation 359 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 5)> <Delay = 1.58>
+ST_5 : Operation 360 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_4" [imu_snn.cpp:195]   --->   Operation 360 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 4)> <Delay = 1.58>
+ST_5 : Operation 361 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_3" [imu_snn.cpp:195]   --->   Operation 361 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 3)> <Delay = 1.58>
+ST_5 : Operation 362 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_2" [imu_snn.cpp:195]   --->   Operation 362 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 2)> <Delay = 1.58>
+ST_5 : Operation 363 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_1" [imu_snn.cpp:195]   --->   Operation 363 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 1)> <Delay = 1.58>
+ST_5 : Operation 364 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum" [imu_snn.cpp:195]   --->   Operation 364 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 0)> <Delay = 1.58>
+ST_5 : Operation 365 [1/1] (1.58ns)   --->   "%store_ln195 = store i8 %spk_sum_64, i8 %spk_sum_63" [imu_snn.cpp:195]   --->   Operation 365 'store' 'store_ln195' <Predicate = (conv3_load & trunc_ln191 == 63)> <Delay = 1.58>
+ST_5 : Operation 366 [1/1] (0.00ns)   --->   "%br_ln196 = br void %for.inc20" [imu_snn.cpp:196]   --->   Operation 366 'br' 'br_ln196' <Predicate = (conv3_load)> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 8.000ns, clock uncertainty: 2.400ns.
+
+ <State 1>: 4.815ns
+The critical path consists of the following:
+	'store' operation ('store_ln0') of constant 0 11 bit on local variable 'indvar_flatten' [198]  (1.588 ns)
+	'load' operation 11 bit ('indvar_flatten_load', imu_snn.cpp:191) on local variable 'indvar_flatten' [203]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln191', imu_snn.cpp:191) [204]  (1.639 ns)
+	'store' operation ('store_ln191', imu_snn.cpp:191) of variable 'add_ln191_1', imu_snn.cpp:191 11 bit on local variable 'indvar_flatten' [489]  (1.588 ns)
+
+ <State 2>: 6.321ns
+The critical path consists of the following:
+	'load' operation 7 bit ('ic_1_load', imu_snn.cpp:192) on local variable 'ic', imu_snn.cpp:192 [208]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln192', imu_snn.cpp:192) [212]  (1.870 ns)
+	'select' operation 7 bit ('select_ln191', imu_snn.cpp:191) [213]  (0.993 ns)
+	'add' operation 7 bit ('add_ln192', imu_snn.cpp:192) [488]  (1.870 ns)
+	'store' operation ('store_ln192', imu_snn.cpp:192) of variable 'add_ln192', imu_snn.cpp:192 7 bit on local variable 'ic', imu_snn.cpp:192 [491]  (1.588 ns)
+
+ <State 3>: 4.985ns
+The critical path consists of the following:
+	'add' operation 10 bit ('add_ln194', imu_snn.cpp:194) [219]  (1.731 ns)
+	'getelementptr' operation 10 bit ('conv3_addr', imu_snn.cpp:194) [221]  (0.000 ns)
+	'load' operation 1 bit ('conv3_load', imu_snn.cpp:194) on array 'conv3' [223]  (3.254 ns)
+
+ <State 4>: 5.051ns
+The critical path consists of the following:
+	'load' operation 8 bit ('spk_sum_load_1', imu_snn.cpp:195) on local variable 'spk_sum', imu_snn.cpp:183 [226]  (0.000 ns)
+	'sparsemux' operation 8 bit ('tmp_1', imu_snn.cpp:195) [290]  (3.136 ns)
+	'add' operation 8 bit ('spk_sum', imu_snn.cpp:195) [291]  (1.915 ns)
+
+ <State 5>: 1.588ns
+The critical path consists of the following:
+	'store' operation ('store_ln195', imu_snn.cpp:195) of variable 'spk_sum', imu_snn.cpp:195 8 bit on local variable 'spk_sum', imu_snn.cpp:183 [294]  (1.588 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

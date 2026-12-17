@@ -1,0 +1,153 @@
+set moduleName conv3_lif_Pipeline_VITIS_LOOP_148_3
+set isTopModule 0
+set isCombinational 0
+set isDatapathOnly 0
+set isPipelined 1
+set isPipelined_legacy 1
+set pipeline_type loop_auto_rewind
+set FunctionProtocol ap_ctrl_hs
+set restart_counter_num 0
+set isOneStateSeq 0
+set ProfileFlag 0
+set StallSigGenFlag 0
+set isEnableWaveformDebug 1
+set hasInterrupt 0
+set DLRegFirstOffset 0
+set DLRegItemOffset 0
+set svuvm_can_support 1
+set cdfgNum 19
+set C_modelName {conv3_lif_Pipeline_VITIS_LOOP_148_3}
+set C_modelType { void 0 }
+set ap_memory_interface_dict [dict create]
+dict set ap_memory_interface_dict imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2 { MEM_WIDTH 1 MEM_SIZE 192 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
+dict set ap_memory_interface_dict imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3 { MEM_WIDTH 1 MEM_SIZE 192 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
+dict set ap_memory_interface_dict imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4 { MEM_WIDTH 1 MEM_SIZE 192 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
+set C_modelArgList {
+	{ sext_ln145 int 14 regular  }
+	{ zext_ln153 int 11 regular  }
+	{ udiv_ln int 8 regular  }
+	{ zext_ln143 int 3 regular  }
+	{ zext_ln152 int 3 regular  }
+	{ empty int 2 regular  }
+	{ rev int 1 regular  }
+	{ rev10 int 1 regular  }
+	{ acc_03_out int 24 regular {pointer 1}  }
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2 int 1 regular {array 192 { 1 3 } 1 1 } {global 0}  }
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3 int 1 regular {array 192 { 1 3 } 1 1 } {global 0}  }
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4 int 1 regular {array 192 { 1 3 } 1 1 } {global 0}  }
+}
+set hasAXIMCache 0
+set l_AXIML2Cache [list]
+set AXIMCacheInstDict [dict create]
+set C_modelArgMapList {[ 
+	{ "Name" : "sext_ln145", "interface" : "wire", "bitwidth" : 14, "direction" : "READONLY"} , 
+ 	{ "Name" : "zext_ln153", "interface" : "wire", "bitwidth" : 11, "direction" : "READONLY"} , 
+ 	{ "Name" : "udiv_ln", "interface" : "wire", "bitwidth" : 8, "direction" : "READONLY"} , 
+ 	{ "Name" : "zext_ln143", "interface" : "wire", "bitwidth" : 3, "direction" : "READONLY"} , 
+ 	{ "Name" : "zext_ln152", "interface" : "wire", "bitwidth" : 3, "direction" : "READONLY"} , 
+ 	{ "Name" : "empty", "interface" : "wire", "bitwidth" : 2, "direction" : "READONLY"} , 
+ 	{ "Name" : "rev", "interface" : "wire", "bitwidth" : 1, "direction" : "READONLY"} , 
+ 	{ "Name" : "rev10", "interface" : "wire", "bitwidth" : 1, "direction" : "READONLY"} , 
+ 	{ "Name" : "acc_03_out", "interface" : "wire", "bitwidth" : 24, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2", "interface" : "memory", "bitwidth" : 1, "direction" : "READONLY", "extern" : 0} , 
+ 	{ "Name" : "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3", "interface" : "memory", "bitwidth" : 1, "direction" : "READONLY", "extern" : 0} , 
+ 	{ "Name" : "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4", "interface" : "memory", "bitwidth" : 1, "direction" : "READONLY", "extern" : 0} ]}
+# RTL Port declarations: 
+set portNum 25
+set portList { 
+	{ ap_clk sc_in sc_logic 1 clock -1 } 
+	{ ap_rst sc_in sc_logic 1 reset -1 active_high_sync } 
+	{ ap_start sc_in sc_logic 1 start -1 } 
+	{ ap_done sc_out sc_logic 1 predone -1 } 
+	{ ap_idle sc_out sc_logic 1 done -1 } 
+	{ ap_ready sc_out sc_logic 1 ready -1 } 
+	{ sext_ln145 sc_in sc_lv 14 signal 0 } 
+	{ zext_ln153 sc_in sc_lv 11 signal 1 } 
+	{ udiv_ln sc_in sc_lv 8 signal 2 } 
+	{ zext_ln143 sc_in sc_lv 3 signal 3 } 
+	{ zext_ln152 sc_in sc_lv 3 signal 4 } 
+	{ empty sc_in sc_lv 2 signal 5 } 
+	{ rev sc_in sc_lv 1 signal 6 } 
+	{ rev10 sc_in sc_lv 1 signal 7 } 
+	{ acc_03_out sc_out sc_lv 24 signal 8 } 
+	{ acc_03_out_ap_vld sc_out sc_logic 1 outvld 8 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0 sc_out sc_lv 8 signal 9 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 sc_out sc_logic 1 signal 9 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q0 sc_in sc_lv 1 signal 9 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_address0 sc_out sc_lv 8 signal 10 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_ce0 sc_out sc_logic 1 signal 10 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_q0 sc_in sc_lv 1 signal 10 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_address0 sc_out sc_lv 8 signal 11 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_ce0 sc_out sc_logic 1 signal 11 } 
+	{ imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_q0 sc_in sc_lv 1 signal 11 } 
+}
+set NewPortList {[ 
+	{ "name": "ap_clk", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "clock", "bundle":{"name": "ap_clk", "role": "default" }} , 
+ 	{ "name": "ap_rst", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "reset", "bundle":{"name": "ap_rst", "role": "default" }} , 
+ 	{ "name": "ap_start", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "start", "bundle":{"name": "ap_start", "role": "default" }} , 
+ 	{ "name": "ap_done", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "predone", "bundle":{"name": "ap_done", "role": "default" }} , 
+ 	{ "name": "ap_idle", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "done", "bundle":{"name": "ap_idle", "role": "default" }} , 
+ 	{ "name": "ap_ready", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "ready", "bundle":{"name": "ap_ready", "role": "default" }} , 
+ 	{ "name": "sext_ln145", "direction": "in", "datatype": "sc_lv", "bitwidth":14, "type": "signal", "bundle":{"name": "sext_ln145", "role": "default" }} , 
+ 	{ "name": "zext_ln153", "direction": "in", "datatype": "sc_lv", "bitwidth":11, "type": "signal", "bundle":{"name": "zext_ln153", "role": "default" }} , 
+ 	{ "name": "udiv_ln", "direction": "in", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "udiv_ln", "role": "default" }} , 
+ 	{ "name": "zext_ln143", "direction": "in", "datatype": "sc_lv", "bitwidth":3, "type": "signal", "bundle":{"name": "zext_ln143", "role": "default" }} , 
+ 	{ "name": "zext_ln152", "direction": "in", "datatype": "sc_lv", "bitwidth":3, "type": "signal", "bundle":{"name": "zext_ln152", "role": "default" }} , 
+ 	{ "name": "empty", "direction": "in", "datatype": "sc_lv", "bitwidth":2, "type": "signal", "bundle":{"name": "empty", "role": "default" }} , 
+ 	{ "name": "rev", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "rev", "role": "default" }} , 
+ 	{ "name": "rev10", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "rev10", "role": "default" }} , 
+ 	{ "name": "acc_03_out", "direction": "out", "datatype": "sc_lv", "bitwidth":24, "type": "signal", "bundle":{"name": "acc_03_out", "role": "default" }} , 
+ 	{ "name": "acc_03_out_ap_vld", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "outvld", "bundle":{"name": "acc_03_out", "role": "ap_vld" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2", "role": "address0" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2", "role": "ce0" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q0", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2", "role": "q0" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3", "role": "address0" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3", "role": "ce0" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_q0", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3", "role": "q0" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4", "role": "address0" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4", "role": "ce0" }} , 
+ 	{ "name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_q0", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4", "role": "q0" }}  ]}
+
+set ArgLastReadFirstWriteLatency {
+	conv3_lif_Pipeline_VITIS_LOOP_148_3 {
+		sext_ln145 {Type I LastRead 0 FirstWrite -1}
+		zext_ln153 {Type I LastRead 0 FirstWrite -1}
+		udiv_ln {Type I LastRead 0 FirstWrite -1}
+		zext_ln143 {Type I LastRead 0 FirstWrite -1}
+		zext_ln152 {Type I LastRead 0 FirstWrite -1}
+		empty {Type I LastRead 0 FirstWrite -1}
+		rev {Type I LastRead 0 FirstWrite -1}
+		rev10 {Type I LastRead 0 FirstWrite -1}
+		acc_03_out {Type O LastRead -1 FirstWrite 3}
+		imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2 {Type I LastRead 2 FirstWrite -1}
+		imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3 {Type I LastRead 2 FirstWrite -1}
+		imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4 {Type I LastRead 2 FirstWrite -1}
+		p_ZN7weights7CONV3_WE_0 {Type I LastRead -1 FirstWrite -1}
+		p_ZN7weights7CONV3_WE_1 {Type I LastRead -1 FirstWrite -1}
+		p_ZN7weights7CONV3_WE_2 {Type I LastRead -1 FirstWrite -1}}}
+
+set hasDtUnsupportedChannel 0
+
+set PerformanceInfo {[
+	{"Name" : "Latency", "Min" : "37", "Max" : "37"}
+	, {"Name" : "Interval", "Min" : "33", "Max" : "33"}
+]}
+
+set PipelineEnableSignalInfo {[
+	{"Pipeline" : "0", "EnableSignal" : "ap_enable_pp0"}
+]}
+
+set Spec2ImplPortList { 
+	sext_ln145 { ap_none {  { sext_ln145 in_data 0 14 } } }
+	zext_ln153 { ap_none {  { zext_ln153 in_data 0 11 } } }
+	udiv_ln { ap_none {  { udiv_ln in_data 0 8 } } }
+	zext_ln143 { ap_none {  { zext_ln143 in_data 0 3 } } }
+	zext_ln152 { ap_none {  { zext_ln152 in_data 0 3 } } }
+	empty { ap_none {  { empty in_data 0 2 } } }
+	rev { ap_none {  { rev in_data 0 1 } } }
+	rev10 { ap_none {  { rev10 in_data 0 1 } } }
+	acc_03_out { ap_vld {  { acc_03_out out_data 1 24 }  { acc_03_out_ap_vld out_vld 1 1 } } }
+	imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2 { ap_memory {  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0 mem_address 1 8 }  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 mem_ce 1 1 }  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q0 mem_dout 0 1 } } }
+	imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3 { ap_memory {  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_address0 mem_address 1 8 }  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_ce0 mem_ce 1 1 }  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_q0 mem_dout 0 1 } } }
+	imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4 { ap_memory {  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_address0 mem_address 1 8 }  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_ce0 mem_ce 1 1 }  { imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_q0 mem_dout 0 1 } } }
+}

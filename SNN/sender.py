@@ -12,38 +12,69 @@ import serial
 # ============================================================
 # CONFIGURATION
 # ============================================================
-DEFAULT_ROOT = Path("/home/daniele/Documents/embedded_systems/imu_gesture/train/train_log/test")
+DEFAULT_ROOT = Path("/home/daniele/Documents/embedded_systems/imu_gesture/SNN/train_log/test")
 SERIAL_PORT = "/dev/ttyUSB1"
 BAUD_RATE = 921600
 
 IN_CHANNELS = 6
 SEQ_LEN = 64
 N_FLOATS = IN_CHANNELS * SEQ_LEN
-TX_BYTES = N_FLOATS * 4          # 384 float32 = 1536 bytes
+TX_BYTES = N_FLOATS * 4          # 384 float32 = 1536 bytes (PS normalizes, FPGA encodes spikes)
 
 FRAME_START = b"\xA6\x6A"
 REPLY_START = 0xA5
 REPLY_END = 0x5A
 
-CLASS_NAMES = ["square", "circle", "inf", "tri"]
+CLASS_NAMES = ["square", "circle", "inf", "straight_line", "none"]
 FEATURE_COLS = ["ax", "ay", "az", "wx", "wy", "wz"]
+ACC_COLS = ["ax", "ay", "az"]
+GYRO_COLS = ["wx", "wy", "wz"]
+
+# Edge trimming thresholds (must match train_snn.py; skipped for 'none')
+TRIM_IDLE_EDGES = True
+ACC_THRESH = 0.8
+GYRO_THRESH = 0.5
+EDGE_MARGIN_SAMPLES = 2
 
 CLASS_ALIASES = {
     0: {"square", "squares", "quadrato", "quadrati"},
     1: {"circle", "circles", "cerchio", "cerchi"},
     2: {"inf", "infinity", "infinito"},
-    3: {"tri", "triangle", "triangles", "triangolo", "triangoli"},
+    3: {"straight_line", "line", "tri", "triangle", "triangles", "triangolo", "triangoli"},
+    4: {"none", "no_gesture", "idle", "nessuno", "fermo"},
 }
 
 
 # ============================================================
 # CSV PREPROCESSING (Channel-first 6x64 float32)
 # ============================================================
-def load_and_resample_csv(file_path: Path) -> np.ndarray | None:
-    df = pd.read_csv(file_path, sep=";", decimal=",", comment="#")
-    df = df.dropna(axis=1, how="all")
+def load_and_resample_csv(file_path: Path, is_idle_class: bool = False) -> np.ndarray | None:
+    df = pd.read_csv(file_path, sep=";", comment="#").dropna(axis=1, how="all")
+    df.columns = [c.strip() for c in df.columns]
 
     if len(df) < 2 or not all(col in df.columns for col in FEATURE_COLS):
+        return None
+
+    # Support both '.' (phyphox recorder) and ',' (Physics Toolbox) decimal separators
+    for col in FEATURE_COLS:
+        df[col] = (
+            df[col]
+            .astype(str)
+            .str.strip()
+            .str.replace(",", ".", regex=False)
+            .astype(np.float32)
+        )
+
+    if TRIM_IDLE_EDGES and not is_idle_class:
+        a_norm = np.linalg.norm(df[ACC_COLS].to_numpy(), axis=1)
+        w_norm = np.linalg.norm(df[GYRO_COLS].to_numpy(), axis=1)
+        active_idx = np.where((a_norm > ACC_THRESH) | (w_norm > GYRO_THRESH))[0]
+        if len(active_idx) >= 2:
+            start_idx = max(0, int(active_idx[0]) - EDGE_MARGIN_SAMPLES)
+            end_idx = min(len(df), int(active_idx[-1]) + EDGE_MARGIN_SAMPLES + 1)
+            df = df.iloc[start_idx:end_idx]
+
+    if len(df) < 2:
         return None
 
     raw = df[FEATURE_COLS].to_numpy(dtype=np.float32)
@@ -115,8 +146,8 @@ def send_series_and_get_prediction(ser: serial.Serial, sample_vec: np.ndarray) -
 # REPORTING
 # ============================================================
 def print_confusion_matrix(cm: np.ndarray):
-    print("\n=== MATRICE DI CONFUSIONE (FPGA UART HARDWARE TEST) ===")
-    col_w = 12
+    print("\n=== MATRICE DI CONFUSIONE 5x5 (FPGA SNN UART HARDWARE TEST) ===")
+    col_w = 15
     header = f"{'Reale \\ Pred':<{col_w}}" + "".join(f"{c:>{col_w}}" for c in CLASS_NAMES) + f"{'Acc %':>{col_w}}"
     print(header)
     print("-" * len(header))
@@ -135,8 +166,8 @@ def print_confusion_matrix(cm: np.ndarray):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Send 4-class IMU test CSVs over UART to Pynq-Z2 FPGA.")
-    parser.add_argument("data_dir", nargs="?", default=str(DEFAULT_ROOT), help="Root folder with 4 class subfolders")
+    parser = argparse.ArgumentParser(description="Send 5-class IMU test CSVs over UART to Pynq-Z2 SNN FPGA.")
+    parser.add_argument("data_dir", nargs="?", default=str(DEFAULT_ROOT), help="Root folder with 5 class subfolders")
     parser.add_argument("-p", "--port", default=SERIAL_PORT, help=f"Serial port (default: {SERIAL_PORT})")
     parser.add_argument("-b", "--baud", type=int, default=BAUD_RATE, help=f"Baud rate (default: {BAUD_RATE})")
     args = parser.parse_args()
@@ -170,12 +201,13 @@ def main():
     try:
         for folder in subfolders:
             true_label = resolve_label(folder.name)
-            csv_files = sorted(folder.glob("*.csv"))
+            is_idle = (true_label == 4)
+            csv_files = sorted(p for p in folder.iterdir() if p.is_file() and p.suffix.lower() == ".csv")
             folder_total = 0
             folder_correct = 0
 
             for csv_path in csv_files:
-                sample_vec = load_and_resample_csv(csv_path)
+                sample_vec = load_and_resample_csv(csv_path, is_idle_class=is_idle)
                 if sample_vec is None:
                     continue
 
@@ -191,13 +223,16 @@ def main():
                     folder_correct += 1
 
             acc = (100.0 * folder_correct / folder_total) if folder_total > 0 else 0.0
-            print(f"Cartella '{folder.name:<10}' ({CLASS_NAMES[true_label]:<6}): {folder_correct}/{folder_total} ({acc:.2f}%)")
+            print(
+                f"Cartella '{folder.name:<13}' ({CLASS_NAMES[true_label]:<13}): "
+                f"{folder_correct}/{folder_total} ({acc:.2f}%)"
+            )
 
     finally:
         ser.close()
 
     print("\n=====================================")
-    print(" RISULTATI FINALI FPGA")
+    print(" RISULTATI FINALI FPGA SNN")
     print("=====================================")
     print(f"Totale campioni : {total}")
     print(f"Corretti        : {correct}")

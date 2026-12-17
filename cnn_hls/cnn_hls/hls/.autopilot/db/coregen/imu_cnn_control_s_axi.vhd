@@ -38,7 +38,7 @@ port (
     input_seq             :out  STD_LOGIC_VECTOR(63 downto 0);
     pred_out              :in   STD_LOGIC_VECTOR(31 downto 0);
     pred_out_ap_vld       :in   STD_LOGIC;
-    logits_out_address0   :in   STD_LOGIC_VECTOR(1 downto 0);
+    logits_out_address0   :in   STD_LOGIC_VECTOR(2 downto 0);
     logits_out_ce0        :in   STD_LOGIC;
     logits_out_we0        :in   STD_LOGIC;
     logits_out_d0         :in   STD_LOGIC_VECTOR(15 downto 0);
@@ -82,7 +82,7 @@ end entity imu_cnn_control_s_axi;
 --        bit 0  - pred_out_ap_vld (Read/COR)
 --        others - reserved
 -- 0x30 ~
--- 0x37 : Memory 'logits_out' (4 * 16b)
+-- 0x3f : Memory 'logits_out' (5 * 16b)
 --        Word n : bit [15: 0] - logits_out[2n]
 --                 bit [31:16] - logits_out[2n+1]
 -- (SC = Self Clear, COR = Clear on Read, TOW = Toggle on Write, COH = Clear on Handshake)
@@ -104,7 +104,7 @@ attribute DowngradeIPIdentifiedWarnings of behave : architecture is "yes";
     constant ADDR_PRED_OUT_DATA_0  : INTEGER := 16#1c#;
     constant ADDR_PRED_OUT_CTRL    : INTEGER := 16#20#;
     constant ADDR_LOGITS_OUT_BASE  : INTEGER := 16#30#;
-    constant ADDR_LOGITS_OUT_HIGH  : INTEGER := 16#37#;
+    constant ADDR_LOGITS_OUT_HIGH  : INTEGER := 16#3f#;
     constant ADDR_BITS         : INTEGER := 6;
 
     signal AWREADY_t           : STD_LOGIC;
@@ -138,11 +138,11 @@ attribute DowngradeIPIdentifiedWarnings of behave : architecture is "yes";
     signal int_pred_out_ap_vld : STD_LOGIC;
     signal int_pred_out        : UNSIGNED(31 downto 0) := (others => '0');
     -- memory signals
-    signal int_logits_out_address0 : UNSIGNED(0 downto 0);
+    signal int_logits_out_address0 : UNSIGNED(1 downto 0);
     signal int_logits_out_ce0  : STD_LOGIC;
     signal int_logits_out_be0  : UNSIGNED(3 downto 0);
     signal int_logits_out_d0   : UNSIGNED(31 downto 0);
-    signal int_logits_out_address1 : UNSIGNED(0 downto 0);
+    signal int_logits_out_address1 : UNSIGNED(1 downto 0);
     signal int_logits_out_ce1  : STD_LOGIC;
     signal int_logits_out_q1   : UNSIGNED(31 downto 0);
     signal int_logits_out_read : STD_LOGIC;
@@ -196,8 +196,8 @@ generic map (
      BYTE_WIDTH => 8,
      WIDTH      => 32,
      BYTES      => 4,
-     DEPTH      => 2,
-     AWIDTH     => log2(2))
+     DEPTH      => 3,
+     AWIDTH     => log2(3))
 port map (
      clk0       => ACLK,
      address0   => int_logits_out_address0,
@@ -589,11 +589,11 @@ port map (
 
 -- ----------------------- Memory logic ------------------
     -- logits_out
-    int_logits_out_address0 <= RESIZE(SHIFT_RIGHT(UNSIGNED(logits_out_address0), 1), 1);
+    int_logits_out_address0 <= RESIZE(SHIFT_RIGHT(UNSIGNED(logits_out_address0), 1), 2);
     int_logits_out_ce0   <= logits_out_ce0;
     int_logits_out_be0   <= SHIFT_LEFT(TO_UNSIGNED(3, 4), TO_INTEGER(logits_out_shift0)*2) when logits_out_we0 = '1' else (others=>'0');
     int_logits_out_d0    <= UNSIGNED(logits_out_d0) & UNSIGNED(logits_out_d0);
-    int_logits_out_address1 <= raddr(2 downto 2);
+    int_logits_out_address1 <= raddr(3 downto 2);
     int_logits_out_ce1   <= '1' when ar_hs = '1' else '0';
     logits_out_shift0    <= RESIZE(UNSIGNED(logits_out_address0(0 downto 0)), 1);
 

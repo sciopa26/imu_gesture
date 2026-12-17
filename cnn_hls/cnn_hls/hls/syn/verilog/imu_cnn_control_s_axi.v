@@ -35,7 +35,7 @@
     output wire [63:0]                   input_seq,
     input  wire [31:0]                   pred_out,
     input  wire                          pred_out_ap_vld,
-    input  wire [1:0]                    logits_out_address0,
+    input  wire [2:0]                    logits_out_address0,
     input  wire                          logits_out_ce0,
     input  wire                          logits_out_we0,
     input  wire [15:0]                   logits_out_d0,
@@ -77,7 +77,7 @@
 //        bit 0  - pred_out_ap_vld (Read/COR)
 //        others - reserved
 // 0x30 ~
-// 0x37 : Memory 'logits_out' (4 * 16b)
+// 0x3f : Memory 'logits_out' (5 * 16b)
 //        Word n : bit [15: 0] - logits_out[2n]
 //                 bit [31:16] - logits_out[2n+1]
 // (SC = Self Clear, COR = Clear on Read, TOW = Toggle on Write, COH = Clear on Handshake)
@@ -94,7 +94,7 @@ localparam
     ADDR_PRED_OUT_DATA_0  = 6'h1c,
     ADDR_PRED_OUT_CTRL    = 6'h20,
     ADDR_LOGITS_OUT_BASE  = 6'h30,
-    ADDR_LOGITS_OUT_HIGH  = 6'h37,
+    ADDR_LOGITS_OUT_HIGH  = 6'h3f,
     WRIDLE                = 2'd0,
     WRDATA                = 2'd1,
     WRRESP                = 2'd2,
@@ -135,11 +135,11 @@ localparam
     reg                           int_pred_out_ap_vld;
     reg  [31:0]                   int_pred_out = 'b0;
     // memory signals
-    wire [0:0]                    int_logits_out_address0;
+    wire [1:0]                    int_logits_out_address0;
     wire                          int_logits_out_ce0;
     wire [3:0]                    int_logits_out_be0;
     wire [31:0]                   int_logits_out_d0;
-    wire [0:0]                    int_logits_out_address1;
+    wire [1:0]                    int_logits_out_address1;
     wire                          int_logits_out_ce1;
     wire [31:0]                   int_logits_out_q1;
     reg                           int_logits_out_read;
@@ -155,7 +155,7 @@ imu_cnn_control_s_axi_ram #(
     .BYTE_WIDTH ( 8 ),
     .WIDTH      ( 32 ),
     .BYTES      ( 4 ),
-    .DEPTH      ( 2 )
+    .DEPTH      ( 3 )
 ) int_logits_out (
     .clk0       ( ACLK ),
     .address0   ( int_logits_out_address0 ),
@@ -496,7 +496,7 @@ assign int_logits_out_address0 = logits_out_address0 >> 1;
 assign int_logits_out_ce0      = logits_out_ce0;
 assign int_logits_out_be0      = {2{logits_out_we0}} << (logits_out_shift0 * 2);
 assign int_logits_out_d0       = {2{logits_out_d0}};
-assign int_logits_out_address1 = raddr[2 : 2];
+assign int_logits_out_address1 = raddr[3 : 2];
 assign int_logits_out_ce1      = ar_hs;
 assign logits_out_shift0       = logits_out_address0[0:0];
 // int_logits_out_read

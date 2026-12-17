@@ -649,7 +649,7 @@ reg    conv3_ce0_local;
 wire   [0:0] icmp_ln140_fu_1284_p2;
 wire   [6:0] select_ln139_fu_1290_p3;
 wire   [4:0] empty_fu_1302_p3;
-wire   [9:0] tmp_6_fu_1335_p3;
+wire   [9:0] tmp_5_fu_1335_p3;
 wire   [9:0] zext_ln142_1_fu_1332_p1;
 wire   [9:0] add_ln142_1_fu_1342_p2;
 wire   [23:0] tmp_1_fu_1353_p129;
@@ -2699,7 +2699,7 @@ assign add_ln139_fu_1310_p2 = (t_fu_326 + empty_fu_1302_p3);
 
 assign add_ln140_fu_1316_p2 = (select_ln139_fu_1290_p3 + 7'd1);
 
-assign add_ln142_1_fu_1342_p2 = (tmp_6_fu_1335_p3 + zext_ln142_1_fu_1332_p1);
+assign add_ln142_1_fu_1342_p2 = (tmp_5_fu_1335_p3 + zext_ln142_1_fu_1332_p1);
 
 assign add_ln142_fu_1632_p2 = ($signed(zext_ln142_fu_1628_p1) + $signed(sext_ln142_fu_1624_p1));
 
@@ -3001,7 +3001,7 @@ assign shl_ln_fu_1616_p3 = {{conv3_q0}, {4'd0}};
 
 assign tmp_1_fu_1353_p129 = 'bx;
 
-assign tmp_6_fu_1335_p3 = {{trunc_ln139_reg_1929}, {4'd0}};
+assign tmp_5_fu_1335_p3 = {{trunc_ln139_reg_1929}, {4'd0}};
 
 assign trunc_ln139_fu_1298_p1 = select_ln139_fu_1290_p3[5:0];
 

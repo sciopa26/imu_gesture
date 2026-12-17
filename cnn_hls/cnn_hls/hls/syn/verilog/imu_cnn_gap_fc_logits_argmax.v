@@ -24,20 +24,21 @@ module imu_cnn_gap_fc_logits_argmax (
         ap_return
 );
 
-parameter    ap_ST_fsm_state1 = 14'd1;
-parameter    ap_ST_fsm_state2 = 14'd2;
-parameter    ap_ST_fsm_state3 = 14'd4;
-parameter    ap_ST_fsm_state4 = 14'd8;
-parameter    ap_ST_fsm_state5 = 14'd16;
-parameter    ap_ST_fsm_state6 = 14'd32;
-parameter    ap_ST_fsm_state7 = 14'd64;
-parameter    ap_ST_fsm_state8 = 14'd128;
-parameter    ap_ST_fsm_state9 = 14'd256;
-parameter    ap_ST_fsm_state10 = 14'd512;
-parameter    ap_ST_fsm_state11 = 14'd1024;
-parameter    ap_ST_fsm_state12 = 14'd2048;
-parameter    ap_ST_fsm_state13 = 14'd4096;
-parameter    ap_ST_fsm_state14 = 14'd8192;
+parameter    ap_ST_fsm_state1 = 15'd1;
+parameter    ap_ST_fsm_state2 = 15'd2;
+parameter    ap_ST_fsm_state3 = 15'd4;
+parameter    ap_ST_fsm_state4 = 15'd8;
+parameter    ap_ST_fsm_state5 = 15'd16;
+parameter    ap_ST_fsm_state6 = 15'd32;
+parameter    ap_ST_fsm_state7 = 15'd64;
+parameter    ap_ST_fsm_state8 = 15'd128;
+parameter    ap_ST_fsm_state9 = 15'd256;
+parameter    ap_ST_fsm_state10 = 15'd512;
+parameter    ap_ST_fsm_state11 = 15'd1024;
+parameter    ap_ST_fsm_state12 = 15'd2048;
+parameter    ap_ST_fsm_state13 = 15'd4096;
+parameter    ap_ST_fsm_state14 = 15'd8192;
+parameter    ap_ST_fsm_state15 = 15'd16384;
 
 input   ap_clk;
 input   ap_rst;
@@ -45,7 +46,7 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-output  [1:0] logits_out_address0;
+output  [2:0] logits_out_address0;
 output   logits_out_ce0;
 output   logits_out_we0;
 output  [15:0] logits_out_d0;
@@ -58,462 +59,467 @@ reg ap_done;
 reg ap_idle;
 reg ap_ready;
 
-(* fsm_encoding = "none" *) reg   [13:0] ap_CS_fsm;
+(* fsm_encoding = "none" *) reg   [14:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
-wire   [2:0] add_ln169_fu_1511_p2;
-reg   [2:0] add_ln169_reg_2706;
+wire   [2:0] weights_FC2_B_address0;
+wire   [4:0] weights_FC2_B_q0;
+reg   [2:0] o_1_reg_2697;
 wire    ap_CS_fsm_state9;
-wire   [1:0] trunc_ln169_3_fu_1517_p1;
-reg   [1:0] trunc_ln169_3_reg_2711;
-wire   [6:0] tmp_9_fu_1521_p3;
-reg   [6:0] tmp_9_reg_2716;
-wire   [9:0] acc_1_fu_1554_p3;
-reg   [9:0] acc_1_reg_2721;
-wire   [19:0] trunc_ln169_fu_1575_p1;
-reg   [19:0] trunc_ln169_reg_2726;
-wire   [19:0] trunc_ln169_1_fu_1580_p1;
-reg   [19:0] trunc_ln169_1_reg_2731;
-wire   [19:0] trunc_ln169_2_fu_1585_p1;
-reg   [19:0] trunc_ln169_2_reg_2736;
-reg   [15:0] maxv_reg_2741;
-wire    ap_CS_fsm_state11;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_done;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_idle;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_ready;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_1_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_1_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_2_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_2_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_3_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_3_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_4_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_4_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_5_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_5_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_6_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_6_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_7_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_7_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_8_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_8_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_9_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_9_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_10_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_10_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_11_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_11_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_12_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_12_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_13_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_13_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_14_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_14_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_15_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_15_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_16_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_16_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_17_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_17_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_18_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_18_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_19_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_19_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_20_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_20_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_21_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_21_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_22_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_22_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_23_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_23_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_24_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_24_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_25_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_25_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_26_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_26_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_27_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_27_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_28_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_28_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_29_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_29_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_30_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_30_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_31_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_31_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_32_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_32_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_33_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_33_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_34_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_34_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_35_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_35_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_36_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_36_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_37_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_37_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_38_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_38_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_39_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_39_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_40_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_40_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_41_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_41_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_42_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_42_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_43_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_43_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_44_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_44_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_45_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_45_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_46_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_46_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_47_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_47_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_48_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_48_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_49_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_49_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_50_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_50_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_51_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_51_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_52_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_52_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_53_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_53_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_54_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_54_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_55_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_55_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_56_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_56_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_57_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_57_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_58_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_58_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_59_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_59_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_60_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_60_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_61_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_61_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_62_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_62_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_63_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_63_o_ap_vld;
-wire   [9:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_conv3_address0;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_conv3_ce0;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_done;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_idle;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_ready;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_63_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_63_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_62_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_62_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_61_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_61_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_60_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_60_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_59_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_59_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_58_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_58_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_57_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_57_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_56_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_56_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_55_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_55_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_54_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_54_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_53_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_53_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_52_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_52_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_51_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_51_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_50_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_50_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_49_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_49_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_48_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_48_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_47_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_47_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_46_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_46_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_45_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_45_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_44_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_44_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_43_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_43_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_42_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_42_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_41_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_41_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_40_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_40_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_39_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_39_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_38_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_38_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_37_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_37_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_36_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_36_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_35_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_35_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_34_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_34_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_33_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_33_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_32_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_32_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_31_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_31_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_30_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_30_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_29_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_29_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_28_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_28_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_27_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_27_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_26_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_26_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_25_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_25_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_24_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_24_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_23_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_23_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_22_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_22_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_21_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_21_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_20_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_20_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_19_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_19_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_18_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_18_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_17_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_17_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_16_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_16_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_15_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_15_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_14_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_14_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_13_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_13_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_12_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_12_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_11_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_11_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_10_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_10_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_9_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_9_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_8_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_8_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_7_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_7_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_6_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_6_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_5_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_5_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_4_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_4_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_3_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_3_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_2_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_2_o_ap_vld;
-wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_1_o;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_1_o_ap_vld;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_done;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_idle;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_ready;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6465_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6465_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6363_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6363_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6261_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6261_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6159_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6159_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6057_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6057_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5955_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5955_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5853_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5853_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5751_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5751_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5649_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5649_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5547_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5547_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5445_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5445_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5343_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5343_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5241_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5241_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5139_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5139_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5037_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5037_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4935_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4935_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4833_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4833_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4731_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4731_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4629_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4629_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4527_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4527_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4425_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4425_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4323_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4323_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4221_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4221_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4119_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4119_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4017_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4017_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3915_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3915_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3813_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3813_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3711_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3711_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_369_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_369_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_357_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_357_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_345_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_345_out_ap_vld;
-wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_333_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_333_out_ap_vld;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_done;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_idle;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_ready;
-wire   [27:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out_ap_vld;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_done;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_idle;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_ready;
-wire   [31:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_argmax_out;
-wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_argmax_out_ap_vld;
-reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start_reg;
+wire   [2:0] add_ln169_fu_1515_p2;
+reg   [2:0] add_ln169_reg_2704;
+wire   [63:0] zext_ln169_fu_1521_p1;
+reg   [63:0] zext_ln169_reg_2709;
+wire   [19:0] trunc_ln169_fu_1541_p1;
+reg   [19:0] trunc_ln169_reg_2719;
+wire   [19:0] trunc_ln169_1_fu_1546_p1;
+reg   [19:0] trunc_ln169_1_reg_2724;
+wire   [19:0] trunc_ln169_2_fu_1551_p1;
+reg   [19:0] trunc_ln169_2_reg_2729;
+wire   [19:0] trunc_ln169_3_fu_1556_p1;
+reg   [19:0] trunc_ln169_3_reg_2734;
+reg   [15:0] maxv_reg_2739;
+wire   [7:0] tmp_8_fu_1572_p3;
+reg   [7:0] tmp_8_reg_2744;
+wire    ap_CS_fsm_state10;
+wire   [8:0] acc_1_fu_1580_p3;
+reg   [8:0] acc_1_reg_2749;
+wire    ap_CS_fsm_state12;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_done;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_idle;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_ready;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_1_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_1_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_2_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_2_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_3_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_3_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_4_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_4_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_5_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_5_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_6_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_6_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_7_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_7_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_8_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_8_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_9_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_9_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_10_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_10_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_11_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_11_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_12_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_12_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_13_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_13_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_14_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_14_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_15_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_15_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_16_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_16_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_17_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_17_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_18_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_18_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_19_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_19_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_20_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_20_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_21_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_21_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_22_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_22_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_23_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_23_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_24_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_24_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_25_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_25_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_26_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_26_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_27_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_27_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_28_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_28_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_29_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_29_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_30_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_30_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_31_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_31_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_32_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_32_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_33_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_33_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_34_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_34_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_35_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_35_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_36_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_36_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_37_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_37_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_38_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_38_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_39_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_39_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_40_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_40_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_41_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_41_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_42_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_42_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_43_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_43_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_44_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_44_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_45_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_45_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_46_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_46_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_47_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_47_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_48_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_48_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_49_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_49_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_50_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_50_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_51_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_51_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_52_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_52_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_53_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_53_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_54_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_54_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_55_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_55_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_56_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_56_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_57_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_57_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_58_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_58_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_59_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_59_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_60_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_60_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_61_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_61_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_62_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_62_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_63_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_63_o_ap_vld;
+wire   [9:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_conv3_address0;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_conv3_ce0;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_done;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_idle;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_ready;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_63_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_63_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_62_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_62_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_61_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_61_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_60_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_60_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_59_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_59_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_58_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_58_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_57_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_57_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_56_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_56_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_55_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_55_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_54_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_54_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_53_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_53_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_52_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_52_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_51_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_51_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_50_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_50_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_49_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_49_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_48_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_48_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_47_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_47_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_46_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_46_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_45_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_45_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_44_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_44_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_43_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_43_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_42_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_42_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_41_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_41_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_40_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_40_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_39_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_39_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_38_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_38_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_37_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_37_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_36_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_36_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_35_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_35_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_34_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_34_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_33_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_33_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_32_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_32_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_31_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_31_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_30_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_30_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_29_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_29_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_28_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_28_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_27_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_27_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_26_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_26_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_25_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_25_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_24_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_24_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_23_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_23_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_22_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_22_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_21_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_21_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_20_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_20_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_19_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_19_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_18_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_18_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_17_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_17_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_16_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_16_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_15_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_15_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_14_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_14_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_13_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_13_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_12_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_12_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_11_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_11_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_10_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_10_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_9_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_9_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_8_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_8_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_7_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_7_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_6_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_6_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_5_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_5_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_4_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_4_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_3_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_3_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_2_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_2_o_ap_vld;
+wire   [23:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_1_o;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_1_o_ap_vld;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_done;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_idle;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_ready;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6465_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6465_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6363_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6363_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6261_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6261_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6159_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6159_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6057_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6057_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5955_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5955_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5853_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5853_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5751_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5751_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5649_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5649_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5547_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5547_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5445_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5445_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5343_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5343_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5241_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5241_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5139_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5139_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5037_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5037_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4935_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4935_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4833_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4833_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4731_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4731_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4629_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4629_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4527_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4527_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4425_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4425_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4323_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4323_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4221_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4221_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4119_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4119_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4017_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4017_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3915_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3915_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3813_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3813_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3711_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3711_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_369_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_369_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_357_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_357_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_345_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_345_out_ap_vld;
+wire   [15:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_333_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_333_out_ap_vld;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_done;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_idle;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_ready;
+wire   [31:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_argmax_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_argmax_out_ap_vld;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_done;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_idle;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_ready;
+wire   [27:0] grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out;
+wire    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out_ap_vld;
+reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start_reg;
 wire    ap_CS_fsm_state2;
-reg   [23:0] gap_fu_264;
+reg   [23:0] gap_fu_254;
 wire    ap_CS_fsm_state3;
-reg   [23:0] gap_1_fu_268;
-reg   [23:0] gap_2_fu_272;
-reg   [23:0] gap_3_fu_276;
-reg   [23:0] gap_4_fu_280;
-reg   [23:0] gap_5_fu_284;
-reg   [23:0] gap_6_fu_288;
-reg   [23:0] gap_7_fu_292;
-reg   [23:0] gap_8_fu_296;
-reg   [23:0] gap_9_fu_300;
-reg   [23:0] gap_10_fu_304;
-reg   [23:0] gap_11_fu_308;
-reg   [23:0] gap_12_fu_312;
-reg   [23:0] gap_13_fu_316;
-reg   [23:0] gap_14_fu_320;
-reg   [23:0] gap_15_fu_324;
-reg   [23:0] gap_16_fu_328;
-reg   [23:0] gap_17_fu_332;
-reg   [23:0] gap_18_fu_336;
-reg   [23:0] gap_19_fu_340;
-reg   [23:0] gap_20_fu_344;
-reg   [23:0] gap_21_fu_348;
-reg   [23:0] gap_22_fu_352;
-reg   [23:0] gap_23_fu_356;
-reg   [23:0] gap_24_fu_360;
-reg   [23:0] gap_25_fu_364;
-reg   [23:0] gap_26_fu_368;
-reg   [23:0] gap_27_fu_372;
-reg   [23:0] gap_28_fu_376;
-reg   [23:0] gap_29_fu_380;
-reg   [23:0] gap_30_fu_384;
-reg   [23:0] gap_31_fu_388;
-reg   [23:0] gap_32_fu_392;
-reg   [23:0] gap_33_fu_396;
-reg   [23:0] gap_34_fu_400;
-reg   [23:0] gap_35_fu_404;
-reg   [23:0] gap_36_fu_408;
-reg   [23:0] gap_37_fu_412;
-reg   [23:0] gap_38_fu_416;
-reg   [23:0] gap_39_fu_420;
-reg   [23:0] gap_40_fu_424;
-reg   [23:0] gap_41_fu_428;
-reg   [23:0] gap_42_fu_432;
-reg   [23:0] gap_43_fu_436;
-reg   [23:0] gap_44_fu_440;
-reg   [23:0] gap_45_fu_444;
-reg   [23:0] gap_46_fu_448;
-reg   [23:0] gap_47_fu_452;
-reg   [23:0] gap_48_fu_456;
-reg   [23:0] gap_49_fu_460;
-reg   [23:0] gap_50_fu_464;
-reg   [23:0] gap_51_fu_468;
-reg   [23:0] gap_52_fu_472;
-reg   [23:0] gap_53_fu_476;
-reg   [23:0] gap_54_fu_480;
-reg   [23:0] gap_55_fu_484;
-reg   [23:0] gap_56_fu_488;
-reg   [23:0] gap_57_fu_492;
-reg   [23:0] gap_58_fu_496;
-reg   [23:0] gap_59_fu_500;
-reg   [23:0] gap_60_fu_504;
-reg   [23:0] gap_61_fu_508;
-reg   [23:0] gap_62_fu_512;
-reg   [23:0] gap_63_fu_516;
-reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start_reg;
+reg   [23:0] gap_1_fu_258;
+reg   [23:0] gap_2_fu_262;
+reg   [23:0] gap_3_fu_266;
+reg   [23:0] gap_4_fu_270;
+reg   [23:0] gap_5_fu_274;
+reg   [23:0] gap_6_fu_278;
+reg   [23:0] gap_7_fu_282;
+reg   [23:0] gap_8_fu_286;
+reg   [23:0] gap_9_fu_290;
+reg   [23:0] gap_10_fu_294;
+reg   [23:0] gap_11_fu_298;
+reg   [23:0] gap_12_fu_302;
+reg   [23:0] gap_13_fu_306;
+reg   [23:0] gap_14_fu_310;
+reg   [23:0] gap_15_fu_314;
+reg   [23:0] gap_16_fu_318;
+reg   [23:0] gap_17_fu_322;
+reg   [23:0] gap_18_fu_326;
+reg   [23:0] gap_19_fu_330;
+reg   [23:0] gap_20_fu_334;
+reg   [23:0] gap_21_fu_338;
+reg   [23:0] gap_22_fu_342;
+reg   [23:0] gap_23_fu_346;
+reg   [23:0] gap_24_fu_350;
+reg   [23:0] gap_25_fu_354;
+reg   [23:0] gap_26_fu_358;
+reg   [23:0] gap_27_fu_362;
+reg   [23:0] gap_28_fu_366;
+reg   [23:0] gap_29_fu_370;
+reg   [23:0] gap_30_fu_374;
+reg   [23:0] gap_31_fu_378;
+reg   [23:0] gap_32_fu_382;
+reg   [23:0] gap_33_fu_386;
+reg   [23:0] gap_34_fu_390;
+reg   [23:0] gap_35_fu_394;
+reg   [23:0] gap_36_fu_398;
+reg   [23:0] gap_37_fu_402;
+reg   [23:0] gap_38_fu_406;
+reg   [23:0] gap_39_fu_410;
+reg   [23:0] gap_40_fu_414;
+reg   [23:0] gap_41_fu_418;
+reg   [23:0] gap_42_fu_422;
+reg   [23:0] gap_43_fu_426;
+reg   [23:0] gap_44_fu_430;
+reg   [23:0] gap_45_fu_434;
+reg   [23:0] gap_46_fu_438;
+reg   [23:0] gap_47_fu_442;
+reg   [23:0] gap_48_fu_446;
+reg   [23:0] gap_49_fu_450;
+reg   [23:0] gap_50_fu_454;
+reg   [23:0] gap_51_fu_458;
+reg   [23:0] gap_52_fu_462;
+reg   [23:0] gap_53_fu_466;
+reg   [23:0] gap_54_fu_470;
+reg   [23:0] gap_55_fu_474;
+reg   [23:0] gap_56_fu_478;
+reg   [23:0] gap_57_fu_482;
+reg   [23:0] gap_58_fu_486;
+reg   [23:0] gap_59_fu_490;
+reg   [23:0] gap_60_fu_494;
+reg   [23:0] gap_61_fu_498;
+reg   [23:0] gap_62_fu_502;
+reg   [23:0] gap_63_fu_506;
+reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start_reg;
 wire    ap_CS_fsm_state4;
 wire    ap_CS_fsm_state5;
-reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start_reg;
+reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start_reg;
 wire    ap_CS_fsm_state6;
 wire    ap_CS_fsm_state7;
-reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start_reg;
-wire   [0:0] icmp_ln169_fu_1505_p2;
-wire    ap_CS_fsm_state10;
-reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start_reg;
-wire    ap_CS_fsm_state13;
-wire   [63:0] zext_ln169_fu_1601_p1;
-reg   [2:0] o_fu_108;
-reg   [23:0] empty_fu_112;
-reg   [23:0] logits_fu_116;
-reg   [23:0] logits_1_fu_120;
-reg   [23:0] logits_2_fu_124;
+reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start_reg;
+wire   [0:0] icmp_ln169_fu_1509_p2;
 wire    ap_CS_fsm_state14;
+reg    grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start_reg;
+wire    ap_CS_fsm_state11;
+reg   [2:0] o_fu_94;
+reg   [23:0] empty_fu_98;
+reg   [23:0] logits_fu_102;
+reg   [23:0] logits_1_fu_106;
+reg   [23:0] logits_2_fu_110;
+reg   [23:0] logits_3_fu_114;
+wire    ap_CS_fsm_state15;
+reg    weights_FC2_B_ce0_local;
 reg    logits_out_we0_local;
 reg    logits_out_ce0_local;
-wire    ap_CS_fsm_state12;
-wire   [5:0] tmp_2_fu_1530_p9;
-wire   [5:0] tmp_2_fu_1530_p11;
-reg   [13:0] ap_NS_fsm;
+wire    ap_CS_fsm_state13;
+reg   [14:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
 wire    ap_ST_fsm_state2_blk;
 reg    ap_ST_fsm_state3_blk;
@@ -523,720 +529,707 @@ wire    ap_ST_fsm_state6_blk;
 reg    ap_ST_fsm_state7_blk;
 wire    ap_ST_fsm_state8_blk;
 wire    ap_ST_fsm_state9_blk;
-reg    ap_ST_fsm_state10_blk;
-wire    ap_ST_fsm_state11_blk;
+wire    ap_ST_fsm_state10_blk;
+reg    ap_ST_fsm_state11_blk;
 wire    ap_ST_fsm_state12_blk;
-reg    ap_ST_fsm_state13_blk;
-wire    ap_ST_fsm_state14_blk;
-wire   [1:0] tmp_2_fu_1530_p1;
-wire   [1:0] tmp_2_fu_1530_p3;
-wire  signed [1:0] tmp_2_fu_1530_p5;
-wire  signed [1:0] tmp_2_fu_1530_p7;
+wire    ap_ST_fsm_state13_blk;
+reg    ap_ST_fsm_state14_blk;
+wire    ap_ST_fsm_state15_blk;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
-#0 ap_CS_fsm = 14'd1;
-#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start_reg = 1'b0;
-#0 gap_fu_264 = 24'd0;
-#0 gap_1_fu_268 = 24'd0;
-#0 gap_2_fu_272 = 24'd0;
-#0 gap_3_fu_276 = 24'd0;
-#0 gap_4_fu_280 = 24'd0;
-#0 gap_5_fu_284 = 24'd0;
-#0 gap_6_fu_288 = 24'd0;
-#0 gap_7_fu_292 = 24'd0;
-#0 gap_8_fu_296 = 24'd0;
-#0 gap_9_fu_300 = 24'd0;
-#0 gap_10_fu_304 = 24'd0;
-#0 gap_11_fu_308 = 24'd0;
-#0 gap_12_fu_312 = 24'd0;
-#0 gap_13_fu_316 = 24'd0;
-#0 gap_14_fu_320 = 24'd0;
-#0 gap_15_fu_324 = 24'd0;
-#0 gap_16_fu_328 = 24'd0;
-#0 gap_17_fu_332 = 24'd0;
-#0 gap_18_fu_336 = 24'd0;
-#0 gap_19_fu_340 = 24'd0;
-#0 gap_20_fu_344 = 24'd0;
-#0 gap_21_fu_348 = 24'd0;
-#0 gap_22_fu_352 = 24'd0;
-#0 gap_23_fu_356 = 24'd0;
-#0 gap_24_fu_360 = 24'd0;
-#0 gap_25_fu_364 = 24'd0;
-#0 gap_26_fu_368 = 24'd0;
-#0 gap_27_fu_372 = 24'd0;
-#0 gap_28_fu_376 = 24'd0;
-#0 gap_29_fu_380 = 24'd0;
-#0 gap_30_fu_384 = 24'd0;
-#0 gap_31_fu_388 = 24'd0;
-#0 gap_32_fu_392 = 24'd0;
-#0 gap_33_fu_396 = 24'd0;
-#0 gap_34_fu_400 = 24'd0;
-#0 gap_35_fu_404 = 24'd0;
-#0 gap_36_fu_408 = 24'd0;
-#0 gap_37_fu_412 = 24'd0;
-#0 gap_38_fu_416 = 24'd0;
-#0 gap_39_fu_420 = 24'd0;
-#0 gap_40_fu_424 = 24'd0;
-#0 gap_41_fu_428 = 24'd0;
-#0 gap_42_fu_432 = 24'd0;
-#0 gap_43_fu_436 = 24'd0;
-#0 gap_44_fu_440 = 24'd0;
-#0 gap_45_fu_444 = 24'd0;
-#0 gap_46_fu_448 = 24'd0;
-#0 gap_47_fu_452 = 24'd0;
-#0 gap_48_fu_456 = 24'd0;
-#0 gap_49_fu_460 = 24'd0;
-#0 gap_50_fu_464 = 24'd0;
-#0 gap_51_fu_468 = 24'd0;
-#0 gap_52_fu_472 = 24'd0;
-#0 gap_53_fu_476 = 24'd0;
-#0 gap_54_fu_480 = 24'd0;
-#0 gap_55_fu_484 = 24'd0;
-#0 gap_56_fu_488 = 24'd0;
-#0 gap_57_fu_492 = 24'd0;
-#0 gap_58_fu_496 = 24'd0;
-#0 gap_59_fu_500 = 24'd0;
-#0 gap_60_fu_504 = 24'd0;
-#0 gap_61_fu_508 = 24'd0;
-#0 gap_62_fu_512 = 24'd0;
-#0 gap_63_fu_516 = 24'd0;
-#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start_reg = 1'b0;
-#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start_reg = 1'b0;
-#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start_reg = 1'b0;
-#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start_reg = 1'b0;
-#0 o_fu_108 = 3'd0;
-#0 empty_fu_112 = 24'd0;
-#0 logits_fu_116 = 24'd0;
-#0 logits_1_fu_120 = 24'd0;
-#0 logits_2_fu_124 = 24'd0;
+#0 ap_CS_fsm = 15'd1;
+#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start_reg = 1'b0;
+#0 gap_fu_254 = 24'd0;
+#0 gap_1_fu_258 = 24'd0;
+#0 gap_2_fu_262 = 24'd0;
+#0 gap_3_fu_266 = 24'd0;
+#0 gap_4_fu_270 = 24'd0;
+#0 gap_5_fu_274 = 24'd0;
+#0 gap_6_fu_278 = 24'd0;
+#0 gap_7_fu_282 = 24'd0;
+#0 gap_8_fu_286 = 24'd0;
+#0 gap_9_fu_290 = 24'd0;
+#0 gap_10_fu_294 = 24'd0;
+#0 gap_11_fu_298 = 24'd0;
+#0 gap_12_fu_302 = 24'd0;
+#0 gap_13_fu_306 = 24'd0;
+#0 gap_14_fu_310 = 24'd0;
+#0 gap_15_fu_314 = 24'd0;
+#0 gap_16_fu_318 = 24'd0;
+#0 gap_17_fu_322 = 24'd0;
+#0 gap_18_fu_326 = 24'd0;
+#0 gap_19_fu_330 = 24'd0;
+#0 gap_20_fu_334 = 24'd0;
+#0 gap_21_fu_338 = 24'd0;
+#0 gap_22_fu_342 = 24'd0;
+#0 gap_23_fu_346 = 24'd0;
+#0 gap_24_fu_350 = 24'd0;
+#0 gap_25_fu_354 = 24'd0;
+#0 gap_26_fu_358 = 24'd0;
+#0 gap_27_fu_362 = 24'd0;
+#0 gap_28_fu_366 = 24'd0;
+#0 gap_29_fu_370 = 24'd0;
+#0 gap_30_fu_374 = 24'd0;
+#0 gap_31_fu_378 = 24'd0;
+#0 gap_32_fu_382 = 24'd0;
+#0 gap_33_fu_386 = 24'd0;
+#0 gap_34_fu_390 = 24'd0;
+#0 gap_35_fu_394 = 24'd0;
+#0 gap_36_fu_398 = 24'd0;
+#0 gap_37_fu_402 = 24'd0;
+#0 gap_38_fu_406 = 24'd0;
+#0 gap_39_fu_410 = 24'd0;
+#0 gap_40_fu_414 = 24'd0;
+#0 gap_41_fu_418 = 24'd0;
+#0 gap_42_fu_422 = 24'd0;
+#0 gap_43_fu_426 = 24'd0;
+#0 gap_44_fu_430 = 24'd0;
+#0 gap_45_fu_434 = 24'd0;
+#0 gap_46_fu_438 = 24'd0;
+#0 gap_47_fu_442 = 24'd0;
+#0 gap_48_fu_446 = 24'd0;
+#0 gap_49_fu_450 = 24'd0;
+#0 gap_50_fu_454 = 24'd0;
+#0 gap_51_fu_458 = 24'd0;
+#0 gap_52_fu_462 = 24'd0;
+#0 gap_53_fu_466 = 24'd0;
+#0 gap_54_fu_470 = 24'd0;
+#0 gap_55_fu_474 = 24'd0;
+#0 gap_56_fu_478 = 24'd0;
+#0 gap_57_fu_482 = 24'd0;
+#0 gap_58_fu_486 = 24'd0;
+#0 gap_59_fu_490 = 24'd0;
+#0 gap_60_fu_494 = 24'd0;
+#0 gap_61_fu_498 = 24'd0;
+#0 gap_62_fu_502 = 24'd0;
+#0 gap_63_fu_506 = 24'd0;
+#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start_reg = 1'b0;
+#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start_reg = 1'b0;
+#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start_reg = 1'b0;
+#0 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start_reg = 1'b0;
+#0 o_fu_94 = 3'd0;
+#0 empty_fu_98 = 24'd0;
+#0 logits_fu_102 = 24'd0;
+#0 logits_1_fu_106 = 24'd0;
+#0 logits_2_fu_110 = 24'd0;
+#0 logits_3_fu_114 = 24'd0;
 end
 
-imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533(
+imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R #(
+    .DataWidth( 5 ),
+    .AddressRange( 5 ),
+    .AddressWidth( 3 ))
+weights_FC2_B_U(
+    .clk(ap_clk),
+    .reset(ap_rst),
+    .address0(weights_FC2_B_address0),
+    .ce0(weights_FC2_B_ce0_local),
+    .q0(weights_FC2_B_q0)
+);
+
+imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start),
-    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_done),
-    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_idle),
-    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_ready),
-    .gap_i(gap_fu_264),
-    .gap_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_o),
-    .gap_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_o_ap_vld),
-    .gap_1_i(gap_1_fu_268),
-    .gap_1_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_1_o),
-    .gap_1_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_1_o_ap_vld),
-    .gap_2_i(gap_2_fu_272),
-    .gap_2_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_2_o),
-    .gap_2_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_2_o_ap_vld),
-    .gap_3_i(gap_3_fu_276),
-    .gap_3_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_3_o),
-    .gap_3_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_3_o_ap_vld),
-    .gap_4_i(gap_4_fu_280),
-    .gap_4_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_4_o),
-    .gap_4_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_4_o_ap_vld),
-    .gap_5_i(gap_5_fu_284),
-    .gap_5_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_5_o),
-    .gap_5_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_5_o_ap_vld),
-    .gap_6_i(gap_6_fu_288),
-    .gap_6_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_6_o),
-    .gap_6_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_6_o_ap_vld),
-    .gap_7_i(gap_7_fu_292),
-    .gap_7_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_7_o),
-    .gap_7_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_7_o_ap_vld),
-    .gap_8_i(gap_8_fu_296),
-    .gap_8_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_8_o),
-    .gap_8_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_8_o_ap_vld),
-    .gap_9_i(gap_9_fu_300),
-    .gap_9_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_9_o),
-    .gap_9_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_9_o_ap_vld),
-    .gap_10_i(gap_10_fu_304),
-    .gap_10_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_10_o),
-    .gap_10_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_10_o_ap_vld),
-    .gap_11_i(gap_11_fu_308),
-    .gap_11_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_11_o),
-    .gap_11_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_11_o_ap_vld),
-    .gap_12_i(gap_12_fu_312),
-    .gap_12_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_12_o),
-    .gap_12_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_12_o_ap_vld),
-    .gap_13_i(gap_13_fu_316),
-    .gap_13_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_13_o),
-    .gap_13_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_13_o_ap_vld),
-    .gap_14_i(gap_14_fu_320),
-    .gap_14_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_14_o),
-    .gap_14_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_14_o_ap_vld),
-    .gap_15_i(gap_15_fu_324),
-    .gap_15_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_15_o),
-    .gap_15_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_15_o_ap_vld),
-    .gap_16_i(gap_16_fu_328),
-    .gap_16_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_16_o),
-    .gap_16_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_16_o_ap_vld),
-    .gap_17_i(gap_17_fu_332),
-    .gap_17_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_17_o),
-    .gap_17_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_17_o_ap_vld),
-    .gap_18_i(gap_18_fu_336),
-    .gap_18_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_18_o),
-    .gap_18_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_18_o_ap_vld),
-    .gap_19_i(gap_19_fu_340),
-    .gap_19_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_19_o),
-    .gap_19_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_19_o_ap_vld),
-    .gap_20_i(gap_20_fu_344),
-    .gap_20_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_20_o),
-    .gap_20_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_20_o_ap_vld),
-    .gap_21_i(gap_21_fu_348),
-    .gap_21_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_21_o),
-    .gap_21_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_21_o_ap_vld),
-    .gap_22_i(gap_22_fu_352),
-    .gap_22_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_22_o),
-    .gap_22_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_22_o_ap_vld),
-    .gap_23_i(gap_23_fu_356),
-    .gap_23_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_23_o),
-    .gap_23_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_23_o_ap_vld),
-    .gap_24_i(gap_24_fu_360),
-    .gap_24_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_24_o),
-    .gap_24_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_24_o_ap_vld),
-    .gap_25_i(gap_25_fu_364),
-    .gap_25_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_25_o),
-    .gap_25_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_25_o_ap_vld),
-    .gap_26_i(gap_26_fu_368),
-    .gap_26_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_26_o),
-    .gap_26_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_26_o_ap_vld),
-    .gap_27_i(gap_27_fu_372),
-    .gap_27_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_27_o),
-    .gap_27_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_27_o_ap_vld),
-    .gap_28_i(gap_28_fu_376),
-    .gap_28_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_28_o),
-    .gap_28_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_28_o_ap_vld),
-    .gap_29_i(gap_29_fu_380),
-    .gap_29_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_29_o),
-    .gap_29_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_29_o_ap_vld),
-    .gap_30_i(gap_30_fu_384),
-    .gap_30_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_30_o),
-    .gap_30_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_30_o_ap_vld),
-    .gap_31_i(gap_31_fu_388),
-    .gap_31_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_31_o),
-    .gap_31_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_31_o_ap_vld),
-    .gap_32_i(gap_32_fu_392),
-    .gap_32_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_32_o),
-    .gap_32_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_32_o_ap_vld),
-    .gap_33_i(gap_33_fu_396),
-    .gap_33_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_33_o),
-    .gap_33_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_33_o_ap_vld),
-    .gap_34_i(gap_34_fu_400),
-    .gap_34_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_34_o),
-    .gap_34_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_34_o_ap_vld),
-    .gap_35_i(gap_35_fu_404),
-    .gap_35_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_35_o),
-    .gap_35_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_35_o_ap_vld),
-    .gap_36_i(gap_36_fu_408),
-    .gap_36_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_36_o),
-    .gap_36_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_36_o_ap_vld),
-    .gap_37_i(gap_37_fu_412),
-    .gap_37_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_37_o),
-    .gap_37_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_37_o_ap_vld),
-    .gap_38_i(gap_38_fu_416),
-    .gap_38_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_38_o),
-    .gap_38_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_38_o_ap_vld),
-    .gap_39_i(gap_39_fu_420),
-    .gap_39_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_39_o),
-    .gap_39_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_39_o_ap_vld),
-    .gap_40_i(gap_40_fu_424),
-    .gap_40_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_40_o),
-    .gap_40_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_40_o_ap_vld),
-    .gap_41_i(gap_41_fu_428),
-    .gap_41_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_41_o),
-    .gap_41_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_41_o_ap_vld),
-    .gap_42_i(gap_42_fu_432),
-    .gap_42_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_42_o),
-    .gap_42_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_42_o_ap_vld),
-    .gap_43_i(gap_43_fu_436),
-    .gap_43_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_43_o),
-    .gap_43_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_43_o_ap_vld),
-    .gap_44_i(gap_44_fu_440),
-    .gap_44_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_44_o),
-    .gap_44_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_44_o_ap_vld),
-    .gap_45_i(gap_45_fu_444),
-    .gap_45_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_45_o),
-    .gap_45_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_45_o_ap_vld),
-    .gap_46_i(gap_46_fu_448),
-    .gap_46_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_46_o),
-    .gap_46_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_46_o_ap_vld),
-    .gap_47_i(gap_47_fu_452),
-    .gap_47_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_47_o),
-    .gap_47_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_47_o_ap_vld),
-    .gap_48_i(gap_48_fu_456),
-    .gap_48_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_48_o),
-    .gap_48_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_48_o_ap_vld),
-    .gap_49_i(gap_49_fu_460),
-    .gap_49_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_49_o),
-    .gap_49_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_49_o_ap_vld),
-    .gap_50_i(gap_50_fu_464),
-    .gap_50_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_50_o),
-    .gap_50_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_50_o_ap_vld),
-    .gap_51_i(gap_51_fu_468),
-    .gap_51_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_51_o),
-    .gap_51_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_51_o_ap_vld),
-    .gap_52_i(gap_52_fu_472),
-    .gap_52_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_52_o),
-    .gap_52_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_52_o_ap_vld),
-    .gap_53_i(gap_53_fu_476),
-    .gap_53_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_53_o),
-    .gap_53_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_53_o_ap_vld),
-    .gap_54_i(gap_54_fu_480),
-    .gap_54_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_54_o),
-    .gap_54_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_54_o_ap_vld),
-    .gap_55_i(gap_55_fu_484),
-    .gap_55_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_55_o),
-    .gap_55_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_55_o_ap_vld),
-    .gap_56_i(gap_56_fu_488),
-    .gap_56_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_56_o),
-    .gap_56_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_56_o_ap_vld),
-    .gap_57_i(gap_57_fu_492),
-    .gap_57_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_57_o),
-    .gap_57_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_57_o_ap_vld),
-    .gap_58_i(gap_58_fu_496),
-    .gap_58_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_58_o),
-    .gap_58_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_58_o_ap_vld),
-    .gap_59_i(gap_59_fu_500),
-    .gap_59_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_59_o),
-    .gap_59_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_59_o_ap_vld),
-    .gap_60_i(gap_60_fu_504),
-    .gap_60_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_60_o),
-    .gap_60_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_60_o_ap_vld),
-    .gap_61_i(gap_61_fu_508),
-    .gap_61_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_61_o),
-    .gap_61_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_61_o_ap_vld),
-    .gap_62_i(gap_62_fu_512),
-    .gap_62_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_62_o),
-    .gap_62_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_62_o_ap_vld),
-    .gap_63_i(gap_63_fu_516),
-    .gap_63_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_63_o),
-    .gap_63_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_63_o_ap_vld),
-    .conv3_address0(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_conv3_address0),
-    .conv3_ce0(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_conv3_ce0),
+    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start),
+    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_done),
+    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_idle),
+    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_ready),
+    .gap_i(gap_fu_254),
+    .gap_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_o),
+    .gap_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_o_ap_vld),
+    .gap_1_i(gap_1_fu_258),
+    .gap_1_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_1_o),
+    .gap_1_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_1_o_ap_vld),
+    .gap_2_i(gap_2_fu_262),
+    .gap_2_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_2_o),
+    .gap_2_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_2_o_ap_vld),
+    .gap_3_i(gap_3_fu_266),
+    .gap_3_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_3_o),
+    .gap_3_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_3_o_ap_vld),
+    .gap_4_i(gap_4_fu_270),
+    .gap_4_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_4_o),
+    .gap_4_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_4_o_ap_vld),
+    .gap_5_i(gap_5_fu_274),
+    .gap_5_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_5_o),
+    .gap_5_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_5_o_ap_vld),
+    .gap_6_i(gap_6_fu_278),
+    .gap_6_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_6_o),
+    .gap_6_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_6_o_ap_vld),
+    .gap_7_i(gap_7_fu_282),
+    .gap_7_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_7_o),
+    .gap_7_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_7_o_ap_vld),
+    .gap_8_i(gap_8_fu_286),
+    .gap_8_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_8_o),
+    .gap_8_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_8_o_ap_vld),
+    .gap_9_i(gap_9_fu_290),
+    .gap_9_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_9_o),
+    .gap_9_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_9_o_ap_vld),
+    .gap_10_i(gap_10_fu_294),
+    .gap_10_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_10_o),
+    .gap_10_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_10_o_ap_vld),
+    .gap_11_i(gap_11_fu_298),
+    .gap_11_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_11_o),
+    .gap_11_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_11_o_ap_vld),
+    .gap_12_i(gap_12_fu_302),
+    .gap_12_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_12_o),
+    .gap_12_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_12_o_ap_vld),
+    .gap_13_i(gap_13_fu_306),
+    .gap_13_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_13_o),
+    .gap_13_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_13_o_ap_vld),
+    .gap_14_i(gap_14_fu_310),
+    .gap_14_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_14_o),
+    .gap_14_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_14_o_ap_vld),
+    .gap_15_i(gap_15_fu_314),
+    .gap_15_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_15_o),
+    .gap_15_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_15_o_ap_vld),
+    .gap_16_i(gap_16_fu_318),
+    .gap_16_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_16_o),
+    .gap_16_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_16_o_ap_vld),
+    .gap_17_i(gap_17_fu_322),
+    .gap_17_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_17_o),
+    .gap_17_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_17_o_ap_vld),
+    .gap_18_i(gap_18_fu_326),
+    .gap_18_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_18_o),
+    .gap_18_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_18_o_ap_vld),
+    .gap_19_i(gap_19_fu_330),
+    .gap_19_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_19_o),
+    .gap_19_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_19_o_ap_vld),
+    .gap_20_i(gap_20_fu_334),
+    .gap_20_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_20_o),
+    .gap_20_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_20_o_ap_vld),
+    .gap_21_i(gap_21_fu_338),
+    .gap_21_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_21_o),
+    .gap_21_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_21_o_ap_vld),
+    .gap_22_i(gap_22_fu_342),
+    .gap_22_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_22_o),
+    .gap_22_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_22_o_ap_vld),
+    .gap_23_i(gap_23_fu_346),
+    .gap_23_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_23_o),
+    .gap_23_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_23_o_ap_vld),
+    .gap_24_i(gap_24_fu_350),
+    .gap_24_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_24_o),
+    .gap_24_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_24_o_ap_vld),
+    .gap_25_i(gap_25_fu_354),
+    .gap_25_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_25_o),
+    .gap_25_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_25_o_ap_vld),
+    .gap_26_i(gap_26_fu_358),
+    .gap_26_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_26_o),
+    .gap_26_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_26_o_ap_vld),
+    .gap_27_i(gap_27_fu_362),
+    .gap_27_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_27_o),
+    .gap_27_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_27_o_ap_vld),
+    .gap_28_i(gap_28_fu_366),
+    .gap_28_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_28_o),
+    .gap_28_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_28_o_ap_vld),
+    .gap_29_i(gap_29_fu_370),
+    .gap_29_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_29_o),
+    .gap_29_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_29_o_ap_vld),
+    .gap_30_i(gap_30_fu_374),
+    .gap_30_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_30_o),
+    .gap_30_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_30_o_ap_vld),
+    .gap_31_i(gap_31_fu_378),
+    .gap_31_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_31_o),
+    .gap_31_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_31_o_ap_vld),
+    .gap_32_i(gap_32_fu_382),
+    .gap_32_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_32_o),
+    .gap_32_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_32_o_ap_vld),
+    .gap_33_i(gap_33_fu_386),
+    .gap_33_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_33_o),
+    .gap_33_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_33_o_ap_vld),
+    .gap_34_i(gap_34_fu_390),
+    .gap_34_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_34_o),
+    .gap_34_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_34_o_ap_vld),
+    .gap_35_i(gap_35_fu_394),
+    .gap_35_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_35_o),
+    .gap_35_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_35_o_ap_vld),
+    .gap_36_i(gap_36_fu_398),
+    .gap_36_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_36_o),
+    .gap_36_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_36_o_ap_vld),
+    .gap_37_i(gap_37_fu_402),
+    .gap_37_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_37_o),
+    .gap_37_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_37_o_ap_vld),
+    .gap_38_i(gap_38_fu_406),
+    .gap_38_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_38_o),
+    .gap_38_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_38_o_ap_vld),
+    .gap_39_i(gap_39_fu_410),
+    .gap_39_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_39_o),
+    .gap_39_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_39_o_ap_vld),
+    .gap_40_i(gap_40_fu_414),
+    .gap_40_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_40_o),
+    .gap_40_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_40_o_ap_vld),
+    .gap_41_i(gap_41_fu_418),
+    .gap_41_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_41_o),
+    .gap_41_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_41_o_ap_vld),
+    .gap_42_i(gap_42_fu_422),
+    .gap_42_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_42_o),
+    .gap_42_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_42_o_ap_vld),
+    .gap_43_i(gap_43_fu_426),
+    .gap_43_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_43_o),
+    .gap_43_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_43_o_ap_vld),
+    .gap_44_i(gap_44_fu_430),
+    .gap_44_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_44_o),
+    .gap_44_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_44_o_ap_vld),
+    .gap_45_i(gap_45_fu_434),
+    .gap_45_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_45_o),
+    .gap_45_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_45_o_ap_vld),
+    .gap_46_i(gap_46_fu_438),
+    .gap_46_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_46_o),
+    .gap_46_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_46_o_ap_vld),
+    .gap_47_i(gap_47_fu_442),
+    .gap_47_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_47_o),
+    .gap_47_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_47_o_ap_vld),
+    .gap_48_i(gap_48_fu_446),
+    .gap_48_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_48_o),
+    .gap_48_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_48_o_ap_vld),
+    .gap_49_i(gap_49_fu_450),
+    .gap_49_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_49_o),
+    .gap_49_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_49_o_ap_vld),
+    .gap_50_i(gap_50_fu_454),
+    .gap_50_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_50_o),
+    .gap_50_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_50_o_ap_vld),
+    .gap_51_i(gap_51_fu_458),
+    .gap_51_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_51_o),
+    .gap_51_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_51_o_ap_vld),
+    .gap_52_i(gap_52_fu_462),
+    .gap_52_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_52_o),
+    .gap_52_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_52_o_ap_vld),
+    .gap_53_i(gap_53_fu_466),
+    .gap_53_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_53_o),
+    .gap_53_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_53_o_ap_vld),
+    .gap_54_i(gap_54_fu_470),
+    .gap_54_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_54_o),
+    .gap_54_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_54_o_ap_vld),
+    .gap_55_i(gap_55_fu_474),
+    .gap_55_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_55_o),
+    .gap_55_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_55_o_ap_vld),
+    .gap_56_i(gap_56_fu_478),
+    .gap_56_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_56_o),
+    .gap_56_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_56_o_ap_vld),
+    .gap_57_i(gap_57_fu_482),
+    .gap_57_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_57_o),
+    .gap_57_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_57_o_ap_vld),
+    .gap_58_i(gap_58_fu_486),
+    .gap_58_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_58_o),
+    .gap_58_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_58_o_ap_vld),
+    .gap_59_i(gap_59_fu_490),
+    .gap_59_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_59_o),
+    .gap_59_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_59_o_ap_vld),
+    .gap_60_i(gap_60_fu_494),
+    .gap_60_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_60_o),
+    .gap_60_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_60_o_ap_vld),
+    .gap_61_i(gap_61_fu_498),
+    .gap_61_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_61_o),
+    .gap_61_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_61_o_ap_vld),
+    .gap_62_i(gap_62_fu_502),
+    .gap_62_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_62_o),
+    .gap_62_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_62_o_ap_vld),
+    .gap_63_i(gap_63_fu_506),
+    .gap_63_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_63_o),
+    .gap_63_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_63_o_ap_vld),
+    .conv3_address0(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_conv3_address0),
+    .conv3_ce0(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_conv3_ce0),
     .conv3_q0(conv3_q0)
 );
 
-imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603(
+imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start),
-    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_done),
-    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_idle),
-    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_ready),
-    .gap_i(gap_fu_264),
-    .gap_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_o),
-    .gap_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_o_ap_vld),
-    .gap_63_i(gap_63_fu_516),
-    .gap_63_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_63_o),
-    .gap_63_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_63_o_ap_vld),
-    .gap_62_i(gap_62_fu_512),
-    .gap_62_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_62_o),
-    .gap_62_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_62_o_ap_vld),
-    .gap_61_i(gap_61_fu_508),
-    .gap_61_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_61_o),
-    .gap_61_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_61_o_ap_vld),
-    .gap_60_i(gap_60_fu_504),
-    .gap_60_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_60_o),
-    .gap_60_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_60_o_ap_vld),
-    .gap_59_i(gap_59_fu_500),
-    .gap_59_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_59_o),
-    .gap_59_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_59_o_ap_vld),
-    .gap_58_i(gap_58_fu_496),
-    .gap_58_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_58_o),
-    .gap_58_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_58_o_ap_vld),
-    .gap_57_i(gap_57_fu_492),
-    .gap_57_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_57_o),
-    .gap_57_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_57_o_ap_vld),
-    .gap_56_i(gap_56_fu_488),
-    .gap_56_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_56_o),
-    .gap_56_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_56_o_ap_vld),
-    .gap_55_i(gap_55_fu_484),
-    .gap_55_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_55_o),
-    .gap_55_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_55_o_ap_vld),
-    .gap_54_i(gap_54_fu_480),
-    .gap_54_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_54_o),
-    .gap_54_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_54_o_ap_vld),
-    .gap_53_i(gap_53_fu_476),
-    .gap_53_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_53_o),
-    .gap_53_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_53_o_ap_vld),
-    .gap_52_i(gap_52_fu_472),
-    .gap_52_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_52_o),
-    .gap_52_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_52_o_ap_vld),
-    .gap_51_i(gap_51_fu_468),
-    .gap_51_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_51_o),
-    .gap_51_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_51_o_ap_vld),
-    .gap_50_i(gap_50_fu_464),
-    .gap_50_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_50_o),
-    .gap_50_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_50_o_ap_vld),
-    .gap_49_i(gap_49_fu_460),
-    .gap_49_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_49_o),
-    .gap_49_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_49_o_ap_vld),
-    .gap_48_i(gap_48_fu_456),
-    .gap_48_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_48_o),
-    .gap_48_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_48_o_ap_vld),
-    .gap_47_i(gap_47_fu_452),
-    .gap_47_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_47_o),
-    .gap_47_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_47_o_ap_vld),
-    .gap_46_i(gap_46_fu_448),
-    .gap_46_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_46_o),
-    .gap_46_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_46_o_ap_vld),
-    .gap_45_i(gap_45_fu_444),
-    .gap_45_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_45_o),
-    .gap_45_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_45_o_ap_vld),
-    .gap_44_i(gap_44_fu_440),
-    .gap_44_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_44_o),
-    .gap_44_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_44_o_ap_vld),
-    .gap_43_i(gap_43_fu_436),
-    .gap_43_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_43_o),
-    .gap_43_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_43_o_ap_vld),
-    .gap_42_i(gap_42_fu_432),
-    .gap_42_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_42_o),
-    .gap_42_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_42_o_ap_vld),
-    .gap_41_i(gap_41_fu_428),
-    .gap_41_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_41_o),
-    .gap_41_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_41_o_ap_vld),
-    .gap_40_i(gap_40_fu_424),
-    .gap_40_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_40_o),
-    .gap_40_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_40_o_ap_vld),
-    .gap_39_i(gap_39_fu_420),
-    .gap_39_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_39_o),
-    .gap_39_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_39_o_ap_vld),
-    .gap_38_i(gap_38_fu_416),
-    .gap_38_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_38_o),
-    .gap_38_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_38_o_ap_vld),
-    .gap_37_i(gap_37_fu_412),
-    .gap_37_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_37_o),
-    .gap_37_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_37_o_ap_vld),
-    .gap_36_i(gap_36_fu_408),
-    .gap_36_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_36_o),
-    .gap_36_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_36_o_ap_vld),
-    .gap_35_i(gap_35_fu_404),
-    .gap_35_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_35_o),
-    .gap_35_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_35_o_ap_vld),
-    .gap_34_i(gap_34_fu_400),
-    .gap_34_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_34_o),
-    .gap_34_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_34_o_ap_vld),
-    .gap_33_i(gap_33_fu_396),
-    .gap_33_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_33_o),
-    .gap_33_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_33_o_ap_vld),
-    .gap_32_i(gap_32_fu_392),
-    .gap_32_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_32_o),
-    .gap_32_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_32_o_ap_vld),
-    .gap_31_i(gap_31_fu_388),
-    .gap_31_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_31_o),
-    .gap_31_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_31_o_ap_vld),
-    .gap_30_i(gap_30_fu_384),
-    .gap_30_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_30_o),
-    .gap_30_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_30_o_ap_vld),
-    .gap_29_i(gap_29_fu_380),
-    .gap_29_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_29_o),
-    .gap_29_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_29_o_ap_vld),
-    .gap_28_i(gap_28_fu_376),
-    .gap_28_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_28_o),
-    .gap_28_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_28_o_ap_vld),
-    .gap_27_i(gap_27_fu_372),
-    .gap_27_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_27_o),
-    .gap_27_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_27_o_ap_vld),
-    .gap_26_i(gap_26_fu_368),
-    .gap_26_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_26_o),
-    .gap_26_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_26_o_ap_vld),
-    .gap_25_i(gap_25_fu_364),
-    .gap_25_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_25_o),
-    .gap_25_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_25_o_ap_vld),
-    .gap_24_i(gap_24_fu_360),
-    .gap_24_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_24_o),
-    .gap_24_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_24_o_ap_vld),
-    .gap_23_i(gap_23_fu_356),
-    .gap_23_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_23_o),
-    .gap_23_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_23_o_ap_vld),
-    .gap_22_i(gap_22_fu_352),
-    .gap_22_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_22_o),
-    .gap_22_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_22_o_ap_vld),
-    .gap_21_i(gap_21_fu_348),
-    .gap_21_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_21_o),
-    .gap_21_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_21_o_ap_vld),
-    .gap_20_i(gap_20_fu_344),
-    .gap_20_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_20_o),
-    .gap_20_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_20_o_ap_vld),
-    .gap_19_i(gap_19_fu_340),
-    .gap_19_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_19_o),
-    .gap_19_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_19_o_ap_vld),
-    .gap_18_i(gap_18_fu_336),
-    .gap_18_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_18_o),
-    .gap_18_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_18_o_ap_vld),
-    .gap_17_i(gap_17_fu_332),
-    .gap_17_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_17_o),
-    .gap_17_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_17_o_ap_vld),
-    .gap_16_i(gap_16_fu_328),
-    .gap_16_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_16_o),
-    .gap_16_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_16_o_ap_vld),
-    .gap_15_i(gap_15_fu_324),
-    .gap_15_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_15_o),
-    .gap_15_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_15_o_ap_vld),
-    .gap_14_i(gap_14_fu_320),
-    .gap_14_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_14_o),
-    .gap_14_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_14_o_ap_vld),
-    .gap_13_i(gap_13_fu_316),
-    .gap_13_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_13_o),
-    .gap_13_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_13_o_ap_vld),
-    .gap_12_i(gap_12_fu_312),
-    .gap_12_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_12_o),
-    .gap_12_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_12_o_ap_vld),
-    .gap_11_i(gap_11_fu_308),
-    .gap_11_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_11_o),
-    .gap_11_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_11_o_ap_vld),
-    .gap_10_i(gap_10_fu_304),
-    .gap_10_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_10_o),
-    .gap_10_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_10_o_ap_vld),
-    .gap_9_i(gap_9_fu_300),
-    .gap_9_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_9_o),
-    .gap_9_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_9_o_ap_vld),
-    .gap_8_i(gap_8_fu_296),
-    .gap_8_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_8_o),
-    .gap_8_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_8_o_ap_vld),
-    .gap_7_i(gap_7_fu_292),
-    .gap_7_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_7_o),
-    .gap_7_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_7_o_ap_vld),
-    .gap_6_i(gap_6_fu_288),
-    .gap_6_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_6_o),
-    .gap_6_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_6_o_ap_vld),
-    .gap_5_i(gap_5_fu_284),
-    .gap_5_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_5_o),
-    .gap_5_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_5_o_ap_vld),
-    .gap_4_i(gap_4_fu_280),
-    .gap_4_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_4_o),
-    .gap_4_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_4_o_ap_vld),
-    .gap_3_i(gap_3_fu_276),
-    .gap_3_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_3_o),
-    .gap_3_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_3_o_ap_vld),
-    .gap_2_i(gap_2_fu_272),
-    .gap_2_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_2_o),
-    .gap_2_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_2_o_ap_vld),
-    .gap_1_i(gap_1_fu_268),
-    .gap_1_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_1_o),
-    .gap_1_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_1_o_ap_vld)
+    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start),
+    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_done),
+    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_idle),
+    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_ready),
+    .gap_i(gap_fu_254),
+    .gap_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_o),
+    .gap_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_o_ap_vld),
+    .gap_63_i(gap_63_fu_506),
+    .gap_63_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_63_o),
+    .gap_63_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_63_o_ap_vld),
+    .gap_62_i(gap_62_fu_502),
+    .gap_62_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_62_o),
+    .gap_62_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_62_o_ap_vld),
+    .gap_61_i(gap_61_fu_498),
+    .gap_61_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_61_o),
+    .gap_61_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_61_o_ap_vld),
+    .gap_60_i(gap_60_fu_494),
+    .gap_60_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_60_o),
+    .gap_60_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_60_o_ap_vld),
+    .gap_59_i(gap_59_fu_490),
+    .gap_59_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_59_o),
+    .gap_59_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_59_o_ap_vld),
+    .gap_58_i(gap_58_fu_486),
+    .gap_58_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_58_o),
+    .gap_58_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_58_o_ap_vld),
+    .gap_57_i(gap_57_fu_482),
+    .gap_57_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_57_o),
+    .gap_57_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_57_o_ap_vld),
+    .gap_56_i(gap_56_fu_478),
+    .gap_56_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_56_o),
+    .gap_56_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_56_o_ap_vld),
+    .gap_55_i(gap_55_fu_474),
+    .gap_55_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_55_o),
+    .gap_55_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_55_o_ap_vld),
+    .gap_54_i(gap_54_fu_470),
+    .gap_54_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_54_o),
+    .gap_54_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_54_o_ap_vld),
+    .gap_53_i(gap_53_fu_466),
+    .gap_53_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_53_o),
+    .gap_53_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_53_o_ap_vld),
+    .gap_52_i(gap_52_fu_462),
+    .gap_52_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_52_o),
+    .gap_52_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_52_o_ap_vld),
+    .gap_51_i(gap_51_fu_458),
+    .gap_51_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_51_o),
+    .gap_51_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_51_o_ap_vld),
+    .gap_50_i(gap_50_fu_454),
+    .gap_50_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_50_o),
+    .gap_50_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_50_o_ap_vld),
+    .gap_49_i(gap_49_fu_450),
+    .gap_49_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_49_o),
+    .gap_49_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_49_o_ap_vld),
+    .gap_48_i(gap_48_fu_446),
+    .gap_48_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_48_o),
+    .gap_48_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_48_o_ap_vld),
+    .gap_47_i(gap_47_fu_442),
+    .gap_47_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_47_o),
+    .gap_47_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_47_o_ap_vld),
+    .gap_46_i(gap_46_fu_438),
+    .gap_46_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_46_o),
+    .gap_46_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_46_o_ap_vld),
+    .gap_45_i(gap_45_fu_434),
+    .gap_45_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_45_o),
+    .gap_45_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_45_o_ap_vld),
+    .gap_44_i(gap_44_fu_430),
+    .gap_44_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_44_o),
+    .gap_44_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_44_o_ap_vld),
+    .gap_43_i(gap_43_fu_426),
+    .gap_43_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_43_o),
+    .gap_43_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_43_o_ap_vld),
+    .gap_42_i(gap_42_fu_422),
+    .gap_42_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_42_o),
+    .gap_42_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_42_o_ap_vld),
+    .gap_41_i(gap_41_fu_418),
+    .gap_41_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_41_o),
+    .gap_41_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_41_o_ap_vld),
+    .gap_40_i(gap_40_fu_414),
+    .gap_40_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_40_o),
+    .gap_40_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_40_o_ap_vld),
+    .gap_39_i(gap_39_fu_410),
+    .gap_39_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_39_o),
+    .gap_39_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_39_o_ap_vld),
+    .gap_38_i(gap_38_fu_406),
+    .gap_38_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_38_o),
+    .gap_38_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_38_o_ap_vld),
+    .gap_37_i(gap_37_fu_402),
+    .gap_37_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_37_o),
+    .gap_37_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_37_o_ap_vld),
+    .gap_36_i(gap_36_fu_398),
+    .gap_36_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_36_o),
+    .gap_36_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_36_o_ap_vld),
+    .gap_35_i(gap_35_fu_394),
+    .gap_35_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_35_o),
+    .gap_35_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_35_o_ap_vld),
+    .gap_34_i(gap_34_fu_390),
+    .gap_34_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_34_o),
+    .gap_34_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_34_o_ap_vld),
+    .gap_33_i(gap_33_fu_386),
+    .gap_33_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_33_o),
+    .gap_33_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_33_o_ap_vld),
+    .gap_32_i(gap_32_fu_382),
+    .gap_32_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_32_o),
+    .gap_32_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_32_o_ap_vld),
+    .gap_31_i(gap_31_fu_378),
+    .gap_31_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_31_o),
+    .gap_31_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_31_o_ap_vld),
+    .gap_30_i(gap_30_fu_374),
+    .gap_30_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_30_o),
+    .gap_30_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_30_o_ap_vld),
+    .gap_29_i(gap_29_fu_370),
+    .gap_29_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_29_o),
+    .gap_29_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_29_o_ap_vld),
+    .gap_28_i(gap_28_fu_366),
+    .gap_28_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_28_o),
+    .gap_28_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_28_o_ap_vld),
+    .gap_27_i(gap_27_fu_362),
+    .gap_27_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_27_o),
+    .gap_27_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_27_o_ap_vld),
+    .gap_26_i(gap_26_fu_358),
+    .gap_26_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_26_o),
+    .gap_26_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_26_o_ap_vld),
+    .gap_25_i(gap_25_fu_354),
+    .gap_25_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_25_o),
+    .gap_25_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_25_o_ap_vld),
+    .gap_24_i(gap_24_fu_350),
+    .gap_24_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_24_o),
+    .gap_24_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_24_o_ap_vld),
+    .gap_23_i(gap_23_fu_346),
+    .gap_23_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_23_o),
+    .gap_23_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_23_o_ap_vld),
+    .gap_22_i(gap_22_fu_342),
+    .gap_22_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_22_o),
+    .gap_22_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_22_o_ap_vld),
+    .gap_21_i(gap_21_fu_338),
+    .gap_21_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_21_o),
+    .gap_21_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_21_o_ap_vld),
+    .gap_20_i(gap_20_fu_334),
+    .gap_20_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_20_o),
+    .gap_20_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_20_o_ap_vld),
+    .gap_19_i(gap_19_fu_330),
+    .gap_19_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_19_o),
+    .gap_19_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_19_o_ap_vld),
+    .gap_18_i(gap_18_fu_326),
+    .gap_18_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_18_o),
+    .gap_18_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_18_o_ap_vld),
+    .gap_17_i(gap_17_fu_322),
+    .gap_17_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_17_o),
+    .gap_17_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_17_o_ap_vld),
+    .gap_16_i(gap_16_fu_318),
+    .gap_16_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_16_o),
+    .gap_16_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_16_o_ap_vld),
+    .gap_15_i(gap_15_fu_314),
+    .gap_15_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_15_o),
+    .gap_15_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_15_o_ap_vld),
+    .gap_14_i(gap_14_fu_310),
+    .gap_14_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_14_o),
+    .gap_14_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_14_o_ap_vld),
+    .gap_13_i(gap_13_fu_306),
+    .gap_13_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_13_o),
+    .gap_13_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_13_o_ap_vld),
+    .gap_12_i(gap_12_fu_302),
+    .gap_12_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_12_o),
+    .gap_12_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_12_o_ap_vld),
+    .gap_11_i(gap_11_fu_298),
+    .gap_11_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_11_o),
+    .gap_11_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_11_o_ap_vld),
+    .gap_10_i(gap_10_fu_294),
+    .gap_10_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_10_o),
+    .gap_10_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_10_o_ap_vld),
+    .gap_9_i(gap_9_fu_290),
+    .gap_9_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_9_o),
+    .gap_9_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_9_o_ap_vld),
+    .gap_8_i(gap_8_fu_286),
+    .gap_8_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_8_o),
+    .gap_8_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_8_o_ap_vld),
+    .gap_7_i(gap_7_fu_282),
+    .gap_7_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_7_o),
+    .gap_7_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_7_o_ap_vld),
+    .gap_6_i(gap_6_fu_278),
+    .gap_6_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_6_o),
+    .gap_6_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_6_o_ap_vld),
+    .gap_5_i(gap_5_fu_274),
+    .gap_5_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_5_o),
+    .gap_5_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_5_o_ap_vld),
+    .gap_4_i(gap_4_fu_270),
+    .gap_4_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_4_o),
+    .gap_4_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_4_o_ap_vld),
+    .gap_3_i(gap_3_fu_266),
+    .gap_3_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_3_o),
+    .gap_3_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_3_o_ap_vld),
+    .gap_2_i(gap_2_fu_262),
+    .gap_2_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_2_o),
+    .gap_2_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_2_o_ap_vld),
+    .gap_1_i(gap_1_fu_258),
+    .gap_1_o(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_1_o),
+    .gap_1_o_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_1_o_ap_vld)
 );
 
-imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671(
+imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start),
-    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_done),
-    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_idle),
-    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_ready),
-    .gap_load(gap_fu_264),
-    .gap_1_load(gap_1_fu_268),
-    .gap_2_load(gap_2_fu_272),
-    .gap_3_load(gap_3_fu_276),
-    .gap_4_load(gap_4_fu_280),
-    .gap_5_load(gap_5_fu_284),
-    .gap_6_load(gap_6_fu_288),
-    .gap_7_load(gap_7_fu_292),
-    .gap_8_load(gap_8_fu_296),
-    .gap_9_load(gap_9_fu_300),
-    .gap_10_load(gap_10_fu_304),
-    .gap_11_load(gap_11_fu_308),
-    .gap_12_load(gap_12_fu_312),
-    .gap_13_load(gap_13_fu_316),
-    .gap_14_load(gap_14_fu_320),
-    .gap_15_load(gap_15_fu_324),
-    .gap_16_load(gap_16_fu_328),
-    .gap_17_load(gap_17_fu_332),
-    .gap_18_load(gap_18_fu_336),
-    .gap_19_load(gap_19_fu_340),
-    .gap_20_load(gap_20_fu_344),
-    .gap_21_load(gap_21_fu_348),
-    .gap_22_load(gap_22_fu_352),
-    .gap_23_load(gap_23_fu_356),
-    .gap_24_load(gap_24_fu_360),
-    .gap_25_load(gap_25_fu_364),
-    .gap_26_load(gap_26_fu_368),
-    .gap_27_load(gap_27_fu_372),
-    .gap_28_load(gap_28_fu_376),
-    .gap_29_load(gap_29_fu_380),
-    .gap_30_load(gap_30_fu_384),
-    .gap_31_load(gap_31_fu_388),
-    .gap_32_load(gap_32_fu_392),
-    .gap_33_load(gap_33_fu_396),
-    .gap_34_load(gap_34_fu_400),
-    .gap_35_load(gap_35_fu_404),
-    .gap_36_load(gap_36_fu_408),
-    .gap_37_load(gap_37_fu_412),
-    .gap_38_load(gap_38_fu_416),
-    .gap_39_load(gap_39_fu_420),
-    .gap_40_load(gap_40_fu_424),
-    .gap_41_load(gap_41_fu_428),
-    .gap_42_load(gap_42_fu_432),
-    .gap_43_load(gap_43_fu_436),
-    .gap_44_load(gap_44_fu_440),
-    .gap_45_load(gap_45_fu_444),
-    .gap_46_load(gap_46_fu_448),
-    .gap_47_load(gap_47_fu_452),
-    .gap_48_load(gap_48_fu_456),
-    .gap_49_load(gap_49_fu_460),
-    .gap_50_load(gap_50_fu_464),
-    .gap_51_load(gap_51_fu_468),
-    .gap_52_load(gap_52_fu_472),
-    .gap_53_load(gap_53_fu_476),
-    .gap_54_load(gap_54_fu_480),
-    .gap_55_load(gap_55_fu_484),
-    .gap_56_load(gap_56_fu_488),
-    .gap_57_load(gap_57_fu_492),
-    .gap_58_load(gap_58_fu_496),
-    .gap_59_load(gap_59_fu_500),
-    .gap_60_load(gap_60_fu_504),
-    .gap_61_load(gap_61_fu_508),
-    .gap_62_load(gap_62_fu_512),
-    .gap_63_load(gap_63_fu_516),
-    .dense1_6465_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6465_out),
-    .dense1_6465_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6465_out_ap_vld),
-    .dense1_6363_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6363_out),
-    .dense1_6363_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6363_out_ap_vld),
-    .dense1_6261_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6261_out),
-    .dense1_6261_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6261_out_ap_vld),
-    .dense1_6159_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6159_out),
-    .dense1_6159_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6159_out_ap_vld),
-    .dense1_6057_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6057_out),
-    .dense1_6057_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6057_out_ap_vld),
-    .dense1_5955_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5955_out),
-    .dense1_5955_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5955_out_ap_vld),
-    .dense1_5853_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5853_out),
-    .dense1_5853_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5853_out_ap_vld),
-    .dense1_5751_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5751_out),
-    .dense1_5751_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5751_out_ap_vld),
-    .dense1_5649_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5649_out),
-    .dense1_5649_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5649_out_ap_vld),
-    .dense1_5547_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5547_out),
-    .dense1_5547_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5547_out_ap_vld),
-    .dense1_5445_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5445_out),
-    .dense1_5445_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5445_out_ap_vld),
-    .dense1_5343_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5343_out),
-    .dense1_5343_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5343_out_ap_vld),
-    .dense1_5241_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5241_out),
-    .dense1_5241_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5241_out_ap_vld),
-    .dense1_5139_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5139_out),
-    .dense1_5139_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5139_out_ap_vld),
-    .dense1_5037_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5037_out),
-    .dense1_5037_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5037_out_ap_vld),
-    .dense1_4935_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4935_out),
-    .dense1_4935_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4935_out_ap_vld),
-    .dense1_4833_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4833_out),
-    .dense1_4833_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4833_out_ap_vld),
-    .dense1_4731_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4731_out),
-    .dense1_4731_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4731_out_ap_vld),
-    .dense1_4629_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4629_out),
-    .dense1_4629_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4629_out_ap_vld),
-    .dense1_4527_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4527_out),
-    .dense1_4527_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4527_out_ap_vld),
-    .dense1_4425_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4425_out),
-    .dense1_4425_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4425_out_ap_vld),
-    .dense1_4323_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4323_out),
-    .dense1_4323_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4323_out_ap_vld),
-    .dense1_4221_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4221_out),
-    .dense1_4221_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4221_out_ap_vld),
-    .dense1_4119_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4119_out),
-    .dense1_4119_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4119_out_ap_vld),
-    .dense1_4017_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4017_out),
-    .dense1_4017_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4017_out_ap_vld),
-    .dense1_3915_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3915_out),
-    .dense1_3915_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3915_out_ap_vld),
-    .dense1_3813_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3813_out),
-    .dense1_3813_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3813_out_ap_vld),
-    .dense1_3711_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3711_out),
-    .dense1_3711_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3711_out_ap_vld),
-    .dense1_369_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_369_out),
-    .dense1_369_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_369_out_ap_vld),
-    .dense1_357_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_357_out),
-    .dense1_357_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_357_out_ap_vld),
-    .dense1_345_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_345_out),
-    .dense1_345_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_345_out_ap_vld),
-    .dense1_333_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_333_out),
-    .dense1_333_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_333_out_ap_vld)
+    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start),
+    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_done),
+    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_idle),
+    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_ready),
+    .gap_load(gap_fu_254),
+    .gap_1_load(gap_1_fu_258),
+    .gap_2_load(gap_2_fu_262),
+    .gap_3_load(gap_3_fu_266),
+    .gap_4_load(gap_4_fu_270),
+    .gap_5_load(gap_5_fu_274),
+    .gap_6_load(gap_6_fu_278),
+    .gap_7_load(gap_7_fu_282),
+    .gap_8_load(gap_8_fu_286),
+    .gap_9_load(gap_9_fu_290),
+    .gap_10_load(gap_10_fu_294),
+    .gap_11_load(gap_11_fu_298),
+    .gap_12_load(gap_12_fu_302),
+    .gap_13_load(gap_13_fu_306),
+    .gap_14_load(gap_14_fu_310),
+    .gap_15_load(gap_15_fu_314),
+    .gap_16_load(gap_16_fu_318),
+    .gap_17_load(gap_17_fu_322),
+    .gap_18_load(gap_18_fu_326),
+    .gap_19_load(gap_19_fu_330),
+    .gap_20_load(gap_20_fu_334),
+    .gap_21_load(gap_21_fu_338),
+    .gap_22_load(gap_22_fu_342),
+    .gap_23_load(gap_23_fu_346),
+    .gap_24_load(gap_24_fu_350),
+    .gap_25_load(gap_25_fu_354),
+    .gap_26_load(gap_26_fu_358),
+    .gap_27_load(gap_27_fu_362),
+    .gap_28_load(gap_28_fu_366),
+    .gap_29_load(gap_29_fu_370),
+    .gap_30_load(gap_30_fu_374),
+    .gap_31_load(gap_31_fu_378),
+    .gap_32_load(gap_32_fu_382),
+    .gap_33_load(gap_33_fu_386),
+    .gap_34_load(gap_34_fu_390),
+    .gap_35_load(gap_35_fu_394),
+    .gap_36_load(gap_36_fu_398),
+    .gap_37_load(gap_37_fu_402),
+    .gap_38_load(gap_38_fu_406),
+    .gap_39_load(gap_39_fu_410),
+    .gap_40_load(gap_40_fu_414),
+    .gap_41_load(gap_41_fu_418),
+    .gap_42_load(gap_42_fu_422),
+    .gap_43_load(gap_43_fu_426),
+    .gap_44_load(gap_44_fu_430),
+    .gap_45_load(gap_45_fu_434),
+    .gap_46_load(gap_46_fu_438),
+    .gap_47_load(gap_47_fu_442),
+    .gap_48_load(gap_48_fu_446),
+    .gap_49_load(gap_49_fu_450),
+    .gap_50_load(gap_50_fu_454),
+    .gap_51_load(gap_51_fu_458),
+    .gap_52_load(gap_52_fu_462),
+    .gap_53_load(gap_53_fu_466),
+    .gap_54_load(gap_54_fu_470),
+    .gap_55_load(gap_55_fu_474),
+    .gap_56_load(gap_56_fu_478),
+    .gap_57_load(gap_57_fu_482),
+    .gap_58_load(gap_58_fu_486),
+    .gap_59_load(gap_59_fu_490),
+    .gap_60_load(gap_60_fu_494),
+    .gap_61_load(gap_61_fu_498),
+    .gap_62_load(gap_62_fu_502),
+    .gap_63_load(gap_63_fu_506),
+    .dense1_6465_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6465_out),
+    .dense1_6465_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6465_out_ap_vld),
+    .dense1_6363_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6363_out),
+    .dense1_6363_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6363_out_ap_vld),
+    .dense1_6261_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6261_out),
+    .dense1_6261_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6261_out_ap_vld),
+    .dense1_6159_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6159_out),
+    .dense1_6159_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6159_out_ap_vld),
+    .dense1_6057_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6057_out),
+    .dense1_6057_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6057_out_ap_vld),
+    .dense1_5955_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5955_out),
+    .dense1_5955_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5955_out_ap_vld),
+    .dense1_5853_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5853_out),
+    .dense1_5853_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5853_out_ap_vld),
+    .dense1_5751_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5751_out),
+    .dense1_5751_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5751_out_ap_vld),
+    .dense1_5649_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5649_out),
+    .dense1_5649_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5649_out_ap_vld),
+    .dense1_5547_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5547_out),
+    .dense1_5547_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5547_out_ap_vld),
+    .dense1_5445_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5445_out),
+    .dense1_5445_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5445_out_ap_vld),
+    .dense1_5343_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5343_out),
+    .dense1_5343_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5343_out_ap_vld),
+    .dense1_5241_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5241_out),
+    .dense1_5241_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5241_out_ap_vld),
+    .dense1_5139_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5139_out),
+    .dense1_5139_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5139_out_ap_vld),
+    .dense1_5037_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5037_out),
+    .dense1_5037_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5037_out_ap_vld),
+    .dense1_4935_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4935_out),
+    .dense1_4935_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4935_out_ap_vld),
+    .dense1_4833_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4833_out),
+    .dense1_4833_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4833_out_ap_vld),
+    .dense1_4731_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4731_out),
+    .dense1_4731_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4731_out_ap_vld),
+    .dense1_4629_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4629_out),
+    .dense1_4629_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4629_out_ap_vld),
+    .dense1_4527_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4527_out),
+    .dense1_4527_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4527_out_ap_vld),
+    .dense1_4425_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4425_out),
+    .dense1_4425_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4425_out_ap_vld),
+    .dense1_4323_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4323_out),
+    .dense1_4323_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4323_out_ap_vld),
+    .dense1_4221_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4221_out),
+    .dense1_4221_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4221_out_ap_vld),
+    .dense1_4119_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4119_out),
+    .dense1_4119_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4119_out_ap_vld),
+    .dense1_4017_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4017_out),
+    .dense1_4017_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4017_out_ap_vld),
+    .dense1_3915_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3915_out),
+    .dense1_3915_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3915_out_ap_vld),
+    .dense1_3813_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3813_out),
+    .dense1_3813_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3813_out_ap_vld),
+    .dense1_3711_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3711_out),
+    .dense1_3711_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3711_out_ap_vld),
+    .dense1_369_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_369_out),
+    .dense1_369_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_369_out_ap_vld),
+    .dense1_357_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_357_out),
+    .dense1_357_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_357_out_ap_vld),
+    .dense1_345_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_345_out),
+    .dense1_345_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_345_out_ap_vld),
+    .dense1_333_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_333_out),
+    .dense1_333_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_333_out_ap_vld)
 );
 
-imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775(
+imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start),
-    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_done),
-    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_idle),
-    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_ready),
-    .sext_ln170(acc_1_reg_2721),
-    .zext_ln173(tmp_9_reg_2716),
-    .dense1_333_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_333_out),
-    .dense1_345_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_345_out),
-    .dense1_357_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_357_out),
-    .dense1_369_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_369_out),
-    .dense1_3711_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3711_out),
-    .dense1_3813_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3813_out),
-    .dense1_3915_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_3915_out),
-    .dense1_4017_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4017_out),
-    .dense1_4119_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4119_out),
-    .dense1_4221_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4221_out),
-    .dense1_4323_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4323_out),
-    .dense1_4425_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4425_out),
-    .dense1_4527_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4527_out),
-    .dense1_4629_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4629_out),
-    .dense1_4731_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4731_out),
-    .dense1_4833_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4833_out),
-    .dense1_4935_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_4935_out),
-    .dense1_5037_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5037_out),
-    .dense1_5139_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5139_out),
-    .dense1_5241_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5241_out),
-    .dense1_5343_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5343_out),
-    .dense1_5445_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5445_out),
-    .dense1_5547_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5547_out),
-    .dense1_5649_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5649_out),
-    .dense1_5751_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5751_out),
-    .dense1_5853_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5853_out),
-    .dense1_5955_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_5955_out),
-    .dense1_6057_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6057_out),
-    .dense1_6159_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6159_out),
-    .dense1_6261_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6261_out),
-    .dense1_6363_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6363_out),
-    .dense1_6465_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_dense1_6465_out),
-    .add_i_i_phi_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out),
-    .add_i_i_phi_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out_ap_vld)
+    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start),
+    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_done),
+    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_idle),
+    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_ready),
+    .maxv(maxv_reg_2739),
+    .empty_37(trunc_ln169_3_reg_2734),
+    .empty_38(trunc_ln169_2_reg_2729),
+    .empty_39(trunc_ln169_1_reg_2724),
+    .empty(trunc_ln169_reg_2719),
+    .argmax_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_argmax_out),
+    .argmax_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_argmax_out_ap_vld)
 );
 
-imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816(
+imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8 grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst),
-    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start),
-    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_done),
-    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_idle),
-    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_ready),
-    .maxv(maxv_reg_2741),
-    .empty_37(trunc_ln169_2_reg_2736),
-    .empty_38(trunc_ln169_1_reg_2731),
-    .empty(trunc_ln169_reg_2726),
-    .argmax_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_argmax_out),
-    .argmax_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_argmax_out_ap_vld)
-);
-
-(* dissolve_hierarchy = "yes" *) imu_cnn_sparsemux_9_2_6_1_1 #(
-    .ID( 1 ),
-    .NUM_STAGE( 1 ),
-    .CASE0( 2'h0 ),
-    .din0_WIDTH( 6 ),
-    .CASE1( 2'h1 ),
-    .din1_WIDTH( 6 ),
-    .CASE2( 2'h2 ),
-    .din2_WIDTH( 6 ),
-    .CASE3( 2'h3 ),
-    .din3_WIDTH( 6 ),
-    .def_WIDTH( 6 ),
-    .sel_WIDTH( 2 ),
-    .dout_WIDTH( 6 ))
-sparsemux_9_2_6_1_1_U387(
-    .din0(6'd14),
-    .din1(6'd18),
-    .din2(6'd62),
-    .din3(6'd23),
-    .def(tmp_2_fu_1530_p9),
-    .sel(trunc_ln169_3_fu_1517_p1),
-    .dout(tmp_2_fu_1530_p11)
+    .ap_start(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start),
+    .ap_done(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_done),
+    .ap_idle(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_idle),
+    .ap_ready(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_ready),
+    .zext_ln170(acc_1_reg_2749),
+    .zext_ln173(tmp_8_reg_2744),
+    .dense1_333_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_333_out),
+    .dense1_345_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_345_out),
+    .dense1_357_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_357_out),
+    .dense1_369_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_369_out),
+    .dense1_3711_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3711_out),
+    .dense1_3813_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3813_out),
+    .dense1_3915_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_3915_out),
+    .dense1_4017_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4017_out),
+    .dense1_4119_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4119_out),
+    .dense1_4221_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4221_out),
+    .dense1_4323_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4323_out),
+    .dense1_4425_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4425_out),
+    .dense1_4527_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4527_out),
+    .dense1_4629_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4629_out),
+    .dense1_4731_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4731_out),
+    .dense1_4833_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4833_out),
+    .dense1_4935_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_4935_out),
+    .dense1_5037_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5037_out),
+    .dense1_5139_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5139_out),
+    .dense1_5241_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5241_out),
+    .dense1_5343_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5343_out),
+    .dense1_5445_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5445_out),
+    .dense1_5547_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5547_out),
+    .dense1_5649_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5649_out),
+    .dense1_5751_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5751_out),
+    .dense1_5853_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5853_out),
+    .dense1_5955_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_5955_out),
+    .dense1_6057_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6057_out),
+    .dense1_6159_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6159_out),
+    .dense1_6261_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6261_out),
+    .dense1_6363_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6363_out),
+    .dense1_6465_reload(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_dense1_6465_out),
+    .add_i_i_phi_out(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out),
+    .add_i_i_phi_out_ap_vld(grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out_ap_vld)
 );
 
 always @ (posedge ap_clk) begin
@@ -1249,770 +1242,785 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start_reg <= 1'b0;
+        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state2)) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start_reg <= 1'b1;
-        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_ready == 1'b1)) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start_reg <= 1'b0;
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start_reg <= 1'b1;
+        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_ready == 1'b1)) begin
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start_reg <= 1'b0;
+        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state4)) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start_reg <= 1'b1;
-        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_ready == 1'b1)) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start_reg <= 1'b0;
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start_reg <= 1'b1;
+        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_ready == 1'b1)) begin
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start_reg <= 1'b0;
+        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state6)) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start_reg <= 1'b1;
-        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_ready == 1'b1)) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start_reg <= 1'b0;
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start_reg <= 1'b1;
+        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_ready == 1'b1)) begin
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start_reg <= 1'b0;
+        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start_reg <= 1'b0;
     end else begin
-        if (((1'b1 == ap_CS_fsm_state9) & (icmp_ln169_fu_1505_p2 == 1'd0))) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start_reg <= 1'b1;
-        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_ready == 1'b1)) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start_reg <= 1'b0;
+        if ((1'b1 == ap_CS_fsm_state10)) begin
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start_reg <= 1'b1;
+        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_ready == 1'b1)) begin
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst == 1'b1) begin
-        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start_reg <= 1'b0;
+        grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start_reg <= 1'b0;
     end else begin
-        if (((1'b1 == ap_CS_fsm_state9) & (icmp_ln169_fu_1505_p2 == 1'd1))) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start_reg <= 1'b1;
-        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_ready == 1'b1)) begin
-            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start_reg <= 1'b0;
+        if (((1'b1 == ap_CS_fsm_state9) & (icmp_ln169_fu_1509_p2 == 1'd1))) begin
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start_reg <= 1'b1;
+        end else if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_ready == 1'b1)) begin
+            grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_10_fu_304 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_10_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_10_fu_304 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_10_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_10_o_ap_vld == 1'b1))) begin
-        gap_10_fu_304 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_10_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_10_fu_294 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_10_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_10_fu_294 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_10_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_10_o_ap_vld == 1'b1))) begin
+        gap_10_fu_294 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_10_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_11_fu_308 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_11_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_11_fu_308 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_11_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_11_o_ap_vld == 1'b1))) begin
-        gap_11_fu_308 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_11_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_11_fu_298 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_11_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_11_fu_298 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_11_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_11_o_ap_vld == 1'b1))) begin
+        gap_11_fu_298 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_11_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_12_fu_312 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_12_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_12_fu_312 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_12_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_12_o_ap_vld == 1'b1))) begin
-        gap_12_fu_312 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_12_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_12_fu_302 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_12_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_12_fu_302 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_12_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_12_o_ap_vld == 1'b1))) begin
+        gap_12_fu_302 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_12_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_13_fu_316 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_13_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_13_fu_316 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_13_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_13_o_ap_vld == 1'b1))) begin
-        gap_13_fu_316 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_13_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_13_fu_306 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_13_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_13_fu_306 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_13_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_13_o_ap_vld == 1'b1))) begin
+        gap_13_fu_306 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_13_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_14_fu_320 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_14_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_14_fu_320 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_14_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_14_o_ap_vld == 1'b1))) begin
-        gap_14_fu_320 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_14_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_14_fu_310 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_14_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_14_fu_310 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_14_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_14_o_ap_vld == 1'b1))) begin
+        gap_14_fu_310 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_14_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_15_fu_324 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_15_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_15_fu_324 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_15_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_15_o_ap_vld == 1'b1))) begin
-        gap_15_fu_324 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_15_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_15_fu_314 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_15_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_15_fu_314 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_15_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_15_o_ap_vld == 1'b1))) begin
+        gap_15_fu_314 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_15_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_16_fu_328 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_16_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_16_fu_328 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_16_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_16_o_ap_vld == 1'b1))) begin
-        gap_16_fu_328 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_16_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_16_fu_318 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_16_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_16_fu_318 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_16_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_16_o_ap_vld == 1'b1))) begin
+        gap_16_fu_318 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_16_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_17_fu_332 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_17_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_17_fu_332 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_17_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_17_o_ap_vld == 1'b1))) begin
-        gap_17_fu_332 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_17_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_17_fu_322 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_17_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_17_fu_322 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_17_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_17_o_ap_vld == 1'b1))) begin
+        gap_17_fu_322 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_17_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_18_fu_336 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_18_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_18_fu_336 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_18_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_18_o_ap_vld == 1'b1))) begin
-        gap_18_fu_336 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_18_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_18_fu_326 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_18_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_18_fu_326 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_18_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_18_o_ap_vld == 1'b1))) begin
+        gap_18_fu_326 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_18_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_19_fu_340 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_19_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_19_fu_340 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_19_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_19_o_ap_vld == 1'b1))) begin
-        gap_19_fu_340 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_19_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_19_fu_330 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_19_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_19_fu_330 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_19_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_19_o_ap_vld == 1'b1))) begin
+        gap_19_fu_330 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_19_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_1_fu_268 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_1_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_1_fu_268 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_1_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_1_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_1_fu_268 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_1_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_1_fu_258 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_1_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_1_fu_258 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_1_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_1_o_ap_vld == 1'b1))) begin
+        gap_1_fu_258 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_1_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_20_fu_344 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_20_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_20_fu_344 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_20_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_20_o_ap_vld == 1'b1))) begin
-        gap_20_fu_344 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_20_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_20_fu_334 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_20_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_20_fu_334 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_20_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_20_o_ap_vld == 1'b1))) begin
+        gap_20_fu_334 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_20_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_21_fu_348 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_21_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_21_fu_348 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_21_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_21_o_ap_vld == 1'b1))) begin
-        gap_21_fu_348 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_21_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_21_fu_338 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_21_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_21_fu_338 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_21_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_21_o_ap_vld == 1'b1))) begin
+        gap_21_fu_338 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_21_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_22_fu_352 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_22_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_22_fu_352 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_22_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_22_o_ap_vld == 1'b1))) begin
-        gap_22_fu_352 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_22_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_22_fu_342 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_22_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_22_fu_342 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_22_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_22_o_ap_vld == 1'b1))) begin
+        gap_22_fu_342 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_22_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_23_fu_356 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_23_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_23_fu_356 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_23_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_23_o_ap_vld == 1'b1))) begin
-        gap_23_fu_356 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_23_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_23_fu_346 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_23_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_23_fu_346 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_23_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_23_o_ap_vld == 1'b1))) begin
+        gap_23_fu_346 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_23_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_24_fu_360 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_24_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_24_fu_360 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_24_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_24_o_ap_vld == 1'b1))) begin
-        gap_24_fu_360 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_24_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_24_fu_350 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_24_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_24_fu_350 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_24_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_24_o_ap_vld == 1'b1))) begin
+        gap_24_fu_350 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_24_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_25_fu_364 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_25_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_25_fu_364 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_25_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_25_o_ap_vld == 1'b1))) begin
-        gap_25_fu_364 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_25_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_25_fu_354 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_25_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_25_fu_354 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_25_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_25_o_ap_vld == 1'b1))) begin
+        gap_25_fu_354 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_25_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_26_fu_368 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_26_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_26_fu_368 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_26_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_26_o_ap_vld == 1'b1))) begin
-        gap_26_fu_368 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_26_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_26_fu_358 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_26_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_26_fu_358 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_26_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_26_o_ap_vld == 1'b1))) begin
+        gap_26_fu_358 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_26_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_27_fu_372 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_27_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_27_fu_372 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_27_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_27_o_ap_vld == 1'b1))) begin
-        gap_27_fu_372 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_27_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_27_fu_362 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_27_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_27_fu_362 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_27_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_27_o_ap_vld == 1'b1))) begin
+        gap_27_fu_362 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_27_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_28_fu_376 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_28_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_28_fu_376 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_28_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_28_o_ap_vld == 1'b1))) begin
-        gap_28_fu_376 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_28_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_28_fu_366 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_28_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_28_fu_366 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_28_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_28_o_ap_vld == 1'b1))) begin
+        gap_28_fu_366 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_28_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_29_fu_380 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_29_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_29_fu_380 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_29_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_29_o_ap_vld == 1'b1))) begin
-        gap_29_fu_380 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_29_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_29_fu_370 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_29_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_29_fu_370 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_29_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_29_o_ap_vld == 1'b1))) begin
+        gap_29_fu_370 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_29_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_2_fu_272 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_2_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_2_fu_272 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_2_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_2_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_2_fu_272 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_2_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_2_fu_262 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_2_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_2_fu_262 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_2_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_2_o_ap_vld == 1'b1))) begin
+        gap_2_fu_262 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_2_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_30_fu_384 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_30_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_30_fu_384 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_30_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_30_o_ap_vld == 1'b1))) begin
-        gap_30_fu_384 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_30_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_30_fu_374 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_30_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_30_fu_374 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_30_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_30_o_ap_vld == 1'b1))) begin
+        gap_30_fu_374 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_30_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_31_fu_388 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_31_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_31_fu_388 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_31_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_31_o_ap_vld == 1'b1))) begin
-        gap_31_fu_388 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_31_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_31_fu_378 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_31_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_31_fu_378 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_31_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_31_o_ap_vld == 1'b1))) begin
+        gap_31_fu_378 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_31_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_32_fu_392 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_32_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_32_fu_392 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_32_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_32_o_ap_vld == 1'b1))) begin
-        gap_32_fu_392 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_32_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_32_fu_382 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_32_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_32_fu_382 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_32_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_32_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_32_fu_382 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_32_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_33_fu_396 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_33_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_33_fu_396 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_33_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_33_o_ap_vld == 1'b1))) begin
-        gap_33_fu_396 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_33_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_33_fu_386 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_33_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_33_fu_386 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_33_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_33_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_33_fu_386 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_33_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_34_fu_400 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_34_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_34_fu_400 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_34_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_34_o_ap_vld == 1'b1))) begin
-        gap_34_fu_400 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_34_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_34_fu_390 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_34_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_34_fu_390 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_34_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_34_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_34_fu_390 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_34_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_35_fu_404 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_35_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_35_fu_404 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_35_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_35_o_ap_vld == 1'b1))) begin
-        gap_35_fu_404 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_35_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_35_fu_394 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_35_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_35_fu_394 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_35_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_35_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_35_fu_394 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_35_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_36_fu_408 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_36_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_36_fu_408 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_36_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_36_o_ap_vld == 1'b1))) begin
-        gap_36_fu_408 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_36_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_36_fu_398 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_36_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_36_fu_398 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_36_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_36_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_36_fu_398 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_36_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_37_fu_412 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_37_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_37_fu_412 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_37_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_37_o_ap_vld == 1'b1))) begin
-        gap_37_fu_412 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_37_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_37_fu_402 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_37_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_37_fu_402 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_37_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_37_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_37_fu_402 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_37_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_38_fu_416 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_38_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_38_fu_416 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_38_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_38_o_ap_vld == 1'b1))) begin
-        gap_38_fu_416 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_38_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_38_fu_406 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_38_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_38_fu_406 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_38_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_38_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_38_fu_406 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_38_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_39_fu_420 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_39_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_39_fu_420 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_39_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_39_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_39_fu_420 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_39_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_39_fu_410 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_39_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_39_fu_410 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_39_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_39_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_39_fu_410 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_39_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_3_fu_276 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_3_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_3_fu_276 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_3_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_3_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_3_fu_276 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_3_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_3_fu_266 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_3_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_3_fu_266 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_3_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_3_o_ap_vld == 1'b1))) begin
+        gap_3_fu_266 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_3_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_40_fu_424 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_40_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_40_fu_424 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_40_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_40_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_40_fu_424 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_40_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_40_fu_414 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_40_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_40_fu_414 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_40_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_40_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_40_fu_414 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_40_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_41_fu_428 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_41_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_41_fu_428 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_41_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_41_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_41_fu_428 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_41_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_41_fu_418 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_41_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_41_fu_418 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_41_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_41_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_41_fu_418 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_41_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_42_fu_432 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_42_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_42_fu_432 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_42_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_42_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_42_fu_432 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_42_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_42_fu_422 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_42_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_42_fu_422 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_42_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_42_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_42_fu_422 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_42_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_43_fu_436 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_43_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_43_fu_436 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_43_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_43_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_43_fu_436 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_43_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_43_fu_426 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_43_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_43_fu_426 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_43_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_43_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_43_fu_426 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_43_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_44_fu_440 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_44_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_44_fu_440 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_44_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_44_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_44_fu_440 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_44_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_44_fu_430 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_44_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_44_fu_430 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_44_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_44_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_44_fu_430 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_44_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_45_fu_444 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_45_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_45_fu_444 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_45_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_45_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_45_fu_444 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_45_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_45_fu_434 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_45_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_45_fu_434 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_45_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_45_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_45_fu_434 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_45_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_46_fu_448 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_46_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_46_fu_448 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_46_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_46_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_46_fu_448 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_46_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_46_fu_438 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_46_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_46_fu_438 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_46_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_46_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_46_fu_438 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_46_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_47_fu_452 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_47_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_47_fu_452 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_47_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_47_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_47_fu_452 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_47_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_47_fu_442 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_47_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_47_fu_442 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_47_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_47_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_47_fu_442 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_47_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_48_fu_456 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_48_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_48_fu_456 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_48_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_48_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_48_fu_456 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_48_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_48_fu_446 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_48_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_48_fu_446 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_48_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_48_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_48_fu_446 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_48_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_49_fu_460 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_49_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_49_fu_460 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_49_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_49_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_49_fu_460 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_49_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_49_fu_450 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_49_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_49_fu_450 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_49_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_49_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_49_fu_450 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_49_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_4_fu_280 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_4_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_4_fu_280 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_4_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_4_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_4_fu_280 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_4_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_4_fu_270 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_4_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_4_fu_270 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_4_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_4_o_ap_vld == 1'b1))) begin
+        gap_4_fu_270 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_4_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_50_fu_464 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_50_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_50_fu_464 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_50_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_50_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_50_fu_464 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_50_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_50_fu_454 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_50_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_50_fu_454 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_50_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_50_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_50_fu_454 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_50_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_51_fu_468 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_51_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_51_fu_468 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_51_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_51_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_51_fu_468 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_51_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_51_fu_458 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_51_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_51_fu_458 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_51_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_51_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_51_fu_458 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_51_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_52_fu_472 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_52_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_52_fu_472 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_52_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_52_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_52_fu_472 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_52_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_52_fu_462 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_52_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_52_fu_462 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_52_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_52_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_52_fu_462 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_52_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_53_fu_476 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_53_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_53_fu_476 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_53_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_53_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_53_fu_476 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_53_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_53_fu_466 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_53_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_53_fu_466 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_53_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_53_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_53_fu_466 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_53_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_54_fu_480 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_54_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_54_fu_480 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_54_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_54_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_54_fu_480 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_54_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_54_fu_470 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_54_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_54_fu_470 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_54_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_54_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_54_fu_470 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_54_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_55_fu_484 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_55_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_55_fu_484 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_55_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_55_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_55_fu_484 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_55_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_55_fu_474 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_55_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_55_fu_474 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_55_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_55_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_55_fu_474 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_55_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_56_fu_488 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_56_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_56_fu_488 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_56_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_56_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_56_fu_488 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_56_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_56_fu_478 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_56_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_56_fu_478 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_56_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_56_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_56_fu_478 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_56_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_57_fu_492 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_57_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_57_fu_492 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_57_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_57_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_57_fu_492 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_57_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_57_fu_482 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_57_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_57_fu_482 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_57_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_57_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_57_fu_482 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_57_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_58_fu_496 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_58_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_58_fu_496 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_58_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_58_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_58_fu_496 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_58_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_58_fu_486 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_58_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_58_fu_486 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_58_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_58_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_58_fu_486 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_58_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_59_fu_500 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_59_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_59_fu_500 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_59_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_59_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_59_fu_500 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_59_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_59_fu_490 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_59_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_59_fu_490 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_59_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_59_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_59_fu_490 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_59_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_5_fu_284 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_5_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_5_fu_284 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_5_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_5_o_ap_vld == 1'b1))) begin
-        gap_5_fu_284 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_5_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_5_fu_274 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_5_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_5_fu_274 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_5_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_5_o_ap_vld == 1'b1))) begin
+        gap_5_fu_274 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_5_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_60_fu_504 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_60_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_60_fu_504 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_60_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_60_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_60_fu_504 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_60_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_60_fu_494 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_60_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_60_fu_494 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_60_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_60_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_60_fu_494 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_60_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_61_fu_508 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_61_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_61_fu_508 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_61_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_61_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_61_fu_508 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_61_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_61_fu_498 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_61_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_61_fu_498 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_61_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_61_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_61_fu_498 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_61_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_62_fu_512 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_62_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_62_fu_512 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_62_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_62_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_62_fu_512 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_62_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_62_fu_502 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_62_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_62_fu_502 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_62_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_62_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_62_fu_502 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_62_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_63_fu_516 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_63_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_63_fu_516 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_63_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_63_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_63_fu_516 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_63_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_63_fu_506 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_63_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_63_fu_506 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_63_o;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_63_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+        gap_63_fu_506 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_63_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_6_fu_288 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_6_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_6_fu_288 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_6_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_6_o_ap_vld == 1'b1))) begin
-        gap_6_fu_288 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_6_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_6_fu_278 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_6_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_6_fu_278 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_6_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_6_o_ap_vld == 1'b1))) begin
+        gap_6_fu_278 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_6_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_7_fu_292 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_7_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_7_fu_292 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_7_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_7_o_ap_vld == 1'b1))) begin
-        gap_7_fu_292 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_7_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_7_fu_282 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_7_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_7_fu_282 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_7_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_7_o_ap_vld == 1'b1))) begin
+        gap_7_fu_282 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_7_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_8_fu_296 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_8_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_8_fu_296 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_8_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_8_o_ap_vld == 1'b1))) begin
-        gap_8_fu_296 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_8_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_8_fu_286 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_8_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_8_fu_286 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_8_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_8_o_ap_vld == 1'b1))) begin
+        gap_8_fu_286 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_8_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_9_fu_300 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_9_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_9_fu_300 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_9_o;
-    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_9_o_ap_vld == 1'b1))) begin
-        gap_9_fu_300 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_9_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_9_fu_290 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_9_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_9_fu_290 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_9_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_9_o_ap_vld == 1'b1))) begin
+        gap_9_fu_290 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_9_o;
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
-        gap_fu_264 <= 24'd0;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
-        gap_fu_264 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_gap_o;
-    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
-        gap_fu_264 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_gap_o;
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        gap_fu_254 <= 24'd0;
+    end else if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_o_ap_vld == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+        gap_fu_254 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_gap_o;
+    end else if (((1'b1 == ap_CS_fsm_state3) & (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_o_ap_vld == 1'b1))) begin
+        gap_fu_254 <= grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_gap_o;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state6)) begin
-        o_fu_108 <= 3'd0;
-    end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        o_fu_108 <= add_ln169_reg_2706;
+        o_fu_94 <= 3'd0;
+    end else if ((1'b1 == ap_CS_fsm_state12)) begin
+        o_fu_94 <= add_ln169_reg_2704;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state10)) begin
+        acc_1_reg_2749[8 : 4] <= acc_1_fu_1580_p3[8 : 4];
+        tmp_8_reg_2744[7 : 5] <= tmp_8_fu_1572_p3[7 : 5];
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state9)) begin
-        acc_1_reg_2721[9 : 4] <= acc_1_fu_1554_p3[9 : 4];
-        add_ln169_reg_2706 <= add_ln169_fu_1511_p2;
-        maxv_reg_2741 <= {{empty_fu_112[19:4]}};
-        tmp_9_reg_2716[6 : 5] <= tmp_9_fu_1521_p3[6 : 5];
-        trunc_ln169_1_reg_2731 <= trunc_ln169_1_fu_1580_p1;
-        trunc_ln169_2_reg_2736 <= trunc_ln169_2_fu_1585_p1;
-        trunc_ln169_3_reg_2711 <= trunc_ln169_3_fu_1517_p1;
-        trunc_ln169_reg_2726 <= trunc_ln169_fu_1575_p1;
+        add_ln169_reg_2704 <= add_ln169_fu_1515_p2;
+        maxv_reg_2739 <= {{empty_fu_98[19:4]}};
+        o_1_reg_2697 <= o_fu_94;
+        trunc_ln169_1_reg_2724 <= trunc_ln169_1_fu_1546_p1;
+        trunc_ln169_2_reg_2729 <= trunc_ln169_2_fu_1551_p1;
+        trunc_ln169_3_reg_2734 <= trunc_ln169_3_fu_1556_p1;
+        trunc_ln169_reg_2719 <= trunc_ln169_fu_1541_p1;
+        zext_ln169_reg_2709[2 : 0] <= zext_ln169_fu_1521_p1[2 : 0];
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((trunc_ln169_3_reg_2711 == 2'd0) & (1'b1 == ap_CS_fsm_state11))) begin
-        empty_fu_112 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out[27:4]}};
+    if (((o_1_reg_2697 == 3'd0) & (1'b1 == ap_CS_fsm_state12))) begin
+        empty_fu_98 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out[27:4]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((trunc_ln169_3_reg_2711 == 2'd2) & (1'b1 == ap_CS_fsm_state11))) begin
-        logits_1_fu_120 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out[27:4]}};
+    if (((o_1_reg_2697 == 3'd2) & (1'b1 == ap_CS_fsm_state12))) begin
+        logits_1_fu_106 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out[27:4]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((trunc_ln169_3_reg_2711 == 2'd3) & (1'b1 == ap_CS_fsm_state11))) begin
-        logits_2_fu_124 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out[27:4]}};
+    if (((o_1_reg_2697 == 3'd3) & (1'b1 == ap_CS_fsm_state12))) begin
+        logits_2_fu_110 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out[27:4]}};
     end
 end
 
 always @ (posedge ap_clk) begin
-    if (((trunc_ln169_3_reg_2711 == 2'd1) & (1'b1 == ap_CS_fsm_state11))) begin
-        logits_fu_116 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out[27:4]}};
+    if ((~(o_1_reg_2697 == 3'd3) & ~(o_1_reg_2697 == 3'd2) & ~(o_1_reg_2697 == 3'd1) & ~(o_1_reg_2697 == 3'd0) & (1'b1 == ap_CS_fsm_state12))) begin
+        logits_3_fu_114 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out[27:4]}};
     end
 end
+
+always @ (posedge ap_clk) begin
+    if (((o_1_reg_2697 == 3'd1) & (1'b1 == ap_CS_fsm_state12))) begin
+        logits_fu_102 <= {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out[27:4]}};
+    end
+end
+
+assign ap_ST_fsm_state10_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_done == 1'b0)) begin
-        ap_ST_fsm_state10_blk = 1'b1;
+    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_done == 1'b0)) begin
+        ap_ST_fsm_state11_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state10_blk = 1'b0;
+        ap_ST_fsm_state11_blk = 1'b0;
     end
 end
-
-assign ap_ST_fsm_state11_blk = 1'b0;
 
 assign ap_ST_fsm_state12_blk = 1'b0;
 
+assign ap_ST_fsm_state13_blk = 1'b0;
+
 always @ (*) begin
-    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_done == 1'b0)) begin
-        ap_ST_fsm_state13_blk = 1'b1;
+    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_done == 1'b0)) begin
+        ap_ST_fsm_state14_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state13_blk = 1'b0;
+        ap_ST_fsm_state14_blk = 1'b0;
     end
 end
 
-assign ap_ST_fsm_state14_blk = 1'b0;
+assign ap_ST_fsm_state15_blk = 1'b0;
 
 always @ (*) begin
     if ((ap_start == 1'b0)) begin
@@ -2025,7 +2033,7 @@ end
 assign ap_ST_fsm_state2_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_done == 1'b0)) begin
+    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_done == 1'b0)) begin
         ap_ST_fsm_state3_blk = 1'b1;
     end else begin
         ap_ST_fsm_state3_blk = 1'b0;
@@ -2035,7 +2043,7 @@ end
 assign ap_ST_fsm_state4_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_done == 1'b0)) begin
+    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_done == 1'b0)) begin
         ap_ST_fsm_state5_blk = 1'b1;
     end else begin
         ap_ST_fsm_state5_blk = 1'b0;
@@ -2045,7 +2053,7 @@ end
 assign ap_ST_fsm_state6_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_done == 1'b0)) begin
+    if ((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_done == 1'b0)) begin
         ap_ST_fsm_state7_blk = 1'b1;
     end else begin
         ap_ST_fsm_state7_blk = 1'b0;
@@ -2057,7 +2065,7 @@ assign ap_ST_fsm_state8_blk = 1'b0;
 assign ap_ST_fsm_state9_blk = 1'b0;
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state14) | ((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0)))) begin
+    if (((1'b1 == ap_CS_fsm_state15) | ((ap_start == 1'b0) & (1'b1 == ap_CS_fsm_state1)))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -2065,7 +2073,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b0))) begin
+    if (((ap_start == 1'b0) & (1'b1 == ap_CS_fsm_state1))) begin
         ap_idle = 1'b1;
     end else begin
         ap_idle = 1'b0;
@@ -2073,7 +2081,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state14)) begin
+    if ((1'b1 == ap_CS_fsm_state15)) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -2081,7 +2089,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state11) | (1'b1 == ap_CS_fsm_state12))) begin
+    if (((1'b1 == ap_CS_fsm_state12) | (1'b1 == ap_CS_fsm_state13))) begin
         logits_out_ce0_local = 1'b1;
     end else begin
         logits_out_ce0_local = 1'b0;
@@ -2089,7 +2097,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
+    if ((1'b1 == ap_CS_fsm_state12)) begin
         logits_out_we0_local = 1'b1;
     end else begin
         logits_out_we0_local = 1'b0;
@@ -2097,9 +2105,17 @@ always @ (*) begin
 end
 
 always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state9)) begin
+        weights_FC2_B_ce0_local = 1'b1;
+    end else begin
+        weights_FC2_B_ce0_local = 1'b0;
+    end
+end
+
+always @ (*) begin
     case (ap_CS_fsm)
         ap_ST_fsm_state1 : begin
-            if (((1'b1 == ap_CS_fsm_state1) & (ap_start == 1'b1))) begin
+            if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
                 ap_NS_fsm = ap_ST_fsm_state2;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state1;
@@ -2109,7 +2125,7 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state3;
         end
         ap_ST_fsm_state3 : begin
-            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
+            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state3))) begin
                 ap_NS_fsm = ap_ST_fsm_state4;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state3;
@@ -2119,7 +2135,7 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state5;
         end
         ap_ST_fsm_state5 : begin
-            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
+            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state5))) begin
                 ap_NS_fsm = ap_ST_fsm_state6;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state5;
@@ -2129,7 +2145,7 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state7;
         end
         ap_ST_fsm_state7 : begin
-            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
+            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state7))) begin
                 ap_NS_fsm = ap_ST_fsm_state8;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state7;
@@ -2139,33 +2155,36 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state9;
         end
         ap_ST_fsm_state9 : begin
-            if (((1'b1 == ap_CS_fsm_state9) & (icmp_ln169_fu_1505_p2 == 1'd1))) begin
-                ap_NS_fsm = ap_ST_fsm_state13;
+            if (((1'b1 == ap_CS_fsm_state9) & (icmp_ln169_fu_1509_p2 == 1'd1))) begin
+                ap_NS_fsm = ap_ST_fsm_state14;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state10;
             end
         end
         ap_ST_fsm_state10 : begin
-            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state10))) begin
-                ap_NS_fsm = ap_ST_fsm_state11;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state10;
-            end
+            ap_NS_fsm = ap_ST_fsm_state11;
         end
         ap_ST_fsm_state11 : begin
-            ap_NS_fsm = ap_ST_fsm_state12;
-        end
-        ap_ST_fsm_state12 : begin
-            ap_NS_fsm = ap_ST_fsm_state9;
-        end
-        ap_ST_fsm_state13 : begin
-            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state13))) begin
-                ap_NS_fsm = ap_ST_fsm_state14;
+            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state11))) begin
+                ap_NS_fsm = ap_ST_fsm_state12;
             end else begin
-                ap_NS_fsm = ap_ST_fsm_state13;
+                ap_NS_fsm = ap_ST_fsm_state11;
             end
         end
+        ap_ST_fsm_state12 : begin
+            ap_NS_fsm = ap_ST_fsm_state13;
+        end
+        ap_ST_fsm_state13 : begin
+            ap_NS_fsm = ap_ST_fsm_state9;
+        end
         ap_ST_fsm_state14 : begin
+            if (((grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state14))) begin
+                ap_NS_fsm = ap_ST_fsm_state15;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state14;
+            end
+        end
+        ap_ST_fsm_state15 : begin
             ap_NS_fsm = ap_ST_fsm_state1;
         end
         default : begin
@@ -2174,9 +2193,9 @@ always @ (*) begin
     endcase
 end
 
-assign acc_1_fu_1554_p3 = {{tmp_2_fu_1530_p11}, {4'd0}};
+assign acc_1_fu_1580_p3 = {{weights_FC2_B_q0}, {4'd0}};
 
-assign add_ln169_fu_1511_p2 = (o_fu_108 + 3'd1);
+assign add_ln169_fu_1515_p2 = (o_fu_94 + 3'd1);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -2189,6 +2208,8 @@ assign ap_CS_fsm_state12 = ap_CS_fsm[32'd11];
 assign ap_CS_fsm_state13 = ap_CS_fsm[32'd12];
 
 assign ap_CS_fsm_state14 = ap_CS_fsm[32'd13];
+
+assign ap_CS_fsm_state15 = ap_CS_fsm[32'd14];
 
 assign ap_CS_fsm_state2 = ap_CS_fsm[32'd1];
 
@@ -2204,49 +2225,50 @@ assign ap_CS_fsm_state7 = ap_CS_fsm[32'd6];
 
 assign ap_CS_fsm_state9 = ap_CS_fsm[32'd8];
 
-assign ap_return = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_argmax_out;
+assign ap_return = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_argmax_out;
 
-assign conv3_address0 = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_conv3_address0;
+assign conv3_address0 = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_conv3_address0;
 
-assign conv3_ce0 = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_conv3_ce0;
+assign conv3_ce0 = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_conv3_ce0;
 
-assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533_ap_start_reg;
+assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536_ap_start_reg;
 
-assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603_ap_start_reg;
+assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606_ap_start_reg;
 
-assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671_ap_start_reg;
+assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674_ap_start_reg;
 
-assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_ap_start_reg;
+assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start_reg;
 
-assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816_ap_start_reg;
+assign grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start = grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778_ap_start_reg;
 
-assign icmp_ln169_fu_1505_p2 = ((o_fu_108 == 3'd4) ? 1'b1 : 1'b0);
+assign icmp_ln169_fu_1509_p2 = ((o_fu_94 == 3'd5) ? 1'b1 : 1'b0);
 
-assign logits_out_address0 = zext_ln169_fu_1601_p1;
+assign logits_out_address0 = zext_ln169_reg_2709;
 
 assign logits_out_ce0 = logits_out_ce0_local;
 
-assign logits_out_d0 = {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775_add_i_i_phi_out[23:8]}};
+assign logits_out_d0 = {{grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_add_i_i_phi_out[23:8]}};
 
 assign logits_out_we0 = logits_out_we0_local;
 
-assign tmp_2_fu_1530_p9 = 'bx;
+assign tmp_8_fu_1572_p3 = {{o_fu_94}, {5'd0}};
 
-assign tmp_9_fu_1521_p3 = {{trunc_ln169_3_fu_1517_p1}, {5'd0}};
+assign trunc_ln169_1_fu_1546_p1 = logits_2_fu_110[19:0];
 
-assign trunc_ln169_1_fu_1580_p1 = logits_1_fu_120[19:0];
+assign trunc_ln169_2_fu_1551_p1 = logits_1_fu_106[19:0];
 
-assign trunc_ln169_2_fu_1585_p1 = logits_fu_116[19:0];
+assign trunc_ln169_3_fu_1556_p1 = logits_fu_102[19:0];
 
-assign trunc_ln169_3_fu_1517_p1 = o_fu_108[1:0];
+assign trunc_ln169_fu_1541_p1 = logits_3_fu_114[19:0];
 
-assign trunc_ln169_fu_1575_p1 = logits_2_fu_124[19:0];
+assign weights_FC2_B_address0 = zext_ln169_fu_1521_p1;
 
-assign zext_ln169_fu_1601_p1 = o_fu_108;
+assign zext_ln169_fu_1521_p1 = o_fu_94;
 
 always @ (posedge ap_clk) begin
-    tmp_9_reg_2716[4:0] <= 5'b00000;
-    acc_1_reg_2721[3:0] <= 4'b0000;
+    zext_ln169_reg_2709[63:3] <= 61'b0000000000000000000000000000000000000000000000000000000000000;
+    tmp_8_reg_2744[4:0] <= 5'b00000;
+    acc_1_reg_2749[3:0] <= 4'b0000;
 end
 
 endmodule //imu_cnn_gap_fc_logits_argmax

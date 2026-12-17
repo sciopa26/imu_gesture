@@ -23,7 +23,7 @@
 		};
 		imu_cnn_0: imu_cnn@40000000 {
 			compatible = "xlnx,imu-cnn-1.0";
-			xlnx,ii = <181975>;
+			xlnx,ii = <182023>;
 			xlnx,machine = <64>;
 			xlnx,s-axi-control-addr-width = <6>;
 			xlnx,ip-name = "imu_cnn";
@@ -35,7 +35,7 @@
 			status = "okay";
 			clock-names = "ap_clk";
 			xlnx,combinational = <0>;
-			xlnx,latency = <181974>;
+			xlnx,latency = <182022>;
 			xlnx,name = "imu_cnn_0";
 		};
 	};

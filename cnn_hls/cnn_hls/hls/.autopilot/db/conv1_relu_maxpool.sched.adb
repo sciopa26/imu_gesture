@@ -2710,7 +2710,7 @@
 					<Obj>
 						<type>0</type>
 						<id>71</id>
-						<name>empty_46</name>
+						<name>empty_47</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>26</lineNumber>
@@ -3184,7 +3184,7 @@
 					<Obj>
 						<type>0</type>
 						<id>79</id>
-						<name>empty_47</name>
+						<name>empty_48</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>26</lineNumber>
@@ -3362,7 +3362,7 @@
 					<Obj>
 						<type>0</type>
 						<id>82</id>
-						<name>empty_48</name>
+						<name>empty_49</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>27</lineNumber>
@@ -3421,7 +3421,7 @@
 					<Obj>
 						<type>0</type>
 						<id>83</id>
-						<name>empty_49</name>
+						<name>empty_50</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>26</lineNumber>
@@ -4132,7 +4132,7 @@
 					<Obj>
 						<type>0</type>
 						<id>95</id>
-						<name>tmp_15</name>
+						<name>tmp_23</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>42</lineNumber>
@@ -5080,7 +5080,7 @@
 					<Obj>
 						<type>0</type>
 						<id>113</id>
-						<name>tmp_16</name>
+						<name>tmp_24</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>26</lineNumber>
@@ -5964,7 +5964,7 @@
 					<Obj>
 						<type>0</type>
 						<id>128</id>
-						<name>tmp_17</name>
+						<name>tmp_25</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>33</lineNumber>
@@ -6495,7 +6495,7 @@
 					<Obj>
 						<type>0</type>
 						<id>137</id>
-						<name>tmp_23</name>
+						<name>tmp_26</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>39</lineNumber>
@@ -7085,7 +7085,7 @@
 					<Obj>
 						<type>0</type>
 						<id>147</id>
-						<name>tmp_24</name>
+						<name>tmp_27</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>39</lineNumber>
@@ -7204,7 +7204,7 @@
 					<Obj>
 						<type>0</type>
 						<id>149</id>
-						<name>tmp_25</name>
+						<name>tmp_28</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>39</lineNumber>
@@ -7440,7 +7440,7 @@
 					<Obj>
 						<type>0</type>
 						<id>153</id>
-						<name>tmp_26</name>
+						<name>tmp_29</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>39</lineNumber>
@@ -7559,7 +7559,7 @@
 					<Obj>
 						<type>0</type>
 						<id>155</id>
-						<name>tmp_27</name>
+						<name>tmp_30</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>39</lineNumber>
@@ -10698,7 +10698,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>25</bitwidth>
+					<bitwidth>24</bitwidth>
 				</Value>
 				<Asap>13</Asap>
 				<Alap>13</Alap>
@@ -10756,7 +10756,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>9</bitwidth>
+					<bitwidth>8</bitwidth>
 				</Value>
 				<Asap>12</Asap>
 				<Alap>12</Alap>
@@ -10814,7 +10814,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>25</bitwidth>
+					<bitwidth>24</bitwidth>
 				</Value>
 				<Asap>13</Asap>
 				<Alap>13</Alap>
@@ -10872,7 +10872,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>25</bitwidth>
+					<bitwidth>24</bitwidth>
 				</Value>
 				<Asap>13</Asap>
 				<Alap>13</Alap>
@@ -11533,7 +11533,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>24</bitwidth>
+					<bitwidth>25</bitwidth>
 				</Value>
 				<Asap>14</Asap>
 				<Alap>14</Alap>
@@ -11591,7 +11591,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>8</bitwidth>
+					<bitwidth>9</bitwidth>
 				</Value>
 				<Asap>12</Asap>
 				<Alap>12</Alap>
@@ -11649,7 +11649,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>24</bitwidth>
+					<bitwidth>25</bitwidth>
 				</Value>
 				<Asap>14</Asap>
 				<Alap>14</Alap>
@@ -11707,7 +11707,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>24</bitwidth>
+					<bitwidth>25</bitwidth>
 				</Value>
 				<Asap>14</Asap>
 				<Alap>14</Alap>
@@ -12567,7 +12567,7 @@
 					<Obj>
 						<type>0</type>
 						<id>240</id>
-						<name>tmp_18</name>
+						<name>tmp_5</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>42</lineNumber>
@@ -13463,7 +13463,7 @@
 					<Obj>
 						<type>0</type>
 						<id>255</id>
-						<name>tmp_19</name>
+						<name>tmp_6</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>42</lineNumber>
@@ -14161,7 +14161,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>24</bitwidth>
+					<bitwidth>25</bitwidth>
 				</Value>
 				<Asap>17</Asap>
 				<Alap>17</Alap>
@@ -14219,7 +14219,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>8</bitwidth>
+					<bitwidth>9</bitwidth>
 				</Value>
 				<Asap>12</Asap>
 				<Alap>12</Alap>
@@ -14277,7 +14277,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>24</bitwidth>
+					<bitwidth>25</bitwidth>
 				</Value>
 				<Asap>17</Asap>
 				<Alap>17</Alap>
@@ -14335,7 +14335,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>24</bitwidth>
+					<bitwidth>25</bitwidth>
 				</Value>
 				<Asap>17</Asap>
 				<Alap>17</Alap>
@@ -14359,7 +14359,7 @@
 					<Obj>
 						<type>0</type>
 						<id>270</id>
-						<name>tmp_20</name>
+						<name>tmp_7</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>42</lineNumber>
@@ -14837,7 +14837,7 @@
 					<Obj>
 						<type>0</type>
 						<id>278</id>
-						<name>tmp_21</name>
+						<name>tmp_8</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>35</lineNumber>

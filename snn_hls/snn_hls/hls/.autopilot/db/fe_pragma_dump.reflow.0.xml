@@ -1,0 +1,168 @@
+<pragmas>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<17, 9>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<55, true>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int<55>::ap_int" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<55, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<16, 8>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="720" pragmaType="inline" parentfunction="doubleToRawBits" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<12, true>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="operator-" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<54, true>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<54, true>::operator-" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::report" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<1, false>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="operator-" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<55, true>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<55, true>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<1, false>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<13, true>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<13, true>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<13, true>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int<13>::ap_int" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<13, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<12, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="imu_snn.cpp" line="287" pragmaType="pipeline" parentfunction="imu_snn" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="267" pragmaType="interface" parentfunction="imu_snn" mode="m_axi" port="input_seq" bundle="gmem" offset="slave" name="" depth="384" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="imu_snn.cpp" line="268" pragmaType="interface" parentfunction="imu_snn" mode="s_axilite" port="input_seq" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="imu_snn.cpp" line="269" pragmaType="interface" parentfunction="imu_snn" mode="s_axilite" port="pred_out" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="imu_snn.cpp" line="270" pragmaType="interface" parentfunction="imu_snn" mode="s_axilite" port="logits_out" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="imu_snn.cpp" line="271" pragmaType="interface" parentfunction="imu_snn" mode="s_axilite" port="" bundle="control" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="imu_snn.cpp" line="279" pragmaType="bind_storage" parentfunction="imu_snn" op="666" impl="22" latency="-1" variable="_ZZ7imu_snnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E3seq"/>
+<pragma file="imu_snn.cpp" line="280" pragmaType="bind_storage" parentfunction="imu_snn" op="666" impl="22" latency="-1" variable="_ZZ7imu_snnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E9spikes_in"/>
+<pragma file="imu_snn.cpp" line="281" pragmaType="bind_storage" parentfunction="imu_snn" op="666" impl="22" latency="-1" variable="_ZZ7imu_snnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5pool1"/>
+<pragma file="imu_snn.cpp" line="282" pragmaType="bind_storage" parentfunction="imu_snn" op="666" impl="22" latency="-1" variable="_ZZ7imu_snnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5pool2"/>
+<pragma file="imu_snn.cpp" line="283" pragmaType="bind_storage" parentfunction="imu_snn" op="666" impl="22" latency="-1" variable="_ZZ7imu_snnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5conv3"/>
+<pragma file="imu_snn.cpp" line="12" pragmaType="inline" parentfunction="delta_encode" off="1" region="0" recursive="0"/>
+<pragma file="imu_snn.cpp" line="22" pragmaType="pipeline" parentfunction="delta_encode" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="46" pragmaType="inline" parentfunction="conv1_lif_maxpool" off="1" region="0" recursive="0"/>
+<pragma file="imu_snn.cpp" line="64" pragmaType="pipeline" parentfunction="conv1_lif_maxpool" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="92" pragmaType="inline" parentfunction="conv2_lif_maxpool" off="1" region="0" recursive="0"/>
+<pragma file="imu_snn.cpp" line="109" pragmaType="pipeline" parentfunction="conv2_lif_maxpool" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="137" pragmaType="inline" parentfunction="conv3_lif" off="1" region="0" recursive="0"/>
+<pragma file="imu_snn.cpp" line="149" pragmaType="pipeline" parentfunction="conv3_lif" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="175" pragmaType="inline" parentfunction="gap_fc_lif_logits_argmax" off="1" region="0" recursive="0"/>
+<pragma file="imu_snn.cpp" line="239" pragmaType="pipeline" parentfunction="gap_fc_lif_logits_argmax" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="215" pragmaType="pipeline" parentfunction="gap_fc_lif_logits_argmax" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="222" pragmaType="pipeline" parentfunction="gap_fc_lif_logits_argmax" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="204" pragmaType="pipeline" parentfunction="gap_fc_lif_logits_argmax" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="193" pragmaType="pipeline" parentfunction="gap_fc_lif_logits_argmax" off="0" ii="1" rewind="0" style=""/>
+<pragma file="imu_snn.cpp" line="187" pragmaType="unroll" parentfunction="gap_fc_lif_logits_argmax" factor="-1" skip_exit_check="0"/>
+<pragma file="imu_snn.cpp" line="184" pragmaType="array_partition" parentfunction="gap_fc_lif_logits_argmax" dim="1" factor="0" mode="complete" dynamic="0" variable="spk_sum"/>
+<pragma file="imu_snn.cpp" line="201" pragmaType="array_partition" parentfunction="gap_fc_lif_logits_argmax" dim="1" factor="0" mode="complete" dynamic="0" variable="gap"/>
+<pragma file="imu_snn.cpp" line="210" pragmaType="array_partition" parentfunction="gap_fc_lif_logits_argmax" dim="1" factor="0" mode="complete" dynamic="0" variable="dense1"/>
+<pragma file="imu_snn.cpp" line="234" pragmaType="array_partition" parentfunction="gap_fc_lif_logits_argmax" dim="1" factor="0" mode="complete" dynamic="0" variable="logits"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<24, 12>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<16, 8>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="operator/" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<16, 8>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<8>::ap_uint" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<1, false>::operator unsigned long long" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator+=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<16, 8>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator*" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<16, 8>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator-=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<24, 12>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator*" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<48, 24>::operator+" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<24, 12>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator>=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<16, 8>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator>" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<16, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator-" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<25, 13>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<25, 13>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<25, 13>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<25, 13>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<25, 13>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<25, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<25, 13>::report" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<32, 32>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<24, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::report" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<49, 25>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<49, 25>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<49, 25>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<49, 25>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<49, 25>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<49, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<49, 25>::report" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<49, 25>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<48, 24>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<48, 24>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<48, 24>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<48, 24>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator+" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<33, 17>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<33, 17>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<33, 17>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<33, 17>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<33, 17>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<33, 17>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<33, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<33, 17>::report" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<32, 16>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<33, 17>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<32, 16>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<32, 16>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed<32, 16>::ap_fixed" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<8, 8, false>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<8, 8, false>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<8, 8, false>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::operator+=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<8>::ap_uint" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="530" pragmaType="inline" parentfunction="ssdm_int<8, false>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<17, 9>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<32, 32>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator/" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator+=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator!" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<1, false>::checkOverflowBaseC" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<1>::ap_uint" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<25, 13>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<24, 12>::operator+" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<25, 13>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<1, false>::operator|=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator+=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator-" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator>=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator-" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator<=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator-=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<17, 9>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<16, 8>::operator+" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<17, 9>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<17, 9>::ap_fixed_base" off="0" region="0" recursive="0"/>
+<pragma file="vivado/2026.1/Vitis/common/technology/autopilot/etc/ap_common.h" line="522" pragmaType="inline" parentfunction="ssdm_int<17, true>::ssdm_int" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<17, 9>::report" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<12, true>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<49, 25>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<33, 17>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::operator++" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<49, 25>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<25, 13>::operator=" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_fixed_base<17, 9>::operator=" off="0" region="0" recursive="0"/>
+</pragmas>

@@ -1344,7 +1344,7 @@ void apatb_imu_cnn_hw(void* __xlx_apatb_param_input_seq, void* __xlx_apatb_param
   };
   port3.param = { __xlx_apatb_param_logits_out };
   port3.mname = { "logits_out" };
-  port3.nbytes = { 8 };
+  port3.nbytes = { 10 };
 
   try {
 #ifdef POST_CHECK

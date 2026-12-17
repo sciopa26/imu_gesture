@@ -9,8 +9,8 @@
     reset, clk);
 
 parameter DataWidth = 9;
-parameter AddressWidth = 7;
-parameter AddressRange = 128;
+parameter AddressWidth = 8;
+parameter AddressRange = 160;
  
 input[AddressWidth-1:0] address0;
 input ce0;

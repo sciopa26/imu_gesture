@@ -1,0 +1,38 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+WARNING: [HLS 200-2001] file not found '../train/imu_cnn_weights_data.h' see [hls] from hls_config.cfg(8)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(8)
+WARNING: [HLS 200-40] Cannot find design file '../train/imu_cnn_weights_data.h'
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_weights.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding test bench file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=125MHz' from hls_config.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=30%' from hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.4ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/archive' from hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
+WARNING: [HLS 200-40] Cannot find source file ../train/imu_cnn_weights_data.h; skipping it.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 4.95 seconds. CPU system time: 1 seconds. Elapsed time: 8.65 seconds; current allocated memory: 249.039 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'imu_cnn.cpp' ... 
+ERROR: [HLS 207-4233] redefinition of 'FC2_W' with a different type: 'const data_t[4][32]' (aka 'const ap_fixed<16, 8>[4][32]') vs 'const data_t[5][32]' (aka 'const ap_fixed<16, 8>[5][32]') (./imu_cnn_weights_data.h:28:14)
+INFO: [HLS 207-106] previous declaration is here (./imu_cnn_weights.h:42:21)
+ERROR: [HLS 207-4233] redefinition of 'FC2_B' with a different type: 'const data_t[4]' (aka 'const ap_fixed<16, 8>[4]') vs 'const data_t[5]' (aka 'const ap_fixed<16, 8>[5]') (./imu_cnn_weights_data.h:30:14)
+INFO: [HLS 207-106] previous declaration is here (./imu_cnn_weights.h:43:21)
+WARNING: [HLS 207-7023] missing argument for 'variable' (imu_cnn.cpp:24:1)
+WARNING: [HLS 207-7023] missing argument for 'variable' (imu_cnn.cpp:62:1)
+WARNING: [HLS 207-7023] missing argument for 'variable' (imu_cnn.cpp:100:1)
+WARNING: [HLS 207-7023] missing argument for 'variable' (imu_cnn.cpp:129:1)
+ERROR: syntax check failed.
+INFO: [HLS 200-112] Total CPU user time: 6.77 seconds. Total CPU system time: 1.26 seconds. Total elapsed time: 10.84 seconds; peak allocated memory: 250.316 MB.

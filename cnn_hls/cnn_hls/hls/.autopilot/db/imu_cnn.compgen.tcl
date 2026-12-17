@@ -61,10 +61,10 @@ pred_out {
 logits_out { 
 	dir O
 	width 16
-	depth 4
+	depth 5
 	mode ap_memory
 	offset 48
-	offset_end 55
+	offset_end 63
 	direct_io 0
 	core_op ram_1p
 	core_impl auto

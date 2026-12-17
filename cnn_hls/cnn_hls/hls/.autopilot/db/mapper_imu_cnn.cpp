@@ -256,10 +256,10 @@ __xlx_input_seq__tmp_vec.push_back(((Byte<2>*)__xlx_apatb_param_input_seq)[i]);
   int __xlx_offset_byte_param_input_seq = 0*2;
   // Collect __xlx_logits_out__tmp_vec
 std::vector<Byte<2>> __xlx_logits_out__tmp_vec;
-for (size_t i = 0; i < 4; ++i){
+for (size_t i = 0; i < 5; ++i){
 __xlx_logits_out__tmp_vec.push_back(((Byte<2>*)__xlx_apatb_param_logits_out)[i]);
 }
-  int __xlx_size_param_logits_out = 4;
+  int __xlx_size_param_logits_out = 5;
   int __xlx_offset_param_logits_out = 0;
   int __xlx_offset_byte_param_logits_out = 0*2;
   // DUT call

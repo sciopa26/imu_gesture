@@ -1,5 +1,3 @@
-# Inferred from syn.array_partition.complete_threshold=4
-set_directive_array_partition imu_cnn/weights::FC2_B -dim=1 -type=complete weights::FC2_B
 # Inferred from syn.compile.pipeline_loops=64
 set_directive_pipeline gap_fc_logits_argmax/VITIS_LOOP_182_9
 # Inferred from performance & pipeline pragmas/directives

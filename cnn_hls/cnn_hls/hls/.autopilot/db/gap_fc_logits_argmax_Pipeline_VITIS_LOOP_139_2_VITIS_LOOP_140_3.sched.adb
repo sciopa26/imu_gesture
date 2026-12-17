@@ -3436,7 +3436,7 @@
 					<Obj>
 						<type>0</type>
 						<id>90</id>
-						<name>tmp_6</name>
+						<name>tmp_5</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>142</lineNumber>

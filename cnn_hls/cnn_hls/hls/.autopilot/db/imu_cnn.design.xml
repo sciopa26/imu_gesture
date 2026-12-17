@@ -5,64 +5,64 @@
 <ModuleName>imu_cnn</ModuleName>
 <InstancesList>
 <Instance>
-<InstName>grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166</InstName>
+<InstName>grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168</InstName>
 <ModuleName>imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>166</ID>
+<ID>168</ID>
 </Instance>
 <Instance>
-<InstName>grp_conv1_relu_maxpool_fu_183</InstName>
+<InstName>grp_conv1_relu_maxpool_fu_185</InstName>
 <ModuleName>conv1_relu_maxpool</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>183</ID>
+<ID>185</ID>
 </Instance>
 <Instance>
-<InstName>grp_conv2_relu_maxpool_fu_215</InstName>
+<InstName>grp_conv2_relu_maxpool_fu_217</InstName>
 <ModuleName>conv2_relu_maxpool</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>215</ID>
+<ID>217</ID>
 </Instance>
 <Instance>
-<InstName>grp_conv3_relu_fu_239</InstName>
+<InstName>grp_conv3_relu_fu_241</InstName>
 <ModuleName>conv3_relu</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>239</ID>
+<ID>241</ID>
 </Instance>
 <Instance>
-<InstName>grp_gap_fc_logits_argmax_fu_259</InstName>
+<InstName>grp_gap_fc_logits_argmax_fu_261</InstName>
 <ModuleName>gap_fc_logits_argmax</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>259</ID>
+<ID>261</ID>
 <InstancesList>
 <Instance>
-<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_533</InstName>
+<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3_fu_536</InstName>
 <ModuleName>gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>533</ID>
+<ID>536</ID>
 </Instance>
 <Instance>
-<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_603</InstName>
+<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4_fu_606</InstName>
 <ModuleName>gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>603</ID>
+<ID>606</ID>
 </Instance>
 <Instance>
-<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671</InstName>
+<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674</InstName>
 <ModuleName>gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>671</ID>
+<ID>674</ID>
 </Instance>
 <Instance>
-<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775</InstName>
-<ModuleName>gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8</ModuleName>
-<IsCompInst>true</IsCompInst>
-<ID>775</ID>
-</Instance>
-<Instance>
-<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_816</InstName>
+<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9_fu_778</InstName>
 <ModuleName>gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9</ModuleName>
 <IsCompInst>true</IsCompInst>
-<ID>816</ID>
+<ID>778</ID>
+</Instance>
+<Instance>
+<InstName>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788</InstName>
+<ModuleName>gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8</ModuleName>
+<IsCompInst>true</IsCompInst>
+<ID>788</ID>
 </Instance>
 </InstancesList>
 </Instance>
@@ -1009,10 +1009,10 @@
 <DSP>21</DSP>
 <AVAIL_DSP>220</AVAIL_DSP>
 <UTIL_DSP>9</UTIL_DSP>
-<FF>2034</FF>
+<FF>2037</FF>
 <AVAIL_FF>106400</AVAIL_FF>
 <UTIL_FF>1</UTIL_FF>
-<LUT>2198</LUT>
+<LUT>2200</LUT>
 <AVAIL_LUT>53200</AVAIL_LUT>
 <UTIL_LUT>4</UTIL_LUT>
 <URAM>0</URAM>
@@ -1088,7 +1088,7 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_din0</name>
+<name>grp_fu_309_p_din0</name>
 <Object>conv1_relu_maxpool</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -1099,7 +1099,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_din1</name>
+<name>grp_fu_309_p_din1</name>
 <Object>conv1_relu_maxpool</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -1110,7 +1110,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_dout0</name>
+<name>grp_fu_309_p_dout0</name>
 <Object>conv1_relu_maxpool</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -1121,7 +1121,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_ce</name>
+<name>grp_fu_309_p_ce</name>
 <Object>conv1_relu_maxpool</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -1735,7 +1735,7 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_din0</name>
+<name>grp_fu_309_p_din0</name>
 <Object>conv2_relu_maxpool</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -1746,7 +1746,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_din1</name>
+<name>grp_fu_309_p_din1</name>
 <Object>conv2_relu_maxpool</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -1757,7 +1757,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_dout0</name>
+<name>grp_fu_309_p_dout0</name>
 <Object>conv2_relu_maxpool</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -1768,7 +1768,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_ce</name>
+<name>grp_fu_309_p_ce</name>
 <Object>conv2_relu_maxpool</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -2171,10 +2171,10 @@
 <DSP>3</DSP>
 <AVAIL_DSP>220</AVAIL_DSP>
 <UTIL_DSP>1</UTIL_DSP>
-<FF>899</FF>
+<FF>897</FF>
 <AVAIL_FF>106400</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>933</LUT>
+<LUT>932</LUT>
 <AVAIL_LUT>53200</AVAIL_LUT>
 <UTIL_LUT>1</UTIL_LUT>
 <URAM>0</URAM>
@@ -2250,7 +2250,7 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_din0</name>
+<name>grp_fu_309_p_din0</name>
 <Object>conv3_relu</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -2261,7 +2261,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_din1</name>
+<name>grp_fu_309_p_din1</name>
 <Object>conv3_relu</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -2272,7 +2272,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_dout0</name>
+<name>grp_fu_309_p_dout0</name>
 <Object>conv3_relu</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -2283,7 +2283,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_ce</name>
+<name>grp_fu_309_p_ce</name>
 <Object>conv3_relu</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -8685,7 +8685,7 @@
 <FF>172</FF>
 <AVAIL_FF>106400</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>272</LUT>
+<LUT>273</LUT>
 <AVAIL_LUT>53200</AVAIL_LUT>
 <UTIL_LUT>~0</UTIL_LUT>
 <URAM>0</URAM>
@@ -8761,14 +8761,14 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>sext_ln170</name>
-<Object>sext_ln170</Object>
+<name>zext_ln170</name>
+<Object>zext_ln170</Object>
 <Type>scalar</Type>
 <Scope></Scope>
 <IOProtocol>ap_none</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>in</Dir>
-<Bits>10</Bits>
+<Bits>9</Bits>
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
@@ -8779,7 +8779,7 @@
 <IOProtocol>ap_none</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>in</Dir>
-<Bits>7</Bits>
+<Bits>8</Bits>
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
@@ -9170,13 +9170,13 @@
 <EstimatedClockPeriod>4.826</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>5</Best-caseLatency>
-<Average-caseLatency>5</Average-caseLatency>
-<Worst-caseLatency>5</Worst-caseLatency>
-<Best-caseRealTimeLatency>40.000 ns</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>40.000 ns</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>40.000 ns</Worst-caseRealTimeLatency>
-<PipelineInitiationInterval>4</PipelineInitiationInterval>
+<Best-caseLatency>6</Best-caseLatency>
+<Average-caseLatency>6</Average-caseLatency>
+<Worst-caseLatency>6</Worst-caseLatency>
+<Best-caseRealTimeLatency>48.000 ns</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>48.000 ns</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>48.000 ns</Worst-caseRealTimeLatency>
+<PipelineInitiationInterval>5</PipelineInitiationInterval>
 <PipelineType>loop pipeline stp</PipelineType>
 <PerformancePragma>-</PerformancePragma>
 </SummaryOfOverallLatency>
@@ -9184,10 +9184,10 @@
 <VITIS_LOOP_182_9>
 <Name>VITIS_LOOP_182_9</Name>
 <Slack>5.60</Slack>
-<TripCount>3</TripCount>
+<TripCount>4</TripCount>
 <isPerfectNested>0</isPerfectNested>
-<Latency>3</Latency>
-<AbsoluteTimeLatency>24.000 ns</AbsoluteTimeLatency>
+<Latency>4</Latency>
+<AbsoluteTimeLatency>32.000 ns</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
 <PipelineDepth>2</PipelineDepth>
 <PipelineType>yes</PipelineType>
@@ -9212,10 +9212,10 @@
 </PerformanceEstimates>
 <AreaEstimates>
 <Resources>
-<FF>72</FF>
+<FF>73</FF>
 <AVAIL_FF>106400</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>165</LUT>
+<LUT>169</LUT>
 <AVAIL_LUT>53200</AVAIL_LUT>
 <UTIL_LUT>~0</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
@@ -9330,6 +9330,17 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
+<name>empty_39</name>
+<Object>empty_39</Object>
+<Type>scalar</Type>
+<Scope></Scope>
+<IOProtocol>ap_none</IOProtocol>
+<IOConfig></IOConfig>
+<Dir>in</Dir>
+<Bits>20</Bits>
+<Attribute>data</Attribute>
+</RtlPorts>
+<RtlPorts>
 <name>empty</name>
 <Object>empty</Object>
 <Type>scalar</Type>
@@ -9376,13 +9387,13 @@
 <EstimatedClockPeriod>6.321</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>3336</Best-caseLatency>
-<Average-caseLatency>3336</Average-caseLatency>
-<Worst-caseLatency>3336</Worst-caseLatency>
-<Best-caseRealTimeLatency>26.688 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>26.688 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>26.688 us</Worst-caseRealTimeLatency>
-<PipelineInitiationInterval>3336</PipelineInitiationInterval>
+<Best-caseLatency>3384</Best-caseLatency>
+<Average-caseLatency>3384</Average-caseLatency>
+<Worst-caseLatency>3384</Worst-caseLatency>
+<Best-caseRealTimeLatency>27.072 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>27.072 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>27.072 us</Worst-caseRealTimeLatency>
+<PipelineInitiationInterval>3384</PipelineInitiationInterval>
 <PipelineType>no</PipelineType>
 <PerformancePragma>-</PerformancePragma>
 </SummaryOfOverallLatency>
@@ -9390,16 +9401,16 @@
 <VITIS_LOOP_169_7>
 <Name>VITIS_LOOP_169_7</Name>
 <Slack>5.60</Slack>
-<TripCount>4</TripCount>
+<TripCount>5</TripCount>
 <isPerfectNested>0</isPerfectNested>
-<Latency>168</Latency>
-<AbsoluteTimeLatency>1.344 us</AbsoluteTimeLatency>
-<IterationLatency>42</IterationLatency>
-<PipelineDepth>42</PipelineDepth>
+<Latency>215</Latency>
+<AbsoluteTimeLatency>1.720 us</AbsoluteTimeLatency>
+<IterationLatency>43</IterationLatency>
+<PipelineDepth>43</PipelineDepth>
 <PipelineType>no</PipelineType>
 <PerformancePragma>-</PerformancePragma>
 <InstanceList>
-<Instance>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775</Instance>
+<Instance>grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788</Instance>
 </InstanceList>
 </VITIS_LOOP_169_7>
 </SummaryOfLoopLatency>
@@ -9425,10 +9436,10 @@
 <DSP>2</DSP>
 <AVAIL_DSP>220</AVAIL_DSP>
 <UTIL_DSP>~0</UTIL_DSP>
-<FF>3896</FF>
+<FF>3951</FF>
 <AVAIL_FF>106400</AVAIL_FF>
 <UTIL_FF>3</UTIL_FF>
-<LUT>5962</LUT>
+<LUT>5946</LUT>
 <AVAIL_LUT>53200</AVAIL_LUT>
 <UTIL_LUT>11</UTIL_LUT>
 <URAM>0</URAM>
@@ -9522,7 +9533,7 @@
 <IOProtocol>ap_memory</IOProtocol>
 <IOConfig></IOConfig>
 <Dir>out</Dir>
-<Bits>2</Bits>
+<Bits>3</Bits>
 <Attribute>address</Attribute>
 </RtlPorts>
 <RtlPorts>
@@ -9602,13 +9613,13 @@
 <EstimatedClockPeriod>7.111</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>181974</Best-caseLatency>
-<Average-caseLatency>181974</Average-caseLatency>
-<Worst-caseLatency>181974</Worst-caseLatency>
+<Best-caseLatency>182022</Best-caseLatency>
+<Average-caseLatency>182022</Average-caseLatency>
+<Worst-caseLatency>182022</Worst-caseLatency>
 <Best-caseRealTimeLatency>1.456 ms</Best-caseRealTimeLatency>
 <Average-caseRealTimeLatency>1.456 ms</Average-caseRealTimeLatency>
 <Worst-caseRealTimeLatency>1.456 ms</Worst-caseRealTimeLatency>
-<PipelineInitiationInterval>181975</PipelineInitiationInterval>
+<PipelineInitiationInterval>182023</PipelineInitiationInterval>
 <PipelineType>no</PipelineType>
 <PerformancePragma>-</PerformancePragma>
 </SummaryOfOverallLatency>
@@ -9626,10 +9637,10 @@
 <DSP>46</DSP>
 <AVAIL_DSP>220</AVAIL_DSP>
 <UTIL_DSP>20</UTIL_DSP>
-<FF>10104</FF>
+<FF>10160</FF>
 <AVAIL_FF>106400</AVAIL_FF>
 <UTIL_FF>9</UTIL_FF>
-<LUT>13008</LUT>
+<LUT>12994</LUT>
 <AVAIL_LUT>53200</AVAIL_LUT>
 <UTIL_LUT>24</UTIL_LUT>
 <URAM>0</URAM>

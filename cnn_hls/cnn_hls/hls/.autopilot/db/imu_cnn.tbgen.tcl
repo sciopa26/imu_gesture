@@ -19,7 +19,7 @@ set cdfgNum 13
 set C_modelName {imu_cnn}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
-dict set ap_memory_interface_dict logits_out { MEM_WIDTH 16 MEM_SIZE 8 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
+dict set ap_memory_interface_dict logits_out { MEM_WIDTH 16 MEM_SIZE 10 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
 set C_modelArgList {
 	{ gmem int 16 regular {axi_master 0}  }
 	{ input_seq int 64 regular {axi_slave 0}  }
@@ -33,7 +33,7 @@ set C_modelArgMapList {[
 	{ "Name" : "gmem", "interface" : "axi_master", "bitwidth" : 16, "direction" : "READONLY", "id_num" : 1, "bitSlice":[ {"cElement": [{"cName": "input_seq","offset": { "type": "dynamic","port_name": "input_seq","bundle": "control"},"direction": "READONLY"}]}]} , 
  	{ "Name" : "input_seq", "interface" : "axi_slave", "bundle":"control","type":"ap_none","bitwidth" : 64, "direction" : "READONLY", "offset" : {"in":16}, "offset_end" : {"in":27}} , 
  	{ "Name" : "pred_out", "interface" : "axi_slave", "bundle":"control","type":"ap_vld","bitwidth" : 32, "direction" : "WRITEONLY", "offset" : {"out":28}, "offset_end" : {"out":35}} , 
- 	{ "Name" : "logits_out", "interface" : "axi_slave", "bundle":"control","type":"ap_memory","bitwidth" : 16, "direction" : "WRITEONLY", "offset" : {"out":48}, "offset_end" : {"out":55}} ]}
+ 	{ "Name" : "logits_out", "interface" : "axi_slave", "bundle":"control","type":"ap_memory","bitwidth" : 16, "direction" : "WRITEONLY", "offset" : {"out":48}, "offset_end" : {"out":63}} ]}
 # RTL Port declarations: 
 set portNum 65
 set portList { 
@@ -175,7 +175,7 @@ set ArgLastReadFirstWriteLatency {
 		gmem {Type I LastRead 11 FirstWrite -1}
 		input_seq {Type I LastRead 0 FirstWrite -1}
 		pred_out {Type O LastRead -1 FirstWrite 18}
-		logits_out {Type O LastRead -1 FirstWrite 10}
+		logits_out {Type O LastRead -1 FirstWrite 11}
 		imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq {Type IO LastRead -1 FirstWrite -1}
 		imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1 {Type IO LastRead -1 FirstWrite -1}
 		imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2 {Type IO LastRead -1 FirstWrite -1}
@@ -204,6 +204,7 @@ set ArgLastReadFirstWriteLatency {
 		p_ZN7weights7CONV3_WE_2 {Type I LastRead -1 FirstWrite -1}
 		weights_FC1_B {Type I LastRead -1 FirstWrite -1}
 		weights_FC1_W {Type I LastRead -1 FirstWrite -1}
+		weights_FC2_B {Type I LastRead -1 FirstWrite -1}
 		weights_FC2_W {Type I LastRead -1 FirstWrite -1}}
 	imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2 {
 		gmem {Type I LastRead 11 FirstWrite -1}
@@ -249,10 +250,11 @@ set ArgLastReadFirstWriteLatency {
 		p_ZN7weights7CONV3_WE_1 {Type I LastRead -1 FirstWrite -1}
 		p_ZN7weights7CONV3_WE_2 {Type I LastRead -1 FirstWrite -1}}
 	gap_fc_logits_argmax {
-		logits_out {Type O LastRead -1 FirstWrite 10}
+		logits_out {Type O LastRead -1 FirstWrite 11}
 		conv3 {Type I LastRead 2 FirstWrite -1}
 		weights_FC1_B {Type I LastRead -1 FirstWrite -1}
 		weights_FC1_W {Type I LastRead -1 FirstWrite -1}
+		weights_FC2_B {Type I LastRead -1 FirstWrite -1}
 		weights_FC2_W {Type I LastRead -1 FirstWrite -1}}
 	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3 {
 		gap {Type IO LastRead 3 FirstWrite 4}
@@ -484,8 +486,15 @@ set ArgLastReadFirstWriteLatency {
 		dense1_333_out {Type O LastRead -1 FirstWrite 6}
 		weights_FC1_B {Type I LastRead -1 FirstWrite -1}
 		weights_FC1_W {Type I LastRead -1 FirstWrite -1}}
+	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 {
+		maxv {Type I LastRead 0 FirstWrite -1}
+		empty_37 {Type I LastRead 0 FirstWrite -1}
+		empty_38 {Type I LastRead 0 FirstWrite -1}
+		empty_39 {Type I LastRead 0 FirstWrite -1}
+		empty {Type I LastRead 0 FirstWrite -1}
+		argmax_out {Type O LastRead -1 FirstWrite 0}}
 	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8 {
-		sext_ln170 {Type I LastRead 0 FirstWrite -1}
+		zext_ln170 {Type I LastRead 0 FirstWrite -1}
 		zext_ln173 {Type I LastRead 0 FirstWrite -1}
 		dense1_333_reload {Type I LastRead 0 FirstWrite -1}
 		dense1_345_reload {Type I LastRead 0 FirstWrite -1}
@@ -520,19 +529,13 @@ set ArgLastReadFirstWriteLatency {
 		dense1_6363_reload {Type I LastRead 0 FirstWrite -1}
 		dense1_6465_reload {Type I LastRead 0 FirstWrite -1}
 		add_i_i_phi_out {Type O LastRead -1 FirstWrite 4}
-		weights_FC2_W {Type I LastRead -1 FirstWrite -1}}
-	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 {
-		maxv {Type I LastRead 0 FirstWrite -1}
-		empty_37 {Type I LastRead 0 FirstWrite -1}
-		empty_38 {Type I LastRead 0 FirstWrite -1}
-		empty {Type I LastRead 0 FirstWrite -1}
-		argmax_out {Type O LastRead -1 FirstWrite 0}}}
+		weights_FC2_W {Type I LastRead -1 FirstWrite -1}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "181974", "Max" : "181974"}
-	, {"Name" : "Interval", "Min" : "181975", "Max" : "181975"}
+	{"Name" : "Latency", "Min" : "182022", "Max" : "182022"}
+	, {"Name" : "Interval", "Min" : "182023", "Max" : "182023"}
 ]}
 
 set PipelineEnableSignalInfo {[

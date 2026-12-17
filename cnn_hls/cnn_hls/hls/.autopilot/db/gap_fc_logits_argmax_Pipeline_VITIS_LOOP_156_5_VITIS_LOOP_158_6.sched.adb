@@ -16328,7 +16328,7 @@
 					<Obj>
 						<type>0</type>
 						<id>346</id>
-						<name>empty_39</name>
+						<name>empty_40</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>156</lineNumber>
@@ -16503,7 +16503,7 @@
 					<Obj>
 						<type>0</type>
 						<id>349</id>
-						<name>tmp_7</name>
+						<name>tmp_6</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>160</lineNumber>
@@ -17092,7 +17092,7 @@
 					<Obj>
 						<type>0</type>
 						<id>360</id>
-						<name>tmp_3</name>
+						<name>tmp_2</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>160</lineNumber>
@@ -17932,7 +17932,7 @@
 					<Obj>
 						<type>0</type>
 						<id>372</id>
-						<name>tmp_8</name>
+						<name>tmp_7</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>158</lineNumber>

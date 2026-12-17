@@ -1993,7 +1993,7 @@
             <Obj>
               <type>0</type>
               <id>49</id>
-              <name>empty_40</name>
+              <name>empty_41</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>102</lineNumber>
@@ -2018,7 +2018,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>empty_40_fu_558_p3</rtlName>
+              <rtlName>empty_41_fu_558_p3</rtlName>
               <control>auto</control>
               <opType>select</opType>
               <implIndex>auto_sel</implIndex>
@@ -2112,7 +2112,7 @@
             <Obj>
               <type>0</type>
               <id>51</id>
-              <name>empty_41</name>
+              <name>empty_42</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>103</lineNumber>
@@ -2137,7 +2137,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>empty_41_fu_571_p1</rtlName>
+              <rtlName>empty_42_fu_571_p1</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -2347,7 +2347,7 @@
             <Obj>
               <type>0</type>
               <id>55</id>
-              <name>tmp_s</name>
+              <name>tmp_9</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>116</lineNumber>
@@ -2372,7 +2372,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_s_fu_638_p3</rtlName>
+              <rtlName>tmp_9_fu_638_p3</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -2502,7 +2502,7 @@
               <coreId>94</coreId>
               <rtlModuleName></rtlModuleName>
             </Obj>
-            <bitwidth>11</bitwidth>
+            <bitwidth>10</bitwidth>
           </Value>
           <Asap>11</Asap>
           <Alap>11</Alap>
@@ -2560,7 +2560,7 @@
               <coreId>4294967295</coreId>
               <rtlModuleName></rtlModuleName>
             </Obj>
-            <bitwidth>15</bitwidth>
+            <bitwidth>14</bitwidth>
           </Value>
           <Asap>12</Asap>
           <Alap>13</Alap>
@@ -2995,7 +2995,7 @@
             <Obj>
               <type>0</type>
               <id>66</id>
-              <name>tmp_3</name>
+              <name>tmp_5</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>102</lineNumber>
@@ -3020,7 +3020,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_3_reg_1100</rtlName>
+              <rtlName>tmp_5_reg_1100</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -3526,7 +3526,7 @@
             <Obj>
               <type>0</type>
               <id>75</id>
-              <name>tmp_4</name>
+              <name>tmp_6</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>110</lineNumber>
@@ -3551,7 +3551,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_4_reg_1040</rtlName>
+              <rtlName>tmp_6_reg_1040</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -3703,7 +3703,7 @@
             <Obj>
               <type>0</type>
               <id>78</id>
-              <name>tmp_5</name>
+              <name>tmp_7</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>110</lineNumber>
@@ -3728,7 +3728,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_5_reg_1184</rtlName>
+              <rtlName>tmp_7_reg_1184</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -3822,7 +3822,7 @@
             <Obj>
               <type>0</type>
               <id>80</id>
-              <name>tmp_6</name>
+              <name>tmp_8</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>110</lineNumber>
@@ -3847,7 +3847,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_6_reg_1045</rtlName>
+              <rtlName>tmp_8_reg_1045</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -4295,7 +4295,7 @@
             <Obj>
               <type>0</type>
               <id>88</id>
-              <name>tmp_7</name>
+              <name>tmp_13</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>111</lineNumber>
@@ -4320,7 +4320,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_7_fu_522_p3</rtlName>
+              <rtlName>tmp_13_fu_522_p3</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -4355,7 +4355,7 @@
             <Obj>
               <type>0</type>
               <id>89</id>
-              <name>tmp_8</name>
+              <name>tmp_14</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>111</lineNumber>
@@ -4380,7 +4380,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_8_fu_530_p3</rtlName>
+              <rtlName>tmp_14_fu_530_p3</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -6672,7 +6672,7 @@
             <Obj>
               <type>0</type>
               <id>129</id>
-              <name>tmp_1</name>
+              <name>tmp_s</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>113</lineNumber>
@@ -6697,7 +6697,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_1_fu_844_p4</rtlName>
+              <rtlName>tmp_s_fu_844_p4</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -7446,7 +7446,7 @@
             <Obj>
               <type>0</type>
               <id>142</id>
-              <name>tmp_2</name>
+              <name>tmp_1</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>113</lineNumber>
@@ -7471,7 +7471,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_2_fu_861_p4</rtlName>
+              <rtlName>tmp_1_fu_861_p4</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -7804,7 +7804,7 @@
             <Obj>
               <type>0</type>
               <id>148</id>
-              <name>trunc_ln9</name>
+              <name>trunc_ln8</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>106</lineNumber>
@@ -7829,7 +7829,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>trunc_ln9_fu_891_p4</rtlName>
+              <rtlName>trunc_ln8_fu_891_p4</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -7924,7 +7924,7 @@
             <Obj>
               <type>0</type>
               <id>150</id>
-              <name>tmp_9</name>
+              <name>tmp_2</name>
               <fileName>imu_cnn.cpp</fileName>
               <fileDirectory>../.</fileDirectory>
               <lineNumber>106</lineNumber>
@@ -7949,7 +7949,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>tmp_9_fu_900_p4</rtlName>
+              <rtlName>tmp_2_fu_900_p4</rtlName>
               <control></control>
               <opType></opType>
               <implIndex></implIndex>
@@ -14654,7 +14654,7 @@
           </second>
         </item>
         <item>
-          <first>empty_40_fu_558_p3 ( select ) </first>
+          <first>empty_41_fu_558_p3 ( select ) </first>
           <second>
             <count>5</count>
             <item_version>0</item_version>
@@ -15254,7 +15254,7 @@
             </item>
             <item>
               <first>(1Bits)</first>
-              <second>11</second>
+              <second>10</second>
             </item>
             <item>
               <first>(2Banks)</first>
@@ -15262,7 +15262,7 @@
             </item>
             <item>
               <first>(3W*Bits*Banks)</first>
-              <second>704</second>
+              <second>640</second>
             </item>
             <item>
               <first>BRAM</first>
@@ -15270,11 +15270,11 @@
             </item>
             <item>
               <first>FF</first>
-              <second>11</second>
+              <second>10</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>11</second>
+              <second>10</second>
             </item>
           </second>
         </item>
@@ -15999,7 +15999,7 @@
           </second>
         </item>
         <item>
-          <first>empty_41_reg_1094</first>
+          <first>empty_42_reg_1094</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -16531,7 +16531,7 @@
           </second>
         </item>
         <item>
-          <first>tmp_3_reg_1100</first>
+          <first>tmp_5_reg_1100</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -16550,7 +16550,7 @@
           </second>
         </item>
         <item>
-          <first>tmp_4_reg_1040</first>
+          <first>tmp_6_reg_1040</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -16569,7 +16569,7 @@
           </second>
         </item>
         <item>
-          <first>tmp_5_reg_1184</first>
+          <first>tmp_7_reg_1184</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -16588,7 +16588,7 @@
           </second>
         </item>
         <item>
-          <first>tmp_6_reg_1045</first>
+          <first>tmp_8_reg_1045</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -16651,7 +16651,7 @@
             <item_version>0</item_version>
             <item>
               <first>(Bits)</first>
-              <second>11</second>
+              <second>10</second>
             </item>
             <item>
               <first>(Consts)</first>
@@ -16659,7 +16659,7 @@
             </item>
             <item>
               <first>FF</first>
-              <second>11</second>
+              <second>10</second>
             </item>
           </second>
         </item>
@@ -16929,7 +16929,7 @@
           </second>
         </item>
         <item>
-          <first>empty_40_fu_558_p3 ( select ) </first>
+          <first>empty_41_fu_558_p3 ( select ) </first>
           <second>
             <count>1</count>
             <item_version>0</item_version>
@@ -19549,7 +19549,7 @@
         </second>
       </item>
       <item>
-        <first>empty_40_fu_558</first>
+        <first>empty_41_fu_558</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -19557,7 +19557,7 @@
         </second>
       </item>
       <item>
-        <first>empty_41_fu_571</first>
+        <first>empty_42_fu_571</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -19941,55 +19941,7 @@
         </second>
       </item>
       <item>
-        <first>tmp_1_fu_844</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>129</item>
-        </second>
-      </item>
-      <item>
-        <first>tmp_2_fu_861</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>142</item>
-        </second>
-      </item>
-      <item>
-        <first>tmp_3_fu_584</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>66</item>
-        </second>
-      </item>
-      <item>
-        <first>tmp_4_fu_448</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>75</item>
-        </second>
-      </item>
-      <item>
-        <first>tmp_5_fu_697</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>78</item>
-        </second>
-      </item>
-      <item>
-        <first>tmp_6_fu_456</first>
-        <second>
-          <count>1</count>
-          <item_version>0</item_version>
-          <item>80</item>
-        </second>
-      </item>
-      <item>
-        <first>tmp_7_fu_522</first>
+        <first>tmp_13_fu_522</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -19997,7 +19949,7 @@
         </second>
       </item>
       <item>
-        <first>tmp_8_fu_530</first>
+        <first>tmp_14_fu_530</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -20005,11 +19957,59 @@
         </second>
       </item>
       <item>
-        <first>tmp_9_fu_900</first>
+        <first>tmp_1_fu_861</first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>142</item>
+        </second>
+      </item>
+      <item>
+        <first>tmp_2_fu_900</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
           <item>150</item>
+        </second>
+      </item>
+      <item>
+        <first>tmp_5_fu_584</first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>66</item>
+        </second>
+      </item>
+      <item>
+        <first>tmp_6_fu_448</first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>75</item>
+        </second>
+      </item>
+      <item>
+        <first>tmp_7_fu_697</first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>78</item>
+        </second>
+      </item>
+      <item>
+        <first>tmp_8_fu_456</first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>80</item>
+        </second>
+      </item>
+      <item>
+        <first>tmp_9_fu_638</first>
+        <second>
+          <count>1</count>
+          <item_version>0</item_version>
+          <item>55</item>
         </second>
       </item>
       <item>
@@ -20021,11 +20021,11 @@
         </second>
       </item>
       <item>
-        <first>tmp_s_fu_638</first>
+        <first>tmp_s_fu_844</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
-          <item>55</item>
+          <item>129</item>
         </second>
       </item>
       <item>
@@ -20045,7 +20045,7 @@
         </second>
       </item>
       <item>
-        <first>trunc_ln9_fu_891</first>
+        <first>trunc_ln8_fu_891</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -21145,7 +21145,7 @@
         </second>
       </item>
       <item>
-        <first>empty_41_reg_1094</first>
+        <first>empty_42_reg_1094</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -21497,7 +21497,7 @@
         </second>
       </item>
       <item>
-        <first>tmp_3_reg_1100</first>
+        <first>tmp_5_reg_1100</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -21505,7 +21505,7 @@
         </second>
       </item>
       <item>
-        <first>tmp_4_reg_1040</first>
+        <first>tmp_6_reg_1040</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -21513,7 +21513,7 @@
         </second>
       </item>
       <item>
-        <first>tmp_5_reg_1184</first>
+        <first>tmp_7_reg_1184</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>
@@ -21521,7 +21521,7 @@
         </second>
       </item>
       <item>
-        <first>tmp_6_reg_1045</first>
+        <first>tmp_8_reg_1045</first>
         <second>
           <count>1</count>
           <item_version>0</item_version>

@@ -1,0 +1,308 @@
+
+
+================================================================
+== Vitis HLS Report for 'conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4'
+================================================================
+* Date:           Wed Dec 16 13:53:08 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        snn_hls
+* Solution:       hls
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  8.00 ns|  5.725 ns|     2.40 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |       18|       18|  0.207 us|  0.207 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_63_4  |       16|       16|         6|          1|          1|    12|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    378|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    0|       0|    267|    -|
+|Memory           |        5|    -|       0|      0|    -|
+|Multiplexer      |        -|    -|       0|    295|    -|
+|Register         |        -|    -|     246|     32|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        5|    0|     246|    972|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        1|    0|      ~0|      1|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +--------------------------+----------------------+---------+----+---+----+-----+
+    |         Instance         |        Module        | BRAM_18K| DSP| FF| LUT| URAM|
+    +--------------------------+----------------------+---------+----+---+----+-----+
+    |mul_3ns_5ns_7_1_1_U33     |mul_3ns_5ns_7_1_1     |        0|   0|  0|  17|    0|
+    |sparsemux_11_3_1_1_1_U34  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U35  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U36  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U37  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U38  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U39  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U40  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U41  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U42  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_1_1_1_U43  |sparsemux_11_3_1_1_1  |        0|   0|  0|  25|    0|
+    +--------------------------+----------------------+---------+----+---+----+-----+
+    |Total                     |                      |        0|   0|  0| 267|    0|
+    +--------------------------+----------------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +---------------------------+--------------------------------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |           Memory          |                                     Module                                     | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +---------------------------+--------------------------------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |p_ZN7weights7CONV1_WE_0_U  |conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R  |        1|  0|   0|    0|   192|    9|     1|         1728|
+    |p_ZN7weights7CONV1_WE_1_U  |conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R  |        1|  0|   0|    0|   192|    9|     1|         1728|
+    |p_ZN7weights7CONV1_WE_2_U  |conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R  |        1|  0|   0|    0|   192|    9|     1|         1728|
+    |p_ZN7weights7CONV1_WE_3_U  |conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R  |        1|  0|   0|    0|   192|    9|     1|         1728|
+    |p_ZN7weights7CONV1_WE_4_U  |conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R  |        1|  0|   0|    0|   192|    9|     1|         1728|
+    +---------------------------+--------------------------------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total                      |                                                                                |        5|  0|   0|    0|   960|   45|     5|         8640|
+    +---------------------------+--------------------------------------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------+----------+----+---+----+------------+------------+
+    |       Variable Name      | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------+----------+----+---+----+------------+------------+
+    |acc_13_fu_1277_p2         |         +|   0|  0|  31|          24|          24|
+    |acc_14_fu_1306_p2         |         +|   0|  0|  24|          24|          24|
+    |acc_15_fu_1341_p2         |         +|   0|  0|  24|          24|          24|
+    |acc_16_fu_1379_p2         |         +|   0|  0|  24|          24|          24|
+    |acc_fu_1383_p2            |         +|   0|  0|  24|          24|          24|
+    |add_ln63_fu_807_p2        |         +|   0|  0|  13|           4|           1|
+    |add_ln67_1_fu_876_p2      |         +|   0|  0|  14|           7|           7|
+    |add_ln67_2_fu_894_p2      |         +|   0|  0|  14|           7|           7|
+    |add_ln67_3_fu_912_p2      |         +|   0|  0|  14|           7|           7|
+    |add_ln67_4_fu_930_p2      |         +|   0|  0|  14|           7|           7|
+    |add_ln67_fu_838_p2        |         +|   0|  0|  14|           7|           7|
+    |add_ln68_fu_859_p2        |         +|   0|  0|  15|           8|           8|
+    |and_ln67_1_fu_1264_p2     |       and|   0|  0|   2|           1|           1|
+    |and_ln67_2_fu_1328_p2     |       and|   0|  0|   2|           1|           1|
+    |and_ln67_3_fu_1363_p2     |       and|   0|  0|   2|           1|           1|
+    |and_ln67_fu_1019_p2       |       and|   0|  0|   2|           1|           1|
+    |icmp_ln63_fu_801_p2       |      icmp|   0|  0|  13|           4|           4|
+    |empty_144_fu_1024_p3      |    select|   0|  0|  24|           1|          24|
+    |empty_155_fu_1269_p3      |    select|   0|  0|  24|           1|          24|
+    |empty_166_fu_1298_p3      |    select|   0|  0|  24|           1|          24|
+    |empty_177_fu_1333_p3      |    select|   0|  0|  24|           1|          24|
+    |empty_188_fu_1368_p3      |    select|   0|  0|  24|           1|          24|
+    |select_ln67_1_fu_1248_p3  |    select|   0|  0|   2|           1|           1|
+    |select_ln67_2_fu_1282_p3  |    select|   0|  0|   2|           1|           1|
+    |select_ln67_3_fu_1312_p3  |    select|   0|  0|   2|           1|           1|
+    |select_ln67_4_fu_1347_p3  |    select|   0|  0|   2|           1|           1|
+    |select_ln67_fu_1002_p3    |    select|   0|  0|   2|           1|           1|
+    |ap_enable_pp0             |       xor|   0|  0|   2|           1|           2|
+    +--------------------------+----------+----+---+----+------------+------------+
+    |Total                     |          |   0|  0| 378|         186|         299|
+    +--------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +------------------------------------------------------------------------------------------------------------------------------+----+-----------+-----+-----------+
+    |                                                             Name                                                             | LUT| Input Size| Bits| Total Bits|
+    +------------------------------------------------------------------------------------------------------------------------------+----+-----------+-----+-----------+
+    |acc_03_fu_130                                                                                                                 |   9|          2|   24|         48|
+    |ap_done_int                                                                                                                   |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1                                                                                                       |   9|          2|    1|          2|
+    |ap_sig_allocacmp_ic_7                                                                                                         |   9|          2|    4|          8|
+    |ic_fu_134                                                                                                                     |   9|          2|    4|          8|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_address0_local  |  25|          5|    7|         35|
+    |imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_address0_local    |  25|          5|    7|         35|
+    +------------------------------------------------------------------------------------------------------------------------------+----+-----------+-----+-----------+
+    |Total                                                                                                                         | 295|         60|  104|        418|
+    +------------------------------------------------------------------------------------------------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------------------+----+----+-----+-----------+
+    |                  Name                 | FF | LUT| Bits| Const Bits|
+    +---------------------------------------+----+----+-----+-----------+
+    |acc_03_fu_130                          |  24|   0|   24|          0|
+    |acc_15_reg_1855                        |  20|   0|   24|          4|
+    |ap_CS_fsm                              |   1|   0|    1|          0|
+    |ap_done_reg                            |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1                |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2                |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3                |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter4                |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter5                |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg       |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg       |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter3_reg       |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter4_reg       |   1|   0|    1|          0|
+    |empty_144_reg_1790                     |  20|   0|   24|          4|
+    |empty_188_reg_1860                     |  20|   0|   24|          4|
+    |ic_7_reg_1477                          |   4|   0|    4|          0|
+    |ic_7_reg_1477_pp0_iter1_reg            |   4|   0|    4|          0|
+    |ic_fu_134                              |   4|   0|    4|          0|
+    |icmp_ln63_reg_1483                     |   1|   0|    1|          0|
+    |mul_ln67_reg_1487                      |   7|   0|    7|          0|
+    |mul_ln67_reg_1487_pp0_iter1_reg        |   7|   0|    7|          0|
+    |p_ZN7weights7CONV1_WE_1_load_reg_1805  |   9|   0|    9|          0|
+    |p_ZN7weights7CONV1_WE_2_load_reg_1820  |   9|   0|    9|          0|
+    |p_ZN7weights7CONV1_WE_3_load_reg_1835  |   9|   0|    9|          0|
+    |p_ZN7weights7CONV1_WE_4_load_reg_1850  |   9|   0|    9|          0|
+    |tmp_1_reg_1795                         |   1|   0|    1|          0|
+    |tmp_2_reg_1800                         |   1|   0|    1|          0|
+    |tmp_3_reg_1845                         |   1|   0|    1|          0|
+    |tmp_4_reg_1810                         |   1|   0|    1|          0|
+    |tmp_5_reg_1815                         |   1|   0|    1|          0|
+    |tmp_7_reg_1825                         |   1|   0|    1|          0|
+    |tmp_8_reg_1830                         |   1|   0|    1|          0|
+    |tmp_9_reg_1785                         |   1|   0|    1|          0|
+    |tmp_reg_1780                           |   1|   0|    1|          0|
+    |tmp_s_reg_1840                         |   1|   0|    1|          0|
+    |trunc_ln63_reg_1571                    |   1|   0|    1|          0|
+    |trunc_ln63_reg_1571_pp0_iter3_reg      |   1|   0|    1|          0|
+    |zext_ln61_2_cast_reg_1472              |   4|   0|    7|          3|
+    |zext_ln67_1_cast_reg_1462              |   4|   0|    7|          3|
+    |zext_ln67_cast_reg_1467                |   4|   0|    7|          3|
+    |icmp_ln63_reg_1483                     |  64|  32|    1|          0|
+    +---------------------------------------+----+----+-----+-----------+
+    |Total                                  | 246|  32|  204|         21|
+    +---------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------------------------------------------------------------------------------------------------------+-----+-----+------------+---------------------------------------------------------------------------------------------------------------+--------------+
+|                                                        RTL Ports                                                       | Dir | Bits|  Protocol  |                                                 Source Object                                                 |    C Type    |
++------------------------------------------------------------------------------------------------------------------------+-----+-----+------------+---------------------------------------------------------------------------------------------------------------+--------------+
+|ap_clk                                                                                                                  |   in|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
+|ap_rst                                                                                                                  |   in|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
+|ap_start                                                                                                                |   in|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
+|ap_done                                                                                                                 |  out|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
+|ap_idle                                                                                                                 |  out|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
+|ap_ready                                                                                                                |  out|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
+|sext_ln55                                                                                                               |   in|   13|     ap_none|                                                                                                      sext_ln55|        scalar|
+|mul_ln68                                                                                                                |   in|    8|     ap_none|                                                                                                       mul_ln68|        scalar|
+|udiv_ln2                                                                                                                |   in|    7|     ap_none|                                                                                                       udiv_ln2|        scalar|
+|udiv_ln67_1                                                                                                             |   in|    7|     ap_none|                                                                                                    udiv_ln67_1|        scalar|
+|zext_ln61_2                                                                                                             |   in|    4|     ap_none|                                                                                                    zext_ln61_2|        scalar|
+|zext_ln67                                                                                                               |   in|    4|     ap_none|                                                                                                      zext_ln67|        scalar|
+|zext_ln67_1                                                                                                             |   in|    4|     ap_none|                                                                                                    zext_ln67_1|        scalar|
+|empty                                                                                                                   |   in|    3|     ap_none|                                                                                                          empty|        scalar|
+|rev                                                                                                                     |   in|    1|     ap_none|                                                                                                            rev|        scalar|
+|icmp_ln67_1                                                                                                             |   in|    1|     ap_none|                                                                                                    icmp_ln67_1|        scalar|
+|rev18                                                                                                                   |   in|    1|     ap_none|                                                                                                          rev18|        scalar|
+|rev21                                                                                                                   |   in|    1|     ap_none|                                                                                                          rev21|        scalar|
+|acc_03_out                                                                                                              |  out|   24|      ap_vld|                                                                                                     acc_03_out|       pointer|
+|acc_03_out_ap_vld                                                                                                       |  out|    1|      ap_vld|                                                                                                     acc_03_out|       pointer|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_address0    |  out|    7|   ap_memory|    imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_ce0         |  out|    1|   ap_memory|    imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_q0          |   in|    1|   ap_memory|    imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_address1    |  out|    7|   ap_memory|    imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_ce1         |  out|    1|   ap_memory|    imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_q1          |   in|    1|   ap_memory|    imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_address0  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_ce0       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_q0        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_address1  |  out|    7|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_ce1       |  out|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8|         array|
+|imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_q1        |   in|    1|   ap_memory|  imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8|         array|
++------------------------------------------------------------------------------------------------------------------------+-----+-----+------------+---------------------------------------------------------------------------------------------------------------+--------------+
+

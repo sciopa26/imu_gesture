@@ -1,7 +1,7 @@
 # This script segment is generated automatically by AutoPilot
 
 if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler imu_cnn_sparsemux_9_2_6_1_1 BINDTYPE {op} TYPE {sparsemux} IMPL {compactencoding_dontcare}
+	::AP::rtl_comp_handler imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R BINDTYPE {storage} TYPE {rom} IMPL {auto} LATENCY 2 ALLOW_PRAGMA 1
 }
 
 
@@ -23,7 +23,7 @@ eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
     dir O \
     corename logits_out \
     op interface \
-    ports { logits_out_address0 { O 2 vector } logits_out_ce0 { O 1 bit } logits_out_we0 { O 1 bit } logits_out_d0 { O 16 vector } } \
+    ports { logits_out_address0 { O 3 vector } logits_out_ce0 { O 1 bit } logits_out_we0 { O 1 bit } logits_out_d0 { O 16 vector } } \
 } "
 } else {
 puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'logits_out'"

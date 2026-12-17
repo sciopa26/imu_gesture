@@ -4,7 +4,7 @@
     "xci_name": "design_1_imu_cnn_0_0",
     "cell_name": "imu_cnn_0",
     "component_reference": "xilinx.com:hls:imu_cnn:1.0",
-    "ip_revision": "2114918121",
+    "ip_revision": "2114919892",
     "gen_directory": "../../../../../../imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0",
     "parameters": {
       "component_parameters": {
@@ -24,8 +24,8 @@
         "clk_period": [ { "value": "8", "enabled": false, "usage": "all" } ],
         "machine": [ { "value": "64", "enabled": false, "usage": "all" } ],
         "combinational": [ { "value": "0", "enabled": false, "usage": "all" } ],
-        "latency": [ { "value": "181974", "enabled": false, "usage": "all" } ],
-        "II": [ { "value": "181975", "enabled": false, "usage": "all" } ]
+        "latency": [ { "value": "182022", "enabled": false, "usage": "all" } ],
+        "II": [ { "value": "182023", "enabled": false, "usage": "all" } ]
       },
       "model_parameters": {
         "C_S_AXI_CONTROL_ADDR_WIDTH": [ { "value": "6", "resolve_type": "generated", "format": "long", "usage": "all" } ],
@@ -57,7 +57,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114918121" } ],
+        "IPREVISION": [ { "value": "2114919892" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
@@ -547,7 +547,7 @@
                 },
                 "Memory_logits_out": {
                   "address_offset": "48",
-                  "size": 8,
+                  "size": 16,
                   "display_name": "Memory_logits_out",
                   "description": "Memory logits_out",
                   "access": "read-write",
@@ -560,5 +560,5 @@
       }
     }
   },
-  "checksum": "74cee690"
+  "checksum": "446c16bf"
 }

@@ -15,7 +15,7 @@ static const int C1          = 16; // conv1 output channels
 static const int C2          = 32; // conv2 output channels
 static const int C3          = 64; // conv3 output channels
 static const int DENSE_UNITS = 32; // fc1 hidden units
-static const int N_CLASSES   = 4;
+static const int N_CLASSES   = 5;  // square, circle, inf, straight_line, none
 
 static const int P1_LEN      = 32; // after maxpool(2)
 static const int P2_LEN      = 16; // after maxpool(2)

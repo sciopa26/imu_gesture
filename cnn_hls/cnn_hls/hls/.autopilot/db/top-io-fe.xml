@@ -15,8 +15,8 @@
           <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="28"/>
         </hw>
       </arg>
-      <arg id="2" access_type="w" src_name="logits_out" src_type="ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*" src_isptr="1" src_bitwidth="16" src_size_or_depth="4">
-        <hw hw_usage="data" hw_interface="S_AXILite" hw_name="control" hw_bitwidth="16" hw_size_or_depth="4" hw_kernel_support="true">
+      <arg id="2" access_type="w" src_name="logits_out" src_type="ap_fixed&lt;16, 8, (ap_q_mode)5, (ap_o_mode)3, 0&gt;*" src_isptr="1" src_bitwidth="16" src_size_or_depth="5">
+        <hw hw_usage="data" hw_interface="S_AXILite" hw_name="control" hw_bitwidth="16" hw_size_or_depth="5" hw_kernel_support="true">
           <constraint constraint_type="pragma interface" mode="s_axilite" register_option="0" offset="48"/>
         </hw>
       </arg>

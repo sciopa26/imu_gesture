@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_program/build",
+  "command": "/home/daniele/vivado/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc -isystem /home/daniele/Documents/embedded_systems/imu_gesture/cnn_ps/export/cnn_ps/sw/standalone_ps7_cortexa9_0/include -isystem /home/daniele/vivado/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/daniele/vivado/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/daniele/vivado/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include  -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/daniele/Documents/embedded_systems/imu_gesture/cnn_ps/export/cnn_ps/sw/standalone_ps7_cortexa9_0/Xilinx.spec -I/home/daniele/Documents/embedded_systems/imu_gesture/cnn_ps/export/cnn_ps/sw/standalone_ps7_cortexa9_0/include -Wall -Wextra      -O0  -g3     -U__clang__ -o CMakeFiles/cnn_program.elf.dir/helloworld.c.obj -c /home/daniele/Documents/embedded_systems/imu_gesture/cnn_program/src/helloworld.c",
+  "file": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_program/src/helloworld.c",
+  "output": "CMakeFiles/cnn_program.elf.dir/helloworld.c.obj"
+},
+{
+  "directory": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_program/build",
+  "command": "/home/daniele/vivado/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/bin/arm-none-eabi-gcc -isystem /home/daniele/Documents/embedded_systems/imu_gesture/cnn_ps/export/cnn_ps/sw/standalone_ps7_cortexa9_0/include -isystem /home/daniele/vivado/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include -isystem /home/daniele/vivado/2026.1/gnu/aarch32/lin/gcc-arm-none-eabi/x86_64-oesdk-linux/usr/lib/arm-xilinx-eabi/gcc/arm-xilinx-eabi/13.4.0/include-fixed -isystem /home/daniele/vivado/2026.1/Vitis/gnu/aarch32/lin/gcc-arm-none-eabi/aarch32-xilinx-eabi/usr/include  -DSDT -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard  -MMD -MP -specs=/home/daniele/Documents/embedded_systems/imu_gesture/cnn_ps/export/cnn_ps/sw/standalone_ps7_cortexa9_0/Xilinx.spec -I/home/daniele/Documents/embedded_systems/imu_gesture/cnn_ps/export/cnn_ps/sw/standalone_ps7_cortexa9_0/include -Wall -Wextra      -O0  -g3     -U__clang__ -o CMakeFiles/cnn_program.elf.dir/platform.c.obj -c /home/daniele/Documents/embedded_systems/imu_gesture/cnn_program/src/platform.c",
+  "file": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_program/src/platform.c",
+  "output": "CMakeFiles/cnn_program.elf.dir/platform.c.obj"
+}
+]

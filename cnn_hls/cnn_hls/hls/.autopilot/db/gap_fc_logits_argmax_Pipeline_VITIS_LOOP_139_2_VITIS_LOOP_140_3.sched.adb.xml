@@ -431,10 +431,10 @@ for.inc19:9 %zext_ln142_1 = zext i5 %add_ln139
 
 <Node id="90" bw="10" op_0_bw="10" op_1_bw="6" op_2_bw="4">
 <![CDATA[
-for.inc19:10 %tmp_6 = bitconcatenate i10 @_ssdm_op_BitConcatenate.i10.i6.i4, i6 %trunc_ln139, i4 0
+for.inc19:10 %tmp_5 = bitconcatenate i10 @_ssdm_op_BitConcatenate.i10.i6.i4, i6 %trunc_ln139, i4 0
 
 ]]></Node>
-<StgValue><ssdm name="tmp_6"/></StgValue>
+<StgValue><ssdm name="tmp_5"/></StgValue>
 </operation>
 
 <operation id="35" st_id="3" stage="1" lat="1">
@@ -446,7 +446,7 @@ for.inc19:10 %tmp_6 = bitconcatenate i10 @_ssdm_op_BitConcatenate.i10.i6.i4, i6 
 
 <Node id="91" bw="10" op_0_bw="10" op_1_bw="10">
 <![CDATA[
-for.inc19:11 %add_ln142_1 = add i10 %tmp_6, i10 %zext_ln142_1
+for.inc19:11 %add_ln142_1 = add i10 %tmp_5, i10 %zext_ln142_1
 
 ]]></Node>
 <StgValue><ssdm name="add_ln142_1"/></StgValue>
@@ -1592,7 +1592,7 @@ for.inc19:3 %speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTr
 
 <Node id="94" bw="0" op_0_bw="0" op_1_bw="32" op_2_bw="32" op_3_bw="32" op_4_bw="32" op_5_bw="32" op_6_bw="0">
 <![CDATA[
-for.inc19:14 %specpipeline_ln141 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_14
+for.inc19:14 %specpipeline_ln141 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_6
 
 ]]></Node>
 <StgValue><ssdm name="specpipeline_ln141"/></StgValue>

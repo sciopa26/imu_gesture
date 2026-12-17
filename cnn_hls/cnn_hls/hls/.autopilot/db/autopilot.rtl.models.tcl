@@ -16,8 +16,8 @@ set SynModuleInfo {
       {MODELNAME imu_cnn_mul_6ns_8ns_13_1_1 RTLNAME imu_cnn_mul_6ns_8ns_13_1_1 BINDTYPE op TYPE mul IMPL auto LATENCY 0 ALLOW_PRAGMA 1}
       {MODELNAME imu_cnn_sparsemux_11_3_16_1_1 RTLNAME imu_cnn_sparsemux_11_3_16_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
       {MODELNAME imu_cnn_mul_5ns_5ns_8_1_1 RTLNAME imu_cnn_mul_5ns_5ns_8_1_1 BINDTYPE op TYPE mul IMPL auto LATENCY 0 ALLOW_PRAGMA 1}
-      {MODELNAME imu_cnn_mac_muladd_16s_9s_28s_28_4_1 RTLNAME imu_cnn_mac_muladd_16s_9s_28s_28_4_1 BINDTYPE op TYPE all IMPL dsp_slice LATENCY 3}
       {MODELNAME imu_cnn_mac_muladd_16s_8s_28s_28_4_1 RTLNAME imu_cnn_mac_muladd_16s_8s_28s_28_4_1 BINDTYPE op TYPE all IMPL dsp_slice LATENCY 3}
+      {MODELNAME imu_cnn_mac_muladd_16s_9s_28s_28_4_1 RTLNAME imu_cnn_mac_muladd_16s_9s_28s_28_4_1 BINDTYPE op TYPE all IMPL dsp_slice LATENCY 3}
       {MODELNAME imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R RTLNAME imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R BINDTYPE storage TYPE rom IMPL auto LATENCY 2 ALLOW_PRAGMA 1}
       {MODELNAME imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R RTLNAME imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R BINDTYPE storage TYPE rom IMPL auto LATENCY 2 ALLOW_PRAGMA 1}
       {MODELNAME imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R RTLNAME imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R BINDTYPE storage TYPE rom IMPL auto LATENCY 2 ALLOW_PRAGMA 1}
@@ -67,12 +67,12 @@ set SynModuleInfo {
   }
   {SRCNAME gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 MODELNAME gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 RTLNAME imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9
     SUBMODULES {
-      {MODELNAME imu_cnn_sparsemux_7_2_20_1_1 RTLNAME imu_cnn_sparsemux_7_2_20_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
+      {MODELNAME imu_cnn_sparsemux_9_3_20_1_1 RTLNAME imu_cnn_sparsemux_9_3_20_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
     }
   }
   {SRCNAME gap_fc_logits_argmax MODELNAME gap_fc_logits_argmax RTLNAME imu_cnn_gap_fc_logits_argmax
     SUBMODULES {
-      {MODELNAME imu_cnn_sparsemux_9_2_6_1_1 RTLNAME imu_cnn_sparsemux_9_2_6_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
+      {MODELNAME imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R RTLNAME imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R BINDTYPE storage TYPE rom IMPL auto LATENCY 2 ALLOW_PRAGMA 1}
     }
   }
   {SRCNAME imu_cnn MODELNAME imu_cnn RTLNAME imu_cnn IS_TOP 1

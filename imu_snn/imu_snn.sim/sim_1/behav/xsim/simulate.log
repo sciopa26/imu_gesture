@@ -1,0 +1,6 @@
+Time resolution is 1 ps
+Note: Loaded 384 Q8.8 samples into simulated DDR.
+Time: 0 ps  Iteration: 0  Process: /tb_imu_cnn/stim_proc  File: /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.srcs/sim_1/new/cnn_tb.vhd
+Note: Loaded 384 Q8.8 samples into simulated DDR.
+Time: 0 ps  Iteration: 0  Process: /tb_imu_cnn/stim_proc  File: /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.srcs/sim_1/new/cnn_tb.vhd
+INFO: xsimkernel Simulation Memory Usage: 354672 KB (Peak: 420208 KB), Simulation CPU Usage: 1800 ms

@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8'" level="0">
-<item name = "Date">Tue Dec 15 13:12:49 2026
+<item name = "Date">Wed Dec 16 18:26:48 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>
@@ -48,7 +48,7 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, 1, -, -, -</column>
-<column name="Expression">-, -, 0, 44, -</column>
+<column name="Expression">-, -, 0, 45, -</column>
 <column name="FIFO">-, -, -, -, -</column>
 <column name="Instance">-, -, 0, 142, -</column>
 <column name="Memory">1, -, 0, 0, -</column>
@@ -72,7 +72,7 @@
 </item>
 <item name = "Memory"><table name="" hasTotal="1">
 <keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
-<column name="weights_FC2_W_U">gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R, 1, 0, 0, 0, 128, 9, 1, 1152</column>
+<column name="weights_FC2_W_U">gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R, 1, 0, 0, 0, 160, 9, 1, 1440</column>
 </table>
 </item>
 <item name = "FIFO"><table name="" hasTotal="1">
@@ -82,7 +82,7 @@
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
 <column name="add_ln171_fu_443_p2">+, 0, 0, 14, 6, 1</column>
-<column name="add_ln173_1_fu_597_p2">+, 0, 0, 14, 7, 7</column>
+<column name="add_ln173_1_fu_597_p2">+, 0, 0, 15, 8, 8</column>
 <column name="icmp_ln171_fu_437_p2">icmp, 0, 0, 14, 6, 7</column>
 <column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
 </table>
@@ -115,8 +115,8 @@
 <column name="i_1_reg_682">6, 0, 6, 0</column>
 <column name="i_fu_192">6, 0, 6, 0</column>
 <column name="icmp_ln171_reg_687">1, 0, 1, 0</column>
-<column name="tmp_5_reg_691">16, 0, 16, 0</column>
-<column name="tmp_5_reg_691_pp0_iter1_reg">16, 0, 16, 0</column>
+<column name="tmp_4_reg_691">16, 0, 16, 0</column>
+<column name="tmp_4_reg_691_pp0_iter1_reg">16, 0, 16, 0</column>
 <column name="icmp_ln171_reg_687">64, 32, 1, 0</column>
 </table>
 </item>
@@ -133,8 +133,8 @@
 <column name="ap_done">out, 1, ap_ctrl_hs, gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8, return value</column>
 <column name="ap_idle">out, 1, ap_ctrl_hs, gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8, return value</column>
 <column name="ap_ready">out, 1, ap_ctrl_hs, gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8, return value</column>
-<column name="sext_ln170">in, 10, ap_none, sext_ln170, scalar</column>
-<column name="zext_ln173">in, 7, ap_none, zext_ln173, scalar</column>
+<column name="zext_ln170">in, 9, ap_none, zext_ln170, scalar</column>
+<column name="zext_ln173">in, 8, ap_none, zext_ln173, scalar</column>
 <column name="dense1_333_reload">in, 16, ap_none, dense1_333_reload, scalar</column>
 <column name="dense1_345_reload">in, 16, ap_none, dense1_345_reload, scalar</column>
 <column name="dense1_357_reload">in, 16, ap_none, dense1_357_reload, scalar</column>

@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'imu_cnn'
 ================================================================
-* Date:           Tue Dec 15 13:12:44 2026
+* Date:           Wed Dec 16 18:26:45 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        cnn_hls
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
     |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
     +---------+---------+----------+----------+--------+--------+---------+
-    |   181974|   181974|  1.456 ms|  1.456 ms|  181975|  181975|       no|
+    |   182022|   182022|  1.456 ms|  1.456 ms|  182023|  182023|       no|
     +---------+---------+----------+----------+--------+--------+---------+
 
     + Detail: 
@@ -129,10 +129,10 @@ State 11 <SV = 10> <Delay = 0.00>
 ST_11 : Operation 33 [1/2] (0.00ns)   --->   "%call_ln216 = call void @imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2, i16 %gmem, i63 %trunc_ln, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4" [imu_cnn.cpp:216]   --->   Operation 33 'call' 'call_ln216' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 12 <SV = 11> <Delay = 0.00>
-ST_12 : Operation 34 [2/2] (0.00ns)   --->   "%call_ln223 = call void @conv1_relu_maxpool, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4, i9 %p_ZN7weights7CONV1_WE_0, i8 %p_ZN7weights7CONV1_WE_1, i8 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i8 %p_ZN7weights7CONV1_WE_4, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6, i7 %weights_CONV1_B" [imu_cnn.cpp:223]   --->   Operation 34 'call' 'call_ln223' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_12 : Operation 34 [2/2] (0.00ns)   --->   "%call_ln223 = call void @conv1_relu_maxpool, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4, i8 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i8 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6, i7 %weights_CONV1_B" [imu_cnn.cpp:223]   --->   Operation 34 'call' 'call_ln223' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 13 <SV = 12> <Delay = 0.00>
-ST_13 : Operation 35 [1/2] (0.00ns)   --->   "%call_ln223 = call void @conv1_relu_maxpool, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4, i9 %p_ZN7weights7CONV1_WE_0, i8 %p_ZN7weights7CONV1_WE_1, i8 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i8 %p_ZN7weights7CONV1_WE_4, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6, i7 %weights_CONV1_B" [imu_cnn.cpp:223]   --->   Operation 35 'call' 'call_ln223' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_13 : Operation 35 [1/2] (0.00ns)   --->   "%call_ln223 = call void @conv1_relu_maxpool, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4, i8 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i8 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6, i7 %weights_CONV1_B" [imu_cnn.cpp:223]   --->   Operation 35 'call' 'call_ln223' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 14 <SV = 13> <Delay = 0.00>
 ST_14 : Operation 36 [2/2] (0.00ns)   --->   "%call_ln224 = call void @conv2_relu_maxpool, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6, i9 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8, i10 %weights_CONV2_B" [imu_cnn.cpp:224]   --->   Operation 36 'call' 'call_ln224' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
@@ -141,28 +141,28 @@ State 15 <SV = 14> <Delay = 0.00>
 ST_15 : Operation 37 [1/2] (0.00ns)   --->   "%call_ln224 = call void @conv2_relu_maxpool, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6, i9 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8, i10 %weights_CONV2_B" [imu_cnn.cpp:224]   --->   Operation 37 'call' 'call_ln224' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 16 <SV = 15> <Delay = 0.00>
-ST_16 : Operation 38 [2/2] (0.00ns)   --->   "%call_ln225 = call void @conv3_relu, i15 %conv3, i11 %weights_CONV3_B, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8, i9 %p_ZN7weights7CONV3_WE_0, i9 %p_ZN7weights7CONV3_WE_1, i9 %p_ZN7weights7CONV3_WE_2" [imu_cnn.cpp:225]   --->   Operation 38 'call' 'call_ln225' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_16 : Operation 38 [2/2] (0.00ns)   --->   "%call_ln225 = call void @conv3_relu, i15 %conv3, i10 %weights_CONV3_B, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8, i9 %p_ZN7weights7CONV3_WE_0, i9 %p_ZN7weights7CONV3_WE_1, i9 %p_ZN7weights7CONV3_WE_2" [imu_cnn.cpp:225]   --->   Operation 38 'call' 'call_ln225' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 17 <SV = 16> <Delay = 0.00>
-ST_17 : Operation 39 [1/2] (0.00ns)   --->   "%call_ln225 = call void @conv3_relu, i15 %conv3, i11 %weights_CONV3_B, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8, i9 %p_ZN7weights7CONV3_WE_0, i9 %p_ZN7weights7CONV3_WE_1, i9 %p_ZN7weights7CONV3_WE_2" [imu_cnn.cpp:225]   --->   Operation 39 'call' 'call_ln225' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_17 : Operation 39 [1/2] (0.00ns)   --->   "%call_ln225 = call void @conv3_relu, i15 %conv3, i10 %weights_CONV3_B, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8, i9 %p_ZN7weights7CONV3_WE_0, i9 %p_ZN7weights7CONV3_WE_1, i9 %p_ZN7weights7CONV3_WE_2" [imu_cnn.cpp:225]   --->   Operation 39 'call' 'call_ln225' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 18 <SV = 17> <Delay = 0.00>
-ST_18 : Operation 40 [2/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_logits_argmax, i16 %logits_out, i15 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i9 %weights_FC2_W" [imu_cnn.cpp:227]   --->   Operation 40 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_18 : Operation 40 [2/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_logits_argmax, i16 %logits_out, i15 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i5 %weights_FC2_B, i9 %weights_FC2_W" [imu_cnn.cpp:227]   --->   Operation 40 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 19 <SV = 18> <Delay = 1.00>
-ST_19 : Operation 41 [1/1] (0.00ns)   --->   "%spectopmodule_ln195 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty" [imu_cnn.cpp:195]   --->   Operation 41 'spectopmodule' 'spectopmodule_ln195' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 42 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %gmem, void @empty_15, i32 0, i32 0, void @empty_14, i32 0, i32 384, void @empty_9, void @empty_0, void @empty_14, i32 16, i32 16, i32 16, i32 16, void @empty_14, void @empty_14, i32 4294967295, i32 0, i32 0, i32 2"   --->   Operation 42 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 41 [1/1] (0.00ns)   --->   "%spectopmodule_ln195 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_5" [imu_cnn.cpp:195]   --->   Operation 41 'spectopmodule' 'spectopmodule_ln195' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 42 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %gmem, void @empty, i32 0, i32 0, void @empty_6, i32 0, i32 384, void @empty_7, void @empty_1, void @empty_6, i32 16, i32 16, i32 16, i32 16, void @empty_6, void @empty_6, i32 4294967295, i32 0, i32 0, i32 2"   --->   Operation 42 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 43 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i16 %gmem"   --->   Operation 43 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 44 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %input_seq, void @empty_2, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_6, void @empty_13, void @empty_14, i32 0, i32 0, i32 0, i32 0, void @empty_14, void @empty_7, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 44 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 45 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %input_seq, void @empty_8, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_14, void @empty_14, void @empty_14, i32 0, i32 0, i32 0, i32 0, void @empty_14, void @empty_7, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 45 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 44 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %input_seq, void @empty_12, i32 0, i32 0, void @empty_6, i32 0, i32 0, void @empty_4, void @empty_0, void @empty_6, i32 0, i32 0, i32 0, i32 0, void @empty_6, void @empty_14, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 44 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 45 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i64 %input_seq, void @empty_15, i32 0, i32 0, void @empty_6, i32 0, i32 0, void @empty_6, void @empty_6, void @empty_6, i32 0, i32 0, i32 0, i32 0, void @empty_6, void @empty_14, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 45 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 46 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i32 %pred_out"   --->   Operation 46 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 47 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %pred_out, void @empty_2, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_6, void @empty_12, void @empty_14, i32 0, i32 0, i32 0, i32 0, void @empty_14, void @empty_14, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 47 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 48 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %pred_out, void @empty_8, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_14, void @empty_14, void @empty_14, i32 0, i32 0, i32 0, i32 0, void @empty_14, void @empty_14, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 48 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 49 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %logits_out, void @empty_2, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_6, void @empty_10, void @empty_14, i32 0, i32 0, i32 0, i32 0, void @empty_14, void @empty_14, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 49 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 50 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %logits_out, void @empty_3, i32 0, i32 0, void @empty_14, i32 1, i32 0, void @empty_14, void @empty_14, void @empty_14, i32 0, i32 0, i32 0, i32 0, void @empty_14, void @empty_14, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 50 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 47 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %pred_out, void @empty_12, i32 0, i32 0, void @empty_6, i32 0, i32 0, void @empty_4, void @empty_10, void @empty_6, i32 0, i32 0, i32 0, i32 0, void @empty_6, void @empty_6, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 47 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 48 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %pred_out, void @empty_15, i32 0, i32 0, void @empty_6, i32 0, i32 0, void @empty_6, void @empty_6, void @empty_6, i32 0, i32 0, i32 0, i32 0, void @empty_6, void @empty_6, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 48 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 49 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %logits_out, void @empty_12, i32 0, i32 0, void @empty_6, i32 0, i32 0, void @empty_4, void @empty_8, void @empty_6, i32 0, i32 0, i32 0, i32 0, void @empty_6, void @empty_6, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 49 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 50 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i16 %logits_out, void @empty_11, i32 0, i32 0, void @empty_6, i32 1, i32 0, void @empty_6, void @empty_6, void @empty_6, i32 0, i32 0, i32 0, i32 0, void @empty_6, void @empty_6, i32 4294967295, i32 0, i32 0, i32 0"   --->   Operation 50 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 51 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i16 %logits_out, i64 666, i64 207, i64 1, i1 0"   --->   Operation 51 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 52 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i16 %logits_out"   --->   Operation 52 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 53 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_2, i32 0, i32 0, void @empty_14, i32 0, i32 0, void @empty_6, void @empty_14, void @empty_14, i32 0, i32 0, i32 0, i32 0, void @empty_14, void @empty_14, i32 0, i32 0, i32 0, i32 0"   --->   Operation 53 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_19 : Operation 53 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 0, void @empty_12, i32 0, i32 0, void @empty_6, i32 0, i32 0, void @empty_4, void @empty_6, void @empty_6, i32 0, i32 0, i32 0, i32 0, void @empty_6, void @empty_6, i32 0, i32 0, i32 0, i32 0"   --->   Operation 53 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 54 [1/1] (0.00ns)   --->   "%specmemcore_ln211 = specmemcore void @_ssdm_op_SpecMemCore, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_cnn.cpp:211]   --->   Operation 54 'specmemcore' 'specmemcore_ln211' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 55 [1/1] (0.00ns)   --->   "%specmemcore_ln211 = specmemcore void @_ssdm_op_SpecMemCore, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_cnn.cpp:211]   --->   Operation 55 'specmemcore' 'specmemcore_ln211' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 56 [1/1] (0.00ns)   --->   "%specmemcore_ln211 = specmemcore void @_ssdm_op_SpecMemCore, i16 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_cnn.cpp:211]   --->   Operation 56 'specmemcore' 'specmemcore_ln211' <Predicate = true> <Delay = 0.00>
@@ -175,7 +175,7 @@ ST_19 : Operation 62 [1/1] (0.00ns)   --->   "%specmemcore_ln213 = specmemcore v
 ST_19 : Operation 63 [1/1] (0.00ns)   --->   "%specmemcore_ln213 = specmemcore void @_ssdm_op_SpecMemCore, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_cnn.cpp:213]   --->   Operation 63 'specmemcore' 'specmemcore_ln213' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 64 [1/1] (0.00ns)   --->   "%specmemcore_ln213 = specmemcore void @_ssdm_op_SpecMemCore, i15 %imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_cnn.cpp:213]   --->   Operation 64 'specmemcore' 'specmemcore_ln213' <Predicate = true> <Delay = 0.00>
 ST_19 : Operation 65 [1/1] (0.00ns)   --->   "%specmemcore_ln214 = specmemcore void @_ssdm_op_SpecMemCore, i15 %conv3, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_cnn.cpp:214]   --->   Operation 65 'specmemcore' 'specmemcore_ln214' <Predicate = true> <Delay = 0.00>
-ST_19 : Operation 66 [1/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_logits_argmax, i16 %logits_out, i15 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i9 %weights_FC2_W" [imu_cnn.cpp:227]   --->   Operation 66 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_19 : Operation 66 [1/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_logits_argmax, i16 %logits_out, i15 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i5 %weights_FC2_B, i9 %weights_FC2_W" [imu_cnn.cpp:227]   --->   Operation 66 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 ST_19 : Operation 67 [1/1] (1.00ns)   --->   "%write_ln227 = write void @_ssdm_op_Write.s_axilite.i32P0A, i32 %pred_out, i32 %tmp" [imu_cnn.cpp:227]   --->   Operation 67 'write' 'write_ln227' <Predicate = true> <Delay = 1.00> <CoreInst = "s_axilite">   --->   Core 112 's_axilite' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write'>
 ST_19 : Operation 68 [1/1] (0.00ns)   --->   "%ret_ln228 = ret" [imu_cnn.cpp:228]   --->   Operation 68 'ret' 'ret_ln228' <Predicate = true> <Delay = 0.00>
 
@@ -187,12 +187,12 @@ Target clock period: 8.000ns, clock uncertainty: 2.400ns.
 
  <State 1>: 1.000ns
 The critical path consists of the following:
-	s_axi read operation ('input_seq_read', imu_cnn.cpp:196) on port 'input_seq' (imu_cnn.cpp:196) [47]  (1.000 ns)
+	s_axi read operation ('input_seq_read', imu_cnn.cpp:196) on port 'input_seq' (imu_cnn.cpp:196) [48]  (1.000 ns)
 
  <State 2>: 5.600ns
 The critical path consists of the following:
-	'getelementptr' operation 16 bit ('gmem_addr', imu_cnn.cpp:216) [62]  (0.000 ns)
-	bus request operation ('empty', imu_cnn.cpp:216) on port 'gmem' (imu_cnn.cpp:216) [63]  (0.000 ns)
+	'getelementptr' operation 16 bit ('gmem_addr', imu_cnn.cpp:216) [63]  (0.000 ns)
+	bus request operation ('empty', imu_cnn.cpp:216) on port 'gmem' (imu_cnn.cpp:216) [64]  (0.000 ns)
 	blocking operation 5.6 ns on control path)
 
  <State 3>: 0.000ns
@@ -215,7 +215,7 @@ The critical path consists of the following:
 
  <State 9>: 5.600ns
 The critical path consists of the following:
-	bus request operation ('empty', imu_cnn.cpp:216) on port 'gmem' (imu_cnn.cpp:216) [63]  (5.600 ns)
+	bus request operation ('empty', imu_cnn.cpp:216) on port 'gmem' (imu_cnn.cpp:216) [64]  (5.600 ns)
 
  <State 10>: 0.000ns
 The critical path consists of the following:
@@ -246,8 +246,8 @@ The critical path consists of the following:
 
  <State 19>: 1.000ns
 The critical path consists of the following:
-	'call' operation 32 bit ('tmp', imu_cnn.cpp:227) to 'gap_fc_logits_argmax' [68]  (0.000 ns)
-	s_axi write operation ('write_ln227', imu_cnn.cpp:227) on port 'pred_out' (imu_cnn.cpp:227) [69]  (1.000 ns)
+	'call' operation 32 bit ('tmp', imu_cnn.cpp:227) to 'gap_fc_logits_argmax' [69]  (0.000 ns)
+	s_axi write operation ('write_ln227', imu_cnn.cpp:227) on port 'pred_out' (imu_cnn.cpp:227) [70]  (1.000 ns)
 
 
 ============================================================

@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-| Date         : Tue Dec 15 13:35:26 2026
+| Date         : Wed Dec 16 18:58:57 2026
 | Host         : daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS
 | Command      : report_drc -file design_1_wrapper_drc_opted.rpt -pb design_1_wrapper_drc_opted.pb -rpx design_1_wrapper_drc_opted.rpx
 | Design       : design_1_wrapper
@@ -36,87 +36,87 @@ Table of Contents
 -----------------
 DPIP-1#1 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_8s_28s_28_4_1_U30/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_8s_28s_28_4_1_U30/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_8s_28s_28_4_1_U29/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_8s_28s_28_4_1_U29/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#2 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_8s_28s_28_4_1_U31/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_8s_28s_28_4_1_U31/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_8s_28s_28_4_1_U31/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_8s_28s_28_4_1_U31/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#3 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_8s_28s_28_4_1_U33/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_8s_28s_28_4_1_U33/imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_9s_28s_28_4_1_U30/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_9s_28s_28_4_1_U30/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#4 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_9s_28s_28_4_1_U29/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_9s_28s_28_4_1_U29/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_9s_28s_28_4_1_U32/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_9s_28s_28_4_1_U32/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#5 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_9s_28s_28_4_1_U32/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mac_muladd_16s_9s_28s_28_4_1_U32/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_9s_28s_28_4_1_U33/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mac_muladd_16s_9s_28s_28_4_1_U33/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#6 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_215/mac_muladd_15ns_9s_28s_28_4_1_U71/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_215/mac_muladd_15ns_9s_28s_28_4_1_U71/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_217/mac_muladd_15ns_9s_28s_28_4_1_U71/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_217/mac_muladd_15ns_9s_28s_28_4_1_U71/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#7 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_215/mac_muladd_15ns_9s_28s_28_4_1_U72/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_215/mac_muladd_15ns_9s_28s_28_4_1_U72/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_217/mac_muladd_15ns_9s_28s_28_4_1_U72/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_217/mac_muladd_15ns_9s_28s_28_4_1_U72/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#8 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_215/mac_muladd_15ns_9s_28s_28_4_1_U73/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_215/mac_muladd_15ns_9s_28s_28_4_1_U73/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_217/mac_muladd_15ns_9s_28s_28_4_1_U73/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv2_relu_maxpool_fu_217/mac_muladd_15ns_9s_28s_28_4_1_U73/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#9 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_239/mac_muladd_15ns_9s_28s_28_4_1_U97/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_239/mac_muladd_15ns_9s_28s_28_4_1_U97/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_241/mac_muladd_15ns_9s_28s_28_4_1_U97/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_241/mac_muladd_15ns_9s_28s_28_4_1_U97/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#10 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_239/mac_muladd_15ns_9s_28s_28_4_1_U98/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_239/mac_muladd_15ns_9s_28s_28_4_1_U98/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_241/mac_muladd_15ns_9s_28s_28_4_1_U98/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_241/mac_muladd_15ns_9s_28s_28_4_1_U98/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#11 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_239/mac_muladd_15ns_9s_28s_28_4_1_U99/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_239/mac_muladd_15ns_9s_28s_28_4_1_U99/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_241/mac_muladd_15ns_9s_28s_28_4_1_U99/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_conv3_relu_fu_241/mac_muladd_15ns_9s_28s_28_4_1_U99/imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#12 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671/mac_muladd_24s_8s_32s_32_4_1_U241/imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_671/mac_muladd_24s_8s_32s_32_4_1_U241/imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_gap_fc_logits_argmax_fu_261/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674/mac_muladd_24s_8s_32s_32_4_1_U241/imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_gap_fc_logits_argmax_fu_261/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_fu_674/mac_muladd_24s_8s_32s_32_4_1_U241/imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#13 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775/mac_muladd_16s_9s_28s_28_4_1_U342/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_gap_fc_logits_argmax_fu_259/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_775/mac_muladd_16s_9s_28s_28_4_1_U342/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_gap_fc_logits_argmax_fu_261/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788/mac_muladd_16s_9s_28s_28_4_1_U342/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg input design_1_i/imu_cnn_0/U0/grp_gap_fc_logits_argmax_fu_261/grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788/mac_muladd_16s_9s_28s_28_4_1_U342/imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U/p_reg_reg/C[47:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPIP-1#14 Warning
 Input pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166/tmp_reg_414_reg input design_1_i/imu_cnn_0/U0/grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166/tmp_reg_414_reg/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
+DSP design_1_i/imu_cnn_0/U0/grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168/tmp_reg_414_reg input design_1_i/imu_cnn_0/U0/grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168/tmp_reg_414_reg/A[29:0] is not pipelined. Pipelining DSP48 input will improve performance.
 Related violations: <none>
 
 DPOP-2#1 Warning
 MREG Output pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mul_64ns_66ns_129_5_1_U15/buff0_reg__0 multiplier stage design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/mul_64ns_66ns_129_5_1_U15/buff0_reg__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mul_64ns_66ns_129_5_1_U15/buff0_reg__0 multiplier stage design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/mul_64ns_66ns_129_5_1_U15/buff0_reg__0/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
 Related violations: <none>
 
 DPOP-2#2 Warning
 MREG Output pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/tmp_24_reg_2218_reg multiplier stage design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/tmp_24_reg_2218_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/tmp_27_reg_2218_reg multiplier stage design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/tmp_27_reg_2218_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
 Related violations: <none>
 
 DPOP-2#3 Warning
 MREG Output pipelining  
-DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/tmp_26_reg_2283_reg multiplier stage design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_183/tmp_26_reg_2283_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
+DSP design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/tmp_29_reg_2283_reg multiplier stage design_1_i/imu_cnn_0/U0/grp_conv1_relu_maxpool_fu_185/tmp_29_reg_2283_reg/P[47:0] is not pipelined (MREG=0). Pipelining the multiplier function will improve performance and will save significant power so it is suggested whenever possible to fully pipeline this function.  If this multiplier was inferred, it is suggested to describe an additional register stage after this function.  If there is no registered adder/accumulator following the multiply function, two pipeline stages are suggested to allow both the MREG and PREG registers to be used.  If the DSP48 was instantiated in the design, it is suggested to set both the MREG and PREG attributes to 1 when performing multiply functions.
 Related violations: <none>
 
 DPOP-2#4 Warning

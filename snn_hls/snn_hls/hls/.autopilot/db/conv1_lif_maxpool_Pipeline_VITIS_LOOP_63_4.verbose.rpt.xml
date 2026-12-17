@@ -1,0 +1,281 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4'" level="0">
+<item name = "Date">Wed Dec 16 13:53:08 2026
+</item>
+<item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
+<item name = "Project">snn_hls</item>
+<item name = "Solution">hls</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z020-clg400-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">8.00 ns, 5.725 ns, 2.40 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">18, 18, 0.207 us, 0.207 us, 0, 0, loop pipeline stp</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- VITIS_LOOP_63_4">16, 16, 6, 1, 1, 12, yes</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 378, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">-, 0, 0, 267, -</column>
+<column name="Memory">5, -, 0, 0, -</column>
+<column name="Multiplexer">-, -, 0, 295, -</column>
+<column name="Register">-, -, 246, 32, -</column>
+<specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
+<specialColumn name="Utilization (%)">1, 0, ~0, 1, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="mul_3ns_5ns_7_1_1_U33">mul_3ns_5ns_7_1_1, 0, 0, 0, 17, 0</column>
+<column name="sparsemux_11_3_1_1_1_U34">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U35">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U36">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U37">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U38">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U39">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U40">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U41">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U42">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+<column name="sparsemux_11_3_1_1_1_U43">sparsemux_11_3_1_1_1, 0, 0, 0, 25, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+<column name="p_ZN7weights7CONV1_WE_0_U">conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R, 1, 0, 0, 0, 192, 9, 1, 1728</column>
+<column name="p_ZN7weights7CONV1_WE_1_U">conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R, 1, 0, 0, 0, 192, 9, 1, 1728</column>
+<column name="p_ZN7weights7CONV1_WE_2_U">conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R, 1, 0, 0, 0, 192, 9, 1, 1728</column>
+<column name="p_ZN7weights7CONV1_WE_3_U">conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R, 1, 0, 0, 0, 192, 9, 1, 1728</column>
+<column name="p_ZN7weights7CONV1_WE_4_U">conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R, 1, 0, 0, 0, 192, 9, 1, 1728</column>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="acc_13_fu_1277_p2">+, 0, 0, 31, 24, 24</column>
+<column name="acc_14_fu_1306_p2">+, 0, 0, 24, 24, 24</column>
+<column name="acc_15_fu_1341_p2">+, 0, 0, 24, 24, 24</column>
+<column name="acc_16_fu_1379_p2">+, 0, 0, 24, 24, 24</column>
+<column name="acc_fu_1383_p2">+, 0, 0, 24, 24, 24</column>
+<column name="add_ln63_fu_807_p2">+, 0, 0, 13, 4, 1</column>
+<column name="add_ln67_1_fu_876_p2">+, 0, 0, 14, 7, 7</column>
+<column name="add_ln67_2_fu_894_p2">+, 0, 0, 14, 7, 7</column>
+<column name="add_ln67_3_fu_912_p2">+, 0, 0, 14, 7, 7</column>
+<column name="add_ln67_4_fu_930_p2">+, 0, 0, 14, 7, 7</column>
+<column name="add_ln67_fu_838_p2">+, 0, 0, 14, 7, 7</column>
+<column name="add_ln68_fu_859_p2">+, 0, 0, 15, 8, 8</column>
+<column name="and_ln67_1_fu_1264_p2">and, 0, 0, 2, 1, 1</column>
+<column name="and_ln67_2_fu_1328_p2">and, 0, 0, 2, 1, 1</column>
+<column name="and_ln67_3_fu_1363_p2">and, 0, 0, 2, 1, 1</column>
+<column name="and_ln67_fu_1019_p2">and, 0, 0, 2, 1, 1</column>
+<column name="icmp_ln63_fu_801_p2">icmp, 0, 0, 13, 4, 4</column>
+<column name="empty_144_fu_1024_p3">select, 0, 0, 24, 1, 24</column>
+<column name="empty_155_fu_1269_p3">select, 0, 0, 24, 1, 24</column>
+<column name="empty_166_fu_1298_p3">select, 0, 0, 24, 1, 24</column>
+<column name="empty_177_fu_1333_p3">select, 0, 0, 24, 1, 24</column>
+<column name="empty_188_fu_1368_p3">select, 0, 0, 24, 1, 24</column>
+<column name="select_ln67_1_fu_1248_p3">select, 0, 0, 2, 1, 1</column>
+<column name="select_ln67_2_fu_1282_p3">select, 0, 0, 2, 1, 1</column>
+<column name="select_ln67_3_fu_1312_p3">select, 0, 0, 2, 1, 1</column>
+<column name="select_ln67_4_fu_1347_p3">select, 0, 0, 2, 1, 1</column>
+<column name="select_ln67_fu_1002_p3">select, 0, 0, 2, 1, 1</column>
+<column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="acc_03_fu_130">9, 2, 24, 48</column>
+<column name="ap_done_int">9, 2, 1, 2</column>
+<column name="ap_enable_reg_pp0_iter1">9, 2, 1, 2</column>
+<column name="ap_sig_allocacmp_ic_7">9, 2, 4, 8</column>
+<column name="ic_fu_134">9, 2, 4, 8</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_address0_local">25, 5, 7, 35</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_address0_local">25, 5, 7, 35</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="acc_03_fu_130">24, 0, 24, 0</column>
+<column name="acc_15_reg_1855">20, 0, 24, 4</column>
+<column name="ap_CS_fsm">1, 0, 1, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter1">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter2">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter3">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter4">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter5">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter1_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter2_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter3_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter4_reg">1, 0, 1, 0</column>
+<column name="empty_144_reg_1790">20, 0, 24, 4</column>
+<column name="empty_188_reg_1860">20, 0, 24, 4</column>
+<column name="ic_7_reg_1477">4, 0, 4, 0</column>
+<column name="ic_7_reg_1477_pp0_iter1_reg">4, 0, 4, 0</column>
+<column name="ic_fu_134">4, 0, 4, 0</column>
+<column name="icmp_ln63_reg_1483">1, 0, 1, 0</column>
+<column name="mul_ln67_reg_1487">7, 0, 7, 0</column>
+<column name="mul_ln67_reg_1487_pp0_iter1_reg">7, 0, 7, 0</column>
+<column name="p_ZN7weights7CONV1_WE_1_load_reg_1805">9, 0, 9, 0</column>
+<column name="p_ZN7weights7CONV1_WE_2_load_reg_1820">9, 0, 9, 0</column>
+<column name="p_ZN7weights7CONV1_WE_3_load_reg_1835">9, 0, 9, 0</column>
+<column name="p_ZN7weights7CONV1_WE_4_load_reg_1850">9, 0, 9, 0</column>
+<column name="tmp_1_reg_1795">1, 0, 1, 0</column>
+<column name="tmp_2_reg_1800">1, 0, 1, 0</column>
+<column name="tmp_3_reg_1845">1, 0, 1, 0</column>
+<column name="tmp_4_reg_1810">1, 0, 1, 0</column>
+<column name="tmp_5_reg_1815">1, 0, 1, 0</column>
+<column name="tmp_7_reg_1825">1, 0, 1, 0</column>
+<column name="tmp_8_reg_1830">1, 0, 1, 0</column>
+<column name="tmp_9_reg_1785">1, 0, 1, 0</column>
+<column name="tmp_reg_1780">1, 0, 1, 0</column>
+<column name="tmp_s_reg_1840">1, 0, 1, 0</column>
+<column name="trunc_ln63_reg_1571">1, 0, 1, 0</column>
+<column name="trunc_ln63_reg_1571_pp0_iter3_reg">1, 0, 1, 0</column>
+<column name="zext_ln61_2_cast_reg_1472">4, 0, 7, 3</column>
+<column name="zext_ln67_1_cast_reg_1462">4, 0, 7, 3</column>
+<column name="zext_ln67_cast_reg_1467">4, 0, 7, 3</column>
+<column name="icmp_ln63_reg_1483">64, 32, 1, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_clk">in, 1, ap_ctrl_hs, conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, return value</column>
+<column name="sext_ln55">in, 13, ap_none, sext_ln55, scalar</column>
+<column name="mul_ln68">in, 8, ap_none, mul_ln68, scalar</column>
+<column name="udiv_ln2">in, 7, ap_none, udiv_ln2, scalar</column>
+<column name="udiv_ln67_1">in, 7, ap_none, udiv_ln67_1, scalar</column>
+<column name="zext_ln61_2">in, 4, ap_none, zext_ln61_2, scalar</column>
+<column name="zext_ln67">in, 4, ap_none, zext_ln67, scalar</column>
+<column name="zext_ln67_1">in, 4, ap_none, zext_ln67_1, scalar</column>
+<column name="empty">in, 3, ap_none, empty, scalar</column>
+<column name="rev">in, 1, ap_none, rev, scalar</column>
+<column name="icmp_ln67_1">in, 1, ap_none, icmp_ln67_1, scalar</column>
+<column name="rev18">in, 1, ap_none, rev18, scalar</column>
+<column name="rev21">in, 1, ap_none, rev21, scalar</column>
+<column name="acc_03_out">out, 24, ap_vld, acc_03_out, pointer</column>
+<column name="acc_03_out_ap_vld">out, 1, ap_vld, acc_03_out, pointer</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_address0">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_address1">out, 7, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_ce1">out, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, array</column>
+<column name="imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_q1">in, 1, ap_memory, imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, array</column>
+</table>
+</item>
+</section>
+</profile>

@@ -11,6 +11,7 @@
 #include <iomanip>
 
 #include <dirent.h>
+#include <sys/stat.h>
 
 #include "ap_fixed.h"
 #include "ap_int.h"
@@ -24,20 +25,30 @@ extern void imu_cnn(
 );
 
 // ---------------- Config ----------------
-static const std::string BASE_DIR = "/home/daniele/Documents/embedded_systems/imu_gesture/train/train_log/test";
+static const std::string BASE_DIR = "/home/daniele/Documents/embedded_systems/imu_gesture/CNN/train_log/test";
 
 static const std::string CLASS_DIRS[N_CLASSES] = {
-    "square", // 0
-    "circle", // 1
-    "inf",    // 2
-    "tri"     // 3
+    "square",        // 0
+    "circle",        // 1
+    "inf",           // 2
+    "straight_line", // 3
+    "none"           // 4
+};
+
+static const std::string CLASS_DIR_ALIASES[N_CLASSES] = {
+    "square",
+    "circle",
+    "inf",
+    "tri",
+    "no_gesture"
 };
 
 static const char* CLASS_NAMES[N_CLASSES] = {
     "square",
     "circle",
     "inf",
-    "tri"
+    "straight_line",
+    "none"
 };
 
 static const char* FEATURE_COLS[IN_CHANNELS] = {
@@ -56,7 +67,27 @@ static inline data_t normalize_like_training(float raw_val, int ch) {
     return (data_t)z;
 }
 
-// List .csv files in a folder
+static bool dir_exists(const std::string &path) {
+    struct stat st;
+    return (stat(path.c_str(), &st) == 0) && S_ISDIR(st.st_mode);
+}
+
+static std::string resolve_class_folder(int cls_idx) {
+    std::string p1 = BASE_DIR + "/" + CLASS_DIRS[cls_idx];
+    if (dir_exists(p1)) return p1;
+    std::string p2 = BASE_DIR + "/" + CLASS_DIR_ALIASES[cls_idx];
+    if (dir_exists(p2)) return p2;
+    return p1;
+}
+
+static std::string trim_ws(const std::string &s) {
+    size_t b = s.find_first_not_of(" \t\r\n");
+    if (b == std::string::npos) return "";
+    size_t e = s.find_last_not_of(" \t\r\n");
+    return s.substr(b, e - b + 1);
+}
+
+// List .csv files in a folder (case-insensitive extension)
 static std::vector<std::string> list_csv_files(const std::string &folder) {
     std::vector<std::string> files;
     DIR *dir = opendir(folder.c_str());
@@ -69,8 +100,12 @@ static std::vector<std::string> list_csv_files(const std::string &folder) {
     while ((entry = readdir(dir)) != nullptr) {
         std::string name = entry->d_name;
         if (name == "." || name == "..") continue;
-        if (name.size() >= 4 && name.substr(name.size() - 4) == ".csv") {
-            files.push_back(folder + "/" + name);
+        if (name.size() >= 4) {
+            std::string ext = name.substr(name.size() - 4);
+            std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
+            if (ext == ".csv") {
+                files.push_back(folder + "/" + name);
+            }
         }
     }
     closedir(dir);
@@ -78,7 +113,7 @@ static std::vector<std::string> list_csv_files(const std::string &folder) {
     return files;
 }
 
-// Load Physics Toolbox CSV, resample linearly to SEQ_LEN=64, normalize to Q8.8
+// Load phyphox CSV, resample linearly to SEQ_LEN=64, normalize to Q8.8
 static bool load_csv_seq_flat(const std::string &csv_path, data_t flat_out[N_IN]) {
     std::ifstream infile(csv_path);
     if (!infile.is_open()) {
@@ -98,8 +133,7 @@ static bool load_csv_seq_flat(const std::string &csv_path, data_t flat_out[N_IN]
         std::string token;
         std::vector<std::string> tokens;
         while (std::getline(ss, token, ';')) {
-            if (!token.empty() && token.back() == '\r') token.pop_back();
-            tokens.push_back(token);
+            tokens.push_back(trim_ws(token));
         }
 
         if (!header_parsed) {
@@ -145,7 +179,7 @@ static bool load_csv_seq_flat(const std::string &csv_path, data_t flat_out[N_IN]
     return true;
 }
 
-// Print confusion matrix counts + row-normalized
+// Print 5x5 confusion matrix counts + row-normalized
 static void print_confusion_matrix(const int cm[N_CLASSES][N_CLASSES]) {
     std::cout << "\nConfusion Matrix (rows=GT, cols=Pred) counts:\n\n";
     std::cout << std::setw(16) << "GT \\ Pred";
@@ -196,7 +230,7 @@ int main() {
     std::cout << "Samples/class: " << (SAMPLES_PER_CLASS == 0 ? "ALL" : std::to_string(SAMPLES_PER_CLASS)) << "\n\n";
 
     for (int gt = 0; gt < N_CLASSES; gt++) {
-        const std::string folder = BASE_DIR + "/" + CLASS_DIRS[gt];
+        const std::string folder = resolve_class_folder(gt);
         auto files = list_csv_files(folder);
 
         if (files.empty()) {
@@ -243,7 +277,8 @@ int main() {
                           << (float)logits[0] << ", "
                           << (float)logits[1] << ", "
                           << (float)logits[2] << ", "
-                          << (float)logits[3] << "]"
+                          << (float)logits[3] << ", "
+                          << (float)logits[4] << "]"
                           << "\n";
             }
         }
@@ -251,7 +286,7 @@ int main() {
     }
 
     double acc = (total > 0) ? (double)correct / (double)total : 0.0;
-    std::cout << "Finished testing IMU 1D-CNN.\n";
+    std::cout << "Finished testing IMU 1D-CNN (5 classes).\n";
     std::cout << "Total: " << total << "  Correct: " << correct
               << "  Accuracy: " << std::fixed << std::setprecision(4) << acc << "\n";
 

@@ -14,7 +14,7 @@ module imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8 (
         ap_done,
         ap_idle,
         ap_ready,
-        sext_ln170,
+        zext_ln170,
         zext_ln173,
         dense1_333_reload,
         dense1_345_reload,
@@ -60,8 +60,8 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [9:0] sext_ln170;
-input  [6:0] zext_ln173;
+input  [8:0] zext_ln170;
+input  [7:0] zext_ln173;
 input  [15:0] dense1_333_reload;
 input  [15:0] dense1_345_reload;
 input  [15:0] dense1_357_reload;
@@ -114,7 +114,7 @@ wire   [0:0] icmp_ln171_fu_437_p2;
 reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
-wire   [6:0] weights_FC2_W_address0;
+wire   [7:0] weights_FC2_W_address0;
 wire  signed [8:0] weights_FC2_W_q0;
 wire    ap_block_pp0_stage0_11001;
 reg   [5:0] i_1_reg_682;
@@ -122,9 +122,9 @@ reg   [0:0] icmp_ln171_reg_687;
 reg   [0:0] icmp_ln171_reg_687_pp0_iter1_reg;
 reg   [0:0] icmp_ln171_reg_687_pp0_iter2_reg;
 reg   [0:0] icmp_ln171_reg_687_pp0_iter3_reg;
-wire   [15:0] tmp_5_fu_453_p67;
-reg   [15:0] tmp_5_reg_691;
-reg  signed [15:0] tmp_5_reg_691_pp0_iter1_reg;
+wire   [15:0] tmp_4_fu_453_p67;
+reg   [15:0] tmp_4_reg_691;
+reg  signed [15:0] tmp_4_reg_691_pp0_iter1_reg;
 wire   [63:0] zext_ln173_2_fu_602_p1;
 wire    ap_block_pp0_stage0;
 reg   [27:0] add_i_i_phi_fu_184;
@@ -134,7 +134,7 @@ reg    ap_loop_exit_ready_pp0_iter1_reg;
 reg    ap_loop_exit_ready_pp0_iter2_reg;
 reg    ap_loop_exit_ready_pp0_iter3_reg;
 reg   [23:0] acc_fu_188;
-wire  signed [23:0] sext_ln170_cast_fu_420_p1;
+wire   [23:0] zext_ln170_cast_fu_420_p1;
 reg   [23:0] ap_sig_allocacmp_acc_load;
 wire    ap_loop_init;
 reg   [5:0] i_fu_192;
@@ -142,10 +142,10 @@ wire   [5:0] add_ln171_fu_443_p2;
 reg   [5:0] ap_sig_allocacmp_i_1;
 wire    ap_block_pp0_stage0_01001;
 reg    weights_FC2_W_ce0_local;
-wire   [15:0] tmp_5_fu_453_p65;
-wire   [4:0] tmp_5_fu_453_p66;
-wire   [6:0] zext_ln173_1_fu_594_p1;
-wire   [6:0] add_ln173_1_fu_597_p2;
+wire   [15:0] tmp_4_fu_453_p65;
+wire   [4:0] tmp_4_fu_453_p66;
+wire   [7:0] zext_ln173_1_fu_594_p1;
+wire   [7:0] add_ln173_1_fu_597_p2;
 wire  signed [27:0] grp_fu_647_p2;
 reg    ap_done_reg;
 wire    ap_continue_int;
@@ -155,38 +155,38 @@ wire    ap_enable_pp0;
 wire    ap_start_int;
 wire    ap_ready_sig;
 wire    ap_done_sig;
-wire   [4:0] tmp_5_fu_453_p1;
-wire   [4:0] tmp_5_fu_453_p3;
-wire   [4:0] tmp_5_fu_453_p5;
-wire   [4:0] tmp_5_fu_453_p7;
-wire   [4:0] tmp_5_fu_453_p9;
-wire   [4:0] tmp_5_fu_453_p11;
-wire   [4:0] tmp_5_fu_453_p13;
-wire   [4:0] tmp_5_fu_453_p15;
-wire   [4:0] tmp_5_fu_453_p17;
-wire   [4:0] tmp_5_fu_453_p19;
-wire   [4:0] tmp_5_fu_453_p21;
-wire   [4:0] tmp_5_fu_453_p23;
-wire   [4:0] tmp_5_fu_453_p25;
-wire   [4:0] tmp_5_fu_453_p27;
-wire   [4:0] tmp_5_fu_453_p29;
-wire   [4:0] tmp_5_fu_453_p31;
-wire  signed [4:0] tmp_5_fu_453_p33;
-wire  signed [4:0] tmp_5_fu_453_p35;
-wire  signed [4:0] tmp_5_fu_453_p37;
-wire  signed [4:0] tmp_5_fu_453_p39;
-wire  signed [4:0] tmp_5_fu_453_p41;
-wire  signed [4:0] tmp_5_fu_453_p43;
-wire  signed [4:0] tmp_5_fu_453_p45;
-wire  signed [4:0] tmp_5_fu_453_p47;
-wire  signed [4:0] tmp_5_fu_453_p49;
-wire  signed [4:0] tmp_5_fu_453_p51;
-wire  signed [4:0] tmp_5_fu_453_p53;
-wire  signed [4:0] tmp_5_fu_453_p55;
-wire  signed [4:0] tmp_5_fu_453_p57;
-wire  signed [4:0] tmp_5_fu_453_p59;
-wire  signed [4:0] tmp_5_fu_453_p61;
-wire  signed [4:0] tmp_5_fu_453_p63;
+wire   [4:0] tmp_4_fu_453_p1;
+wire   [4:0] tmp_4_fu_453_p3;
+wire   [4:0] tmp_4_fu_453_p5;
+wire   [4:0] tmp_4_fu_453_p7;
+wire   [4:0] tmp_4_fu_453_p9;
+wire   [4:0] tmp_4_fu_453_p11;
+wire   [4:0] tmp_4_fu_453_p13;
+wire   [4:0] tmp_4_fu_453_p15;
+wire   [4:0] tmp_4_fu_453_p17;
+wire   [4:0] tmp_4_fu_453_p19;
+wire   [4:0] tmp_4_fu_453_p21;
+wire   [4:0] tmp_4_fu_453_p23;
+wire   [4:0] tmp_4_fu_453_p25;
+wire   [4:0] tmp_4_fu_453_p27;
+wire   [4:0] tmp_4_fu_453_p29;
+wire   [4:0] tmp_4_fu_453_p31;
+wire  signed [4:0] tmp_4_fu_453_p33;
+wire  signed [4:0] tmp_4_fu_453_p35;
+wire  signed [4:0] tmp_4_fu_453_p37;
+wire  signed [4:0] tmp_4_fu_453_p39;
+wire  signed [4:0] tmp_4_fu_453_p41;
+wire  signed [4:0] tmp_4_fu_453_p43;
+wire  signed [4:0] tmp_4_fu_453_p45;
+wire  signed [4:0] tmp_4_fu_453_p47;
+wire  signed [4:0] tmp_4_fu_453_p49;
+wire  signed [4:0] tmp_4_fu_453_p51;
+wire  signed [4:0] tmp_4_fu_453_p53;
+wire  signed [4:0] tmp_4_fu_453_p55;
+wire  signed [4:0] tmp_4_fu_453_p57;
+wire  signed [4:0] tmp_4_fu_453_p59;
+wire  signed [4:0] tmp_4_fu_453_p61;
+wire  signed [4:0] tmp_4_fu_453_p63;
 wire    ap_ce_reg;
 
 // power-on initialization
@@ -205,8 +205,8 @@ end
 
 imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R #(
     .DataWidth( 9 ),
-    .AddressRange( 128 ),
-    .AddressWidth( 7 ))
+    .AddressRange( 160 ),
+    .AddressWidth( 8 ))
 weights_FC2_W_U(
     .clk(ap_clk),
     .reset(ap_rst),
@@ -318,9 +318,9 @@ sparsemux_65_5_16_1_1_U341(
     .din29(dense1_6261_reload),
     .din30(dense1_6363_reload),
     .din31(dense1_6465_reload),
-    .def(tmp_5_fu_453_p65),
-    .sel(tmp_5_fu_453_p66),
-    .dout(tmp_5_fu_453_p67)
+    .def(tmp_4_fu_453_p65),
+    .sel(tmp_4_fu_453_p66),
+    .dout(tmp_4_fu_453_p67)
 );
 
 imu_cnn_mac_muladd_16s_9s_28s_28_4_1 #(
@@ -333,7 +333,7 @@ imu_cnn_mac_muladd_16s_9s_28s_28_4_1 #(
 mac_muladd_16s_9s_28s_28_4_1_U342(
     .clk(ap_clk),
     .reset(ap_rst),
-    .din0(tmp_5_reg_691_pp0_iter1_reg),
+    .din0(tmp_4_reg_691_pp0_iter1_reg),
     .din1(weights_FC2_W_q0),
     .din2(grp_fu_647_p2),
     .ce(1'b1),
@@ -430,7 +430,7 @@ end
 always @ (posedge ap_clk) begin
     if ((1'b0 == ap_block_pp0_stage0_11001)) begin
         if (((1'b1 == ap_CS_fsm_pp0_stage0) & (ap_loop_init == 1'b1))) begin
-            acc_fu_188 <= sext_ln170_cast_fu_420_p1;
+            acc_fu_188 <= zext_ln170_cast_fu_420_p1;
         end else if ((ap_enable_reg_pp0_iter5 == 1'b1)) begin
             acc_fu_188 <= {{grp_fu_647_p3[27:4]}};
         end
@@ -460,8 +460,8 @@ always @ (posedge ap_clk) begin
         i_1_reg_682 <= ap_sig_allocacmp_i_1;
         icmp_ln171_reg_687 <= icmp_ln171_fu_437_p2;
         icmp_ln171_reg_687_pp0_iter1_reg <= icmp_ln171_reg_687;
-        tmp_5_reg_691 <= tmp_5_fu_453_p67;
-        tmp_5_reg_691_pp0_iter1_reg <= tmp_5_reg_691;
+        tmp_4_reg_691 <= tmp_4_fu_453_p67;
+        tmp_4_reg_691_pp0_iter1_reg <= tmp_4_reg_691;
     end
 end
 
@@ -587,13 +587,13 @@ assign grp_fu_647_p2 = {{ap_sig_allocacmp_acc_load}, {4'd0}};
 
 assign icmp_ln171_fu_437_p2 = ((ap_sig_allocacmp_i_1 == 6'd32) ? 1'b1 : 1'b0);
 
-assign sext_ln170_cast_fu_420_p1 = $signed(sext_ln170);
+assign tmp_4_fu_453_p65 = 'bx;
 
-assign tmp_5_fu_453_p65 = 'bx;
-
-assign tmp_5_fu_453_p66 = ap_sig_allocacmp_i_1[4:0];
+assign tmp_4_fu_453_p66 = ap_sig_allocacmp_i_1[4:0];
 
 assign weights_FC2_W_address0 = zext_ln173_2_fu_602_p1;
+
+assign zext_ln170_cast_fu_420_p1 = zext_ln170;
 
 assign zext_ln173_1_fu_594_p1 = i_1_reg_682;
 

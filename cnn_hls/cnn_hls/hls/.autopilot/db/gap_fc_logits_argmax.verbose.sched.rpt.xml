@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'gap_fc_logits_argmax'" level="0">
-<item name = "Date">Tue Dec 15 13:12:44 2026
+<item name = "Date">Wed Dec 16 18:26:45 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>
@@ -24,7 +24,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">3336, 3336, 26.688 us, 26.688 us, 3336, 3336, no</column>
+<column name="">3384, 3384, 27.072 us, 27.072 us, 3384, 3384, no</column>
 </table>
 </item>
 <item name = "Detail">
@@ -35,7 +35,7 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- VITIS_LOOP_169_7">168, 168, 42, -, -, 4, no</column>
+<column name="- VITIS_LOOP_169_7">215, 215, 43, -, -, 5, no</column>
 </table>
 </item>
 </section>

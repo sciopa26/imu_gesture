@@ -20,8 +20,8 @@ set C_modelName {gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
 set C_modelArgList {
-	{ sext_ln170 int 10 regular  }
-	{ zext_ln173 int 7 regular  }
+	{ zext_ln170 int 9 regular  }
+	{ zext_ln173 int 8 regular  }
 	{ dense1_333_reload int 16 regular  }
 	{ dense1_345_reload int 16 regular  }
 	{ dense1_357_reload int 16 regular  }
@@ -60,8 +60,8 @@ set hasAXIMCache 0
 set l_AXIML2Cache [list]
 set AXIMCacheInstDict [dict create]
 set C_modelArgMapList {[ 
-	{ "Name" : "sext_ln170", "interface" : "wire", "bitwidth" : 10, "direction" : "READONLY"} , 
- 	{ "Name" : "zext_ln173", "interface" : "wire", "bitwidth" : 7, "direction" : "READONLY"} , 
+	{ "Name" : "zext_ln170", "interface" : "wire", "bitwidth" : 9, "direction" : "READONLY"} , 
+ 	{ "Name" : "zext_ln173", "interface" : "wire", "bitwidth" : 8, "direction" : "READONLY"} , 
  	{ "Name" : "dense1_333_reload", "interface" : "wire", "bitwidth" : 16, "direction" : "READONLY"} , 
  	{ "Name" : "dense1_345_reload", "interface" : "wire", "bitwidth" : 16, "direction" : "READONLY"} , 
  	{ "Name" : "dense1_357_reload", "interface" : "wire", "bitwidth" : 16, "direction" : "READONLY"} , 
@@ -104,8 +104,8 @@ set portList {
 	{ ap_done sc_out sc_logic 1 predone -1 } 
 	{ ap_idle sc_out sc_logic 1 done -1 } 
 	{ ap_ready sc_out sc_logic 1 ready -1 } 
-	{ sext_ln170 sc_in sc_lv 10 signal 0 } 
-	{ zext_ln173 sc_in sc_lv 7 signal 1 } 
+	{ zext_ln170 sc_in sc_lv 9 signal 0 } 
+	{ zext_ln173 sc_in sc_lv 8 signal 1 } 
 	{ dense1_333_reload sc_in sc_lv 16 signal 2 } 
 	{ dense1_345_reload sc_in sc_lv 16 signal 3 } 
 	{ dense1_357_reload sc_in sc_lv 16 signal 4 } 
@@ -148,8 +148,8 @@ set NewPortList {[
  	{ "name": "ap_done", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "predone", "bundle":{"name": "ap_done", "role": "default" }} , 
  	{ "name": "ap_idle", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "done", "bundle":{"name": "ap_idle", "role": "default" }} , 
  	{ "name": "ap_ready", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "ready", "bundle":{"name": "ap_ready", "role": "default" }} , 
- 	{ "name": "sext_ln170", "direction": "in", "datatype": "sc_lv", "bitwidth":10, "type": "signal", "bundle":{"name": "sext_ln170", "role": "default" }} , 
- 	{ "name": "zext_ln173", "direction": "in", "datatype": "sc_lv", "bitwidth":7, "type": "signal", "bundle":{"name": "zext_ln173", "role": "default" }} , 
+ 	{ "name": "zext_ln170", "direction": "in", "datatype": "sc_lv", "bitwidth":9, "type": "signal", "bundle":{"name": "zext_ln170", "role": "default" }} , 
+ 	{ "name": "zext_ln173", "direction": "in", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "zext_ln173", "role": "default" }} , 
  	{ "name": "dense1_333_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":16, "type": "signal", "bundle":{"name": "dense1_333_reload", "role": "default" }} , 
  	{ "name": "dense1_345_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":16, "type": "signal", "bundle":{"name": "dense1_345_reload", "role": "default" }} , 
  	{ "name": "dense1_357_reload", "direction": "in", "datatype": "sc_lv", "bitwidth":16, "type": "signal", "bundle":{"name": "dense1_357_reload", "role": "default" }} , 
@@ -187,7 +187,7 @@ set NewPortList {[
 
 set ArgLastReadFirstWriteLatency {
 	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8 {
-		sext_ln170 {Type I LastRead 0 FirstWrite -1}
+		zext_ln170 {Type I LastRead 0 FirstWrite -1}
 		zext_ln173 {Type I LastRead 0 FirstWrite -1}
 		dense1_333_reload {Type I LastRead 0 FirstWrite -1}
 		dense1_345_reload {Type I LastRead 0 FirstWrite -1}
@@ -236,8 +236,8 @@ set PipelineEnableSignalInfo {[
 ]}
 
 set Spec2ImplPortList { 
-	sext_ln170 { ap_none {  { sext_ln170 in_data 0 10 } } }
-	zext_ln173 { ap_none {  { zext_ln173 in_data 0 7 } } }
+	zext_ln170 { ap_none {  { zext_ln170 in_data 0 9 } } }
+	zext_ln173 { ap_none {  { zext_ln173 in_data 0 8 } } }
 	dense1_333_reload { ap_none {  { dense1_333_reload in_data 0 16 } } }
 	dense1_345_reload { ap_none {  { dense1_345_reload in_data 0 16 } } }
 	dense1_357_reload { ap_none {  { dense1_357_reload in_data 0 16 } } }

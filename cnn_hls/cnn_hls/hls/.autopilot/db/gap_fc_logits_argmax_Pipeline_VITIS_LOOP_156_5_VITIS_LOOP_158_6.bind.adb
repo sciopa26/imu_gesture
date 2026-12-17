@@ -16328,7 +16328,7 @@
 					<Obj>
 						<type>0</type>
 						<id>346</id>
-						<name>empty_39</name>
+						<name>empty_40</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>156</lineNumber>
@@ -16503,7 +16503,7 @@
 					<Obj>
 						<type>0</type>
 						<id>349</id>
-						<name>tmp_7</name>
+						<name>tmp_6</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>160</lineNumber>
@@ -17092,7 +17092,7 @@
 					<Obj>
 						<type>0</type>
 						<id>360</id>
-						<name>tmp_3</name>
+						<name>tmp_2</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>160</lineNumber>
@@ -17932,7 +17932,7 @@
 					<Obj>
 						<type>0</type>
 						<id>372</id>
-						<name>tmp_8</name>
+						<name>tmp_7</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>158</lineNumber>
@@ -150171,7 +150171,7 @@
 			</second>
 		</item>
 		<item>
-			<first>empty_39_fu_1431</first>
+			<first>empty_40_fu_1431</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -150563,7 +150563,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_3_fu_1481</first>
+			<first>tmp_2_fu_1481</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -150571,7 +150571,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_7_fu_1460</first>
+			<first>tmp_6_fu_1460</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -150579,7 +150579,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_8_fu_1809</first>
+			<first>tmp_7_fu_1809</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -162511,7 +162511,7 @@
 			</second>
 		</item>
 		<item>
-			<first>empty_39_reg_9481</first>
+			<first>empty_40_reg_9481</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -163119,7 +163119,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_3_reg_9507</first>
+			<first>tmp_2_reg_9507</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>

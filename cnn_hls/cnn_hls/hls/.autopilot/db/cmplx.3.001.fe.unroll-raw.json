@@ -1,7 +1,7 @@
 {
   "0": {
     "basicblocks": 7,
-    "calls": "1 3 2 4",
+    "calls": "2 3 4 1",
     "control_depth": 0,
     "def_use_depth": 3,
     "file": "imu_cnn.cpp",
@@ -19,6 +19,25 @@
     "total_instructions": 1369
   },
   "1": {
+    "basicblocks": 255,
+    "calls": "",
+    "control_depth": 4,
+    "def_use_depth": 5,
+    "file": "imu_cnn.cpp",
+    "fileloc": 124,
+    "instructions": 593,
+    "loads": {
+      "G": 11,
+      "L": 12
+    },
+    "memory_accesses": 18,
+    "name": "gap_fc_logits_argmax",
+    "stores": {
+      "L": 71
+    },
+    "total_instructions": 593
+  },
+  "2": {
     "basicblocks": 147,
     "calls": "",
     "control_depth": 3,
@@ -35,24 +54,6 @@
       "G": 1
     },
     "total_instructions": 315
-  },
-  "2": {
-    "basicblocks": 94,
-    "calls": "",
-    "control_depth": 3,
-    "def_use_depth": 12,
-    "file": "imu_cnn.cpp",
-    "fileloc": 95,
-    "instructions": 204,
-    "loads": {
-      "G": 9
-    },
-    "memory_accesses": 6,
-    "name": "conv3_relu",
-    "stores": {
-      "G": 1
-    },
-    "total_instructions": 204
   },
   "3": {
     "basicblocks": 101,
@@ -73,22 +74,21 @@
     "total_instructions": 221
   },
   "4": {
-    "basicblocks": 255,
+    "basicblocks": 94,
     "calls": "",
-    "control_depth": 4,
-    "def_use_depth": 5,
+    "control_depth": 3,
+    "def_use_depth": 12,
     "file": "imu_cnn.cpp",
-    "fileloc": 124,
-    "instructions": 593,
+    "fileloc": 95,
+    "instructions": 204,
     "loads": {
-      "G": 11,
-      "L": 12
+      "G": 9
     },
-    "memory_accesses": 18,
-    "name": "gap_fc_logits_argmax",
+    "memory_accesses": 6,
+    "name": "conv3_relu",
     "stores": {
-      "L": 71
+      "G": 1
     },
-    "total_instructions": 593
+    "total_instructions": 204
   }
 }

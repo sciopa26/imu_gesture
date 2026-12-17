@@ -97,7 +97,7 @@ architecture behav of imu_cnn is
     attribute DowngradeIPIdentifiedWarnings of behav : architecture is "yes";
     attribute CORE_GENERATION_INFO : STRING;
     attribute CORE_GENERATION_INFO of behav : architecture is
-    "imu_cnn_imu_cnn,hls_ip_2026_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xc7z020-clg400-1,HLS_INPUT_CLOCK=8.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=7.111000,HLS_SYN_LAT=181974,HLS_SYN_TPT=none,HLS_SYN_MEM=22,HLS_SYN_DSP=0,HLS_SYN_FF=10104,HLS_SYN_LUT=13008,HLS_VERSION=2026_1}";
+    "imu_cnn_imu_cnn,hls_ip_2026_1,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xc7z020-clg400-1,HLS_INPUT_CLOCK=8.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=7.111000,HLS_SYN_LAT=182022,HLS_SYN_TPT=none,HLS_SYN_MEM=22,HLS_SYN_DSP=0,HLS_SYN_FF=10160,HLS_SYN_LUT=12994,HLS_VERSION=2026_1}";
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
     constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (18 downto 0) := "0000000000000000001";
@@ -135,9 +135,9 @@ architecture behav of imu_cnn is
     constant ap_const_lv32_10 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010000";
     constant ap_const_lv32_11 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010001";
     constant ap_const_lv32_12 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010010";
-    constant ap_const_lv2_0 : STD_LOGIC_VECTOR (1 downto 0) := "00";
     constant ap_const_lv64_180 : STD_LOGIC_VECTOR (63 downto 0) := "0000000000000000000000000000000000000000000000000000000110000000";
     constant ap_const_lv1_0 : STD_LOGIC_VECTOR (0 downto 0) := "0";
+    constant ap_const_lv2_0 : STD_LOGIC_VECTOR (1 downto 0) := "00";
     constant ap_const_lv32_3F : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000111111";
     constant ap_const_lv64_0 : STD_LOGIC_VECTOR (63 downto 0) := "0000000000000000000000000000000000000000000000000000000000000000";
 
@@ -226,167 +226,167 @@ architecture behav of imu_cnn is
     signal gmem_blk_n_AR : STD_LOGIC;
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
-    signal trunc_ln_reg_294 : STD_LOGIC_VECTOR (62 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_done : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_idle : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_ready : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWVALID : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWADDR : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWID : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWLEN : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWSIZE : STD_LOGIC_VECTOR (2 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWBURST : STD_LOGIC_VECTOR (1 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWLOCK : STD_LOGIC_VECTOR (1 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWCACHE : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWPROT : STD_LOGIC_VECTOR (2 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWQOS : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWREGION : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWUSER : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WVALID : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WDATA : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WSTRB : STD_LOGIC_VECTOR (1 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WLAST : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WID : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WUSER : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARVALID : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARADDR : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARID : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARLEN : STD_LOGIC_VECTOR (31 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARSIZE : STD_LOGIC_VECTOR (2 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARBURST : STD_LOGIC_VECTOR (1 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARLOCK : STD_LOGIC_VECTOR (1 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARCACHE : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARPROT : STD_LOGIC_VECTOR (2 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARQOS : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARREGION : STD_LOGIC_VECTOR (3 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARUSER : STD_LOGIC_VECTOR (0 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_RREADY : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_BREADY : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_d1 : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_d1 : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_d1 : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_d1 : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1 : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_d1 : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_ap_start : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_ap_done : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_ap_idle : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_ap_ready : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address0 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address0 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address0 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address0 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address0 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 : STD_LOGIC_VECTOR (6 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_d1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_d1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1 : STD_LOGIC;
-    signal grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_din0 : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_din1 : STD_LOGIC_VECTOR (65 downto 0);
-    signal grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_ce : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_ap_start : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_ap_done : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_ap_idle : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_ap_ready : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_d1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_d1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 : STD_LOGIC;
-    signal grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_din0 : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_din1 : STD_LOGIC_VECTOR (65 downto 0);
-    signal grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_ce : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_ap_start : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_ap_done : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_ap_idle : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_ap_ready : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_conv3_address1 : STD_LOGIC_VECTOR (9 downto 0);
-    signal grp_conv3_relu_fu_239_conv3_ce1 : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_conv3_we1 : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_conv3_d1 : STD_LOGIC_VECTOR (14 downto 0);
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0 : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0 : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 : STD_LOGIC_VECTOR (7 downto 0);
-    signal grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 : STD_LOGIC;
-    signal grp_conv3_relu_fu_239_grp_fu_305_p_din0 : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_conv3_relu_fu_239_grp_fu_305_p_din1 : STD_LOGIC_VECTOR (65 downto 0);
-    signal grp_conv3_relu_fu_239_grp_fu_305_p_ce : STD_LOGIC;
-    signal grp_gap_fc_logits_argmax_fu_259_ap_start : STD_LOGIC;
-    signal grp_gap_fc_logits_argmax_fu_259_ap_done : STD_LOGIC;
-    signal grp_gap_fc_logits_argmax_fu_259_ap_idle : STD_LOGIC;
-    signal grp_gap_fc_logits_argmax_fu_259_ap_ready : STD_LOGIC;
-    signal grp_gap_fc_logits_argmax_fu_259_logits_out_address0 : STD_LOGIC_VECTOR (1 downto 0);
-    signal grp_gap_fc_logits_argmax_fu_259_logits_out_ce0 : STD_LOGIC;
-    signal grp_gap_fc_logits_argmax_fu_259_logits_out_we0 : STD_LOGIC;
-    signal grp_gap_fc_logits_argmax_fu_259_logits_out_d0 : STD_LOGIC_VECTOR (15 downto 0);
-    signal grp_gap_fc_logits_argmax_fu_259_conv3_address0 : STD_LOGIC_VECTOR (9 downto 0);
-    signal grp_gap_fc_logits_argmax_fu_259_conv3_ce0 : STD_LOGIC;
-    signal grp_gap_fc_logits_argmax_fu_259_ap_return : STD_LOGIC_VECTOR (31 downto 0);
+    signal trunc_ln_reg_298 : STD_LOGIC_VECTOR (62 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_done : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_idle : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_ready : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWVALID : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWADDR : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWID : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWLEN : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWSIZE : STD_LOGIC_VECTOR (2 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWBURST : STD_LOGIC_VECTOR (1 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWLOCK : STD_LOGIC_VECTOR (1 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWCACHE : STD_LOGIC_VECTOR (3 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWPROT : STD_LOGIC_VECTOR (2 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWQOS : STD_LOGIC_VECTOR (3 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWREGION : STD_LOGIC_VECTOR (3 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWUSER : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WVALID : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WDATA : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WSTRB : STD_LOGIC_VECTOR (1 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WLAST : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WID : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WUSER : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARVALID : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARADDR : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARID : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARLEN : STD_LOGIC_VECTOR (31 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARSIZE : STD_LOGIC_VECTOR (2 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARBURST : STD_LOGIC_VECTOR (1 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARLOCK : STD_LOGIC_VECTOR (1 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARCACHE : STD_LOGIC_VECTOR (3 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARPROT : STD_LOGIC_VECTOR (2 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARQOS : STD_LOGIC_VECTOR (3 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARREGION : STD_LOGIC_VECTOR (3 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARUSER : STD_LOGIC_VECTOR (0 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_RREADY : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_BREADY : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_d1 : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_d1 : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_d1 : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_d1 : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1 : STD_LOGIC;
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_d1 : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_ap_start : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_ap_done : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_ap_idle : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_ap_ready : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address0 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address0 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address0 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address0 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address0 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 : STD_LOGIC_VECTOR (6 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_d1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_d1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1 : STD_LOGIC;
+    signal grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_din0 : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_din1 : STD_LOGIC_VECTOR (65 downto 0);
+    signal grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_ce : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_ap_start : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_ap_done : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_ap_idle : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_ap_ready : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_d1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_d1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 : STD_LOGIC;
+    signal grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_din0 : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_din1 : STD_LOGIC_VECTOR (65 downto 0);
+    signal grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_ce : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_ap_start : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_ap_done : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_ap_idle : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_ap_ready : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_conv3_address1 : STD_LOGIC_VECTOR (9 downto 0);
+    signal grp_conv3_relu_fu_241_conv3_ce1 : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_conv3_we1 : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_conv3_d1 : STD_LOGIC_VECTOR (14 downto 0);
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0 : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0 : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 : STD_LOGIC_VECTOR (7 downto 0);
+    signal grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 : STD_LOGIC;
+    signal grp_conv3_relu_fu_241_grp_fu_309_p_din0 : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_conv3_relu_fu_241_grp_fu_309_p_din1 : STD_LOGIC_VECTOR (65 downto 0);
+    signal grp_conv3_relu_fu_241_grp_fu_309_p_ce : STD_LOGIC;
+    signal grp_gap_fc_logits_argmax_fu_261_ap_start : STD_LOGIC;
+    signal grp_gap_fc_logits_argmax_fu_261_ap_done : STD_LOGIC;
+    signal grp_gap_fc_logits_argmax_fu_261_ap_idle : STD_LOGIC;
+    signal grp_gap_fc_logits_argmax_fu_261_ap_ready : STD_LOGIC;
+    signal grp_gap_fc_logits_argmax_fu_261_logits_out_address0 : STD_LOGIC_VECTOR (2 downto 0);
+    signal grp_gap_fc_logits_argmax_fu_261_logits_out_ce0 : STD_LOGIC;
+    signal grp_gap_fc_logits_argmax_fu_261_logits_out_we0 : STD_LOGIC;
+    signal grp_gap_fc_logits_argmax_fu_261_logits_out_d0 : STD_LOGIC_VECTOR (15 downto 0);
+    signal grp_gap_fc_logits_argmax_fu_261_conv3_address0 : STD_LOGIC_VECTOR (9 downto 0);
+    signal grp_gap_fc_logits_argmax_fu_261_conv3_ce0 : STD_LOGIC;
+    signal grp_gap_fc_logits_argmax_fu_261_ap_return : STD_LOGIC_VECTOR (31 downto 0);
     signal gmem_0_AWREADY : STD_LOGIC;
     signal gmem_0_WREADY : STD_LOGIC;
     signal gmem_0_ARVALID : STD_LOGIC;
@@ -398,34 +398,34 @@ architecture behav of imu_cnn is
     signal gmem_0_RDATA : STD_LOGIC_VECTOR (15 downto 0);
     signal gmem_0_RFIFONUM : STD_LOGIC_VECTOR (9 downto 0);
     signal gmem_0_BVALID : STD_LOGIC;
-    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start_reg : STD_LOGIC := '0';
+    signal grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state10 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state10 : signal is "none";
     signal ap_CS_fsm_state11 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state11 : signal is "none";
-    signal grp_conv1_relu_maxpool_fu_183_ap_start_reg : STD_LOGIC := '0';
+    signal grp_conv1_relu_maxpool_fu_185_ap_start_reg : STD_LOGIC := '0';
     signal ap_NS_fsm : STD_LOGIC_VECTOR (18 downto 0);
     signal ap_NS_fsm_state12 : STD_LOGIC;
     signal ap_CS_fsm_state13 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state13 : signal is "none";
-    signal grp_conv2_relu_maxpool_fu_215_ap_start_reg : STD_LOGIC := '0';
+    signal grp_conv2_relu_maxpool_fu_217_ap_start_reg : STD_LOGIC := '0';
     signal ap_NS_fsm_state14 : STD_LOGIC;
     signal ap_CS_fsm_state15 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state15 : signal is "none";
-    signal grp_conv3_relu_fu_239_ap_start_reg : STD_LOGIC := '0';
+    signal grp_conv3_relu_fu_241_ap_start_reg : STD_LOGIC := '0';
     signal ap_NS_fsm_state16 : STD_LOGIC;
     signal ap_CS_fsm_state17 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state17 : signal is "none";
-    signal grp_gap_fc_logits_argmax_fu_259_ap_start_reg : STD_LOGIC := '0';
+    signal grp_gap_fc_logits_argmax_fu_261_ap_start_reg : STD_LOGIC := '0';
     signal ap_CS_fsm_state18 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state18 : signal is "none";
     signal ap_CS_fsm_state19 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state19 : signal is "none";
-    signal sext_ln216_fu_284_p1 : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_fu_305_p2 : STD_LOGIC_VECTOR (128 downto 0);
-    signal grp_fu_305_p0 : STD_LOGIC_VECTOR (63 downto 0);
-    signal grp_fu_305_p1 : STD_LOGIC_VECTOR (65 downto 0);
-    signal grp_fu_305_ce : STD_LOGIC;
+    signal sext_ln216_fu_288_p1 : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_fu_309_p2 : STD_LOGIC_VECTOR (128 downto 0);
+    signal grp_fu_309_p0 : STD_LOGIC_VECTOR (63 downto 0);
+    signal grp_fu_309_p1 : STD_LOGIC_VECTOR (65 downto 0);
+    signal grp_fu_309_ce : STD_LOGIC;
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
     signal ap_ST_fsm_state2_blk : STD_LOGIC;
     signal ap_ST_fsm_state3_blk : STD_LOGIC;
@@ -581,10 +581,10 @@ architecture behav of imu_cnn is
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 : OUT STD_LOGIC;
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1 : OUT STD_LOGIC;
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1 : OUT STD_LOGIC_VECTOR (14 downto 0);
-        grp_fu_305_p_din0 : OUT STD_LOGIC_VECTOR (63 downto 0);
-        grp_fu_305_p_din1 : OUT STD_LOGIC_VECTOR (65 downto 0);
-        grp_fu_305_p_dout0 : IN STD_LOGIC_VECTOR (128 downto 0);
-        grp_fu_305_p_ce : OUT STD_LOGIC );
+        grp_fu_309_p_din0 : OUT STD_LOGIC_VECTOR (63 downto 0);
+        grp_fu_309_p_din1 : OUT STD_LOGIC_VECTOR (65 downto 0);
+        grp_fu_309_p_dout0 : IN STD_LOGIC_VECTOR (128 downto 0);
+        grp_fu_309_p_ce : OUT STD_LOGIC );
     end component;
 
 
@@ -626,10 +626,10 @@ architecture behav of imu_cnn is
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 : OUT STD_LOGIC;
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 : OUT STD_LOGIC;
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1 : OUT STD_LOGIC_VECTOR (14 downto 0);
-        grp_fu_305_p_din0 : OUT STD_LOGIC_VECTOR (63 downto 0);
-        grp_fu_305_p_din1 : OUT STD_LOGIC_VECTOR (65 downto 0);
-        grp_fu_305_p_dout0 : IN STD_LOGIC_VECTOR (128 downto 0);
-        grp_fu_305_p_ce : OUT STD_LOGIC );
+        grp_fu_309_p_din0 : OUT STD_LOGIC_VECTOR (63 downto 0);
+        grp_fu_309_p_din1 : OUT STD_LOGIC_VECTOR (65 downto 0);
+        grp_fu_309_p_dout0 : IN STD_LOGIC_VECTOR (128 downto 0);
+        grp_fu_309_p_ce : OUT STD_LOGIC );
     end component;
 
 
@@ -663,10 +663,10 @@ architecture behav of imu_cnn is
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 : OUT STD_LOGIC_VECTOR (7 downto 0);
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 : OUT STD_LOGIC;
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_q1 : IN STD_LOGIC_VECTOR (14 downto 0);
-        grp_fu_305_p_din0 : OUT STD_LOGIC_VECTOR (63 downto 0);
-        grp_fu_305_p_din1 : OUT STD_LOGIC_VECTOR (65 downto 0);
-        grp_fu_305_p_dout0 : IN STD_LOGIC_VECTOR (128 downto 0);
-        grp_fu_305_p_ce : OUT STD_LOGIC );
+        grp_fu_309_p_din0 : OUT STD_LOGIC_VECTOR (63 downto 0);
+        grp_fu_309_p_din1 : OUT STD_LOGIC_VECTOR (65 downto 0);
+        grp_fu_309_p_dout0 : IN STD_LOGIC_VECTOR (128 downto 0);
+        grp_fu_309_p_ce : OUT STD_LOGIC );
     end component;
 
 
@@ -678,7 +678,7 @@ architecture behav of imu_cnn is
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        logits_out_address0 : OUT STD_LOGIC_VECTOR (1 downto 0);
+        logits_out_address0 : OUT STD_LOGIC_VECTOR (2 downto 0);
         logits_out_ce0 : OUT STD_LOGIC;
         logits_out_we0 : OUT STD_LOGIC;
         logits_out_d0 : OUT STD_LOGIC_VECTOR (15 downto 0);
@@ -809,7 +809,7 @@ architecture behav of imu_cnn is
         input_seq : OUT STD_LOGIC_VECTOR (63 downto 0);
         pred_out : IN STD_LOGIC_VECTOR (31 downto 0);
         pred_out_ap_vld : IN STD_LOGIC;
-        logits_out_address0 : IN STD_LOGIC_VECTOR (1 downto 0);
+        logits_out_address0 : IN STD_LOGIC_VECTOR (2 downto 0);
         logits_out_ce0 : IN STD_LOGIC;
         logits_out_we0 : IN STD_LOGIC;
         logits_out_d0 : IN STD_LOGIC_VECTOR (15 downto 0);
@@ -925,13 +925,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address0,
+        address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1,
-        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_d1,
+        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W
@@ -942,13 +942,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address0,
+        address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1,
-        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_d1,
+        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W
@@ -959,13 +959,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address0,
+        address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1,
-        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_d1,
+        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W
@@ -976,13 +976,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address0,
+        address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1,
-        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_d1,
+        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W
@@ -993,13 +993,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address0,
+        address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1,
-        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_d1,
+        d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi
@@ -1010,13 +1010,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address0,
+        address0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1,
-        d1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_d1,
+        d1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi
@@ -1027,13 +1027,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0,
+        address0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1,
-        d1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_d1,
+        d1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi
@@ -1044,13 +1044,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address0,
+        address0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1,
-        d1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1,
+        d1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM
@@ -1061,13 +1061,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address0,
+        address0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1,
-        d1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_d1,
+        d1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM
@@ -1078,13 +1078,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0,
+        address0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1,
-        d1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_d1,
+        d1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q1);
 
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_U : component imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM
@@ -1095,13 +1095,13 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address0,
+        address0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address0,
         ce0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0,
         q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_q0,
         address1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1,
         ce1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1,
         we1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1,
-        d1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1,
+        d1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1,
         q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_q1);
 
     conv3_U : component imu_cnn_conv3_RAM_2P_BRAM_1R1W
@@ -1112,57 +1112,57 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        address0 => grp_gap_fc_logits_argmax_fu_259_conv3_address0,
+        address0 => grp_gap_fc_logits_argmax_fu_261_conv3_address0,
         ce0 => conv3_ce0,
         q0 => conv3_q0,
-        address1 => grp_conv3_relu_fu_239_conv3_address1,
+        address1 => grp_conv3_relu_fu_241_conv3_address1,
         ce1 => conv3_ce1,
         we1 => conv3_we1,
-        d1 => grp_conv3_relu_fu_239_conv3_d1);
+        d1 => grp_conv3_relu_fu_241_conv3_d1);
 
-    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166 : component imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2
+    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168 : component imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start,
-        ap_done => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_done,
-        ap_idle => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_idle,
-        ap_ready => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_ready,
-        m_axi_gmem_0_AWVALID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWVALID,
+        ap_start => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start,
+        ap_done => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_done,
+        ap_idle => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_idle,
+        ap_ready => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_ready,
+        m_axi_gmem_0_AWVALID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWVALID,
         m_axi_gmem_0_AWREADY => ap_const_logic_0,
-        m_axi_gmem_0_AWADDR => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWADDR,
-        m_axi_gmem_0_AWID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWID,
-        m_axi_gmem_0_AWLEN => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWLEN,
-        m_axi_gmem_0_AWSIZE => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWSIZE,
-        m_axi_gmem_0_AWBURST => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWBURST,
-        m_axi_gmem_0_AWLOCK => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWLOCK,
-        m_axi_gmem_0_AWCACHE => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWCACHE,
-        m_axi_gmem_0_AWPROT => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWPROT,
-        m_axi_gmem_0_AWQOS => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWQOS,
-        m_axi_gmem_0_AWREGION => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWREGION,
-        m_axi_gmem_0_AWUSER => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_AWUSER,
-        m_axi_gmem_0_WVALID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WVALID,
+        m_axi_gmem_0_AWADDR => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWADDR,
+        m_axi_gmem_0_AWID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWID,
+        m_axi_gmem_0_AWLEN => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWLEN,
+        m_axi_gmem_0_AWSIZE => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWSIZE,
+        m_axi_gmem_0_AWBURST => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWBURST,
+        m_axi_gmem_0_AWLOCK => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWLOCK,
+        m_axi_gmem_0_AWCACHE => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWCACHE,
+        m_axi_gmem_0_AWPROT => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWPROT,
+        m_axi_gmem_0_AWQOS => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWQOS,
+        m_axi_gmem_0_AWREGION => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWREGION,
+        m_axi_gmem_0_AWUSER => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_AWUSER,
+        m_axi_gmem_0_WVALID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WVALID,
         m_axi_gmem_0_WREADY => ap_const_logic_0,
-        m_axi_gmem_0_WDATA => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WDATA,
-        m_axi_gmem_0_WSTRB => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WSTRB,
-        m_axi_gmem_0_WLAST => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WLAST,
-        m_axi_gmem_0_WID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WID,
-        m_axi_gmem_0_WUSER => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_WUSER,
-        m_axi_gmem_0_ARVALID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARVALID,
+        m_axi_gmem_0_WDATA => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WDATA,
+        m_axi_gmem_0_WSTRB => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WSTRB,
+        m_axi_gmem_0_WLAST => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WLAST,
+        m_axi_gmem_0_WID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WID,
+        m_axi_gmem_0_WUSER => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_WUSER,
+        m_axi_gmem_0_ARVALID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARVALID,
         m_axi_gmem_0_ARREADY => gmem_0_ARREADY,
-        m_axi_gmem_0_ARADDR => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARADDR,
-        m_axi_gmem_0_ARID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARID,
-        m_axi_gmem_0_ARLEN => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARLEN,
-        m_axi_gmem_0_ARSIZE => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARSIZE,
-        m_axi_gmem_0_ARBURST => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARBURST,
-        m_axi_gmem_0_ARLOCK => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARLOCK,
-        m_axi_gmem_0_ARCACHE => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARCACHE,
-        m_axi_gmem_0_ARPROT => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARPROT,
-        m_axi_gmem_0_ARQOS => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARQOS,
-        m_axi_gmem_0_ARREGION => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARREGION,
-        m_axi_gmem_0_ARUSER => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARUSER,
+        m_axi_gmem_0_ARADDR => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARADDR,
+        m_axi_gmem_0_ARID => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARID,
+        m_axi_gmem_0_ARLEN => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARLEN,
+        m_axi_gmem_0_ARSIZE => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARSIZE,
+        m_axi_gmem_0_ARBURST => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARBURST,
+        m_axi_gmem_0_ARLOCK => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARLOCK,
+        m_axi_gmem_0_ARCACHE => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARCACHE,
+        m_axi_gmem_0_ARPROT => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARPROT,
+        m_axi_gmem_0_ARQOS => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARQOS,
+        m_axi_gmem_0_ARREGION => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARREGION,
+        m_axi_gmem_0_ARUSER => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARUSER,
         m_axi_gmem_0_RVALID => gmem_0_RVALID,
-        m_axi_gmem_0_RREADY => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_RREADY,
+        m_axi_gmem_0_RREADY => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_RREADY,
         m_axi_gmem_0_RDATA => gmem_0_RDATA,
         m_axi_gmem_0_RLAST => ap_const_logic_0,
         m_axi_gmem_0_RID => ap_const_lv1_0,
@@ -1170,181 +1170,181 @@ begin
         m_axi_gmem_0_RUSER => ap_const_lv1_0,
         m_axi_gmem_0_RRESP => ap_const_lv2_0,
         m_axi_gmem_0_BVALID => ap_const_logic_0,
-        m_axi_gmem_0_BREADY => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_BREADY,
+        m_axi_gmem_0_BREADY => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_BREADY,
         m_axi_gmem_0_BRESP => ap_const_lv2_0,
         m_axi_gmem_0_BID => ap_const_lv1_0,
         m_axi_gmem_0_BUSER => ap_const_lv1_0,
-        sext_ln216 => trunc_ln_reg_294,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_d1);
+        sext_ln216 => trunc_ln_reg_298,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_d1 => grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_d1);
 
-    grp_conv1_relu_maxpool_fu_183 : component imu_cnn_conv1_relu_maxpool
+    grp_conv1_relu_maxpool_fu_185 : component imu_cnn_conv1_relu_maxpool
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => grp_conv1_relu_maxpool_fu_183_ap_start,
-        ap_done => grp_conv1_relu_maxpool_fu_183_ap_done,
-        ap_idle => grp_conv1_relu_maxpool_fu_183_ap_idle,
-        ap_ready => grp_conv1_relu_maxpool_fu_183_ap_ready,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0,
+        ap_start => grp_conv1_relu_maxpool_fu_185_ap_start,
+        ap_done => grp_conv1_relu_maxpool_fu_185_ap_done,
+        ap_idle => grp_conv1_relu_maxpool_fu_185_ap_idle,
+        ap_ready => grp_conv1_relu_maxpool_fu_185_ap_ready,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_d1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_d1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1 => grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1,
-        grp_fu_305_p_din0 => grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_din0,
-        grp_fu_305_p_din1 => grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_din1,
-        grp_fu_305_p_dout0 => grp_fu_305_p2,
-        grp_fu_305_p_ce => grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_ce);
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_d1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_d1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1 => grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_d1,
+        grp_fu_309_p_din0 => grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_din0,
+        grp_fu_309_p_din1 => grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_din1,
+        grp_fu_309_p_dout0 => grp_fu_309_p2,
+        grp_fu_309_p_ce => grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_ce);
 
-    grp_conv2_relu_maxpool_fu_215 : component imu_cnn_conv2_relu_maxpool
+    grp_conv2_relu_maxpool_fu_217 : component imu_cnn_conv2_relu_maxpool
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => grp_conv2_relu_maxpool_fu_215_ap_start,
-        ap_done => grp_conv2_relu_maxpool_fu_215_ap_done,
-        ap_idle => grp_conv2_relu_maxpool_fu_215_ap_idle,
-        ap_ready => grp_conv2_relu_maxpool_fu_215_ap_ready,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0,
+        ap_start => grp_conv2_relu_maxpool_fu_217_ap_start,
+        ap_done => grp_conv2_relu_maxpool_fu_217_ap_done,
+        ap_idle => grp_conv2_relu_maxpool_fu_217_ap_idle,
+        ap_ready => grp_conv2_relu_maxpool_fu_217_ap_ready,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_d1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_d1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1 => grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1,
-        grp_fu_305_p_din0 => grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_din0,
-        grp_fu_305_p_din1 => grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_din1,
-        grp_fu_305_p_dout0 => grp_fu_305_p2,
-        grp_fu_305_p_ce => grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_ce);
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_d1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_d1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1 => grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1,
+        grp_fu_309_p_din0 => grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_din0,
+        grp_fu_309_p_din1 => grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_din1,
+        grp_fu_309_p_dout0 => grp_fu_309_p2,
+        grp_fu_309_p_ce => grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_ce);
 
-    grp_conv3_relu_fu_239 : component imu_cnn_conv3_relu
+    grp_conv3_relu_fu_241 : component imu_cnn_conv3_relu
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => grp_conv3_relu_fu_239_ap_start,
-        ap_done => grp_conv3_relu_fu_239_ap_done,
-        ap_idle => grp_conv3_relu_fu_239_ap_idle,
-        ap_ready => grp_conv3_relu_fu_239_ap_ready,
-        conv3_address1 => grp_conv3_relu_fu_239_conv3_address1,
-        conv3_ce1 => grp_conv3_relu_fu_239_conv3_ce1,
-        conv3_we1 => grp_conv3_relu_fu_239_conv3_we1,
-        conv3_d1 => grp_conv3_relu_fu_239_conv3_d1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0,
+        ap_start => grp_conv3_relu_fu_241_ap_start,
+        ap_done => grp_conv3_relu_fu_241_ap_done,
+        ap_idle => grp_conv3_relu_fu_241_ap_idle,
+        ap_ready => grp_conv3_relu_fu_241_ap_ready,
+        conv3_address1 => grp_conv3_relu_fu_241_conv3_address1,
+        conv3_ce1 => grp_conv3_relu_fu_241_conv3_ce1,
+        conv3_we1 => grp_conv3_relu_fu_241_conv3_we1,
+        conv3_d1 => grp_conv3_relu_fu_241_conv3_d1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_q1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address0,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_q0 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_q0,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1,
-        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 => grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1,
+        imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 => grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1,
         imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_q1 => imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_q1,
-        grp_fu_305_p_din0 => grp_conv3_relu_fu_239_grp_fu_305_p_din0,
-        grp_fu_305_p_din1 => grp_conv3_relu_fu_239_grp_fu_305_p_din1,
-        grp_fu_305_p_dout0 => grp_fu_305_p2,
-        grp_fu_305_p_ce => grp_conv3_relu_fu_239_grp_fu_305_p_ce);
+        grp_fu_309_p_din0 => grp_conv3_relu_fu_241_grp_fu_309_p_din0,
+        grp_fu_309_p_din1 => grp_conv3_relu_fu_241_grp_fu_309_p_din1,
+        grp_fu_309_p_dout0 => grp_fu_309_p2,
+        grp_fu_309_p_ce => grp_conv3_relu_fu_241_grp_fu_309_p_ce);
 
-    grp_gap_fc_logits_argmax_fu_259 : component imu_cnn_gap_fc_logits_argmax
+    grp_gap_fc_logits_argmax_fu_261 : component imu_cnn_gap_fc_logits_argmax
     port map (
         ap_clk => ap_clk,
         ap_rst => ap_rst_n_inv,
-        ap_start => grp_gap_fc_logits_argmax_fu_259_ap_start,
-        ap_done => grp_gap_fc_logits_argmax_fu_259_ap_done,
-        ap_idle => grp_gap_fc_logits_argmax_fu_259_ap_idle,
-        ap_ready => grp_gap_fc_logits_argmax_fu_259_ap_ready,
-        logits_out_address0 => grp_gap_fc_logits_argmax_fu_259_logits_out_address0,
-        logits_out_ce0 => grp_gap_fc_logits_argmax_fu_259_logits_out_ce0,
-        logits_out_we0 => grp_gap_fc_logits_argmax_fu_259_logits_out_we0,
-        logits_out_d0 => grp_gap_fc_logits_argmax_fu_259_logits_out_d0,
-        conv3_address0 => grp_gap_fc_logits_argmax_fu_259_conv3_address0,
-        conv3_ce0 => grp_gap_fc_logits_argmax_fu_259_conv3_ce0,
+        ap_start => grp_gap_fc_logits_argmax_fu_261_ap_start,
+        ap_done => grp_gap_fc_logits_argmax_fu_261_ap_done,
+        ap_idle => grp_gap_fc_logits_argmax_fu_261_ap_idle,
+        ap_ready => grp_gap_fc_logits_argmax_fu_261_ap_ready,
+        logits_out_address0 => grp_gap_fc_logits_argmax_fu_261_logits_out_address0,
+        logits_out_ce0 => grp_gap_fc_logits_argmax_fu_261_logits_out_ce0,
+        logits_out_we0 => grp_gap_fc_logits_argmax_fu_261_logits_out_we0,
+        logits_out_d0 => grp_gap_fc_logits_argmax_fu_261_logits_out_d0,
+        conv3_address0 => grp_gap_fc_logits_argmax_fu_261_conv3_address0,
+        conv3_ce0 => grp_gap_fc_logits_argmax_fu_261_conv3_ce0,
         conv3_q0 => conv3_q0,
-        ap_return => grp_gap_fc_logits_argmax_fu_259_ap_return);
+        ap_return => grp_gap_fc_logits_argmax_fu_261_ap_return);
 
     control_s_axi_U : component imu_cnn_control_s_axi
     generic map (
@@ -1372,12 +1372,12 @@ begin
         ARESET => ap_rst_n_inv,
         ACLK_EN => ap_const_logic_1,
         input_seq => input_seq,
-        pred_out => grp_gap_fc_logits_argmax_fu_259_ap_return,
+        pred_out => grp_gap_fc_logits_argmax_fu_261_ap_return,
         pred_out_ap_vld => pred_out_ap_vld,
-        logits_out_address0 => grp_gap_fc_logits_argmax_fu_259_logits_out_address0,
-        logits_out_ce0 => grp_gap_fc_logits_argmax_fu_259_logits_out_ce0,
-        logits_out_we0 => grp_gap_fc_logits_argmax_fu_259_logits_out_we0,
-        logits_out_d0 => grp_gap_fc_logits_argmax_fu_259_logits_out_d0,
+        logits_out_address0 => grp_gap_fc_logits_argmax_fu_261_logits_out_address0,
+        logits_out_ce0 => grp_gap_fc_logits_argmax_fu_261_logits_out_ce0,
+        logits_out_we0 => grp_gap_fc_logits_argmax_fu_261_logits_out_we0,
+        logits_out_d0 => grp_gap_fc_logits_argmax_fu_261_logits_out_d0,
         ap_start => ap_start,
         interrupt => interrupt,
         ap_ready => ap_ready,
@@ -1486,10 +1486,10 @@ begin
     port map (
         clk => ap_clk,
         reset => ap_rst_n_inv,
-        din0 => grp_fu_305_p0,
-        din1 => grp_fu_305_p1,
-        ce => grp_fu_305_ce,
-        dout => grp_fu_305_p2);
+        din0 => grp_fu_309_p0,
+        din1 => grp_fu_309_p1,
+        ce => grp_fu_309_ce,
+        dout => grp_fu_309_p2);
 
 
 
@@ -1507,80 +1507,80 @@ begin
     end process;
 
 
-    grp_conv1_relu_maxpool_fu_183_ap_start_reg_assign_proc : process(ap_clk)
+    grp_conv1_relu_maxpool_fu_185_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst_n_inv = '1') then
-                grp_conv1_relu_maxpool_fu_183_ap_start_reg <= ap_const_logic_0;
+                grp_conv1_relu_maxpool_fu_185_ap_start_reg <= ap_const_logic_0;
             else
                 if (((ap_const_logic_1 = ap_NS_fsm_state12) and (ap_const_logic_1 = ap_CS_fsm_state11))) then 
-                    grp_conv1_relu_maxpool_fu_183_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_conv1_relu_maxpool_fu_183_ap_ready = ap_const_logic_1)) then 
-                    grp_conv1_relu_maxpool_fu_183_ap_start_reg <= ap_const_logic_0;
+                    grp_conv1_relu_maxpool_fu_185_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_conv1_relu_maxpool_fu_185_ap_ready = ap_const_logic_1)) then 
+                    grp_conv1_relu_maxpool_fu_185_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_conv2_relu_maxpool_fu_215_ap_start_reg_assign_proc : process(ap_clk)
+    grp_conv2_relu_maxpool_fu_217_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst_n_inv = '1') then
-                grp_conv2_relu_maxpool_fu_215_ap_start_reg <= ap_const_logic_0;
+                grp_conv2_relu_maxpool_fu_217_ap_start_reg <= ap_const_logic_0;
             else
                 if (((ap_const_logic_1 = ap_NS_fsm_state14) and (ap_const_logic_1 = ap_CS_fsm_state13))) then 
-                    grp_conv2_relu_maxpool_fu_215_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_conv2_relu_maxpool_fu_215_ap_ready = ap_const_logic_1)) then 
-                    grp_conv2_relu_maxpool_fu_215_ap_start_reg <= ap_const_logic_0;
+                    grp_conv2_relu_maxpool_fu_217_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_conv2_relu_maxpool_fu_217_ap_ready = ap_const_logic_1)) then 
+                    grp_conv2_relu_maxpool_fu_217_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_conv3_relu_fu_239_ap_start_reg_assign_proc : process(ap_clk)
+    grp_conv3_relu_fu_241_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst_n_inv = '1') then
-                grp_conv3_relu_fu_239_ap_start_reg <= ap_const_logic_0;
+                grp_conv3_relu_fu_241_ap_start_reg <= ap_const_logic_0;
             else
                 if (((ap_const_logic_1 = ap_NS_fsm_state16) and (ap_const_logic_1 = ap_CS_fsm_state15))) then 
-                    grp_conv3_relu_fu_239_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_conv3_relu_fu_239_ap_ready = ap_const_logic_1)) then 
-                    grp_conv3_relu_fu_239_ap_start_reg <= ap_const_logic_0;
+                    grp_conv3_relu_fu_241_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_conv3_relu_fu_241_ap_ready = ap_const_logic_1)) then 
+                    grp_conv3_relu_fu_241_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_gap_fc_logits_argmax_fu_259_ap_start_reg_assign_proc : process(ap_clk)
+    grp_gap_fc_logits_argmax_fu_261_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst_n_inv = '1') then
-                grp_gap_fc_logits_argmax_fu_259_ap_start_reg <= ap_const_logic_0;
+                grp_gap_fc_logits_argmax_fu_261_ap_start_reg <= ap_const_logic_0;
             else
                 if ((ap_const_logic_1 = ap_CS_fsm_state18)) then 
-                    grp_gap_fc_logits_argmax_fu_259_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_gap_fc_logits_argmax_fu_259_ap_ready = ap_const_logic_1)) then 
-                    grp_gap_fc_logits_argmax_fu_259_ap_start_reg <= ap_const_logic_0;
+                    grp_gap_fc_logits_argmax_fu_261_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_gap_fc_logits_argmax_fu_261_ap_ready = ap_const_logic_1)) then 
+                    grp_gap_fc_logits_argmax_fu_261_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
     end process;
 
 
-    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start_reg_assign_proc : process(ap_clk)
+    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start_reg_assign_proc : process(ap_clk)
     begin
         if (ap_clk'event and ap_clk =  '1') then
             if (ap_rst_n_inv = '1') then
-                grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start_reg <= ap_const_logic_0;
+                grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start_reg <= ap_const_logic_0;
             else
                 if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
-                    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start_reg <= ap_const_logic_1;
-                elsif ((grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_ready = ap_const_logic_1)) then 
-                    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start_reg <= ap_const_logic_0;
+                    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start_reg <= ap_const_logic_1;
+                elsif ((grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_ready = ap_const_logic_1)) then 
+                    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start_reg <= ap_const_logic_0;
                 end if; 
             end if;
         end if;
@@ -1590,12 +1590,12 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state1)) then
-                trunc_ln_reg_294 <= input_seq(63 downto 1);
+                trunc_ln_reg_298 <= input_seq(63 downto 1);
             end if;
         end if;
     end process;
 
-    ap_NS_fsm_assign_proc : process (ap_start, ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state2, grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_done, grp_conv1_relu_maxpool_fu_183_ap_done, grp_conv2_relu_maxpool_fu_215_ap_done, grp_conv3_relu_fu_239_ap_done, grp_gap_fc_logits_argmax_fu_259_ap_done, gmem_0_ARREADY, ap_CS_fsm_state11, ap_CS_fsm_state13, ap_CS_fsm_state15, ap_CS_fsm_state17, ap_CS_fsm_state19)
+    ap_NS_fsm_assign_proc : process (ap_start, ap_CS_fsm, ap_CS_fsm_state1, ap_CS_fsm_state2, grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_done, grp_conv1_relu_maxpool_fu_185_ap_done, grp_conv2_relu_maxpool_fu_217_ap_done, grp_conv3_relu_fu_241_ap_done, grp_gap_fc_logits_argmax_fu_261_ap_done, gmem_0_ARREADY, ap_CS_fsm_state11, ap_CS_fsm_state13, ap_CS_fsm_state15, ap_CS_fsm_state17, ap_CS_fsm_state19)
     begin
         case ap_CS_fsm is
             when ap_ST_fsm_state1 => 
@@ -1627,7 +1627,7 @@ begin
             when ap_ST_fsm_state10 => 
                 ap_NS_fsm <= ap_ST_fsm_state11;
             when ap_ST_fsm_state11 => 
-                if (((grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state11))) then
+                if (((grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state11))) then
                     ap_NS_fsm <= ap_ST_fsm_state12;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state11;
@@ -1635,7 +1635,7 @@ begin
             when ap_ST_fsm_state12 => 
                 ap_NS_fsm <= ap_ST_fsm_state13;
             when ap_ST_fsm_state13 => 
-                if (((grp_conv1_relu_maxpool_fu_183_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state13))) then
+                if (((grp_conv1_relu_maxpool_fu_185_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state13))) then
                     ap_NS_fsm <= ap_ST_fsm_state14;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state13;
@@ -1643,7 +1643,7 @@ begin
             when ap_ST_fsm_state14 => 
                 ap_NS_fsm <= ap_ST_fsm_state15;
             when ap_ST_fsm_state15 => 
-                if (((grp_conv2_relu_maxpool_fu_215_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state15))) then
+                if (((grp_conv2_relu_maxpool_fu_217_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state15))) then
                     ap_NS_fsm <= ap_ST_fsm_state16;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state15;
@@ -1651,7 +1651,7 @@ begin
             when ap_ST_fsm_state16 => 
                 ap_NS_fsm <= ap_ST_fsm_state17;
             when ap_ST_fsm_state17 => 
-                if (((grp_conv3_relu_fu_239_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state17))) then
+                if (((grp_conv3_relu_fu_241_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state17))) then
                     ap_NS_fsm <= ap_ST_fsm_state18;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state17;
@@ -1659,7 +1659,7 @@ begin
             when ap_ST_fsm_state18 => 
                 ap_NS_fsm <= ap_ST_fsm_state19;
             when ap_ST_fsm_state19 => 
-                if (((grp_gap_fc_logits_argmax_fu_259_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state19))) then
+                if (((grp_gap_fc_logits_argmax_fu_261_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state19))) then
                     ap_NS_fsm <= ap_ST_fsm_state1;
                 else
                     ap_NS_fsm <= ap_ST_fsm_state19;
@@ -1685,9 +1685,9 @@ begin
     ap_NS_fsm_state16 <= ap_NS_fsm(15);
     ap_ST_fsm_state10_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state11_blk_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_done)
+    ap_ST_fsm_state11_blk_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_done)
     begin
-        if ((grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_done = ap_const_logic_0)) then 
+        if ((grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_done = ap_const_logic_0)) then 
             ap_ST_fsm_state11_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state11_blk <= ap_const_logic_0;
@@ -1696,9 +1696,9 @@ begin
 
     ap_ST_fsm_state12_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state13_blk_assign_proc : process(grp_conv1_relu_maxpool_fu_183_ap_done)
+    ap_ST_fsm_state13_blk_assign_proc : process(grp_conv1_relu_maxpool_fu_185_ap_done)
     begin
-        if ((grp_conv1_relu_maxpool_fu_183_ap_done = ap_const_logic_0)) then 
+        if ((grp_conv1_relu_maxpool_fu_185_ap_done = ap_const_logic_0)) then 
             ap_ST_fsm_state13_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state13_blk <= ap_const_logic_0;
@@ -1707,9 +1707,9 @@ begin
 
     ap_ST_fsm_state14_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state15_blk_assign_proc : process(grp_conv2_relu_maxpool_fu_215_ap_done)
+    ap_ST_fsm_state15_blk_assign_proc : process(grp_conv2_relu_maxpool_fu_217_ap_done)
     begin
-        if ((grp_conv2_relu_maxpool_fu_215_ap_done = ap_const_logic_0)) then 
+        if ((grp_conv2_relu_maxpool_fu_217_ap_done = ap_const_logic_0)) then 
             ap_ST_fsm_state15_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state15_blk <= ap_const_logic_0;
@@ -1718,9 +1718,9 @@ begin
 
     ap_ST_fsm_state16_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state17_blk_assign_proc : process(grp_conv3_relu_fu_239_ap_done)
+    ap_ST_fsm_state17_blk_assign_proc : process(grp_conv3_relu_fu_241_ap_done)
     begin
-        if ((grp_conv3_relu_fu_239_ap_done = ap_const_logic_0)) then 
+        if ((grp_conv3_relu_fu_241_ap_done = ap_const_logic_0)) then 
             ap_ST_fsm_state17_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state17_blk <= ap_const_logic_0;
@@ -1729,9 +1729,9 @@ begin
 
     ap_ST_fsm_state18_blk <= ap_const_logic_0;
 
-    ap_ST_fsm_state19_blk_assign_proc : process(grp_gap_fc_logits_argmax_fu_259_ap_done)
+    ap_ST_fsm_state19_blk_assign_proc : process(grp_gap_fc_logits_argmax_fu_261_ap_done)
     begin
-        if ((grp_gap_fc_logits_argmax_fu_259_ap_done = ap_const_logic_0)) then 
+        if ((grp_gap_fc_logits_argmax_fu_261_ap_done = ap_const_logic_0)) then 
             ap_ST_fsm_state19_blk <= ap_const_logic_1;
         else 
             ap_ST_fsm_state19_blk <= ap_const_logic_0;
@@ -1766,9 +1766,9 @@ begin
     ap_ST_fsm_state8_blk <= ap_const_logic_0;
     ap_ST_fsm_state9_blk <= ap_const_logic_0;
 
-    ap_done_assign_proc : process(grp_gap_fc_logits_argmax_fu_259_ap_done, ap_CS_fsm_state19)
+    ap_done_assign_proc : process(grp_gap_fc_logits_argmax_fu_261_ap_done, ap_CS_fsm_state19)
     begin
-        if (((grp_gap_fc_logits_argmax_fu_259_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state19))) then 
+        if (((grp_gap_fc_logits_argmax_fu_261_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state19))) then 
             ap_done <= ap_const_logic_1;
         else 
             ap_done <= ap_const_logic_0;
@@ -1786,9 +1786,9 @@ begin
     end process;
 
 
-    ap_ready_assign_proc : process(grp_gap_fc_logits_argmax_fu_259_ap_done, ap_CS_fsm_state19)
+    ap_ready_assign_proc : process(grp_gap_fc_logits_argmax_fu_261_ap_done, ap_CS_fsm_state19)
     begin
-        if (((grp_gap_fc_logits_argmax_fu_259_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state19))) then 
+        if (((grp_gap_fc_logits_argmax_fu_261_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state19))) then 
             ap_ready <= ap_const_logic_1;
         else 
             ap_ready <= ap_const_logic_0;
@@ -1802,76 +1802,76 @@ begin
     end process;
 
 
-    conv3_ce0_assign_proc : process(grp_gap_fc_logits_argmax_fu_259_conv3_ce0, ap_CS_fsm_state19)
+    conv3_ce0_assign_proc : process(grp_gap_fc_logits_argmax_fu_261_conv3_ce0, ap_CS_fsm_state19)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state19)) then 
-            conv3_ce0 <= grp_gap_fc_logits_argmax_fu_259_conv3_ce0;
+            conv3_ce0 <= grp_gap_fc_logits_argmax_fu_261_conv3_ce0;
         else 
             conv3_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    conv3_ce1_assign_proc : process(grp_conv3_relu_fu_239_conv3_ce1, ap_CS_fsm_state17)
+    conv3_ce1_assign_proc : process(grp_conv3_relu_fu_241_conv3_ce1, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            conv3_ce1 <= grp_conv3_relu_fu_239_conv3_ce1;
+            conv3_ce1 <= grp_conv3_relu_fu_241_conv3_ce1;
         else 
             conv3_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    conv3_we1_assign_proc : process(grp_conv3_relu_fu_239_conv3_we1, ap_CS_fsm_state17)
+    conv3_we1_assign_proc : process(grp_conv3_relu_fu_241_conv3_we1, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            conv3_we1 <= grp_conv3_relu_fu_239_conv3_we1;
+            conv3_we1 <= grp_conv3_relu_fu_241_conv3_we1;
         else 
             conv3_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    gmem_0_ARADDR_assign_proc : process(ap_CS_fsm_state2, grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARADDR, gmem_0_ARREADY, ap_CS_fsm_state10, ap_CS_fsm_state11, sext_ln216_fu_284_p1)
+    gmem_0_ARADDR_assign_proc : process(ap_CS_fsm_state2, grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARADDR, gmem_0_ARREADY, ap_CS_fsm_state10, ap_CS_fsm_state11, sext_ln216_fu_288_p1)
     begin
         if (((gmem_0_ARREADY = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
-            gmem_0_ARADDR <= sext_ln216_fu_284_p1;
+            gmem_0_ARADDR <= sext_ln216_fu_288_p1;
         elsif (((ap_const_logic_1 = ap_CS_fsm_state11) or (ap_const_logic_1 = ap_CS_fsm_state10))) then 
-            gmem_0_ARADDR <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARADDR;
+            gmem_0_ARADDR <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARADDR;
         else 
             gmem_0_ARADDR <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    gmem_0_ARLEN_assign_proc : process(ap_CS_fsm_state2, grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARLEN, gmem_0_ARREADY, ap_CS_fsm_state10, ap_CS_fsm_state11)
+    gmem_0_ARLEN_assign_proc : process(ap_CS_fsm_state2, grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARLEN, gmem_0_ARREADY, ap_CS_fsm_state10, ap_CS_fsm_state11)
     begin
         if (((gmem_0_ARREADY = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
             gmem_0_ARLEN <= ap_const_lv64_180(32 - 1 downto 0);
         elsif (((ap_const_logic_1 = ap_CS_fsm_state11) or (ap_const_logic_1 = ap_CS_fsm_state10))) then 
-            gmem_0_ARLEN <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARLEN;
+            gmem_0_ARLEN <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARLEN;
         else 
             gmem_0_ARLEN <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    gmem_0_ARVALID_assign_proc : process(ap_CS_fsm_state2, grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARVALID, gmem_0_ARREADY, ap_CS_fsm_state10, ap_CS_fsm_state11)
+    gmem_0_ARVALID_assign_proc : process(ap_CS_fsm_state2, grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARVALID, gmem_0_ARREADY, ap_CS_fsm_state10, ap_CS_fsm_state11)
     begin
         if (((gmem_0_ARREADY = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state2))) then 
             gmem_0_ARVALID <= ap_const_logic_1;
         elsif (((ap_const_logic_1 = ap_CS_fsm_state11) or (ap_const_logic_1 = ap_CS_fsm_state10))) then 
-            gmem_0_ARVALID <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_ARVALID;
+            gmem_0_ARVALID <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_ARVALID;
         else 
             gmem_0_ARVALID <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    gmem_0_RREADY_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_RREADY, ap_CS_fsm_state10, ap_CS_fsm_state11)
+    gmem_0_RREADY_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_RREADY, ap_CS_fsm_state10, ap_CS_fsm_state11)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state11) or (ap_const_logic_1 = ap_CS_fsm_state10))) then 
-            gmem_0_RREADY <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_m_axi_gmem_0_RREADY;
+            gmem_0_RREADY <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_m_axi_gmem_0_RREADY;
         else 
             gmem_0_RREADY <= ap_const_logic_0;
         end if; 
@@ -1887,547 +1887,547 @@ begin
         end if; 
     end process;
 
-    grp_conv1_relu_maxpool_fu_183_ap_start <= grp_conv1_relu_maxpool_fu_183_ap_start_reg;
-    grp_conv2_relu_maxpool_fu_215_ap_start <= grp_conv2_relu_maxpool_fu_215_ap_start_reg;
-    grp_conv3_relu_fu_239_ap_start <= grp_conv3_relu_fu_239_ap_start_reg;
+    grp_conv1_relu_maxpool_fu_185_ap_start <= grp_conv1_relu_maxpool_fu_185_ap_start_reg;
+    grp_conv2_relu_maxpool_fu_217_ap_start <= grp_conv2_relu_maxpool_fu_217_ap_start_reg;
+    grp_conv3_relu_fu_241_ap_start <= grp_conv3_relu_fu_241_ap_start_reg;
 
-    grp_fu_305_ce_assign_proc : process(grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_ce, grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_ce, grp_conv3_relu_fu_239_grp_fu_305_p_ce, ap_CS_fsm_state13, ap_CS_fsm_state15, ap_CS_fsm_state17, ap_CS_fsm_state12, ap_CS_fsm_state14, ap_CS_fsm_state16)
+    grp_fu_309_ce_assign_proc : process(grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_ce, grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_ce, grp_conv3_relu_fu_241_grp_fu_309_p_ce, ap_CS_fsm_state13, ap_CS_fsm_state15, ap_CS_fsm_state17, ap_CS_fsm_state12, ap_CS_fsm_state14, ap_CS_fsm_state16)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state16) or (ap_const_logic_1 = ap_CS_fsm_state17))) then 
-            grp_fu_305_ce <= grp_conv3_relu_fu_239_grp_fu_305_p_ce;
+            grp_fu_309_ce <= grp_conv3_relu_fu_241_grp_fu_309_p_ce;
         elsif (((ap_const_logic_1 = ap_CS_fsm_state14) or (ap_const_logic_1 = ap_CS_fsm_state15))) then 
-            grp_fu_305_ce <= grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_ce;
+            grp_fu_309_ce <= grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_ce;
         elsif (((ap_const_logic_1 = ap_CS_fsm_state12) or (ap_const_logic_1 = ap_CS_fsm_state13))) then 
-            grp_fu_305_ce <= grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_ce;
+            grp_fu_309_ce <= grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_ce;
         else 
-            grp_fu_305_ce <= ap_const_logic_1;
+            grp_fu_309_ce <= ap_const_logic_1;
         end if; 
     end process;
 
 
-    grp_fu_305_p0_assign_proc : process(grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_din0, grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_din0, grp_conv3_relu_fu_239_grp_fu_305_p_din0, ap_CS_fsm_state13, ap_CS_fsm_state15, ap_CS_fsm_state17, ap_CS_fsm_state12, ap_CS_fsm_state14, ap_CS_fsm_state16)
+    grp_fu_309_p0_assign_proc : process(grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_din0, grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_din0, grp_conv3_relu_fu_241_grp_fu_309_p_din0, ap_CS_fsm_state13, ap_CS_fsm_state15, ap_CS_fsm_state17, ap_CS_fsm_state12, ap_CS_fsm_state14, ap_CS_fsm_state16)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state16) or (ap_const_logic_1 = ap_CS_fsm_state17))) then 
-            grp_fu_305_p0 <= grp_conv3_relu_fu_239_grp_fu_305_p_din0;
+            grp_fu_309_p0 <= grp_conv3_relu_fu_241_grp_fu_309_p_din0;
         elsif (((ap_const_logic_1 = ap_CS_fsm_state14) or (ap_const_logic_1 = ap_CS_fsm_state15))) then 
-            grp_fu_305_p0 <= grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_din0;
+            grp_fu_309_p0 <= grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_din0;
         elsif (((ap_const_logic_1 = ap_CS_fsm_state12) or (ap_const_logic_1 = ap_CS_fsm_state13))) then 
-            grp_fu_305_p0 <= grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_din0;
+            grp_fu_309_p0 <= grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_din0;
         else 
-            grp_fu_305_p0 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            grp_fu_309_p0 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
 
-    grp_fu_305_p1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_din1, grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_din1, grp_conv3_relu_fu_239_grp_fu_305_p_din1, ap_CS_fsm_state13, ap_CS_fsm_state15, ap_CS_fsm_state17, ap_CS_fsm_state12, ap_CS_fsm_state14, ap_CS_fsm_state16)
+    grp_fu_309_p1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_din1, grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_din1, grp_conv3_relu_fu_241_grp_fu_309_p_din1, ap_CS_fsm_state13, ap_CS_fsm_state15, ap_CS_fsm_state17, ap_CS_fsm_state12, ap_CS_fsm_state14, ap_CS_fsm_state16)
     begin
         if (((ap_const_logic_1 = ap_CS_fsm_state16) or (ap_const_logic_1 = ap_CS_fsm_state17))) then 
-            grp_fu_305_p1 <= grp_conv3_relu_fu_239_grp_fu_305_p_din1;
+            grp_fu_309_p1 <= grp_conv3_relu_fu_241_grp_fu_309_p_din1;
         elsif (((ap_const_logic_1 = ap_CS_fsm_state14) or (ap_const_logic_1 = ap_CS_fsm_state15))) then 
-            grp_fu_305_p1 <= grp_conv2_relu_maxpool_fu_215_grp_fu_305_p_din1;
+            grp_fu_309_p1 <= grp_conv2_relu_maxpool_fu_217_grp_fu_309_p_din1;
         elsif (((ap_const_logic_1 = ap_CS_fsm_state12) or (ap_const_logic_1 = ap_CS_fsm_state13))) then 
-            grp_fu_305_p1 <= grp_conv1_relu_maxpool_fu_183_grp_fu_305_p_din1;
+            grp_fu_309_p1 <= grp_conv1_relu_maxpool_fu_185_grp_fu_309_p_din1;
         else 
-            grp_fu_305_p1 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
+            grp_fu_309_p1 <= "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX";
         end if; 
     end process;
 
-    grp_gap_fc_logits_argmax_fu_259_ap_start <= grp_gap_fc_logits_argmax_fu_259_ap_start_reg;
-    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_ap_start_reg;
+    grp_gap_fc_logits_argmax_fu_261_ap_start <= grp_gap_fc_logits_argmax_fu_261_ap_start_reg;
+    grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_ap_start_reg;
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1, grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1, ap_CS_fsm_state13, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1, grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1, ap_CS_fsm_state13, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_address1 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1, grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1, ap_CS_fsm_state13, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1, grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1, ap_CS_fsm_state13, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1, grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1, ap_CS_fsm_state13, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1, grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1, ap_CS_fsm_state13, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_address1 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1, grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1, ap_CS_fsm_state13, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1, grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1, ap_CS_fsm_state13, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_6_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1, grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1, ap_CS_fsm_state13, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1, grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1, ap_CS_fsm_state13, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address1 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1, grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1, ap_CS_fsm_state13, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1, grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1, ap_CS_fsm_state13, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1, grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1, ap_CS_fsm_state15, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1, grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1, ap_CS_fsm_state15, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_address1 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0_assign_proc : process(grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0_assign_proc : process(grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1, grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1, ap_CS_fsm_state15, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1, grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1, ap_CS_fsm_state15, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1, grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1, ap_CS_fsm_state15, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1, grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1, ap_CS_fsm_state15, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_address1 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0_assign_proc : process(grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0_assign_proc : process(grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1, grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1, ap_CS_fsm_state15, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1, grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1, ap_CS_fsm_state15, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1, grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1, ap_CS_fsm_state15, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1, grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1, ap_CS_fsm_state15, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_address1 <= "XXXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0_assign_proc : process(grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0_assign_proc : process(grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1, grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1, ap_CS_fsm_state15, ap_CS_fsm_state17)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1, grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1, ap_CS_fsm_state15, ap_CS_fsm_state17)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state17)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 <= grp_conv3_relu_fu_239_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 <= grp_conv3_relu_fu_241_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1_assign_proc : process(grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1, ap_CS_fsm_state15)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1_assign_proc : process(grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1, ap_CS_fsm_state15)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state15)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1 <= grp_conv2_relu_maxpool_fu_215_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1 <= grp_conv2_relu_maxpool_fu_217_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1 <= "XXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1, ap_CS_fsm_state11)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1, ap_CS_fsm_state11)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_address1 <= "XXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1, ap_CS_fsm_state11)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1, ap_CS_fsm_state11)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_2_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_address1 <= "XXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1, ap_CS_fsm_state11)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1, ap_CS_fsm_state11)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_3_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_address1 <= "XXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1, ap_CS_fsm_state11)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1, ap_CS_fsm_state11)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_4_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_address1 <= "XXXXXXX";
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0_assign_proc : process(grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce0 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1, grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1, grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1, ap_CS_fsm_state11, ap_CS_fsm_state13)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state13)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 <= grp_conv1_relu_maxpool_fu_183_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 <= grp_conv1_relu_maxpool_fu_185_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1;
         elsif ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_ce1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1, ap_CS_fsm_state11)
+    imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1_assign_proc : process(grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1, ap_CS_fsm_state11)
     begin
         if ((ap_const_logic_1 = ap_CS_fsm_state11)) then 
-            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_166_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1;
+            imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1 <= grp_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2_fu_168_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1;
         else 
             imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_we1 <= ap_const_logic_0;
         end if; 
     end process;
 
 
-    pred_out_ap_vld_assign_proc : process(grp_gap_fc_logits_argmax_fu_259_ap_done, ap_CS_fsm_state19)
+    pred_out_ap_vld_assign_proc : process(grp_gap_fc_logits_argmax_fu_261_ap_done, ap_CS_fsm_state19)
     begin
-        if (((grp_gap_fc_logits_argmax_fu_259_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state19))) then 
+        if (((grp_gap_fc_logits_argmax_fu_261_ap_done = ap_const_logic_1) and (ap_const_logic_1 = ap_CS_fsm_state19))) then 
             pred_out_ap_vld <= ap_const_logic_1;
         else 
             pred_out_ap_vld <= ap_const_logic_0;
         end if; 
     end process;
 
-        sext_ln216_fu_284_p1 <= std_logic_vector(IEEE.numeric_std.resize(signed(trunc_ln_reg_294),64));
+        sext_ln216_fu_288_p1 <= std_logic_vector(IEEE.numeric_std.resize(signed(trunc_ln_reg_298),64));
 
 end behav;

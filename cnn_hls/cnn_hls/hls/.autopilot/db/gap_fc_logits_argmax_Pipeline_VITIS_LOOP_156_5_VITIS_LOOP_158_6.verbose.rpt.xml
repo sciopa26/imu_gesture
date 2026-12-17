@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6'" level="0">
-<item name = "Date">Tue Dec 15 13:12:48 2026
+<item name = "Date">Wed Dec 16 18:26:47 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>
@@ -322,7 +322,7 @@
 <column name="dense1_8_fu_500">16, 0, 16, 0</column>
 <column name="dense1_9_fu_504">16, 0, 16, 0</column>
 <column name="dense1_fu_468">16, 0, 16, 0</column>
-<column name="empty_39_reg_9481">5, 0, 5, 0</column>
+<column name="empty_40_reg_9481">5, 0, 5, 0</column>
 <column name="first_iter_1_reg_9497">1, 0, 1, 0</column>
 <column name="ic_2_fu_460">7, 0, 7, 0</column>
 <column name="icmp_ln156_reg_9430">1, 0, 1, 0</column>
@@ -331,10 +331,10 @@
 <column name="indvar_flatten71_fu_596">12, 0, 12, 0</column>
 <column name="o_fu_464">6, 0, 6, 0</column>
 <column name="select_ln156_reg_9470">7, 0, 7, 0</column>
-<column name="tmp_3_reg_9507">24, 0, 24, 0</column>
+<column name="tmp_2_reg_9507">24, 0, 24, 0</column>
 <column name="trunc_ln158_reg_9487">6, 0, 6, 0</column>
 <column name="add_ln156_reg_9476">64, 32, 6, 0</column>
-<column name="empty_39_reg_9481">64, 32, 5, 0</column>
+<column name="empty_40_reg_9481">64, 32, 5, 0</column>
 <column name="first_iter_1_reg_9497">64, 32, 1, 0</column>
 <column name="icmp_ln156_reg_9430">64, 32, 1, 0</column>
 <column name="icmp_ln158_1_reg_9512">64, 32, 1, 0</column>

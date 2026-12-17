@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4'
 ================================================================
-* Date:           Tue Dec 15 13:12:47 2026
+* Date:           Wed Dec 16 18:26:47 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        cnn_hls
@@ -582,9 +582,9 @@ ST_1 : Operation 14 [1/1] (1.58ns)   --->   "%store_ln147 = store i7 %add_ln147,
 ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%br_ln147 = br void %for.body28" [imu_cnn.cpp:147]   --->   Operation 15 'br' 'br_ln147' <Predicate = (!icmp_ln147)> <Delay = 0.00>
 
 State 2 <SV = 1> <Delay = 5.45>
-ST_2 : Operation 16 [1/1] (0.00ns)   --->   "%specpipeline_ln148 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_14" [imu_cnn.cpp:148]   --->   Operation 16 'specpipeline' 'specpipeline_ln148' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 16 [1/1] (0.00ns)   --->   "%specpipeline_ln148 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, i32 4294967295, void @empty_6" [imu_cnn.cpp:148]   --->   Operation 16 'specpipeline' 'specpipeline_ln148' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 17 [1/1] (0.00ns)   --->   "%speclooptripcount_ln147 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 64, i64 64, i64 64" [imu_cnn.cpp:147]   --->   Operation 17 'speclooptripcount' 'speclooptripcount_ln147' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 18 [1/1] (0.00ns)   --->   "%specloopname_ln147 = specloopname void @_ssdm_op_SpecLoopName, void @empty_11" [imu_cnn.cpp:147]   --->   Operation 18 'specloopname' 'specloopname_ln147' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 18 [1/1] (0.00ns)   --->   "%specloopname_ln147 = specloopname void @_ssdm_op_SpecLoopName, void @empty_9" [imu_cnn.cpp:147]   --->   Operation 18 'specloopname' 'specloopname_ln147' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 19 [1/1] (0.00ns)   --->   "%gap_read = read i24 @_ssdm_op_Read.ap_auto.i24P0A, i24 %gap" [imu_cnn.cpp:149]   --->   Operation 19 'read' 'gap_read' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 20 [1/1] (0.00ns)   --->   "%gap_1_read = read i24 @_ssdm_op_Read.ap_auto.i24P0A, i24 %gap_1" [imu_cnn.cpp:149]   --->   Operation 20 'read' 'gap_1_read' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%gap_2_read = read i24 @_ssdm_op_Read.ap_auto.i24P0A, i24 %gap_2" [imu_cnn.cpp:149]   --->   Operation 21 'read' 'gap_2_read' <Predicate = true> <Delay = 0.00>
@@ -1990,7 +1990,7 @@ ret_ln0                 (ret              ) [ 0000]
 <pin id="143" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_14"/></StgValue>
+<StgValue><ssdm name="empty_6"/></StgValue>
 </bind>
 </comp>
 
@@ -2026,7 +2026,7 @@ ret_ln0                 (ret              ) [ 0000]
 <pin id="151" dir="1" index="0" bw="1" slack="2147483647"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="empty_11"/></StgValue>
+<StgValue><ssdm name="empty_9"/></StgValue>
 </bind>
 </comp>
 

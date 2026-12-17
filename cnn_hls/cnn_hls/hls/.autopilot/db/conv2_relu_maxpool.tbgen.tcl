@@ -82,10 +82,10 @@ set portList {
 	{ imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1 sc_out sc_logic 1 signal 5 } 
 	{ imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1 sc_out sc_logic 1 signal 5 } 
 	{ imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1 sc_out sc_lv 15 signal 5 } 
-	{ grp_fu_305_p_din0 sc_out sc_lv 64 signal -1 } 
-	{ grp_fu_305_p_din1 sc_out sc_lv 66 signal -1 } 
-	{ grp_fu_305_p_dout0 sc_in sc_lv 129 signal -1 } 
-	{ grp_fu_305_p_ce sc_out sc_logic 1 signal -1 } 
+	{ grp_fu_309_p_din0 sc_out sc_lv 64 signal -1 } 
+	{ grp_fu_309_p_din1 sc_out sc_lv 66 signal -1 } 
+	{ grp_fu_309_p_dout0 sc_in sc_lv 129 signal -1 } 
+	{ grp_fu_309_p_ce sc_out sc_logic 1 signal -1 } 
 }
 set NewPortList {[ 
 	{ "name": "ap_clk", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "clock", "bundle":{"name": "ap_clk", "role": "default" }} , 
@@ -124,10 +124,10 @@ set NewPortList {[
  	{ "name": "imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_ce1", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8", "role": "ce1" }} , 
  	{ "name": "imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_we1", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8", "role": "we1" }} , 
  	{ "name": "imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8_d1", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_8", "role": "d1" }} , 
- 	{ "name": "grp_fu_305_p_din0", "direction": "out", "datatype": "sc_lv", "bitwidth":64, "type": "signal", "bundle":{"name": "grp_fu_305_p_din0", "role": "default" }} , 
- 	{ "name": "grp_fu_305_p_din1", "direction": "out", "datatype": "sc_lv", "bitwidth":66, "type": "signal", "bundle":{"name": "grp_fu_305_p_din1", "role": "default" }} , 
- 	{ "name": "grp_fu_305_p_dout0", "direction": "in", "datatype": "sc_lv", "bitwidth":129, "type": "signal", "bundle":{"name": "grp_fu_305_p_dout0", "role": "default" }} , 
- 	{ "name": "grp_fu_305_p_ce", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "grp_fu_305_p_ce", "role": "default" }}  ]}
+ 	{ "name": "grp_fu_309_p_din0", "direction": "out", "datatype": "sc_lv", "bitwidth":64, "type": "signal", "bundle":{"name": "grp_fu_309_p_din0", "role": "default" }} , 
+ 	{ "name": "grp_fu_309_p_din1", "direction": "out", "datatype": "sc_lv", "bitwidth":66, "type": "signal", "bundle":{"name": "grp_fu_309_p_din1", "role": "default" }} , 
+ 	{ "name": "grp_fu_309_p_dout0", "direction": "in", "datatype": "sc_lv", "bitwidth":129, "type": "signal", "bundle":{"name": "grp_fu_309_p_dout0", "role": "default" }} , 
+ 	{ "name": "grp_fu_309_p_ce", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "grp_fu_309_p_ce", "role": "default" }}  ]}
 
 set ArgLastReadFirstWriteLatency {
 	conv2_relu_maxpool {

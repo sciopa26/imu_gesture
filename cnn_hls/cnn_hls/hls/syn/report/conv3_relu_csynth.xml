@@ -65,8 +65,8 @@
 <Resources>
 <BRAM_18K>3</BRAM_18K>
 <DSP>3</DSP>
-<FF>899</FF>
-<LUT>933</LUT>
+<FF>897</FF>
+<LUT>932</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>
@@ -146,7 +146,7 @@
 <Attribute>control</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_din0</name>
+<name>grp_fu_309_p_din0</name>
 <Object>conv3_relu</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -157,7 +157,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_din1</name>
+<name>grp_fu_309_p_din1</name>
 <Object>conv3_relu</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -168,7 +168,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_dout0</name>
+<name>grp_fu_309_p_dout0</name>
 <Object>conv3_relu</Object>
 <Type>return value</Type>
 <Scope></Scope>
@@ -179,7 +179,7 @@
 <Attribute>data</Attribute>
 </RtlPorts>
 <RtlPorts>
-<name>grp_fu_305_p_ce</name>
+<name>grp_fu_309_p_ce</name>
 <Object>conv3_relu</Object>
 <Type>return value</Type>
 <Scope></Scope>

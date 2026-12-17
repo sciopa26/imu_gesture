@@ -1,0 +1,181 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4'" level="0">
+<item name = "Date">Wed Dec 16 13:53:08 2026
+</item>
+<item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
+<item name = "Project">snn_hls</item>
+<item name = "Solution">hls</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z020-clg400-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">8.00 ns, 5.725 ns, 2.40 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">21, 21, 0.242 us, 0.242 us, 0, 0, loop pipeline stp</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- VITIS_LOOP_108_4">19, 19, 5, 1, 1, 16, yes</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Utilization Estimates" level="0">
+<item name = "Summary"><table name="" hasTotal="1">
+<keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="DSP">-, -, -, -, -</column>
+<column name="Expression">-, -, 0, 260, -</column>
+<column name="FIFO">-, -, -, -, -</column>
+<column name="Instance">-, -, 0, 27, -</column>
+<column name="Memory">3, -, 0, 0, -</column>
+<column name="Multiplexer">-, -, 0, 114, -</column>
+<column name="Register">-, -, 172, 32, -</column>
+<specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
+<specialColumn name="Utilization (%)">1, 0, ~0, ~0, 0</specialColumn>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="1">
+<keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
+<column name="sparsemux_7_2_1_1_1_U105">sparsemux_7_2_1_1_1, 0, 0, 0, 9, 0</column>
+<column name="sparsemux_7_2_1_1_1_U106">sparsemux_7_2_1_1_1, 0, 0, 0, 9, 0</column>
+<column name="sparsemux_7_2_1_1_1_U107">sparsemux_7_2_1_1_1, 0, 0, 0, 9, 0</column>
+</table>
+</item>
+<item name = "DSP"><table name="" hasTotal="0">
+<keys size="3">Instance, Module, Expression</keys>
+</table>
+</item>
+<item name = "Memory"><table name="" hasTotal="1">
+<keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
+<column name="p_ZN7weights7CONV2_WE_0_U">conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_0_ROM_AUTO_1R, 1, 0, 0, 0, 512, 9, 1, 4608</column>
+<column name="p_ZN7weights7CONV2_WE_1_U">conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R, 1, 0, 0, 0, 512, 9, 1, 4608</column>
+<column name="p_ZN7weights7CONV2_WE_2_U">conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R, 1, 0, 0, 0, 512, 9, 1, 4608</column>
+</table>
+</item>
+<item name = "FIFO"><table name="" hasTotal="1">
+<keys size="8">Name, BRAM_18K, FF, LUT, URAM, Depth, Bits, Size:D*B</keys>
+</table>
+</item>
+<item name = "Expression"><table name="" hasTotal="1">
+<keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
+<column name="acc_10_fu_538_p2">+, 0, 0, 24, 24, 24</column>
+<column name="acc_9_fu_505_p2">+, 0, 0, 31, 24, 24</column>
+<column name="acc_fu_542_p2">+, 0, 0, 24, 24, 24</column>
+<column name="add_ln108_fu_329_p2">+, 0, 0, 13, 5, 1</column>
+<column name="add_ln112_1_fu_361_p2">+, 0, 0, 15, 8, 8</column>
+<column name="add_ln112_2_fu_373_p2">+, 0, 0, 15, 8, 8</column>
+<column name="add_ln112_3_fu_343_p2">+, 0, 0, 15, 8, 4</column>
+<column name="add_ln112_fu_349_p2">+, 0, 0, 15, 8, 8</column>
+<column name="add_ln113_fu_393_p2">+, 0, 0, 14, 9, 9</column>
+<column name="and_ln112_1_fu_523_p2">and, 0, 0, 2, 1, 1</column>
+<column name="and_ln112_fu_474_p2">and, 0, 0, 2, 1, 1</column>
+<column name="ap_condition_183">and, 0, 0, 2, 1, 1</column>
+<column name="icmp_ln108_fu_323_p2">icmp, 0, 0, 14, 5, 6</column>
+<column name="empty_82_fu_478_p3">select, 0, 0, 24, 1, 24</column>
+<column name="empty_83_fu_498_p3">select, 0, 0, 24, 1, 24</column>
+<column name="empty_84_fu_527_p3">select, 0, 0, 24, 1, 24</column>
+<column name="ap_enable_pp0">xor, 0, 0, 2, 1, 2</column>
+</table>
+</item>
+<item name = "Multiplexer"><table name="" hasTotal="1">
+<keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
+<column name="acc_03_fu_104">9, 2, 24, 48</column>
+<column name="ap_done_int">9, 2, 1, 2</column>
+<column name="ap_enable_reg_pp0_iter1">9, 2, 1, 2</column>
+<column name="ap_sig_allocacmp_ic_6">9, 2, 5, 10</column>
+<column name="ic_fu_108">9, 2, 5, 10</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1_address0_local">20, 4, 8, 32</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2_address0_local">20, 4, 8, 32</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0_local">20, 4, 8, 32</column>
+<column name="phi_mul_fu_100">9, 2, 8, 16</column>
+</table>
+</item>
+<item name = "Register"><table name="" hasTotal="1">
+<keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
+<column name="acc_03_fu_104">24, 0, 24, 0</column>
+<column name="acc_9_reg_700">20, 0, 24, 4</column>
+<column name="ap_CS_fsm">1, 0, 1, 0</column>
+<column name="ap_done_reg">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter1">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter2">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter3">1, 0, 1, 0</column>
+<column name="ap_enable_reg_pp0_iter4">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter1_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter2_reg">1, 0, 1, 0</column>
+<column name="ap_loop_exit_ready_pp0_iter3_reg">1, 0, 1, 0</column>
+<column name="empty_84_reg_705">20, 0, 24, 4</column>
+<column name="ic_6_reg_616">5, 0, 5, 0</column>
+<column name="ic_6_reg_616_pp0_iter1_reg">5, 0, 5, 0</column>
+<column name="ic_fu_108">5, 0, 5, 0</column>
+<column name="icmp_ln108_reg_621">1, 0, 1, 0</column>
+<column name="phi_mul_fu_100">8, 0, 8, 0</column>
+<column name="tmp_7_reg_690">1, 0, 1, 0</column>
+<column name="tmp_8_reg_695">1, 0, 1, 0</column>
+<column name="tmp_reg_685">1, 0, 1, 0</column>
+<column name="zext_ln106_2_cast_reg_611">4, 0, 8, 4</column>
+<column name="zext_ln112_cast_reg_606">4, 0, 8, 4</column>
+<column name="icmp_ln108_reg_621">64, 32, 1, 0</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+
+<section name = "Interface" level="0">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">RTL Ports, Dir, Bits, Protocol, Source Object, C Type</keys>
+<column name="ap_clk">in, 1, ap_ctrl_hs, conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4, return value</column>
+<column name="ap_rst">in, 1, ap_ctrl_hs, conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4, return value</column>
+<column name="ap_start">in, 1, ap_ctrl_hs, conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4, return value</column>
+<column name="ap_done">out, 1, ap_ctrl_hs, conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4, return value</column>
+<column name="ap_idle">out, 1, ap_ctrl_hs, conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4, return value</column>
+<column name="ap_ready">out, 1, ap_ctrl_hs, conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4, return value</column>
+<column name="sext_ln100">in, 14, ap_none, sext_ln100, scalar</column>
+<column name="zext_ln113">in, 9, ap_none, zext_ln113, scalar</column>
+<column name="udiv_ln1">in, 8, ap_none, udiv_ln1, scalar</column>
+<column name="zext_ln106_2">in, 4, ap_none, zext_ln106_2, scalar</column>
+<column name="zext_ln112">in, 4, ap_none, zext_ln112, scalar</column>
+<column name="empty">in, 2, ap_none, empty, scalar</column>
+<column name="icmp_ln112">in, 1, ap_none, icmp_ln112, scalar</column>
+<column name="rev">in, 1, ap_none, rev, scalar</column>
+<column name="acc_03_out">out, 24, ap_vld, acc_03_out, pointer</column>
+<column name="acc_03_out_ap_vld">out, 1, ap_vld, acc_03_out, pointer</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0">out, 8, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, array</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, array</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, array</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1_address0">out, 8, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, array</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2_address0">out, 8, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, array</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2_ce0">out, 1, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, array</column>
+<column name="imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2_q0">in, 1, ap_memory, imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, array</column>
+</table>
+</item>
+</section>
+</profile>

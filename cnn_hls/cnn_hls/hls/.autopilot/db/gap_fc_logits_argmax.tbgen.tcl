@@ -19,10 +19,10 @@ set cdfgNum 13
 set C_modelName {gap_fc_logits_argmax}
 set C_modelType { int 32 }
 set ap_memory_interface_dict [dict create]
-dict set ap_memory_interface_dict logits_out { MEM_WIDTH 16 MEM_SIZE 8 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
+dict set ap_memory_interface_dict logits_out { MEM_WIDTH 16 MEM_SIZE 10 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
 dict set ap_memory_interface_dict conv3 { MEM_WIDTH 15 MEM_SIZE 2048 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
 set C_modelArgList {
-	{ logits_out int 16 regular {array 4 { 0 } 1 1 }  }
+	{ logits_out int 16 regular {array 5 { 0 } 1 1 }  }
 	{ conv3 int 15 regular {array 1024 { 1 3 } 1 1 } {global 0}  }
 }
 set hasAXIMCache 0
@@ -41,7 +41,7 @@ set portList {
 	{ ap_done sc_out sc_logic 1 predone -1 } 
 	{ ap_idle sc_out sc_logic 1 done -1 } 
 	{ ap_ready sc_out sc_logic 1 ready -1 } 
-	{ logits_out_address0 sc_out sc_lv 2 signal 0 } 
+	{ logits_out_address0 sc_out sc_lv 3 signal 0 } 
 	{ logits_out_ce0 sc_out sc_logic 1 signal 0 } 
 	{ logits_out_we0 sc_out sc_logic 1 signal 0 } 
 	{ logits_out_d0 sc_out sc_lv 16 signal 0 } 
@@ -57,7 +57,7 @@ set NewPortList {[
  	{ "name": "ap_done", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "predone", "bundle":{"name": "ap_done", "role": "default" }} , 
  	{ "name": "ap_idle", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "done", "bundle":{"name": "ap_idle", "role": "default" }} , 
  	{ "name": "ap_ready", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "ready", "bundle":{"name": "ap_ready", "role": "default" }} , 
- 	{ "name": "logits_out_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":2, "type": "signal", "bundle":{"name": "logits_out", "role": "address0" }} , 
+ 	{ "name": "logits_out_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":3, "type": "signal", "bundle":{"name": "logits_out", "role": "address0" }} , 
  	{ "name": "logits_out_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "logits_out", "role": "ce0" }} , 
  	{ "name": "logits_out_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "logits_out", "role": "we0" }} , 
  	{ "name": "logits_out_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":16, "type": "signal", "bundle":{"name": "logits_out", "role": "d0" }} , 
@@ -68,10 +68,11 @@ set NewPortList {[
 
 set ArgLastReadFirstWriteLatency {
 	gap_fc_logits_argmax {
-		logits_out {Type O LastRead -1 FirstWrite 10}
+		logits_out {Type O LastRead -1 FirstWrite 11}
 		conv3 {Type I LastRead 2 FirstWrite -1}
 		weights_FC1_B {Type I LastRead -1 FirstWrite -1}
 		weights_FC1_W {Type I LastRead -1 FirstWrite -1}
+		weights_FC2_B {Type I LastRead -1 FirstWrite -1}
 		weights_FC2_W {Type I LastRead -1 FirstWrite -1}}
 	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3 {
 		gap {Type IO LastRead 3 FirstWrite 4}
@@ -303,8 +304,15 @@ set ArgLastReadFirstWriteLatency {
 		dense1_333_out {Type O LastRead -1 FirstWrite 6}
 		weights_FC1_B {Type I LastRead -1 FirstWrite -1}
 		weights_FC1_W {Type I LastRead -1 FirstWrite -1}}
+	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 {
+		maxv {Type I LastRead 0 FirstWrite -1}
+		empty_37 {Type I LastRead 0 FirstWrite -1}
+		empty_38 {Type I LastRead 0 FirstWrite -1}
+		empty_39 {Type I LastRead 0 FirstWrite -1}
+		empty {Type I LastRead 0 FirstWrite -1}
+		argmax_out {Type O LastRead -1 FirstWrite 0}}
 	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8 {
-		sext_ln170 {Type I LastRead 0 FirstWrite -1}
+		zext_ln170 {Type I LastRead 0 FirstWrite -1}
 		zext_ln173 {Type I LastRead 0 FirstWrite -1}
 		dense1_333_reload {Type I LastRead 0 FirstWrite -1}
 		dense1_345_reload {Type I LastRead 0 FirstWrite -1}
@@ -339,25 +347,19 @@ set ArgLastReadFirstWriteLatency {
 		dense1_6363_reload {Type I LastRead 0 FirstWrite -1}
 		dense1_6465_reload {Type I LastRead 0 FirstWrite -1}
 		add_i_i_phi_out {Type O LastRead -1 FirstWrite 4}
-		weights_FC2_W {Type I LastRead -1 FirstWrite -1}}
-	gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 {
-		maxv {Type I LastRead 0 FirstWrite -1}
-		empty_37 {Type I LastRead 0 FirstWrite -1}
-		empty_38 {Type I LastRead 0 FirstWrite -1}
-		empty {Type I LastRead 0 FirstWrite -1}
-		argmax_out {Type O LastRead -1 FirstWrite 0}}}
+		weights_FC2_W {Type I LastRead -1 FirstWrite -1}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "3336", "Max" : "3336"}
-	, {"Name" : "Interval", "Min" : "3336", "Max" : "3336"}
+	{"Name" : "Latency", "Min" : "3384", "Max" : "3384"}
+	, {"Name" : "Interval", "Min" : "3384", "Max" : "3384"}
 ]}
 
 set PipelineEnableSignalInfo {[
 ]}
 
 set Spec2ImplPortList { 
-	logits_out { ap_memory {  { logits_out_address0 mem_address 1 2 }  { logits_out_ce0 mem_ce 1 1 }  { logits_out_we0 mem_we 1 1 }  { logits_out_d0 mem_din 1 16 } } }
+	logits_out { ap_memory {  { logits_out_address0 mem_address 1 3 }  { logits_out_ce0 mem_ce 1 1 }  { logits_out_we0 mem_we 1 1 }  { logits_out_d0 mem_din 1 16 } } }
 	conv3 { ap_memory {  { conv3_address0 mem_address 1 10 }  { conv3_ce0 mem_ce 1 1 }  { conv3_q0 mem_dout 0 15 } } }
 }

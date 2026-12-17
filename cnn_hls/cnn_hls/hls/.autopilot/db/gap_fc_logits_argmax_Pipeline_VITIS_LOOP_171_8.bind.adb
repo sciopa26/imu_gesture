@@ -16,7 +16,7 @@
 					<Obj class_id="5" tracking_level="0" version="0">
 						<type>1</type>
 						<id>1</id>
-						<name>sext_ln170</name>
+						<name>zext_ln170</name>
 						<fileName></fileName>
 						<fileDirectory></fileDirectory>
 						<lineNumber>0</lineNumber>
@@ -37,7 +37,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>10</bitwidth>
+					<bitwidth>9</bitwidth>
 				</Value>
 				<direction>0</direction>
 				<if_type>0</if_type>
@@ -73,7 +73,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>7</bitwidth>
+					<bitwidth>8</bitwidth>
 				</Value>
 				<direction>0</direction>
 				<if_type>0</if_type>
@@ -2901,7 +2901,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>7</bitwidth>
+					<bitwidth>8</bitwidth>
 				</Value>
 				<Asap>0</Asap>
 				<Alap>0</Alap>
@@ -2925,7 +2925,7 @@
 					<Obj>
 						<type>0</type>
 						<id>73</id>
-						<name>sext_ln170_read</name>
+						<name>zext_ln170_read</name>
 						<fileName></fileName>
 						<fileDirectory></fileDirectory>
 						<lineNumber>0</lineNumber>
@@ -2946,7 +2946,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>10</bitwidth>
+					<bitwidth>9</bitwidth>
 				</Value>
 				<Asap>0</Asap>
 				<Alap>0</Alap>
@@ -2970,7 +2970,7 @@
 					<Obj>
 						<type>0</type>
 						<id>74</id>
-						<name>sext_ln170_cast</name>
+						<name>zext_ln170_cast</name>
 						<fileName></fileName>
 						<fileDirectory></fileDirectory>
 						<lineNumber>0</lineNumber>
@@ -3000,7 +3000,7 @@
 					<item_version>0</item_version>
 					<item>186</item>
 				</oprand_edges>
-				<opcode>sext</opcode>
+				<opcode>zext</opcode>
 				<m_Display>0</m_Display>
 				<m_isOnCriticalPath>0</m_isOnCriticalPath>
 				<m_isLCDNode>0</m_isLCDNode>
@@ -3507,7 +3507,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>7</bitwidth>
+					<bitwidth>8</bitwidth>
 				</Value>
 				<Asap>1</Asap>
 				<Alap>2</Alap>
@@ -3565,7 +3565,7 @@
 						<coreId>1</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>7</bitwidth>
+					<bitwidth>8</bitwidth>
 				</Value>
 				<Asap>1</Asap>
 				<Alap>2</Alap>
@@ -3580,7 +3580,7 @@
 				<m_isOnCriticalPath>0</m_isOnCriticalPath>
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
-				<m_delay>1.87</m_delay>
+				<m_delay>1.91</m_delay>
 				<m_topoIndex>50</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
@@ -3682,7 +3682,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>7</bitwidth>
+					<bitwidth>8</bitwidth>
 				</Value>
 				<Asap>2</Asap>
 				<Alap>2</Alap>
@@ -3765,7 +3765,7 @@
 					<Obj>
 						<type>0</type>
 						<id>93</id>
-						<name>tmp_5</name>
+						<name>tmp_4</name>
 						<fileName>imu_cnn.cpp</fileName>
 						<fileDirectory>/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls</fileDirectory>
 						<lineNumber>173</lineNumber>
@@ -8997,14 +8997,6 @@
 			</second>
 		</item>
 		<item>
-			<first>sext_ln170_cast_fu_420</first>
-			<second>
-				<count>1</count>
-				<item_version>0</item_version>
-				<item>74</item>
-			</second>
-		</item>
-		<item>
 			<first>sext_ln173_1_fu_610</first>
 			<second>
 				<count>1</count>
@@ -9029,7 +9021,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_5_fu_453</first>
+			<first>tmp_4_fu_453</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -9050,6 +9042,14 @@
 				<count>1</count>
 				<item_version>0</item_version>
 				<item>88</item>
+			</second>
+		</item>
+		<item>
+			<first>zext_ln170_cast_fu_420</first>
+			<second>
+				<count>1</count>
+				<item_version>0</item_version>
+				<item>74</item>
 			</second>
 		</item>
 		<item>
@@ -9370,14 +9370,6 @@
 			</second>
 		</item>
 		<item>
-			<first>sext_ln170_read_read_fu_394</first>
-			<second>
-				<count>1</count>
-				<item_version>0</item_version>
-				<item>73</item>
-			</second>
-		</item>
-		<item>
 			<first>store_ln170_store_fu_429</first>
 			<second>
 				<count>1</count>
@@ -9423,6 +9415,14 @@
 				<count>1</count>
 				<item_version>0</item_version>
 				<item>108</item>
+			</second>
+		</item>
+		<item>
+			<first>zext_ln170_read_read_fu_394</first>
+			<second>
+				<count>1</count>
+				<item_version>0</item_version>
+				<item>73</item>
 			</second>
 		</item>
 		<item>
@@ -9614,7 +9614,7 @@
 			</second>
 		</item>
 		<item>
-			<first>tmp_5_reg_691</first>
+			<first>tmp_4_reg_691</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
@@ -10145,7 +10145,7 @@
 			</second>
 		</item>
 		<item>
-			<first>sext_ln170</first>
+			<first>zext_ln170</first>
 			<second>
 				<count>1</count>
 				<item_version>0</item_version>
