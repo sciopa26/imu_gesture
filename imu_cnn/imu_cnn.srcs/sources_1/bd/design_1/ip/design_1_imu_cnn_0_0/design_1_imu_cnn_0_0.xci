@@ -4,7 +4,7 @@
     "xci_name": "design_1_imu_cnn_0_0",
     "cell_name": "imu_cnn_0",
     "component_reference": "xilinx.com:hls:imu_cnn:1.0",
-    "ip_revision": "2114919892",
+    "ip_revision": "2114925309",
     "gen_directory": "../../../../../../imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0",
     "parameters": {
       "component_parameters": {
@@ -57,7 +57,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114919892" } ],
+        "IPREVISION": [ { "value": "2114925309" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],
@@ -560,5 +560,5 @@
       }
     }
   },
-  "checksum": "446c16bf"
+  "checksum": "3fee6ba4"
 }

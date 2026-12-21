@@ -537,9 +537,9 @@ for.body.split:0 %zext_ln52 = zext i5 %oc_3
 </and_exp></or_exp>
 </condition>
 
-<Node id="55" bw="4" op_0_bw="9" op_1_bw="64" op_2_bw="64">
+<Node id="55" bw="4" op_0_bw="8" op_1_bw="64" op_2_bw="64">
 <![CDATA[
-for.body.split:8 %weights_CONV1_B_addr = getelementptr i9 %weights_CONV1_B, i64 0, i64 %zext_ln52
+for.body.split:8 %weights_CONV1_B_addr = getelementptr i8 %weights_CONV1_B, i64 0, i64 %zext_ln52
 
 ]]></Node>
 <StgValue><ssdm name="weights_CONV1_B_addr"/></StgValue>
@@ -553,7 +553,7 @@ for.body.split:8 %weights_CONV1_B_addr = getelementptr i9 %weights_CONV1_B, i64 
 </and_exp></or_exp>
 </condition>
 
-<Node id="56" bw="9" op_0_bw="4">
+<Node id="56" bw="8" op_0_bw="4">
 <![CDATA[
 for.body.split:9 %weights_CONV1_B_load = load i4 %weights_CONV1_B_addr
 
@@ -692,7 +692,7 @@ for.body.split:7 %specloopname_ln52 = specloopname void @_ssdm_op_SpecLoopName, 
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="56" bw="9" op_0_bw="4">
+<Node id="56" bw="8" op_0_bw="4">
 <![CDATA[
 for.body.split:9 %weights_CONV1_B_load = load i4 %weights_CONV1_B_addr
 
@@ -707,9 +707,9 @@ for.body.split:9 %weights_CONV1_B_load = load i4 %weights_CONV1_B_addr
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="57" bw="13" op_0_bw="13" op_1_bw="9" op_2_bw="4">
+<Node id="57" bw="12" op_0_bw="12" op_1_bw="8" op_2_bw="4">
 <![CDATA[
-for.body.split:10 %acc = bitconcatenate i13 @_ssdm_op_BitConcatenate.i13.i9.i4, i9 %weights_CONV1_B_load, i4 0
+for.body.split:10 %acc = bitconcatenate i12 @_ssdm_op_BitConcatenate.i12.i8.i4, i8 %weights_CONV1_B_load, i4 0
 
 ]]></Node>
 <StgValue><ssdm name="acc"/></StgValue>
@@ -1879,9 +1879,9 @@ for.body8.split:34 %xor_ln67_2 = xor i1 %tmp_20, i1 1
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="115" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="8" op_3_bw="7" op_4_bw="7" op_5_bw="4" op_6_bw="4" op_7_bw="4" op_8_bw="3" op_9_bw="1" op_10_bw="1" op_11_bw="1" op_12_bw="1" op_13_bw="24" op_14_bw="1" op_15_bw="1" op_16_bw="1" op_17_bw="1" op_18_bw="1" op_19_bw="1" op_20_bw="1" op_21_bw="1" op_22_bw="1" op_23_bw="1" op_24_bw="9" op_25_bw="9" op_26_bw="9" op_27_bw="9" op_28_bw="9">
+<Node id="115" bw="0" op_0_bw="0" op_1_bw="12" op_2_bw="8" op_3_bw="7" op_4_bw="7" op_5_bw="4" op_6_bw="4" op_7_bw="4" op_8_bw="3" op_9_bw="1" op_10_bw="1" op_11_bw="1" op_12_bw="1" op_13_bw="24" op_14_bw="1" op_15_bw="1" op_16_bw="1" op_17_bw="1" op_18_bw="1" op_19_bw="1" op_20_bw="1" op_21_bw="1" op_22_bw="1" op_23_bw="1" op_24_bw="9" op_25_bw="9" op_26_bw="9" op_27_bw="9" op_28_bw="9">
 <![CDATA[
-for.body8.split:35 %call_ln61 = call void @conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, i13 %acc, i8 %sub_ln68, i7 %udiv_ln2_cast, i7 %udiv_ln67_1_cast, i4 %udiv_ln_cast, i4 %udiv_ln67_2_cast, i4 %udiv_ln67_3_cast, i3 %trunc_ln61, i1 %xor_ln67, i1 %icmp_ln67, i1 %xor_ln67_1, i1 %xor_ln67_2, i24 %acc_03_loc, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4
+for.body8.split:35 %call_ln61 = call void @conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, i12 %acc, i8 %sub_ln68, i7 %udiv_ln2_cast, i7 %udiv_ln67_1_cast, i4 %udiv_ln_cast, i4 %udiv_ln67_2_cast, i4 %udiv_ln67_3_cast, i3 %trunc_ln61, i1 %xor_ln67, i1 %icmp_ln67, i1 %xor_ln67_1, i1 %xor_ln67_2, i24 %acc_03_loc, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4
 
 ]]></Node>
 <StgValue><ssdm name="call_ln61"/></StgValue>
@@ -1927,9 +1927,9 @@ for.body8.split:38 %mul_ln73 = mul i36 %sext_ln73, i36 3472
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="115" bw="0" op_0_bw="0" op_1_bw="13" op_2_bw="8" op_3_bw="7" op_4_bw="7" op_5_bw="4" op_6_bw="4" op_7_bw="4" op_8_bw="3" op_9_bw="1" op_10_bw="1" op_11_bw="1" op_12_bw="1" op_13_bw="24" op_14_bw="1" op_15_bw="1" op_16_bw="1" op_17_bw="1" op_18_bw="1" op_19_bw="1" op_20_bw="1" op_21_bw="1" op_22_bw="1" op_23_bw="1" op_24_bw="9" op_25_bw="9" op_26_bw="9" op_27_bw="9" op_28_bw="9">
+<Node id="115" bw="0" op_0_bw="0" op_1_bw="12" op_2_bw="8" op_3_bw="7" op_4_bw="7" op_5_bw="4" op_6_bw="4" op_7_bw="4" op_8_bw="3" op_9_bw="1" op_10_bw="1" op_11_bw="1" op_12_bw="1" op_13_bw="24" op_14_bw="1" op_15_bw="1" op_16_bw="1" op_17_bw="1" op_18_bw="1" op_19_bw="1" op_20_bw="1" op_21_bw="1" op_22_bw="1" op_23_bw="1" op_24_bw="9" op_25_bw="9" op_26_bw="9" op_27_bw="9" op_28_bw="9">
 <![CDATA[
-for.body8.split:35 %call_ln61 = call void @conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, i13 %acc, i8 %sub_ln68, i7 %udiv_ln2_cast, i7 %udiv_ln67_1_cast, i4 %udiv_ln_cast, i4 %udiv_ln67_2_cast, i4 %udiv_ln67_3_cast, i3 %trunc_ln61, i1 %xor_ln67, i1 %icmp_ln67, i1 %xor_ln67_1, i1 %xor_ln67_2, i24 %acc_03_loc, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4
+for.body8.split:35 %call_ln61 = call void @conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, i12 %acc, i8 %sub_ln68, i7 %udiv_ln2_cast, i7 %udiv_ln67_1_cast, i4 %udiv_ln_cast, i4 %udiv_ln67_2_cast, i4 %udiv_ln67_3_cast, i3 %trunc_ln61, i1 %xor_ln67, i1 %icmp_ln67, i1 %xor_ln67_1, i1 %xor_ln67_2, i24 %acc_03_loc, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4
 
 ]]></Node>
 <StgValue><ssdm name="call_ln61"/></StgValue>

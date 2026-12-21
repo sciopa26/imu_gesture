@@ -416,9 +416,9 @@ entry:37 %call_ln292 = call void @delta_encode, i16 %seq, i1 %imu_snn_ap_fixed_1
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="79" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="1" op_3_bw="1" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="1" op_9_bw="1" op_10_bw="1" op_11_bw="1" op_12_bw="9" op_13_bw="9" op_14_bw="9" op_15_bw="9" op_16_bw="9" op_17_bw="1" op_18_bw="1" op_19_bw="1" op_20_bw="0" op_21_bw="0">
+<Node id="79" bw="0" op_0_bw="0" op_1_bw="8" op_2_bw="1" op_3_bw="1" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="1" op_9_bw="1" op_10_bw="1" op_11_bw="1" op_12_bw="9" op_13_bw="9" op_14_bw="9" op_15_bw="9" op_16_bw="9" op_17_bw="1" op_18_bw="1" op_19_bw="1" op_20_bw="0" op_21_bw="0">
 <![CDATA[
-entry:38 %call_ln293 = call void @conv1_lif_maxpool, i9 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2
+entry:38 %call_ln293 = call void @conv1_lif_maxpool, i8 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2
 
 ]]></Node>
 <StgValue><ssdm name="call_ln293"/></StgValue>
@@ -434,9 +434,9 @@ entry:38 %call_ln293 = call void @conv1_lif_maxpool, i9 %weights_CONV1_B, i1 %im
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="79" bw="0" op_0_bw="0" op_1_bw="9" op_2_bw="1" op_3_bw="1" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="1" op_9_bw="1" op_10_bw="1" op_11_bw="1" op_12_bw="9" op_13_bw="9" op_14_bw="9" op_15_bw="9" op_16_bw="9" op_17_bw="1" op_18_bw="1" op_19_bw="1" op_20_bw="0" op_21_bw="0">
+<Node id="79" bw="0" op_0_bw="0" op_1_bw="8" op_2_bw="1" op_3_bw="1" op_4_bw="1" op_5_bw="1" op_6_bw="1" op_7_bw="1" op_8_bw="1" op_9_bw="1" op_10_bw="1" op_11_bw="1" op_12_bw="9" op_13_bw="9" op_14_bw="9" op_15_bw="9" op_16_bw="9" op_17_bw="1" op_18_bw="1" op_19_bw="1" op_20_bw="0" op_21_bw="0">
 <![CDATA[
-entry:38 %call_ln293 = call void @conv1_lif_maxpool, i9 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2
+entry:38 %call_ln293 = call void @conv1_lif_maxpool, i8 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2
 
 ]]></Node>
 <StgValue><ssdm name="call_ln293"/></StgValue>
@@ -452,9 +452,9 @@ entry:38 %call_ln293 = call void @conv1_lif_maxpool, i9 %weights_CONV1_B, i1 %im
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="80" bw="0" op_0_bw="0" op_1_bw="10" op_2_bw="1" op_3_bw="1" op_4_bw="1" op_5_bw="9" op_6_bw="9" op_7_bw="9" op_8_bw="1" op_9_bw="1" op_10_bw="1" op_11_bw="0" op_12_bw="0">
+<Node id="80" bw="0" op_0_bw="0" op_1_bw="10" op_2_bw="1" op_3_bw="1" op_4_bw="1" op_5_bw="10" op_6_bw="9" op_7_bw="9" op_8_bw="1" op_9_bw="1" op_10_bw="1" op_11_bw="0" op_12_bw="0">
 <![CDATA[
-entry:39 %call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i9 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4
+entry:39 %call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i10 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4
 
 ]]></Node>
 <StgValue><ssdm name="call_ln294"/></StgValue>
@@ -470,9 +470,9 @@ entry:39 %call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %i
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="80" bw="0" op_0_bw="0" op_1_bw="10" op_2_bw="1" op_3_bw="1" op_4_bw="1" op_5_bw="9" op_6_bw="9" op_7_bw="9" op_8_bw="1" op_9_bw="1" op_10_bw="1" op_11_bw="0" op_12_bw="0">
+<Node id="80" bw="0" op_0_bw="0" op_1_bw="10" op_2_bw="1" op_3_bw="1" op_4_bw="1" op_5_bw="10" op_6_bw="9" op_7_bw="9" op_8_bw="1" op_9_bw="1" op_10_bw="1" op_11_bw="0" op_12_bw="0">
 <![CDATA[
-entry:39 %call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i9 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4
+entry:39 %call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i10 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4
 
 ]]></Node>
 <StgValue><ssdm name="call_ln294"/></StgValue>
@@ -524,9 +524,9 @@ entry:40 %call_ln295 = call void @conv3_lif, i10 %weights_CONV3_B, i1 %imu_snn_a
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="82" bw="32" op_0_bw="32" op_1_bw="16" op_2_bw="1" op_3_bw="7" op_4_bw="8" op_5_bw="7" op_6_bw="9" op_7_bw="0" op_8_bw="0">
+<Node id="82" bw="32" op_0_bw="32" op_1_bw="16" op_2_bw="1" op_3_bw="7" op_4_bw="9" op_5_bw="7" op_6_bw="10" op_7_bw="0" op_8_bw="0">
 <![CDATA[
-entry:41 %tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i7 %weights_FC2_B, i9 %weights_FC2_W
+entry:41 %tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i9 %weights_FC1_W, i7 %weights_FC2_B, i10 %weights_FC2_W
 
 ]]></Node>
 <StgValue><ssdm name="tmp"/></StgValue>
@@ -1007,9 +1007,9 @@ entry:31 %specmemcore_ln283 = specmemcore void @_ssdm_op_SpecMemCore, i1 %conv3,
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="82" bw="32" op_0_bw="32" op_1_bw="16" op_2_bw="1" op_3_bw="7" op_4_bw="8" op_5_bw="7" op_6_bw="9" op_7_bw="0" op_8_bw="0">
+<Node id="82" bw="32" op_0_bw="32" op_1_bw="16" op_2_bw="1" op_3_bw="7" op_4_bw="9" op_5_bw="7" op_6_bw="10" op_7_bw="0" op_8_bw="0">
 <![CDATA[
-entry:41 %tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i7 %weights_FC2_B, i9 %weights_FC2_W
+entry:41 %tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i9 %weights_FC1_W, i7 %weights_FC2_B, i10 %weights_FC2_W
 
 ]]></Node>
 <StgValue><ssdm name="tmp"/></StgValue>

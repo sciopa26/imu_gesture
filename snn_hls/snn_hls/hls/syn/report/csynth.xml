@@ -38,8 +38,8 @@
         <Resources>
             <BRAM_18K>33</BRAM_18K>
             <DSP>38</DSP>
-            <FF>6296</FF>
-            <LUT>9965</LUT>
+            <FF>6294</FF>
+            <LUT>9964</LUT>
             <URAM>0</URAM>
         </Resources>
         <AvailableResources>
@@ -866,7 +866,7 @@
                             <ModuleName>conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4</ModuleName>
                             <IsCompInst>true</IsCompInst>
                             <ID>291</ID>
-                            <BindInstances>icmp_ln108_fu_323_p2 add_ln108_fu_329_p2 add_ln113_fu_393_p2 add_ln112_3_fu_343_p2 add_ln112_fu_349_p2 add_ln112_1_fu_361_p2 add_ln112_2_fu_373_p2 sparsemux_7_2_1_1_1_U105 and_ln112_fu_474_p2 empty_82_fu_478_p3 sparsemux_7_2_1_1_1_U106 empty_83_fu_498_p3 acc_9_fu_505_p2 sparsemux_7_2_1_1_1_U107 and_ln112_1_fu_523_p2 empty_84_fu_527_p3 p_ZN7weights7CONV2_WE_0_U p_ZN7weights7CONV2_WE_1_U p_ZN7weights7CONV2_WE_2_U</BindInstances>
+                            <BindInstances>icmp_ln108_fu_325_p2 add_ln108_fu_331_p2 add_ln113_fu_395_p2 add_ln112_3_fu_345_p2 add_ln112_fu_351_p2 add_ln112_1_fu_363_p2 add_ln112_2_fu_375_p2 sparsemux_7_2_1_1_1_U105 and_ln112_fu_476_p2 empty_82_fu_480_p3 sparsemux_7_2_1_1_1_U106 empty_83_fu_500_p3 acc_9_fu_507_p2 sparsemux_7_2_1_1_1_U107 and_ln112_1_fu_525_p2 empty_84_fu_529_p3 p_ZN7weights7CONV2_WE_0_U p_ZN7weights7CONV2_WE_1_U p_ZN7weights7CONV2_WE_2_U</BindInstances>
                         </Instance>
                     </InstancesList>
                     <BindInstances>icmp_ln97_fu_329_p2 add_ln97_fu_335_p2 sub_ln125_fu_376_p2 icmp_ln100_fu_390_p2 add_ln100_fu_396_p2 icmp_ln104_fu_416_p2 add_ln104_fu_422_p2 grp_fu_437_p0 mul_5ns_7ns_11_1_1_U130 urem_5ns_3ns_2_9_seq_1_U127 add_ln111_fu_465_p2 icmp_ln112_fu_547_p2 add_ln111_1_fu_471_p2 mul_6ns_8ns_13_1_1_U129 xor_ln112_fu_553_p2 mac_muladd_24s_12ns_36s_36_4_1_U131 mac_muladd_24s_12ns_36s_36_4_1_U131 spk_fu_592_p2 mem_9_fu_598_p2 mem_10_fu_604_p3 pool_spk_1_fu_612_p2 mul_4ns_6ns_9_1_1_U128 add_ln125_fu_621_p2 add_ln98_fu_645_p2 icmp_ln98_fu_651_p2 select_ln98_fu_657_p3 weights_CONV2_B_U</BindInstances>
@@ -912,7 +912,7 @@
                             <ModuleName>gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6</ModuleName>
                             <IsCompInst>true</IsCompInst>
                             <ID>1097</ID>
-                            <BindInstances>icmp_ln214_fu_762_p2 add_ln214_fu_768_p2 add_ln216_1_fu_1050_p2 sparsemux_129_6_16_1_1_U364 mac_muladd_16s_8s_28s_28_4_1_U365 mac_muladd_16s_8s_28s_28_4_1_U365 mac_muladd_16s_8s_28s_28_4_1_U365 weights_FC1_W_U</BindInstances>
+                            <BindInstances>icmp_ln214_fu_762_p2 add_ln214_fu_768_p2 add_ln216_1_fu_1050_p2 sparsemux_129_6_16_1_1_U364 mac_muladd_16s_9s_28s_28_4_1_U365 mac_muladd_16s_9s_28s_28_4_1_U365 mac_muladd_16s_9s_28s_28_4_1_U365 weights_FC1_W_U</BindInstances>
                         </Instance>
                         <Instance>
                             <InstName>grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170</InstName>
@@ -933,7 +933,7 @@
                             <ModuleName>gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9</ModuleName>
                             <IsCompInst>true</IsCompInst>
                             <ID>1186</ID>
-                            <BindInstances>icmp_ln238_fu_437_p2 add_ln238_fu_443_p2 add_ln240_1_fu_597_p2 sparsemux_65_5_16_1_1_U440 mac_muladd_16s_9s_28s_28_4_1_U441 mac_muladd_16s_9s_28s_28_4_1_U441 mac_muladd_16s_9s_28s_28_4_1_U441 weights_FC2_W_U</BindInstances>
+                            <BindInstances>icmp_ln238_fu_437_p2 add_ln238_fu_443_p2 add_ln240_1_fu_597_p2 sparsemux_65_5_16_1_1_U440 mac_muladd_16s_10s_28s_28_4_1_U441 mac_muladd_16s_10s_28s_28_4_1_U441 mac_muladd_16s_10s_28s_28_4_1_U441 weights_FC2_W_U</BindInstances>
                         </Instance>
                     </InstancesList>
                     <BindInstances>icmp_ln212_fu_1683_p2 add_ln212_fu_1689_p2 icmp_ln236_fu_1985_p2 add_ln236_fu_1991_p2 weights_FC1_B_U weights_FC2_B_U</BindInstances>
@@ -1403,10 +1403,10 @@
                     <DSP>17</DSP>
                     <AVAIL_DSP>220</AVAIL_DSP>
                     <UTIL_DSP>7</UTIL_DSP>
-                    <FF>1008</FF>
+                    <FF>1006</FF>
                     <AVAIL_FF>106400</AVAIL_FF>
                     <UTIL_FF>~0</UTIL_FF>
-                    <LUT>1919</LUT>
+                    <LUT>1918</LUT>
                     <AVAIL_LUT>53200</AVAIL_LUT>
                     <UTIL_LUT>3</UTIL_LUT>
                     <URAM>0</URAM>
@@ -1448,7 +1448,7 @@
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_55_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln53_fu_781_p2" SOURCE="imu_snn.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln53" VISIBLE="true"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_55_2" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln53_fu_787_p2" SOURCE="imu_snn.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln53" VISIBLE="false"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_55_2" OPTYPE="select" PRAGMA="" RTLNAME="select_ln53_fu_793_p3" SOURCE="imu_snn.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln53" VISIBLE="false"/>
-                <BindNode BINDID="77309411344" BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="weights_CONV1_B_U" SOURCE="" STORAGESIZE="9 16 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="weights_CONV1_B" VISIBLE="true"/>
+                <BindNode BINDID="77309411344" BINDTYPE="storage" BRAM="0" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="weights_CONV1_B_U" SOURCE="" STORAGESIZE="8 16 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="weights_CONV1_B" VISIBLE="true"/>
             </BindNodes>
         </Module>
         <Module>
@@ -1522,23 +1522,23 @@
                 </Resources>
             </AreaEstimates>
             <BindNodes>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln108_fu_323_p2" SOURCE="imu_snn.cpp:108" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln108" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln108_fu_329_p2" SOURCE="imu_snn.cpp:108" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln108" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln113_fu_393_p2" SOURCE="imu_snn.cpp:113" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln113" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln112_3_fu_343_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln112_3" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln112_fu_349_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln112" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln112_1_fu_361_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln112_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln112_2_fu_373_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln112_2" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln108_fu_325_p2" SOURCE="imu_snn.cpp:108" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln108" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln108_fu_331_p2" SOURCE="imu_snn.cpp:108" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln108" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln113_fu_395_p2" SOURCE="imu_snn.cpp:113" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln113" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln112_3_fu_345_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln112_3" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln112_fu_351_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln112" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln112_1_fu_363_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln112_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln112_2_fu_375_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln112_2" VISIBLE="true"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_1_1_1_U105" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op and" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="and" PRAGMA="" RTLNAME="and_ln112_fu_474_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="and_ln112" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="select" PRAGMA="" RTLNAME="empty_82_fu_478_p3" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="empty_82" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op and" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="and" PRAGMA="" RTLNAME="and_ln112_fu_476_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="and_ln112" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="select" PRAGMA="" RTLNAME="empty_82_fu_480_p3" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="empty_82" VISIBLE="false"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_1_1_1_U106" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_7" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="select" PRAGMA="" RTLNAME="empty_83_fu_498_p3" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="empty_83" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="acc_9_fu_505_p2" SOURCE="imu_snn.cpp:113" STORAGESUBTYPE="" URAM="0" VARIABLE="acc_9" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="select" PRAGMA="" RTLNAME="empty_83_fu_500_p3" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="empty_83" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="add" PRAGMA="" RTLNAME="acc_9_fu_507_p2" SOURCE="imu_snn.cpp:113" STORAGESUBTYPE="" URAM="0" VARIABLE="acc_9" VISIBLE="true"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_1_1_1_U107" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_8" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op and" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="and" PRAGMA="" RTLNAME="and_ln112_1_fu_523_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="and_ln112_1" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="select" PRAGMA="" RTLNAME="empty_84_fu_527_p3" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="empty_84" VISIBLE="false"/>
-                <BindNode BINDID="77309411354" BINDTYPE="storage" BRAM="1" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="p_ZN7weights7CONV2_WE_0_U" SOURCE="" STORAGESIZE="9 512 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="p_ZN7weights7CONV2_WE_0" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op and" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="and" PRAGMA="" RTLNAME="and_ln112_1_fu_525_p2" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="and_ln112_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_108_4" OPTYPE="select" PRAGMA="" RTLNAME="empty_84_fu_529_p3" SOURCE="imu_snn.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="empty_84" VISIBLE="false"/>
+                <BindNode BINDID="77309411354" BINDTYPE="storage" BRAM="1" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="p_ZN7weights7CONV2_WE_0_U" SOURCE="" STORAGESIZE="10 512 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="p_ZN7weights7CONV2_WE_0" VISIBLE="true"/>
                 <BindNode BINDID="77309411355" BINDTYPE="storage" BRAM="1" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="p_ZN7weights7CONV2_WE_1_U" SOURCE="" STORAGESIZE="9 512 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="p_ZN7weights7CONV2_WE_1" VISIBLE="true"/>
                 <BindNode BINDID="77309411356" BINDTYPE="storage" BRAM="1" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="p_ZN7weights7CONV2_WE_2_U" SOURCE="" STORAGESIZE="9 512 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="p_ZN7weights7CONV2_WE_2" VISIBLE="true"/>
             </BindNodes>
@@ -2128,10 +2128,10 @@
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_214_6" OPTYPE="add" PRAGMA="" RTLNAME="add_ln214_fu_768_p2" SOURCE="imu_snn.cpp:214" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln214" VISIBLE="true"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_214_6" OPTYPE="add" PRAGMA="" RTLNAME="add_ln216_1_fu_1050_p2" SOURCE="imu_snn.cpp:216" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln216_1" VISIBLE="true"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="compactencoding_dontcare" LATENCY="0" LOOP="VITIS_LOOP_214_6" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_129_6_16_1_1_U364" SOURCE="imu_snn.cpp:216" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_2" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_214_6" OPTYPE="mul" PRAGMA="" RTLNAME="mac_muladd_16s_8s_28s_28_4_1_U365" SOURCE="imu_snn.cpp:216" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln216" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sext" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_214_6" OPTYPE="sext" PRAGMA="" RTLNAME="mac_muladd_16s_8s_28s_28_4_1_U365" SOURCE="imu_snn.cpp:216" STORAGESUBTYPE="" URAM="0" VARIABLE="sext_ln216_2" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_214_6" OPTYPE="add" PRAGMA="" RTLNAME="mac_muladd_16s_8s_28s_28_4_1_U365" SOURCE="imu_snn.cpp:216" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln216" VISIBLE="true"/>
-                <BindNode BINDID="77309411366" BINDTYPE="storage" BRAM="1" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="weights_FC1_W_U" SOURCE="" STORAGESIZE="8 2048 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="weights_FC1_W" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_214_6" OPTYPE="mul" PRAGMA="" RTLNAME="mac_muladd_16s_9s_28s_28_4_1_U365" SOURCE="imu_snn.cpp:216" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln216" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sext" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_214_6" OPTYPE="sext" PRAGMA="" RTLNAME="mac_muladd_16s_9s_28s_28_4_1_U365" SOURCE="imu_snn.cpp:216" STORAGESUBTYPE="" URAM="0" VARIABLE="sext_ln216_2" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_214_6" OPTYPE="add" PRAGMA="" RTLNAME="mac_muladd_16s_9s_28s_28_4_1_U365" SOURCE="imu_snn.cpp:216" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln216" VISIBLE="true"/>
+                <BindNode BINDID="77309411366" BINDTYPE="storage" BRAM="1" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="weights_FC1_W_U" SOURCE="" STORAGESIZE="9 2048 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="weights_FC1_W" VISIBLE="true"/>
             </BindNodes>
         </Module>
         <Module>
@@ -2291,10 +2291,10 @@
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_238_9" OPTYPE="add" PRAGMA="" RTLNAME="add_ln238_fu_443_p2" SOURCE="imu_snn.cpp:238" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln238" VISIBLE="true"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_238_9" OPTYPE="add" PRAGMA="" RTLNAME="add_ln240_1_fu_597_p2" SOURCE="imu_snn.cpp:240" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln240_1" VISIBLE="true"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="compactencoding_dontcare" LATENCY="0" LOOP="VITIS_LOOP_238_9" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_65_5_16_1_1_U440" SOURCE="imu_snn.cpp:240" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_4" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_238_9" OPTYPE="mul" PRAGMA="" RTLNAME="mac_muladd_16s_9s_28s_28_4_1_U441" SOURCE="imu_snn.cpp:240" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln240" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sext" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_238_9" OPTYPE="sext" PRAGMA="" RTLNAME="mac_muladd_16s_9s_28s_28_4_1_U441" SOURCE="imu_snn.cpp:240" STORAGESUBTYPE="" URAM="0" VARIABLE="sext_ln240_2" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_238_9" OPTYPE="add" PRAGMA="" RTLNAME="mac_muladd_16s_9s_28s_28_4_1_U441" SOURCE="imu_snn.cpp:240" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln240" VISIBLE="true"/>
-                <BindNode BINDID="77309411368" BINDTYPE="storage" BRAM="1" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="weights_FC2_W_U" SOURCE="" STORAGESIZE="9 160 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="weights_FC2_W" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_238_9" OPTYPE="mul" PRAGMA="" RTLNAME="mac_muladd_16s_10s_28s_28_4_1_U441" SOURCE="imu_snn.cpp:240" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln240" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op sext" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_238_9" OPTYPE="sext" PRAGMA="" RTLNAME="mac_muladd_16s_10s_28s_28_4_1_U441" SOURCE="imu_snn.cpp:240" STORAGESUBTYPE="" URAM="0" VARIABLE="sext_ln240_2" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" CE_REG="" DISPNAME="bind_op add" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_238_9" OPTYPE="add" PRAGMA="" RTLNAME="mac_muladd_16s_10s_28s_28_4_1_U441" SOURCE="imu_snn.cpp:240" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln240" VISIBLE="true"/>
+                <BindNode BINDID="77309411368" BINDTYPE="storage" BRAM="1" BUNDLEDNAME="" CE_REG="N" DISPNAME="bind_storage rom_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="rom_1p" PRAGMA="" RTLNAME="weights_FC2_W_U" SOURCE="" STORAGESIZE="10 160 1" STORAGESUBTYPE="" STORAGEUSAGE="rom_1p" URAM="0" VARIABLE="weights_FC2_W" VISIBLE="true"/>
             </BindNodes>
         </Module>
         <Module>
@@ -2513,10 +2513,10 @@
                     <DSP>38</DSP>
                     <AVAIL_DSP>220</AVAIL_DSP>
                     <UTIL_DSP>17</UTIL_DSP>
-                    <FF>6296</FF>
+                    <FF>6294</FF>
                     <AVAIL_FF>106400</AVAIL_FF>
                     <UTIL_FF>5</UTIL_FF>
-                    <LUT>9965</LUT>
+                    <LUT>9964</LUT>
                     <AVAIL_LUT>53200</AVAIL_LUT>
                     <UTIL_LUT>18</UTIL_LUT>
                     <URAM>0</URAM>

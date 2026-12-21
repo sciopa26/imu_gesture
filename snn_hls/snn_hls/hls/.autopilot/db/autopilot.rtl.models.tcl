@@ -68,7 +68,7 @@ set SynModuleInfo {
   {SRCNAME gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6 MODELNAME gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6 RTLNAME imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6
     SUBMODULES {
       {MODELNAME imu_snn_sparsemux_129_6_16_1_1 RTLNAME imu_snn_sparsemux_129_6_16_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
-      {MODELNAME imu_snn_mac_muladd_16s_8s_28s_28_4_1 RTLNAME imu_snn_mac_muladd_16s_8s_28s_28_4_1 BINDTYPE op TYPE all IMPL dsp_slice LATENCY 3}
+      {MODELNAME imu_snn_mac_muladd_16s_9s_28s_28_4_1 RTLNAME imu_snn_mac_muladd_16s_9s_28s_28_4_1 BINDTYPE op TYPE all IMPL dsp_slice LATENCY 3}
       {MODELNAME imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R RTLNAME imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R BINDTYPE storage TYPE rom IMPL auto LATENCY 2 ALLOW_PRAGMA 1}
     }
   }
@@ -80,7 +80,7 @@ set SynModuleInfo {
   {SRCNAME gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9 MODELNAME gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9 RTLNAME imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9
     SUBMODULES {
       {MODELNAME imu_snn_sparsemux_65_5_16_1_1 RTLNAME imu_snn_sparsemux_65_5_16_1_1 BINDTYPE op TYPE sparsemux IMPL compactencoding_dontcare}
-      {MODELNAME imu_snn_mac_muladd_16s_9s_28s_28_4_1 RTLNAME imu_snn_mac_muladd_16s_9s_28s_28_4_1 BINDTYPE op TYPE all IMPL dsp_slice LATENCY 3}
+      {MODELNAME imu_snn_mac_muladd_16s_10s_28s_28_4_1 RTLNAME imu_snn_mac_muladd_16s_10s_28s_28_4_1 BINDTYPE op TYPE all IMPL dsp_slice LATENCY 3}
       {MODELNAME imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R RTLNAME imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R BINDTYPE storage TYPE rom IMPL auto LATENCY 2 ALLOW_PRAGMA 1}
     }
   }

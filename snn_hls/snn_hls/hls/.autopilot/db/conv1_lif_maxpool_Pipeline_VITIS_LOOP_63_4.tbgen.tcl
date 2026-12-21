@@ -30,7 +30,7 @@ dict set ap_memory_interface_dict imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_
 dict set ap_memory_interface_dict imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7 { MEM_WIDTH 1 MEM_SIZE 78 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
 dict set ap_memory_interface_dict imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8 { MEM_WIDTH 1 MEM_SIZE 78 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 1 }
 set C_modelArgList {
-	{ sext_ln55 int 13 regular  }
+	{ sext_ln55 int 12 regular  }
 	{ mul_ln68 int 8 regular  }
 	{ udiv_ln2 int 7 regular  }
 	{ udiv_ln67_1 int 7 regular  }
@@ -58,7 +58,7 @@ set hasAXIMCache 0
 set l_AXIML2Cache [list]
 set AXIMCacheInstDict [dict create]
 set C_modelArgMapList {[ 
-	{ "Name" : "sext_ln55", "interface" : "wire", "bitwidth" : 13, "direction" : "READONLY"} , 
+	{ "Name" : "sext_ln55", "interface" : "wire", "bitwidth" : 12, "direction" : "READONLY"} , 
  	{ "Name" : "mul_ln68", "interface" : "wire", "bitwidth" : 8, "direction" : "READONLY"} , 
  	{ "Name" : "udiv_ln2", "interface" : "wire", "bitwidth" : 7, "direction" : "READONLY"} , 
  	{ "Name" : "udiv_ln67_1", "interface" : "wire", "bitwidth" : 7, "direction" : "READONLY"} , 
@@ -90,7 +90,7 @@ set portList {
 	{ ap_done sc_out sc_logic 1 predone -1 } 
 	{ ap_idle sc_out sc_logic 1 done -1 } 
 	{ ap_ready sc_out sc_logic 1 ready -1 } 
-	{ sext_ln55 sc_in sc_lv 13 signal 0 } 
+	{ sext_ln55 sc_in sc_lv 12 signal 0 } 
 	{ mul_ln68 sc_in sc_lv 8 signal 1 } 
 	{ udiv_ln2 sc_in sc_lv 7 signal 2 } 
 	{ udiv_ln67_1 sc_in sc_lv 7 signal 3 } 
@@ -172,7 +172,7 @@ set NewPortList {[
  	{ "name": "ap_done", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "predone", "bundle":{"name": "ap_done", "role": "default" }} , 
  	{ "name": "ap_idle", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "done", "bundle":{"name": "ap_idle", "role": "default" }} , 
  	{ "name": "ap_ready", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "ready", "bundle":{"name": "ap_ready", "role": "default" }} , 
- 	{ "name": "sext_ln55", "direction": "in", "datatype": "sc_lv", "bitwidth":13, "type": "signal", "bundle":{"name": "sext_ln55", "role": "default" }} , 
+ 	{ "name": "sext_ln55", "direction": "in", "datatype": "sc_lv", "bitwidth":12, "type": "signal", "bundle":{"name": "sext_ln55", "role": "default" }} , 
  	{ "name": "mul_ln68", "direction": "in", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "mul_ln68", "role": "default" }} , 
  	{ "name": "udiv_ln2", "direction": "in", "datatype": "sc_lv", "bitwidth":7, "type": "signal", "bundle":{"name": "udiv_ln2", "role": "default" }} , 
  	{ "name": "udiv_ln67_1", "direction": "in", "datatype": "sc_lv", "bitwidth":7, "type": "signal", "bundle":{"name": "udiv_ln67_1", "role": "default" }} , 
@@ -290,7 +290,7 @@ set PipelineEnableSignalInfo {[
 ]}
 
 set Spec2ImplPortList { 
-	sext_ln55 { ap_none {  { sext_ln55 in_data 0 13 } } }
+	sext_ln55 { ap_none {  { sext_ln55 in_data 0 12 } } }
 	mul_ln68 { ap_none {  { mul_ln68 in_data 0 8 } } }
 	udiv_ln2 { ap_none {  { udiv_ln2 in_data 0 7 } } }
 	udiv_ln67_1 { ap_none {  { udiv_ln67_1 in_data 0 7 } } }

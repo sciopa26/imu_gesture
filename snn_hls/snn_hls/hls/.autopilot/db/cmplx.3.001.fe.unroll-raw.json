@@ -1,7 +1,7 @@
 {
   "0": {
     "basicblocks": 7,
-    "calls": "1 2 3 4 5",
+    "calls": "1 5 4 3 2",
     "control_depth": 0,
     "def_use_depth": 3,
     "file": "imu_snn.cpp",
@@ -37,60 +37,6 @@
     "total_instructions": 127
   },
   "2": {
-    "basicblocks": 144,
-    "calls": "",
-    "control_depth": 4,
-    "def_use_depth": 13,
-    "file": "imu_snn.cpp",
-    "fileloc": 42,
-    "instructions": 355,
-    "loads": {
-      "G": 23
-    },
-    "memory_accesses": 20,
-    "name": "conv1_lif_maxpool",
-    "stores": {
-      "G": 1
-    },
-    "total_instructions": 355
-  },
-  "3": {
-    "basicblocks": 110,
-    "calls": "",
-    "control_depth": 4,
-    "def_use_depth": 9,
-    "file": "imu_snn.cpp",
-    "fileloc": 88,
-    "instructions": 263,
-    "loads": {
-      "G": 15
-    },
-    "memory_accesses": 12,
-    "name": "conv2_lif_maxpool",
-    "stores": {
-      "G": 1
-    },
-    "total_instructions": 263
-  },
-  "4": {
-    "basicblocks": 108,
-    "calls": "",
-    "control_depth": 4,
-    "def_use_depth": 9,
-    "file": "imu_snn.cpp",
-    "fileloc": 133,
-    "instructions": 251,
-    "loads": {
-      "G": 15
-    },
-    "memory_accesses": 12,
-    "name": "conv3_lif",
-    "stores": {
-      "G": 1
-    },
-    "total_instructions": 251
-  },
-  "5": {
     "basicblocks": 172,
     "calls": "",
     "control_depth": 4,
@@ -108,5 +54,59 @@
       "L": 69
     },
     "total_instructions": 530
+  },
+  "3": {
+    "basicblocks": 108,
+    "calls": "",
+    "control_depth": 4,
+    "def_use_depth": 9,
+    "file": "imu_snn.cpp",
+    "fileloc": 133,
+    "instructions": 251,
+    "loads": {
+      "G": 15
+    },
+    "memory_accesses": 12,
+    "name": "conv3_lif",
+    "stores": {
+      "G": 1
+    },
+    "total_instructions": 251
+  },
+  "4": {
+    "basicblocks": 110,
+    "calls": "",
+    "control_depth": 4,
+    "def_use_depth": 9,
+    "file": "imu_snn.cpp",
+    "fileloc": 88,
+    "instructions": 263,
+    "loads": {
+      "G": 15
+    },
+    "memory_accesses": 12,
+    "name": "conv2_lif_maxpool",
+    "stores": {
+      "G": 1
+    },
+    "total_instructions": 263
+  },
+  "5": {
+    "basicblocks": 144,
+    "calls": "",
+    "control_depth": 4,
+    "def_use_depth": 13,
+    "file": "imu_snn.cpp",
+    "fileloc": 42,
+    "instructions": 355,
+    "loads": {
+      "G": 23
+    },
+    "memory_accesses": 20,
+    "name": "conv1_lif_maxpool",
+    "stores": {
+      "G": 1
+    },
+    "total_instructions": 355
   }
 }

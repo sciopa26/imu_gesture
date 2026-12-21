@@ -47,7 +47,7 @@
 -- DO NOT MODIFY THIS FILE.
 
 -- IP VLNV: xilinx.com:hls:imu_cnn:1.0
--- IP Revision: 2114919892
+-- IP Revision: 2114925309
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;

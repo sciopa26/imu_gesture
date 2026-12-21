@@ -1,7 +1,7 @@
 {
   "0": {
     "basicblocks": 5,
-    "calls": "2 3 4 1",
+    "calls": "4 3 2 1",
     "control_depth": 0,
     "def_use_depth": 3,
     "file": "imu_cnn.cpp",
@@ -38,22 +38,22 @@
     "total_instructions": 284
   },
   "2": {
-    "basicblocks": 19,
+    "basicblocks": 13,
     "calls": "",
     "control_depth": 4,
-    "def_use_depth": 17,
+    "def_use_depth": 11,
     "file": "imu_cnn.cpp",
-    "fileloc": 19,
-    "instructions": 141,
+    "fileloc": 95,
+    "instructions": 88,
     "loads": {
-      "G": 11
+      "G": 7
     },
-    "memory_accesses": 10,
-    "name": "conv1_relu_maxpool",
+    "memory_accesses": 6,
+    "name": "conv3_relu",
     "stores": {
       "G": 1
     },
-    "total_instructions": 141
+    "total_instructions": 88
   },
   "3": {
     "basicblocks": 15,
@@ -74,21 +74,21 @@
     "total_instructions": 101
   },
   "4": {
-    "basicblocks": 13,
+    "basicblocks": 19,
     "calls": "",
     "control_depth": 4,
-    "def_use_depth": 11,
+    "def_use_depth": 17,
     "file": "imu_cnn.cpp",
-    "fileloc": 95,
-    "instructions": 88,
+    "fileloc": 19,
+    "instructions": 141,
     "loads": {
-      "G": 7
+      "G": 11
     },
-    "memory_accesses": 6,
-    "name": "conv3_relu",
+    "memory_accesses": 10,
+    "name": "conv1_relu_maxpool",
     "stores": {
       "G": 1
     },
-    "total_instructions": 88
+    "total_instructions": 141
   }
 }

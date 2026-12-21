@@ -201,7 +201,7 @@ reg ap_ready;
 (* fsm_encoding = "none" *) reg   [17:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 wire   [3:0] weights_CONV1_B_address0;
-wire   [8:0] weights_CONV1_B_q0;
+wire   [7:0] weights_CONV1_B_q0;
 reg   [7:0] phi_mul_load_reg_831;
 wire    ap_CS_fsm_state2;
 wire   [7:0] add_ln52_1_fu_390_p2;
@@ -211,8 +211,8 @@ reg   [4:0] add_ln52_reg_847;
 wire   [7:0] sub_ln68_fu_435_p2;
 reg   [7:0] sub_ln68_reg_857;
 wire    ap_CS_fsm_state3;
-wire   [12:0] acc_fu_441_p3;
-reg   [12:0] acc_reg_862;
+wire   [11:0] acc_fu_441_p3;
+reg   [11:0] acc_reg_862;
 wire   [5:0] add_ln55_fu_455_p2;
 reg   [5:0] add_ln55_reg_870;
 wire    ap_CS_fsm_state4;
@@ -409,7 +409,7 @@ initial begin
 end
 
 imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R #(
-    .DataWidth( 9 ),
+    .DataWidth( 8 ),
     .AddressRange( 16 ),
     .AddressWidth( 4 ))
 weights_CONV1_B_U(
@@ -686,7 +686,7 @@ end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state3)) begin
-        acc_reg_862[12 : 4] <= acc_fu_441_p3[12 : 4];
+        acc_reg_862[11 : 4] <= acc_fu_441_p3[11 : 4];
         sub_ln68_reg_857[7 : 2] <= sub_ln68_fu_435_p2[7 : 2];
     end
 end

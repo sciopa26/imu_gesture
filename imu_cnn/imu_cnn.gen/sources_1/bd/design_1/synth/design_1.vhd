@@ -2,7 +2,7 @@
 --Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
---Date        : Wed Dec 16 18:53:41 2026
+--Date        : Sun Dec 20 13:11:03 2026
 --Host        : daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS
 --Command     : generate_target design_1.bd
 --Design      : design_1

@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'conv1_lif_maxpool'" level="0">
-<item name = "Date">Wed Dec 16 13:53:08 2026
+<item name = "Date">Sun Dec 20 14:10:42 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">snn_hls</item>
@@ -54,9 +54,9 @@
 <column name="Expression">-, -, 0, 314, -</column>
 <column name="FIFO">-, -, -, -, -</column>
 <column name="Instance">5, 16, 769, 1437, -</column>
-<column name="Memory">0, -, 9, 3, -</column>
+<column name="Memory">0, -, 8, 2, -</column>
 <column name="Multiplexer">-, -, 0, 165, -</column>
-<column name="Register">-, -, 230, -, -</column>
+<column name="Register">-, -, 229, -, -</column>
 <specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
 <specialColumn name="Utilization (%)">1, 7, ~0, 3, 0</specialColumn>
 </table>
@@ -81,7 +81,7 @@
 </item>
 <item name = "Memory"><table name="" hasTotal="1">
 <keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
-<column name="weights_CONV1_B_U">conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R, 0, 9, 3, 0, 16, 9, 1, 144</column>
+<column name="weights_CONV1_B_U">conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R, 0, 8, 2, 0, 16, 8, 1, 128</column>
 </table>
 </item>
 <item name = "FIFO"><table name="" hasTotal="1">
@@ -132,7 +132,7 @@
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
-<column name="acc_reg_862">9, 0, 13, 4</column>
+<column name="acc_reg_862">8, 0, 12, 4</column>
 <column name="add_ln52_1_reg_839">8, 0, 8, 0</column>
 <column name="add_ln52_reg_847">5, 0, 5, 0</column>
 <column name="add_ln55_reg_870">6, 0, 6, 0</column>

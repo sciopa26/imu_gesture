@@ -1354,7 +1354,7 @@
 					<count>2</count>
 					<item_version>0</item_version>
 					<item>151</item>
-					<item>351</item>
+					<item>352</item>
 				</oprand_edges>
 				<opcode>load</opcode>
 				<m_Display>0</m_Display>
@@ -1591,7 +1591,7 @@
 					<count>2</count>
 					<item_version>0</item_version>
 					<item>161</item>
-					<item>356</item>
+					<item>357</item>
 				</oprand_edges>
 				<opcode>load</opcode>
 				<m_Display>0</m_Display>
@@ -1650,7 +1650,7 @@
 					<count>2</count>
 					<item_version>0</item_version>
 					<item>162</item>
-					<item>354</item>
+					<item>355</item>
 				</oprand_edges>
 				<opcode>load</opcode>
 				<m_Display>0</m_Display>
@@ -3249,7 +3249,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>9</bitwidth>
+					<bitwidth>10</bitwidth>
 				</Value>
 				<Asap>2</Asap>
 				<Alap>3</Alap>
@@ -3307,7 +3307,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>13</bitwidth>
+					<bitwidth>14</bitwidth>
 				</Value>
 				<Asap>4</Asap>
 				<Alap>4</Alap>
@@ -3852,9 +3852,9 @@
 				<oprand_edges>
 					<count>3</count>
 					<item_version>0</item_version>
-					<item>259</item>
 					<item>260</item>
 					<item>261</item>
+					<item>262</item>
 				</oprand_edges>
 				<opcode>bitconcatenate</opcode>
 				<m_Display>0</m_Display>
@@ -3912,7 +3912,7 @@
 				<oprand_edges>
 					<count>1</count>
 					<item_version>0</item_version>
-					<item>262</item>
+					<item>263</item>
 				</oprand_edges>
 				<opcode>sext</opcode>
 				<m_Display>0</m_Display>
@@ -3970,9 +3970,9 @@
 				<oprand_edges>
 					<count>3</count>
 					<item_version>0</item_version>
-					<item>263</item>
 					<item>264</item>
 					<item>265</item>
+					<item>266</item>
 				</oprand_edges>
 				<opcode>select</opcode>
 				<m_Display>0</m_Display>
@@ -4030,15 +4030,15 @@
 				<oprand_edges>
 					<count>2</count>
 					<item_version>0</item_version>
-					<item>266</item>
 					<item>267</item>
+					<item>268</item>
 				</oprand_edges>
 				<opcode>add</opcode>
 				<m_Display>0</m_Display>
 				<m_isOnCriticalPath>0</m_isOnCriticalPath>
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
-				<m_delay>1.67</m_delay>
+				<m_delay>1.81</m_delay>
 				<m_topoIndex>70</m_topoIndex>
 				<m_clusterGroupNumber>1</m_clusterGroupNumber>
 			</item>
@@ -4089,7 +4089,7 @@
 				<oprand_edges>
 					<count>1</count>
 					<item_version>0</item_version>
-					<item>268</item>
+					<item>269</item>
 				</oprand_edges>
 				<opcode>load</opcode>
 				<m_Display>0</m_Display>
@@ -4148,7 +4148,7 @@
 				<oprand_edges>
 					<count>1</count>
 					<item_version>0</item_version>
-					<item>269</item>
+					<item>270</item>
 				</oprand_edges>
 				<opcode>load</opcode>
 				<m_Display>0</m_Display>
@@ -4207,7 +4207,7 @@
 				<oprand_edges>
 					<count>1</count>
 					<item_version>0</item_version>
-					<item>270</item>
+					<item>271</item>
 				</oprand_edges>
 				<opcode>load</opcode>
 				<m_Display>0</m_Display>
@@ -4266,7 +4266,6 @@
 				<oprand_edges>
 					<count>9</count>
 					<item_version>0</item_version>
-					<item>271</item>
 					<item>272</item>
 					<item>273</item>
 					<item>274</item>
@@ -4275,6 +4274,7 @@
 					<item>277</item>
 					<item>278</item>
 					<item>279</item>
+					<item>280</item>
 				</oprand_edges>
 				<opcode>sparsemux</opcode>
 				<m_Display>0</m_Display>
@@ -4332,7 +4332,7 @@
 				<oprand_edges>
 					<count>1</count>
 					<item_version>0</item_version>
-					<item>280</item>
+					<item>281</item>
 				</oprand_edges>
 				<opcode>load</opcode>
 				<m_Display>0</m_Display>
@@ -4390,9 +4390,9 @@
 				<oprand_edges>
 					<count>3</count>
 					<item_version>0</item_version>
-					<item>281</item>
 					<item>282</item>
 					<item>283</item>
+					<item>284</item>
 				</oprand_edges>
 				<opcode>bitconcatenate</opcode>
 				<m_Display>0</m_Display>
@@ -4450,7 +4450,7 @@
 				<oprand_edges>
 					<count>1</count>
 					<item_version>0</item_version>
-					<item>284</item>
+					<item>285</item>
 				</oprand_edges>
 				<opcode>sext</opcode>
 				<m_Display>0</m_Display>
@@ -4508,8 +4508,8 @@
 				<oprand_edges>
 					<count>2</count>
 					<item_version>0</item_version>
-					<item>285</item>
 					<item>286</item>
+					<item>287</item>
 				</oprand_edges>
 				<opcode>and</opcode>
 				<m_Display>0</m_Display>
@@ -4567,9 +4567,9 @@
 				<oprand_edges>
 					<count>3</count>
 					<item_version>0</item_version>
-					<item>287</item>
 					<item>288</item>
 					<item>289</item>
+					<item>290</item>
 				</oprand_edges>
 				<opcode>select</opcode>
 				<m_Display>0</m_Display>
@@ -4627,8 +4627,8 @@
 				<oprand_edges>
 					<count>2</count>
 					<item_version>0</item_version>
-					<item>290</item>
 					<item>291</item>
+					<item>292</item>
 				</oprand_edges>
 				<opcode>add</opcode>
 				<m_Display>0</m_Display>
@@ -4686,8 +4686,8 @@
 				<oprand_edges>
 					<count>2</count>
 					<item_version>0</item_version>
-					<item>292</item>
 					<item>293</item>
+					<item>294</item>
 				</oprand_edges>
 				<opcode>add</opcode>
 				<m_Display>0</m_Display>
@@ -4745,10 +4745,10 @@
 				<oprand_edges>
 					<count>4</count>
 					<item_version>0</item_version>
-					<item>294</item>
 					<item>295</item>
-					<item>353</item>
-					<item>358</item>
+					<item>296</item>
+					<item>354</item>
+					<item>359</item>
 				</oprand_edges>
 				<opcode>store</opcode>
 				<m_Display>0</m_Display>
@@ -4806,10 +4806,10 @@
 				<oprand_edges>
 					<count>4</count>
 					<item_version>0</item_version>
-					<item>296</item>
 					<item>297</item>
-					<item>349</item>
-					<item>355</item>
+					<item>298</item>
+					<item>350</item>
+					<item>356</item>
 				</oprand_edges>
 				<opcode>store</opcode>
 				<m_Display>0</m_Display>
@@ -4867,10 +4867,10 @@
 				<oprand_edges>
 					<count>4</count>
 					<item_version>0</item_version>
-					<item>298</item>
 					<item>299</item>
-					<item>350</item>
-					<item>357</item>
+					<item>300</item>
+					<item>351</item>
+					<item>358</item>
 				</oprand_edges>
 				<opcode>store</opcode>
 				<m_Display>0</m_Display>
@@ -4928,7 +4928,7 @@
 				<oprand_edges>
 					<count>1</count>
 					<item_version>0</item_version>
-					<item>300</item>
+					<item>301</item>
 				</oprand_edges>
 				<opcode>br</opcode>
 				<m_Display>0</m_Display>
@@ -4973,7 +4973,7 @@
 					<count>2</count>
 					<item_version>0</item_version>
 					<item>146</item>
-					<item>352</item>
+					<item>353</item>
 				</oprand_edges>
 				<opcode>load</opcode>
 				<m_Display>0</m_Display>
@@ -6510,371 +6510,371 @@
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_229">
-				<id>260</id>
+				<id>261</id>
 				<edge_type>1</edge_type>
 				<source_obj>83</source_obj>
 				<sink_obj>84</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_230">
-				<id>261</id>
+				<id>262</id>
 				<edge_type>1</edge_type>
 				<source_obj>237</source_obj>
 				<sink_obj>84</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_231">
-				<id>262</id>
+				<id>263</id>
 				<edge_type>1</edge_type>
 				<source_obj>84</source_obj>
 				<sink_obj>85</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_232">
-				<id>263</id>
+				<id>264</id>
 				<edge_type>1</edge_type>
 				<source_obj>82</source_obj>
 				<sink_obj>86</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_233">
-				<id>264</id>
+				<id>265</id>
 				<edge_type>1</edge_type>
 				<source_obj>85</source_obj>
 				<sink_obj>86</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_234">
-				<id>265</id>
+				<id>266</id>
 				<edge_type>1</edge_type>
 				<source_obj>244</source_obj>
 				<sink_obj>86</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_235">
-				<id>266</id>
+				<id>267</id>
 				<edge_type>1</edge_type>
 				<source_obj>86</source_obj>
 				<sink_obj>87</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_236">
-				<id>267</id>
+				<id>268</id>
 				<edge_type>1</edge_type>
 				<source_obj>78</source_obj>
 				<sink_obj>87</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_237">
-				<id>268</id>
+				<id>269</id>
 				<edge_type>1</edge_type>
 				<source_obj>60</source_obj>
 				<sink_obj>88</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_238">
-				<id>269</id>
+				<id>270</id>
 				<edge_type>1</edge_type>
 				<source_obj>63</source_obj>
 				<sink_obj>89</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_239">
-				<id>270</id>
+				<id>271</id>
 				<edge_type>1</edge_type>
 				<source_obj>66</source_obj>
 				<sink_obj>90</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_240">
-				<id>272</id>
+				<id>273</id>
 				<edge_type>1</edge_type>
 				<source_obj>224</source_obj>
 				<sink_obj>91</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_241">
-				<id>273</id>
+				<id>274</id>
 				<edge_type>1</edge_type>
 				<source_obj>88</source_obj>
 				<sink_obj>91</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_242">
-				<id>274</id>
+				<id>275</id>
 				<edge_type>1</edge_type>
 				<source_obj>227</source_obj>
 				<sink_obj>91</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_243">
-				<id>275</id>
+				<id>276</id>
 				<edge_type>1</edge_type>
 				<source_obj>89</source_obj>
 				<sink_obj>91</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_244">
-				<id>276</id>
+				<id>277</id>
 				<edge_type>1</edge_type>
 				<source_obj>221</source_obj>
 				<sink_obj>91</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_245">
-				<id>277</id>
+				<id>278</id>
 				<edge_type>1</edge_type>
 				<source_obj>90</source_obj>
 				<sink_obj>91</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_246">
-				<id>278</id>
+				<id>279</id>
 				<edge_type>1</edge_type>
 				<source_obj>230</source_obj>
 				<sink_obj>91</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_247">
-				<id>279</id>
+				<id>280</id>
 				<edge_type>1</edge_type>
 				<source_obj>21</source_obj>
 				<sink_obj>91</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_248">
-				<id>280</id>
+				<id>281</id>
 				<edge_type>1</edge_type>
 				<source_obj>50</source_obj>
 				<sink_obj>92</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_249">
-				<id>282</id>
+				<id>283</id>
 				<edge_type>1</edge_type>
 				<source_obj>92</source_obj>
 				<sink_obj>93</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_250">
-				<id>283</id>
+				<id>284</id>
 				<edge_type>1</edge_type>
 				<source_obj>237</source_obj>
 				<sink_obj>93</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_251">
-				<id>284</id>
+				<id>285</id>
 				<edge_type>1</edge_type>
 				<source_obj>93</source_obj>
 				<sink_obj>94</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_252">
-				<id>285</id>
+				<id>286</id>
 				<edge_type>1</edge_type>
 				<source_obj>91</source_obj>
 				<sink_obj>95</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_253">
-				<id>286</id>
+				<id>287</id>
 				<edge_type>1</edge_type>
 				<source_obj>19</source_obj>
 				<sink_obj>95</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_254">
-				<id>287</id>
+				<id>288</id>
 				<edge_type>1</edge_type>
 				<source_obj>95</source_obj>
 				<sink_obj>96</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_255">
-				<id>288</id>
+				<id>289</id>
 				<edge_type>1</edge_type>
 				<source_obj>94</source_obj>
 				<sink_obj>96</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_256">
-				<id>289</id>
+				<id>290</id>
 				<edge_type>1</edge_type>
 				<source_obj>244</source_obj>
 				<sink_obj>96</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_257">
-				<id>290</id>
+				<id>291</id>
 				<edge_type>1</edge_type>
 				<source_obj>96</source_obj>
 				<sink_obj>97</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_258">
-				<id>291</id>
+				<id>292</id>
 				<edge_type>1</edge_type>
 				<source_obj>87</source_obj>
 				<sink_obj>97</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_259">
-				<id>292</id>
+				<id>293</id>
 				<edge_type>1</edge_type>
 				<source_obj>97</source_obj>
 				<sink_obj>98</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_260">
-				<id>293</id>
+				<id>294</id>
 				<edge_type>1</edge_type>
 				<source_obj>44</source_obj>
 				<sink_obj>98</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_261">
-				<id>294</id>
+				<id>295</id>
 				<edge_type>1</edge_type>
 				<source_obj>40</source_obj>
 				<sink_obj>99</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_262">
-				<id>295</id>
+				<id>296</id>
 				<edge_type>1</edge_type>
 				<source_obj>18</source_obj>
 				<sink_obj>99</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_263">
-				<id>296</id>
+				<id>297</id>
 				<edge_type>1</edge_type>
 				<source_obj>98</source_obj>
 				<sink_obj>100</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_264">
-				<id>297</id>
+				<id>298</id>
 				<edge_type>1</edge_type>
 				<source_obj>17</source_obj>
 				<sink_obj>100</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_265">
-				<id>298</id>
+				<id>299</id>
 				<edge_type>1</edge_type>
 				<source_obj>51</source_obj>
 				<sink_obj>101</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_266">
-				<id>299</id>
+				<id>300</id>
 				<edge_type>1</edge_type>
 				<source_obj>16</source_obj>
 				<sink_obj>101</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_267">
-				<id>300</id>
+				<id>301</id>
 				<edge_type>2</edge_type>
 				<source_obj>42</source_obj>
 				<sink_obj>102</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_268">
-				<id>345</id>
+				<id>346</id>
 				<edge_type>2</edge_type>
 				<source_obj>37</source_obj>
 				<sink_obj>42</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_269">
-				<id>346</id>
+				<id>347</id>
 				<edge_type>2</edge_type>
 				<source_obj>42</source_obj>
 				<sink_obj>107</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_270">
-				<id>347</id>
+				<id>348</id>
 				<edge_type>2</edge_type>
 				<source_obj>42</source_obj>
 				<sink_obj>103</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_271">
-				<id>348</id>
+				<id>349</id>
 				<edge_type>2</edge_type>
 				<source_obj>103</source_obj>
 				<sink_obj>42</sink_obj>
 				<is_back_edge>1</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_272">
-				<id>349</id>
+				<id>350</id>
 				<edge_type>4</edge_type>
 				<source_obj>44</source_obj>
 				<sink_obj>100</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_273">
-				<id>350</id>
+				<id>351</id>
 				<edge_type>4</edge_type>
 				<source_obj>43</source_obj>
 				<sink_obj>101</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_274">
-				<id>351</id>
+				<id>352</id>
 				<edge_type>4</edge_type>
 				<source_obj>33</source_obj>
 				<sink_obj>38</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_275">
-				<id>352</id>
+				<id>353</id>
 				<edge_type>4</edge_type>
 				<source_obj>34</source_obj>
 				<sink_obj>104</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_276">
-				<id>353</id>
+				<id>354</id>
 				<edge_type>4</edge_type>
 				<source_obj>33</source_obj>
 				<sink_obj>99</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_277">
-				<id>354</id>
+				<id>355</id>
 				<edge_type>4</edge_type>
 				<source_obj>34</source_obj>
 				<sink_obj>44</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_278">
-				<id>355</id>
+				<id>356</id>
 				<edge_type>4</edge_type>
 				<source_obj>34</source_obj>
 				<sink_obj>100</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_279">
-				<id>356</id>
+				<id>357</id>
 				<edge_type>4</edge_type>
 				<source_obj>35</source_obj>
 				<sink_obj>43</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_280">
-				<id>357</id>
+				<id>358</id>
 				<edge_type>4</edge_type>
 				<source_obj>35</source_obj>
 				<sink_obj>101</sink_obj>
 				<is_back_edge>0</is_back_edge>
 			</item>
 			<item class_id_reference="20" object_id="_281">
-				<id>358</id>
+				<id>359</id>
 				<edge_type>4</edge_type>
 				<source_obj>38</source_obj>
 				<sink_obj>99</sink_obj>

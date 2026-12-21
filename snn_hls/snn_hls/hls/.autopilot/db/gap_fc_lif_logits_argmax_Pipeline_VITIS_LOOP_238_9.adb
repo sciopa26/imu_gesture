@@ -3924,7 +3924,7 @@
               <coreId>4294967295</coreId>
               <rtlModuleName></rtlModuleName>
             </Obj>
-            <bitwidth>25</bitwidth>
+            <bitwidth>26</bitwidth>
           </Value>
           <Asap>3</Asap>
           <Alap>3</Alap>
@@ -3982,7 +3982,7 @@
               <coreId>94</coreId>
               <rtlModuleName></rtlModuleName>
             </Obj>
-            <bitwidth>9</bitwidth>
+            <bitwidth>10</bitwidth>
           </Value>
           <Asap>2</Asap>
           <Alap>2</Alap>
@@ -4040,7 +4040,7 @@
               <coreId>4294967295</coreId>
               <rtlModuleName></rtlModuleName>
             </Obj>
-            <bitwidth>25</bitwidth>
+            <bitwidth>26</bitwidth>
           </Value>
           <Asap>3</Asap>
           <Alap>3</Alap>
@@ -4088,7 +4088,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>mac_muladd_16s_9s_28s_28_4_1_U441</rtlName>
+              <rtlName>mac_muladd_16s_10s_28s_28_4_1_U441</rtlName>
               <control>auto</control>
               <opType>mul</opType>
               <implIndex>dsp_slice</implIndex>
@@ -4098,7 +4098,7 @@
               <coreId>116</coreId>
               <rtlModuleName></rtlModuleName>
             </Obj>
-            <bitwidth>25</bitwidth>
+            <bitwidth>26</bitwidth>
           </Value>
           <Asap>3</Asap>
           <Alap>3</Alap>
@@ -4207,7 +4207,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>mac_muladd_16s_9s_28s_28_4_1_U441</rtlName>
+              <rtlName>mac_muladd_16s_10s_28s_28_4_1_U441</rtlName>
               <control>auto</control>
               <opType>sext</opType>
               <implIndex>dsp_slice</implIndex>
@@ -4265,7 +4265,7 @@
                 </item>
               </inlineStackInfo>
               <originalName></originalName>
-              <rtlName>mac_muladd_16s_9s_28s_28_4_1_U441</rtlName>
+              <rtlName>mac_muladd_16s_10s_28s_28_4_1_U441</rtlName>
               <control>auto</control>
               <opType>add</opType>
               <implIndex>dsp_slice</implIndex>
@@ -8092,7 +8092,7 @@
             </item>
             <item>
               <first>(1Bits)</first>
-              <second>9</second>
+              <second>10</second>
             </item>
             <item>
               <first>(2Banks)</first>
@@ -8100,7 +8100,7 @@
             </item>
             <item>
               <first>(3W*Bits*Banks)</first>
-              <second>1440</second>
+              <second>1600</second>
             </item>
             <item>
               <first>BRAM</first>
@@ -8640,7 +8640,7 @@
           </second>
         </item>
         <item>
-          <first>mac_muladd_16s_9s_28s_28_4_1_U441</first>
+          <first>mac_muladd_16s_10s_28s_28_4_1_U441</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>

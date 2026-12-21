@@ -16,7 +16,7 @@ port (
     ap_done : OUT STD_LOGIC;
     ap_idle : OUT STD_LOGIC;
     ap_ready : OUT STD_LOGIC;
-    sext_ln55 : IN STD_LOGIC_VECTOR (12 downto 0);
+    sext_ln55 : IN STD_LOGIC_VECTOR (11 downto 0);
     mul_ln68 : IN STD_LOGIC_VECTOR (7 downto 0);
     udiv_ln2 : IN STD_LOGIC_VECTOR (6 downto 0);
     udiv_ln67_1 : IN STD_LOGIC_VECTOR (6 downto 0);

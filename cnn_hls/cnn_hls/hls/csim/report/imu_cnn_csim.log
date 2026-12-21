@@ -1,6 +1,5 @@
 INFO: [SIM 2] *************** CSIM start ***************
-   Compiling ../../../../imu_cnn_tb.cpp in debug mode
-   Generating csim.exe
+make: 'csim.exe' is up to date.
 BASE_DIR: /home/daniele/Documents/embedded_systems/imu_gesture/CNN/train_log/test
 SEQ: 6x64 (flat 384)
 Samples/class: ALL

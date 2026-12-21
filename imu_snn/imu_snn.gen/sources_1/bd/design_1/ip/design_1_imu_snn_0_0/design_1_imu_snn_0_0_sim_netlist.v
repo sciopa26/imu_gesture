@@ -2,7 +2,7 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-// Date        : Wed Dec 16 14:11:36 2026
+// Date        : Sun Dec 20 14:19:49 2026
 // Host        : daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/daniele/Documents/embedded_systems/imu_gesture/imu_snn/imu_snn.gen/sources_1/bd/design_1/ip/design_1_imu_snn_0_0/design_1_imu_snn_0_0_sim_netlist.v
@@ -1335,8 +1335,8 @@ module design_1_imu_snn_0_0_imu_snn
         .grp_fu_351_p_din0({grp_conv2_lif_maxpool_fu_259_grp_fu_351_p_din0[50],grp_conv2_lif_maxpool_fu_259_grp_fu_351_p_din0[4:0]}),
         .\r_stage_reg[5] (grp_delta_encode_fu_191_n_3),
         .reset(reset),
-        .\tmp_reg_685_reg[0] (imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2_q0),
-        .\tmp_reg_685_reg[0]_0 (imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q0),
+        .\tmp_reg_687_reg[0] (imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2_q0),
+        .\tmp_reg_687_reg[0]_0 (imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_q0),
         .\trunc_ln106_reg_793_reg[0]_0 (grp_conv2_lif_maxpool_fu_259_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1_address0),
         .\trunc_ln106_reg_793_reg[1]_0 (grp_conv2_lif_maxpool_fu_259_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_address0),
         .\udiv_ln1_cast_reg_783_reg[7]_0 (grp_fu_351_p2));
@@ -5754,7 +5754,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool
   wire [4:0]Q;
   wire [5:1]SHIFT_LEFT;
   wire [0:0]WEA;
-  wire [8:0]acc_reg_862_reg;
+  wire [7:0]acc_reg_862_reg;
   wire [7:0]add_ln52_1_fu_390_p2;
   wire [7:0]add_ln52_1_reg_839;
   wire \add_ln52_1_reg_839[1]_i_1_n_2 ;
@@ -5921,7 +5921,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool
   wire [7:0]phi_mul_load_reg_831;
   wire [5:0]phi_urem_reg_267_reg;
   wire \pt_reg_244_reg_n_2_[5] ;
-  wire [8:0]q0;
+  wire [7:0]q0;
   wire \r_stage_reg[6] ;
   wire [1:0]ram_reg;
   wire ram_reg_i_14_n_2;
@@ -6048,12 +6048,6 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool
         .CE(ap_CS_fsm_state3),
         .D(q0[7]),
         .Q(acc_reg_862_reg[7]),
-        .R(1'b0));
-  FDRE \acc_reg_862_reg[12] 
-       (.C(ap_clk),
-        .CE(ap_CS_fsm_state3),
-        .D(q0[8]),
-        .Q(acc_reg_862_reg[8]),
         .R(1'b0));
   FDRE \acc_reg_862_reg[4] 
        (.C(ap_clk),
@@ -8419,8 +8413,8 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool
   design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R weights_CONV1_B_U
        (.Q(p_shl_fu_416_p3),
         .ap_clk(ap_clk),
-        .\q0_reg[8]_0 (q0),
-        .\q0_reg[8]_1 (ce0));
+        .\q0_reg[7]_0 (q0),
+        .\q0_reg[7]_1 (ce0));
   LUT1 #(
     .INIT(2'h1)) 
     \xor_ln67_1_reg_997[0]_i_1 
@@ -8588,7 +8582,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
   input [0:0]xor_ln67_reg_992;
   input [0:0]xor_ln67_2_reg_1002;
   input \ap_CS_fsm_reg[15] ;
-  input [8:0]p_reg_reg;
+  input [7:0]p_reg_reg;
   input ap_rst_n;
   input [3:0]p_reg_reg_0;
   input ram_reg_1;
@@ -8775,7 +8769,8 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
   wire flow_control_loop_pipe_sequential_init_U_n_32;
   wire flow_control_loop_pipe_sequential_init_U_n_33;
   wire flow_control_loop_pipe_sequential_init_U_n_34;
-  wire flow_control_loop_pipe_sequential_init_U_n_40;
+  wire flow_control_loop_pipe_sequential_init_U_n_35;
+  wire flow_control_loop_pipe_sequential_init_U_n_41;
   wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_ready;
   wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_i_2_n_2;
   wire grp_conv1_lif_maxpool_fu_217_imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_ce1;
@@ -8842,7 +8837,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
   wire p_ZN7weights7CONV1_WE_3_U_n_9;
   wire [2:0]p_ZN7weights7CONV1_WE_3_load_reg_1835;
   wire [8:0]p_ZN7weights7CONV1_WE_4_load_reg_1850;
-  wire [8:0]p_reg_reg;
+  wire [7:0]p_reg_reg;
   wire [3:0]p_reg_reg_0;
   wire [5:0]q0_reg;
   wire [7:0]q0_reg__0;
@@ -8997,7 +8992,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
   LUT3 #(
     .INIT(8'h80)) 
     \acc_03_fu_130[23]_i_1 
-       (.I0(p_reg_reg[8]),
+       (.I0(p_reg_reg[7]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
         .O(\acc_03_fu_130[23]_i_1_n_2 ));
@@ -9009,20 +9004,20 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
         .D(C[6]),
         .Q(acc_03_fu_130[10]),
         .R(1'b0));
-  FDRE #(
+  FDSE #(
     .INIT(1'b0)) 
     \acc_03_fu_130_reg[11] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(C[7]),
+        .D(flow_control_loop_pipe_sequential_init_U_n_23),
         .Q(acc_03_fu_130[11]),
-        .R(1'b0));
+        .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
     \acc_03_fu_130_reg[12] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_23),
+        .D(flow_control_loop_pipe_sequential_init_U_n_24),
         .Q(acc_03_fu_130[12]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9030,7 +9025,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[13] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_24),
+        .D(flow_control_loop_pipe_sequential_init_U_n_25),
         .Q(acc_03_fu_130[13]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9038,7 +9033,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[14] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_25),
+        .D(flow_control_loop_pipe_sequential_init_U_n_26),
         .Q(acc_03_fu_130[14]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9046,7 +9041,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[15] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_26),
+        .D(flow_control_loop_pipe_sequential_init_U_n_27),
         .Q(acc_03_fu_130[15]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9054,7 +9049,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[16] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_27),
+        .D(flow_control_loop_pipe_sequential_init_U_n_28),
         .Q(acc_03_fu_130[16]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9062,7 +9057,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[17] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_28),
+        .D(flow_control_loop_pipe_sequential_init_U_n_29),
         .Q(acc_03_fu_130[17]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9070,7 +9065,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[18] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_29),
+        .D(flow_control_loop_pipe_sequential_init_U_n_30),
         .Q(acc_03_fu_130[18]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9078,7 +9073,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[19] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_30),
+        .D(flow_control_loop_pipe_sequential_init_U_n_31),
         .Q(acc_03_fu_130[19]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9086,7 +9081,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[20] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_31),
+        .D(flow_control_loop_pipe_sequential_init_U_n_32),
         .Q(acc_03_fu_130[20]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9094,7 +9089,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[21] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_32),
+        .D(flow_control_loop_pipe_sequential_init_U_n_33),
         .Q(acc_03_fu_130[21]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9102,7 +9097,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[22] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_33),
+        .D(flow_control_loop_pipe_sequential_init_U_n_34),
         .Q(acc_03_fu_130[22]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDSE #(
@@ -9110,7 +9105,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
     \acc_03_fu_130_reg[23] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5_reg_0),
-        .D(flow_control_loop_pipe_sequential_init_U_n_34),
+        .D(flow_control_loop_pipe_sequential_init_U_n_35),
         .Q(acc_03_fu_130[23]),
         .S(\acc_03_fu_130[23]_i_1_n_2 ));
   FDRE #(
@@ -9898,9 +9893,10 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
         .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_0(flow_control_loop_pipe_sequential_init_U_n_24),
         .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_1(flow_control_loop_pipe_sequential_init_U_n_25),
         .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_10(flow_control_loop_pipe_sequential_init_U_n_34),
-        .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11(\ic_fu_134_reg_n_2_[2] ),
-        .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12(\ic_fu_134_reg_n_2_[0] ),
-        .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_i_2_n_2),
+        .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11(flow_control_loop_pipe_sequential_init_U_n_35),
+        .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12(\ic_fu_134_reg_n_2_[2] ),
+        .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13(\ic_fu_134_reg_n_2_[0] ),
+        .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_14(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_i_2_n_2),
         .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_2(flow_control_loop_pipe_sequential_init_U_n_26),
         .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_3(flow_control_loop_pipe_sequential_init_U_n_27),
         .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_4(flow_control_loop_pipe_sequential_init_U_n_28),
@@ -9910,7 +9906,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
         .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_8(flow_control_loop_pipe_sequential_init_U_n_32),
         .grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_9(flow_control_loop_pipe_sequential_init_U_n_33),
         .ic_fu_1340(ic_fu_1340),
-        .\ic_fu_134_reg[0] (flow_control_loop_pipe_sequential_init_U_n_40),
+        .\ic_fu_134_reg[0] (flow_control_loop_pipe_sequential_init_U_n_41),
         .\ic_fu_134_reg[2] (\ic_fu_134_reg[2]_0 ),
         .mul_ln67_fu_827_p0(mul_ln67_fu_827_p0),
         .\mul_ln67_reg_1487_reg[2] (\ic_fu_134_reg_n_2_[3] ),
@@ -9940,7 +9936,7 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4
   FDRE \ic_7_reg_1477_reg[0] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(flow_control_loop_pipe_sequential_init_U_n_40),
+        .D(flow_control_loop_pipe_sequential_init_U_n_41),
         .Q(ic_7_reg_1477[0]),
         .R(1'b0));
   FDRE \ic_7_reg_1477_reg[3] 
@@ -11605,18 +11601,18 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h01A4003F01F3000E000501AE018A01C10023006001D1018B01ED003F0029005E),
-    .INIT_01(256'h01DC00290019002D018400390199000E01A7004201A801D40189001A01DF01C6),
-    .INIT_02(256'h01D601F3006901B4005E00730023018401F001F60056007C01F401D801F40046),
-    .INIT_03(256'h003F00BE004801D801F2000601C001A90025000F00340019000D015A01C90006),
-    .INIT_04(256'h018700320054001901B8005D00100015000301C9015E01F20178004B01F301A3),
-    .INIT_05(256'h0019002C0170005E000701F601CF01F300150028001B001B01BD01FD01B701F5),
-    .INIT_06(256'h01A601EB01DC01EC01E0002801BB01AD01660057006B01CA01AD005501940039),
-    .INIT_07(256'h01FA01C7000300040008003D01D5015C01DB0021002B003E01B7000401AC007E),
-    .INIT_08(256'h0050001D01B500420011003E000A0059002101FC01F301690043006501AC0010),
-    .INIT_09(256'h018B01D801A701ED01F601F9003201CF01CE01CD01CE002A00390038004801E6),
-    .INIT_0A(256'h01C601F4004F00230028005501D901E80033004E01D5004401BB01F7000D01A9),
-    .INIT_0B(256'h01D601A5007101B301D8001D00180196003301D701F3008600100049002E0067),
+    .INIT_00(256'h01D3003801DD01FF0050014B01DB000E001701DC01BB01F101E2005B01C801F9),
+    .INIT_01(256'h0002000C003801F701C0001F01BD002101A2004C0182002401DD01F201F101E3),
+    .INIT_02(256'h006901A9003501BA0036004F01B401D701CC01D801C2008E01F2000C01EC0045),
+    .INIT_03(256'h0032008C003901F201F1000201B601DB00070021004F003C01E20181019B0030),
+    .INIT_04(256'h000700510032003601E000180004019C000100320184003501D4008A000501BF),
+    .INIT_05(256'h0019002E01D701F401C7004601A701A401E5007801C901FC01C8003401F201E5),
+    .INIT_06(256'h017D01FE005601B301CE00670184002901DD01DF000E01F501ED002901B00016),
+    .INIT_07(256'h01B701C7002201E10015004A016C018801C6003301FE004F01FE01C700070030),
+    .INIT_08(256'h002601DF01EB01D1003E019F0029002E001901FC000101A60014004701410038),
+    .INIT_09(256'h018C01FF01CA000D00030083002D01C001F80035002C000E004E0066004801F8),
+    .INIT_0A(256'h01C100110048000E00A201F30010001A00150038007801C601E701A901E501D6),
+    .INIT_0B(256'h01C401C901D801C901E10098000001B101EE01E9005F006F003C01FB002A01DD),
     .INIT_0C(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0D(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0E(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -11857,18 +11853,18 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h01B30024003701E701DB000301FC018F01E701BF01F201DC0055003F01F30045),
-    .INIT_01(256'h003B01E0001E01D4015A000A01C401F701F0001E01BE01FF01F201F7002901BE),
-    .INIT_02(256'h01D10079005B005301F80039001801E4000F01D4002F009C01DE01F301D20014),
-    .INIT_03(256'h0075009D01AF01A201E801F8019301A001EA01B701E001BE0073014601E001CF),
-    .INIT_04(256'h017B001C01D401B401EA003C001001EF004A01F8002D01EB01DF0029001B01EE),
-    .INIT_05(256'h01C70018016B006101EE01B401BC003601C601EC01FC000A01D201F201B60035),
-    .INIT_06(256'h01F400180008000F018801E3004901E5002B01D401D901C701D20044002601C7),
-    .INIT_07(256'h01BA01D300260027000A01D501F301CD0013004101F601BF01C601F0018A0090),
-    .INIT_08(256'h00330050003D01CD002D00740164000F01B30033000E01E7000701E801FA01C2),
-    .INIT_09(256'h01B1005B0056018C01DB01F701F501EF000601CF0037001001BE019E00350031),
-    .INIT_0A(256'h001D0043004601C2003D000401E8018701AE000D0004007100220029006A01F9),
-    .INIT_0B(256'h01D801B7000001DD01DF017A001601E8003D007E0173004901C100240011005F),
+    .INIT_00(256'h01DE0018002701D6004C0185002C01F501F6018201E500170030002C019C0002),
+    .INIT_01(256'h004D01D00039019101A701F101C801FA01C7000B018F0045003901DE001B01DE),
+    .INIT_02(256'h0040000E003F003E01F8002601BE01EE01F701CB01BD007801DF001001C4000F),
+    .INIT_03(256'h00570082019401D201F001F601A901C801DB01C401FD01E70034016101BC01E8),
+    .INIT_04(256'h01EF002E01A601C401FF01FF01FA017E0023003C000801E50017003E001801EE),
+    .INIT_05(256'h01D7001C01BA000701B001FA01A501FE01B1004101B801F501BB004401FA0034),
+    .INIT_06(256'h01DF001D008101D80195002F01E9005F0065019901BC01C101FD0020001001E2),
+    .INIT_07(256'h019A01D2003301FD000701EC01A800010000004501B201C501F4018701F90042),
+    .INIT_08(256'h01F20007003601B2004701E801B1001D01CD002F001801E401C701DB01AC01CC),
+    .INIT_09(256'h01AD0066004B01DA01AD006801FA01D500190037009301DF01B401C6003F0019),
+    .INIT_0A(256'h001E0041002601CE006C01C4002401D001BF0000008B0001000701E1001B0017),
+    .INIT_0B(256'h01D801AD016D01E301D601F7001500190011008101E90052000E01DD000601DF),
     .INIT_0C(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0D(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0E(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -12144,18 +12140,18 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h01FF005101DB002301BC01D001C501ED0029008901D501E1000F00AE005B01BC),
-    .INIT_01(256'h003301E000340039014701B601AE000401BC003001CD01F201A6002F01CB000D),
-    .INIT_02(256'h018C003C0023019201CD017D01FB005201FE003301F1004A0039001C002B000A),
-    .INIT_03(256'h00AC0002000101AE001601E6002C01F00024002901FA003701FA017D001B01F4),
-    .INIT_04(256'h01BC006E01FA0004001901DF01DF01C301F30001018801B7002C01BE01F10053),
-    .INIT_05(256'h01BC0029019F0064004E01B0002F01F501E201E101B101ED0008004F01DB0009),
-    .INIT_06(256'h01D601C5002F01FA01FA0003003001A80159004B01F4000F0019003201FB01A9),
-    .INIT_07(256'h01BD002B004801D701B201CB0012016C01DE01B700330008000E000201A10035),
-    .INIT_08(256'h01B90041003001C7003A002401A601C701BF006C01E5016C01EC004701BA0071),
-    .INIT_09(256'h01D80055003801C9001C0186016900110021018901CA000D01D6019301C6002C),
-    .INIT_0A(256'h01E301F80018005E003B01C301BC01A801EB01B9019301B10037001E005F018B),
-    .INIT_0B(256'h01D6003601DB01D10036017E005A01A60073007A0000006201C7000801BC0041),
+    .INIT_00(256'h001B004601D30003003101860006000C001D003101C900070004004F000001C0),
+    .INIT_01(256'h003801D9003C01E70197019D01B0000B01A60010019D003A0006000A01D00012),
+    .INIT_02(256'h01DD0009001E01E501E401B201B5004601FC000601A4004D001F001C01F9000F),
+    .INIT_03(256'h007601F801EA01C0001801E0002501EB0009002601FB005301E0018901F901FF),
+    .INIT_04(256'h0039006A01D60018000C019401A3016701D40037017301B6005B01BF01E50041),
+    .INIT_05(256'h01C4004301C8000C001101F1003401DF01E60025019201E301E2006400340024),
+    .INIT_06(256'h01E101C4008C01E501DA007601DF002701D701E001CB00070024002801E101DD),
+    .INIT_07(256'h01DA0003005101CE01C801EE01F4017F01A801AB01E7000D003A018C001501EE),
+    .INIT_08(256'h018D0017002001B6003B01E301E001E401BF006401ED019401A0005601AE0063),
+    .INIT_09(256'h01B70063005301D901E001EF019401D5002B01F4000C000601CB01C901C901F8),
+    .INIT_0A(256'h002201F901F400550027019B01DE01E9000A01C5001B0180000E01F4001601B4),
+    .INIT_0B(256'h01E801FD016A01EB002101C4004B01BD004F008300300075000F01D601C601C1),
     .INIT_0C(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0D(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0E(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -12643,18 +12639,18 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h000501E901D201FA0016009701FD002301EE005E004D005701E1008200710034),
-    .INIT_01(256'h003701A2003E01B501A80024002501DD01E401E801E101C401A6003C01E901EA),
-    .INIT_02(256'h019B0053019901AF001F019D003A002A0004003C01FB01FB005601E1000001BA),
-    .INIT_03(256'h0033009701C40192000901F6003101FF0039002C01F501EE0055017101EE01E7),
-    .INIT_04(256'h01C80053002B00220030000101D701F8018A000F0187018701B901C10003003D),
-    .INIT_05(256'h01C001EB001D00010003000E0032002801CC002601D4004201C7001F01D801FA),
-    .INIT_06(256'h01E900090031001C01AC00590014001B000D01C3001A004001AA0010008101D8),
-    .INIT_07(256'h0195005801CE01F101D0003F006E0168003C00040035003601CC0045019F01D1),
-    .INIT_08(256'h01F601A101B7019D01BC0077015D00120185004B002F0003000701FB01BB005B),
-    .INIT_09(256'h01A301CE01EC01CF001501910168000001C001AC01E10027004D001101A10052),
-    .INIT_0A(256'h002401EE001501E1006B003700060183000301E70020018D01C70019008D002B),
-    .INIT_0B(256'h00380037019A01D2002101AF001B01D3002F006501EE01F001C8000A01890069),
+    .INIT_00(256'h002301E601D301EE00590000001E000A01E8002C000E004101DA001F00240013),
+    .INIT_01(256'h003401B2004501A301E10012000F01EB01D201C20197001E0015002601DA01DD),
+    .INIT_02(256'h01AC003701C701FF001901B901CE001701FD0012018F0016003201DF01CA01D9),
+    .INIT_03(256'h0007007C01B5019A001301D8004001CC0023002C01E2000B0038018201D601E3),
+    .INIT_04(256'h0049004C003D0018001E01AB01AA01C1019A0007016C018801D4019901F1002A),
+    .INIT_05(256'h01D90008004301AB01F70042002E003401F4007901B3004801AA003600230003),
+    .INIT_06(256'h001901DA007D000301AF00BF01DA0056005C01AD01EA000001CC000A001C002C),
+    .INIT_07(256'h01C8001701E4000B01EE006100470179002901E501F2005A01DD01D001DA01B5),
+    .INIT_08(256'h01B401AC01D301B901DD003F01B400200183004F0013001301CE000401CE0040),
+    .INIT_09(256'h018001F5001D01C601CA01F601B601AE01B100250022000A003E004401BF0011),
+    .INIT_0A(256'h002901E601DE01F8004601F501FB01D2002801D30051019C01AE000A00420008),
+    .INIT_0B(256'h007301E7017401EC000301BC01F10011000C00680020001C001701D501AF01FB),
     .INIT_0C(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0D(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0E(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -12804,18 +12800,18 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h002B01E001DF001E0172002C0174001B01CF003B01D601CD0049007F01B301C5),
-    .INIT_01(256'h0002001001E901BE017E01F001D401D501E3000901FC01F6019501EF0019002E),
-    .INIT_02(256'h0189003B0156015501BD01CF00BD01E5000201AF0046004C01D701B901C70027),
-    .INIT_03(256'h006300A201ED017E0017005601E5000D01BA004701E9002F004E018A003701FA),
-    .INIT_04(256'h0195003901E201E701C701CF000E0010003D017B000A018101E6006D000801DA),
-    .INIT_05(256'h01E201D10018004901D3001401D5004C01F501D201E4005401E0003501FD01DD),
-    .INIT_06(256'h01FD01E701D30060005E002201F2004101C501C9001C004D01B1000900AB0176),
-    .INIT_07(256'h01BD0004002A001F004A01F4008A019001F701E9003801FC01CF006801BD01CB),
-    .INIT_08(256'h01FC0054002600050062002101B201CC01D701D801A101F3004E01FE01A101CA),
-    .INIT_09(256'h00540061007D017E000D01D001EC01F7005501FA004401A0007A000001CA01F1),
-    .INIT_0A(256'h01CC01CF01C301EB006201EB002701B001C901CB01E00185002E001701D901D9),
-    .INIT_0B(256'h01FA004301F001AC01FE01DE0041001D0025007E01C7001201C4003201EF005A),
+    .INIT_00(256'h003D01E501DA003001F801C801C101F501CE002501BD01A7001A002F01AE01BB),
+    .INIT_01(256'h0003001001D401CA01B601D001C901E301ED01DD0190005A01FC01ED000D001D),
+    .INIT_02(256'h018D002B01BD01D201EA01D8000301F901F501D10186005301D101BD0194002B),
+    .INIT_03(256'h0019009701D8014600090024000F01C901BE003201BD00440034018C000901F3),
+    .INIT_04(256'h0014003001F701D001960184000701EF005E015201E3018A01CA0018001101B0),
+    .INIT_05(256'h000201EA003801EA01AB003C01AD0068003001F001D4007501BC004D006001F1),
+    .INIT_06(256'h005D0187001D006E001B009301B00077001D01B101FA01F401B60005002C0019),
+    .INIT_07(256'h001A019A00270066006D0037005E019701EA01C701F6001701D301E801D601E3),
+    .INIT_08(256'h01D1001D01FC00290029001B01F001F001A3001601CF0019002A0005019D01B2),
+    .INIT_09(256'h01FC005E00AA019101A400170056017C004A007300AF01640058003000010190),
+    .INIT_0A(256'h000301C001A801EC0050019C001801DD001201D501F601E301FB000D01D001C9),
+    .INIT_0B(256'h000E01E4000101A601CF01C80015006A0002008C01D400250017000D01FF0004),
     .INIT_0C(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0D(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0E(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -12977,13 +12973,13 @@ endmodule
 
 (* ORIG_REF_NAME = "imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R" *) 
 module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R
-   (\q0_reg[8]_0 ,
+   (\q0_reg[7]_0 ,
     Q,
-    \q0_reg[8]_1 ,
+    \q0_reg[7]_1 ,
     ap_clk);
-  output [8:0]\q0_reg[8]_0 ;
+  output [7:0]\q0_reg[7]_0 ;
   input [3:0]Q;
-  input [0:0]\q0_reg[8]_1 ;
+  input [0:0]\q0_reg[7]_1 ;
   input ap_clk;
 
   wire [3:0]Q;
@@ -12996,142 +12992,128 @@ module design_1_imu_snn_0_0_imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1
   wire \q0[5]_i_1_n_2 ;
   wire \q0[6]_i_1_n_2 ;
   wire \q0[7]_i_1_n_2 ;
-  wire \q0[8]_i_1_n_2 ;
-  wire [8:0]\q0_reg[8]_0 ;
-  wire [0:0]\q0_reg[8]_1 ;
+  wire [7:0]\q0_reg[7]_0 ;
+  wire [0:0]\q0_reg[7]_1 ;
 
   (* SOFT_HLUTNM = "soft_lutpair165" *) 
   LUT4 #(
-    .INIT(16'hB408)) 
+    .INIT(16'h2BDF)) 
     \q0[0]_i_1 
-       (.I0(Q[0]),
-        .I1(Q[3]),
-        .I2(Q[2]),
-        .I3(Q[1]),
+       (.I0(Q[3]),
+        .I1(Q[2]),
+        .I2(Q[1]),
+        .I3(Q[0]),
         .O(\q0[0]_i_1_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair165" *) 
   LUT4 #(
-    .INIT(16'h783F)) 
+    .INIT(16'h95B0)) 
     \q0[1]_i_1 
-       (.I0(Q[2]),
-        .I1(Q[3]),
-        .I2(Q[1]),
-        .I3(Q[0]),
+       (.I0(Q[3]),
+        .I1(Q[0]),
+        .I2(Q[2]),
+        .I3(Q[1]),
         .O(\q0[1]_i_1_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair166" *) 
   LUT4 #(
-    .INIT(16'h0AB2)) 
+    .INIT(16'h68CD)) 
     \q0[2]_i_1 
        (.I0(Q[3]),
         .I1(Q[1]),
-        .I2(Q[0]),
-        .I3(Q[2]),
+        .I2(Q[2]),
+        .I3(Q[0]),
         .O(\q0[2]_i_1_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair166" *) 
   LUT4 #(
-    .INIT(16'h7732)) 
+    .INIT(16'h9A97)) 
     \q0[3]_i_1 
-       (.I0(Q[3]),
-        .I1(Q[1]),
-        .I2(Q[2]),
-        .I3(Q[0]),
-        .O(\q0[3]_i_1_n_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair167" *) 
-  LUT4 #(
-    .INIT(16'h6A67)) 
-    \q0[4]_i_1 
-       (.I0(Q[3]),
-        .I1(Q[1]),
-        .I2(Q[2]),
-        .I3(Q[0]),
-        .O(\q0[4]_i_1_n_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair167" *) 
-  LUT4 #(
-    .INIT(16'h307B)) 
-    \q0[5]_i_1 
        (.I0(Q[3]),
         .I1(Q[2]),
         .I2(Q[0]),
         .I3(Q[1]),
+        .O(\q0[3]_i_1_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair167" *) 
+  LUT4 #(
+    .INIT(16'hABD2)) 
+    \q0[4]_i_1 
+       (.I0(Q[3]),
+        .I1(Q[2]),
+        .I2(Q[1]),
+        .I3(Q[0]),
+        .O(\q0[4]_i_1_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair167" *) 
+  LUT4 #(
+    .INIT(16'h43FB)) 
+    \q0[5]_i_1 
+       (.I0(Q[2]),
+        .I1(Q[3]),
+        .I2(Q[1]),
+        .I3(Q[0]),
         .O(\q0[5]_i_1_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair168" *) 
   LUT4 #(
-    .INIT(16'h84FC)) 
+    .INIT(16'h2076)) 
     \q0[6]_i_1 
-       (.I0(Q[1]),
-        .I1(Q[3]),
-        .I2(Q[2]),
+       (.I0(Q[3]),
+        .I1(Q[2]),
+        .I2(Q[1]),
         .I3(Q[0]),
         .O(\q0[6]_i_1_n_2 ));
-  LUT3 #(
-    .INIT(8'h87)) 
-    \q0[7]_i_1 
-       (.I0(Q[1]),
-        .I1(Q[3]),
-        .I2(Q[2]),
-        .O(\q0[7]_i_1_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair168" *) 
   LUT4 #(
-    .INIT(16'hA04B)) 
-    \q0[8]_i_1 
+    .INIT(16'h8C0A)) 
+    \q0[7]_i_1 
        (.I0(Q[3]),
-        .I1(Q[0]),
-        .I2(Q[1]),
-        .I3(Q[2]),
-        .O(\q0[8]_i_1_n_2 ));
+        .I1(Q[2]),
+        .I2(Q[0]),
+        .I3(Q[1]),
+        .O(\q0[7]_i_1_n_2 ));
   FDRE \q0_reg[0] 
        (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
+        .CE(\q0_reg[7]_1 ),
         .D(\q0[0]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [0]),
+        .Q(\q0_reg[7]_0 [0]),
         .R(1'b0));
   FDRE \q0_reg[1] 
        (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
+        .CE(\q0_reg[7]_1 ),
         .D(\q0[1]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [1]),
+        .Q(\q0_reg[7]_0 [1]),
         .R(1'b0));
   FDRE \q0_reg[2] 
        (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
+        .CE(\q0_reg[7]_1 ),
         .D(\q0[2]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [2]),
+        .Q(\q0_reg[7]_0 [2]),
         .R(1'b0));
   FDRE \q0_reg[3] 
        (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
+        .CE(\q0_reg[7]_1 ),
         .D(\q0[3]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [3]),
+        .Q(\q0_reg[7]_0 [3]),
         .R(1'b0));
   FDRE \q0_reg[4] 
        (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
+        .CE(\q0_reg[7]_1 ),
         .D(\q0[4]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [4]),
+        .Q(\q0_reg[7]_0 [4]),
         .R(1'b0));
   FDRE \q0_reg[5] 
        (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
+        .CE(\q0_reg[7]_1 ),
         .D(\q0[5]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [5]),
+        .Q(\q0_reg[7]_0 [5]),
         .R(1'b0));
   FDRE \q0_reg[6] 
        (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
+        .CE(\q0_reg[7]_1 ),
         .D(\q0[6]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [6]),
+        .Q(\q0_reg[7]_0 [6]),
         .R(1'b0));
   FDRE \q0_reg[7] 
        (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
+        .CE(\q0_reg[7]_1 ),
         .D(\q0[7]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [7]),
-        .R(1'b0));
-  FDRE \q0_reg[8] 
-       (.C(ap_clk),
-        .CE(\q0_reg[8]_1 ),
-        .D(\q0[8]_i_1_n_2 ),
-        .Q(\q0_reg[8]_0 [8]),
+        .Q(\q0_reg[7]_0 [7]),
         .R(1'b0));
 endmodule
 
@@ -13158,8 +13140,8 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool
     \udiv_ln1_cast_reg_783_reg[7]_0 ,
     ap_rst_n,
     DOBDO,
-    \tmp_reg_685_reg[0] ,
-    \tmp_reg_685_reg[0]_0 );
+    \tmp_reg_687_reg[0] ,
+    \tmp_reg_687_reg[0]_0 );
   output [1:0]D;
   output \ap_CS_fsm_reg[16]_0 ;
   output \ap_CS_fsm_reg[16]_1 ;
@@ -13181,8 +13163,8 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool
   input [7:0]\udiv_ln1_cast_reg_783_reg[7]_0 ;
   input ap_rst_n;
   input [0:0]DOBDO;
-  input [0:0]\tmp_reg_685_reg[0] ;
-  input [0:0]\tmp_reg_685_reg[0]_0 ;
+  input [0:0]\tmp_reg_687_reg[0] ;
+  input [0:0]\tmp_reg_687_reg[0]_0 ;
 
   wire [7:0]ADDRARDADDR;
   wire [7:0]ADDRBWRADDR;
@@ -13350,8 +13332,8 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool
   wire tmp_product__1_carry__0_i_3__0_n_2;
   wire tmp_product__1_carry__0_i_4__0_n_2;
   wire tmp_product__1_carry__0_i_5__0_n_2;
-  wire [0:0]\tmp_reg_685_reg[0] ;
-  wire [0:0]\tmp_reg_685_reg[0]_0 ;
+  wire [0:0]\tmp_reg_687_reg[0] ;
+  wire [0:0]\tmp_reg_687_reg[0]_0 ;
   wire [8:4]tmp_s_reg_704;
   wire [1:0]trunc_ln106_reg_793;
   wire [7:0]\trunc_ln106_reg_793_reg[0]_0 ;
@@ -14041,7 +14023,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool
         .D(ap_NS_fsm[14:13]),
         .DOBDO(DOBDO),
         .Q(Q[1]),
-        .add_ln112_fu_349_p2_carry__0_0(udiv_ln1),
+        .add_ln112_fu_351_p2_carry__0_0(udiv_ln1),
         .\ap_CS_fsm_reg[16] (\ap_CS_fsm_reg[16]_2 ),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter4_reg_0(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_n_23),
@@ -14054,13 +14036,13 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool
         .p_reg_reg_1({ap_CS_fsm_state16,ap_CS_fsm_state15,ap_CS_fsm_state14,ap_CS_fsm_state13}),
         .ram_reg(trunc_ln106_reg_793),
         .reset(reset),
-        .\tmp_reg_685_reg[0]_0 (\tmp_reg_685_reg[0] ),
-        .\tmp_reg_685_reg[0]_1 (\tmp_reg_685_reg[0]_0 ),
+        .\tmp_reg_687_reg[0]_0 (\tmp_reg_687_reg[0] ),
+        .\tmp_reg_687_reg[0]_1 (\tmp_reg_687_reg[0]_0 ),
         .\trunc_ln106_reg_793_reg[0] (\trunc_ln106_reg_793_reg[0]_0 ),
         .\trunc_ln106_reg_793_reg[1] (\trunc_ln106_reg_793_reg[1]_0 ),
         .xor_ln112_reg_803(xor_ln112_reg_803),
-        .\zext_ln106_2_cast_reg_611_reg[3]_0 (udiv_ln_cast_reg_788_reg__10),
-        .\zext_ln112_cast_reg_606_reg[3]_0 (udiv_ln112_1_cast_reg_778_reg__11),
+        .\zext_ln106_2_cast_reg_613_reg[3]_0 (udiv_ln_cast_reg_788_reg__10),
+        .\zext_ln112_cast_reg_608_reg[3]_0 (udiv_ln112_1_cast_reg_778_reg__11),
         .zext_ln113(zext_ln113));
   FDRE #(
     .INIT(1'b0)) 
@@ -15097,14 +15079,14 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
     p_reg_reg,
     p_reg_reg_0,
     ap_rst_n,
-    add_ln112_fu_349_p2_carry__0_0,
+    add_ln112_fu_351_p2_carry__0_0,
     DOBDO,
-    \tmp_reg_685_reg[0]_0 ,
-    \tmp_reg_685_reg[0]_1 ,
+    \tmp_reg_687_reg[0]_0 ,
+    \tmp_reg_687_reg[0]_1 ,
     p_reg_reg_1,
     zext_ln113,
-    \zext_ln106_2_cast_reg_611_reg[3]_0 ,
-    \zext_ln112_cast_reg_606_reg[3]_0 ,
+    \zext_ln106_2_cast_reg_613_reg[3]_0 ,
+    \zext_ln112_cast_reg_608_reg[3]_0 ,
     icmp_ln112);
   output \ap_CS_fsm_reg[16] ;
   output [19:0]C;
@@ -15123,14 +15105,14 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
   input p_reg_reg;
   input [9:0]p_reg_reg_0;
   input ap_rst_n;
-  input [7:0]add_ln112_fu_349_p2_carry__0_0;
+  input [7:0]add_ln112_fu_351_p2_carry__0_0;
   input [0:0]DOBDO;
-  input [0:0]\tmp_reg_685_reg[0]_0 ;
-  input [0:0]\tmp_reg_685_reg[0]_1 ;
+  input [0:0]\tmp_reg_687_reg[0]_0 ;
+  input [0:0]\tmp_reg_687_reg[0]_1 ;
   input [3:0]p_reg_reg_1;
   input [4:0]zext_ln113;
-  input [3:0]\zext_ln106_2_cast_reg_611_reg[3]_0 ;
-  input [3:0]\zext_ln112_cast_reg_606_reg[3]_0 ;
+  input [3:0]\zext_ln106_2_cast_reg_613_reg[3]_0 ;
+  input [3:0]\zext_ln112_cast_reg_608_reg[3]_0 ;
   input [0:0]icmp_ln112;
 
   wire [7:0]ADDRBWRADDR;
@@ -15139,75 +15121,75 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
   wire [0:0]DOBDO;
   wire [0:0]Q;
   wire RESIZE0;
-  wire [23:4]acc_03_fu_104;
-  wire \acc_03_fu_104[23]_i_1_n_2 ;
-  wire [23:4]acc_9_reg_700;
-  wire \acc_9_reg_700[10]_i_6_n_2 ;
-  wire \acc_9_reg_700[10]_i_7_n_2 ;
-  wire \acc_9_reg_700[10]_i_8_n_2 ;
-  wire \acc_9_reg_700[10]_i_9_n_2 ;
-  wire \acc_9_reg_700[14]_i_6_n_2 ;
-  wire \acc_9_reg_700[14]_i_7_n_2 ;
-  wire \acc_9_reg_700[14]_i_8_n_2 ;
-  wire \acc_9_reg_700[14]_i_9_n_2 ;
-  wire \acc_9_reg_700[18]_i_6_n_2 ;
-  wire \acc_9_reg_700[18]_i_7_n_2 ;
-  wire \acc_9_reg_700[18]_i_8_n_2 ;
-  wire \acc_9_reg_700[18]_i_9_n_2 ;
-  wire \acc_9_reg_700[22]_i_6_n_2 ;
-  wire \acc_9_reg_700[22]_i_7_n_2 ;
-  wire \acc_9_reg_700[22]_i_8_n_2 ;
-  wire \acc_9_reg_700[22]_i_9_n_2 ;
-  wire \acc_9_reg_700[23]_i_2_n_2 ;
-  wire \acc_9_reg_700[6]_i_5_n_2 ;
-  wire \acc_9_reg_700[6]_i_6_n_2 ;
-  wire \acc_9_reg_700[6]_i_7_n_2 ;
-  wire [23:4]acc_fu_542_p2;
-  wire acc_fu_542_p2__0_carry__0_n_2;
-  wire acc_fu_542_p2__0_carry__0_n_3;
-  wire acc_fu_542_p2__0_carry__0_n_4;
-  wire acc_fu_542_p2__0_carry__0_n_5;
-  wire acc_fu_542_p2__0_carry__1_n_2;
-  wire acc_fu_542_p2__0_carry__1_n_3;
-  wire acc_fu_542_p2__0_carry__1_n_4;
-  wire acc_fu_542_p2__0_carry__1_n_5;
-  wire acc_fu_542_p2__0_carry__2_n_2;
-  wire acc_fu_542_p2__0_carry__2_n_3;
-  wire acc_fu_542_p2__0_carry__2_n_4;
-  wire acc_fu_542_p2__0_carry__2_n_5;
-  wire acc_fu_542_p2__0_carry__3_n_3;
-  wire acc_fu_542_p2__0_carry__3_n_4;
-  wire acc_fu_542_p2__0_carry__3_n_5;
-  wire acc_fu_542_p2__0_carry_n_2;
-  wire acc_fu_542_p2__0_carry_n_3;
-  wire acc_fu_542_p2__0_carry_n_4;
-  wire acc_fu_542_p2__0_carry_n_5;
-  wire [4:0]add_ln108_fu_329_p2;
-  wire [7:0]add_ln112_3_fu_343_p2;
-  wire [7:0]add_ln112_fu_349_p2_carry__0_0;
-  wire add_ln112_fu_349_p2_carry__0_i_1_n_2;
-  wire add_ln112_fu_349_p2_carry__0_i_2_n_2;
-  wire add_ln112_fu_349_p2_carry__0_i_3_n_2;
-  wire add_ln112_fu_349_p2_carry__0_i_4_n_2;
-  wire add_ln112_fu_349_p2_carry__0_n_3;
-  wire add_ln112_fu_349_p2_carry__0_n_4;
-  wire add_ln112_fu_349_p2_carry__0_n_5;
-  wire add_ln112_fu_349_p2_carry__0_n_6;
-  wire add_ln112_fu_349_p2_carry__0_n_7;
-  wire add_ln112_fu_349_p2_carry__0_n_8;
-  wire add_ln112_fu_349_p2_carry__0_n_9;
-  wire add_ln112_fu_349_p2_carry_i_1_n_2;
-  wire add_ln112_fu_349_p2_carry_i_2_n_2;
-  wire add_ln112_fu_349_p2_carry_i_3_n_2;
-  wire add_ln112_fu_349_p2_carry_i_4_n_2;
-  wire add_ln112_fu_349_p2_carry_n_2;
-  wire add_ln112_fu_349_p2_carry_n_3;
-  wire add_ln112_fu_349_p2_carry_n_4;
-  wire add_ln112_fu_349_p2_carry_n_5;
-  wire add_ln112_fu_349_p2_carry_n_6;
-  wire add_ln112_fu_349_p2_carry_n_7;
-  wire add_ln112_fu_349_p2_carry_n_8;
-  wire add_ln112_fu_349_p2_carry_n_9;
+  wire [23:4]acc_03_fu_106;
+  wire \acc_03_fu_106[23]_i_1_n_2 ;
+  wire [23:4]acc_9_reg_702;
+  wire \acc_9_reg_702[10]_i_6_n_2 ;
+  wire \acc_9_reg_702[10]_i_7_n_2 ;
+  wire \acc_9_reg_702[10]_i_8_n_2 ;
+  wire \acc_9_reg_702[10]_i_9_n_2 ;
+  wire \acc_9_reg_702[14]_i_6_n_2 ;
+  wire \acc_9_reg_702[14]_i_7_n_2 ;
+  wire \acc_9_reg_702[14]_i_8_n_2 ;
+  wire \acc_9_reg_702[14]_i_9_n_2 ;
+  wire \acc_9_reg_702[18]_i_6_n_2 ;
+  wire \acc_9_reg_702[18]_i_7_n_2 ;
+  wire \acc_9_reg_702[18]_i_8_n_2 ;
+  wire \acc_9_reg_702[18]_i_9_n_2 ;
+  wire \acc_9_reg_702[22]_i_6_n_2 ;
+  wire \acc_9_reg_702[22]_i_7_n_2 ;
+  wire \acc_9_reg_702[22]_i_8_n_2 ;
+  wire \acc_9_reg_702[22]_i_9_n_2 ;
+  wire \acc_9_reg_702[23]_i_2_n_2 ;
+  wire \acc_9_reg_702[6]_i_5_n_2 ;
+  wire \acc_9_reg_702[6]_i_6_n_2 ;
+  wire \acc_9_reg_702[6]_i_7_n_2 ;
+  wire [23:4]acc_fu_544_p2;
+  wire acc_fu_544_p2__0_carry__0_n_2;
+  wire acc_fu_544_p2__0_carry__0_n_3;
+  wire acc_fu_544_p2__0_carry__0_n_4;
+  wire acc_fu_544_p2__0_carry__0_n_5;
+  wire acc_fu_544_p2__0_carry__1_n_2;
+  wire acc_fu_544_p2__0_carry__1_n_3;
+  wire acc_fu_544_p2__0_carry__1_n_4;
+  wire acc_fu_544_p2__0_carry__1_n_5;
+  wire acc_fu_544_p2__0_carry__2_n_2;
+  wire acc_fu_544_p2__0_carry__2_n_3;
+  wire acc_fu_544_p2__0_carry__2_n_4;
+  wire acc_fu_544_p2__0_carry__2_n_5;
+  wire acc_fu_544_p2__0_carry__3_n_3;
+  wire acc_fu_544_p2__0_carry__3_n_4;
+  wire acc_fu_544_p2__0_carry__3_n_5;
+  wire acc_fu_544_p2__0_carry_n_2;
+  wire acc_fu_544_p2__0_carry_n_3;
+  wire acc_fu_544_p2__0_carry_n_4;
+  wire acc_fu_544_p2__0_carry_n_5;
+  wire [4:0]add_ln108_fu_331_p2;
+  wire [7:0]add_ln112_3_fu_345_p2;
+  wire [7:0]add_ln112_fu_351_p2_carry__0_0;
+  wire add_ln112_fu_351_p2_carry__0_i_1_n_2;
+  wire add_ln112_fu_351_p2_carry__0_i_2_n_2;
+  wire add_ln112_fu_351_p2_carry__0_i_3_n_2;
+  wire add_ln112_fu_351_p2_carry__0_i_4_n_2;
+  wire add_ln112_fu_351_p2_carry__0_n_3;
+  wire add_ln112_fu_351_p2_carry__0_n_4;
+  wire add_ln112_fu_351_p2_carry__0_n_5;
+  wire add_ln112_fu_351_p2_carry__0_n_6;
+  wire add_ln112_fu_351_p2_carry__0_n_7;
+  wire add_ln112_fu_351_p2_carry__0_n_8;
+  wire add_ln112_fu_351_p2_carry__0_n_9;
+  wire add_ln112_fu_351_p2_carry_i_1_n_2;
+  wire add_ln112_fu_351_p2_carry_i_2_n_2;
+  wire add_ln112_fu_351_p2_carry_i_3_n_2;
+  wire add_ln112_fu_351_p2_carry_i_4_n_2;
+  wire add_ln112_fu_351_p2_carry_n_2;
+  wire add_ln112_fu_351_p2_carry_n_3;
+  wire add_ln112_fu_351_p2_carry_n_4;
+  wire add_ln112_fu_351_p2_carry_n_5;
+  wire add_ln112_fu_351_p2_carry_n_6;
+  wire add_ln112_fu_351_p2_carry_n_7;
+  wire add_ln112_fu_351_p2_carry_n_8;
+  wire add_ln112_fu_351_p2_carry_n_9;
   wire \ap_CS_fsm_reg[16] ;
   wire ap_clk;
   wire ap_enable_reg_pp0_iter1;
@@ -15235,19 +15217,20 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
   wire flow_control_loop_pipe_sequential_init_U_n_29;
   wire grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_ready;
   wire grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg;
-  wire [4:0]ic_6_reg_616;
-  wire [4:0]ic_6_reg_616_pp0_iter1_reg;
-  wire ic_fu_1080;
-  wire \ic_fu_108[4]_i_3_n_2 ;
-  wire \ic_fu_108_reg_n_2_[0] ;
-  wire \ic_fu_108_reg_n_2_[1] ;
-  wire \ic_fu_108_reg_n_2_[2] ;
-  wire \ic_fu_108_reg_n_2_[3] ;
-  wire \ic_fu_108_reg_n_2_[4] ;
+  wire [4:0]ic_6_reg_618;
+  wire [4:0]ic_6_reg_618_pp0_iter1_reg;
+  wire ic_fu_1100;
+  wire \ic_fu_110[4]_i_3_n_2 ;
+  wire \ic_fu_110_reg_n_2_[0] ;
+  wire \ic_fu_110_reg_n_2_[1] ;
+  wire \ic_fu_110_reg_n_2_[2] ;
+  wire \ic_fu_110_reg_n_2_[3] ;
+  wire \ic_fu_110_reg_n_2_[4] ;
   wire [0:0]icmp_ln112;
   wire [19:0]p_0_in__0;
   wire [7:0]p_2_in;
   wire p_ZN7weights7CONV2_WE_0_U_n_10;
+  wire p_ZN7weights7CONV2_WE_0_U_n_11;
   wire p_ZN7weights7CONV2_WE_0_U_n_3;
   wire p_ZN7weights7CONV2_WE_0_U_n_4;
   wire p_ZN7weights7CONV2_WE_0_U_n_5;
@@ -15296,8 +15279,8 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
   wire p_reg_reg;
   wire [9:0]p_reg_reg_0;
   wire [3:0]p_reg_reg_1;
-  wire \phi_mul_fu_100[7]_i_2_n_2 ;
-  wire [7:0]phi_mul_fu_100_reg;
+  wire \phi_mul_fu_102[7]_i_2_n_2 ;
+  wire [7:0]phi_mul_fu_102_reg;
   wire [8:0]q0_reg__0;
   wire [1:0]ram_reg;
   wire ram_reg_i_18__1_n_3;
@@ -15332,604 +15315,604 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
   wire ram_reg_i_29_n_2;
   wire reset;
   wire [8:4]sel;
-  wire [0:0]tmp_7_fu_424_p9;
-  wire [0:0]tmp_7_reg_690;
-  wire [0:0]tmp_8_fu_443_p9;
-  wire [0:0]tmp_8_reg_695;
-  wire [0:0]tmp_fu_405_p9;
-  wire [0:0]tmp_reg_685;
-  wire [0:0]\tmp_reg_685_reg[0]_0 ;
-  wire [0:0]\tmp_reg_685_reg[0]_1 ;
+  wire [0:0]tmp_7_fu_426_p9;
+  wire [0:0]tmp_7_reg_692;
+  wire [0:0]tmp_8_fu_445_p9;
+  wire [0:0]tmp_8_reg_697;
+  wire [0:0]tmp_fu_407_p9;
+  wire [0:0]tmp_reg_687;
+  wire [0:0]\tmp_reg_687_reg[0]_0 ;
+  wire [0:0]\tmp_reg_687_reg[0]_1 ;
   wire [7:0]\trunc_ln106_reg_793_reg[0] ;
   wire [7:0]\trunc_ln106_reg_793_reg[1] ;
   wire [0:0]xor_ln112_reg_803;
-  wire [3:0]zext_ln106_2_cast_reg_611_reg;
-  wire [3:0]\zext_ln106_2_cast_reg_611_reg[3]_0 ;
-  wire [3:0]zext_ln112_cast_reg_606_reg;
-  wire [3:0]\zext_ln112_cast_reg_606_reg[3]_0 ;
+  wire [3:0]zext_ln106_2_cast_reg_613_reg;
+  wire [3:0]\zext_ln106_2_cast_reg_613_reg[3]_0 ;
+  wire [3:0]zext_ln112_cast_reg_608_reg;
+  wire [3:0]\zext_ln112_cast_reg_608_reg[3]_0 ;
   wire [4:0]zext_ln113;
-  wire [3:3]NLW_acc_fu_542_p2__0_carry__3_CO_UNCONNECTED;
-  wire [3:3]NLW_add_ln112_fu_349_p2_carry__0_CO_UNCONNECTED;
+  wire [3:3]NLW_acc_fu_544_p2__0_carry__3_CO_UNCONNECTED;
+  wire [3:3]NLW_add_ln112_fu_351_p2_carry__0_CO_UNCONNECTED;
   wire [3:3]NLW_ram_reg_i_18__1_CO_UNCONNECTED;
   wire [3:3]NLW_ram_reg_i_19__0_CO_UNCONNECTED;
 
   LUT3 #(
     .INIT(8'h80)) 
-    \acc_03_fu_104[23]_i_1 
+    \acc_03_fu_106[23]_i_1 
        (.I0(p_reg_reg_0[9]),
         .I1(ap_loop_init_int),
         .I2(p_reg_reg),
-        .O(\acc_03_fu_104[23]_i_1_n_2 ));
+        .O(\acc_03_fu_106[23]_i_1_n_2 ));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[10] 
+    \acc_03_fu_106_reg[10] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[6]),
-        .Q(acc_03_fu_104[10]),
+        .Q(acc_03_fu_106[10]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[11] 
+    \acc_03_fu_106_reg[11] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[7]),
-        .Q(acc_03_fu_104[11]),
+        .Q(acc_03_fu_106[11]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[12] 
+    \acc_03_fu_106_reg[12] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[8]),
-        .Q(acc_03_fu_104[12]),
+        .Q(acc_03_fu_106[12]),
         .R(1'b0));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[13] 
+    \acc_03_fu_106_reg[13] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_19),
-        .Q(acc_03_fu_104[13]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[13]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[14] 
+    \acc_03_fu_106_reg[14] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_20),
-        .Q(acc_03_fu_104[14]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[14]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[15] 
+    \acc_03_fu_106_reg[15] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_21),
-        .Q(acc_03_fu_104[15]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[15]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[16] 
+    \acc_03_fu_106_reg[16] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_22),
-        .Q(acc_03_fu_104[16]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[16]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[17] 
+    \acc_03_fu_106_reg[17] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_23),
-        .Q(acc_03_fu_104[17]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[17]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[18] 
+    \acc_03_fu_106_reg[18] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_24),
-        .Q(acc_03_fu_104[18]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[18]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[19] 
+    \acc_03_fu_106_reg[19] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_25),
-        .Q(acc_03_fu_104[19]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[19]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[20] 
+    \acc_03_fu_106_reg[20] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_26),
-        .Q(acc_03_fu_104[20]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[20]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[21] 
+    \acc_03_fu_106_reg[21] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_27),
-        .Q(acc_03_fu_104[21]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[21]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[22] 
+    \acc_03_fu_106_reg[22] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_28),
-        .Q(acc_03_fu_104[22]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[22]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDSE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[23] 
+    \acc_03_fu_106_reg[23] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(flow_control_loop_pipe_sequential_init_U_n_29),
-        .Q(acc_03_fu_104[23]),
-        .S(\acc_03_fu_104[23]_i_1_n_2 ));
+        .Q(acc_03_fu_106[23]),
+        .S(\acc_03_fu_106[23]_i_1_n_2 ));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[4] 
+    \acc_03_fu_106_reg[4] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[0]),
-        .Q(acc_03_fu_104[4]),
+        .Q(acc_03_fu_106[4]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[5] 
+    \acc_03_fu_106_reg[5] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[1]),
-        .Q(acc_03_fu_104[5]),
+        .Q(acc_03_fu_106[5]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[6] 
+    \acc_03_fu_106_reg[6] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[2]),
-        .Q(acc_03_fu_104[6]),
+        .Q(acc_03_fu_106[6]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[7] 
+    \acc_03_fu_106_reg[7] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[3]),
-        .Q(acc_03_fu_104[7]),
+        .Q(acc_03_fu_106[7]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[8] 
+    \acc_03_fu_106_reg[8] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[4]),
-        .Q(acc_03_fu_104[8]),
+        .Q(acc_03_fu_106[8]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \acc_03_fu_104_reg[9] 
+    \acc_03_fu_106_reg[9] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter4_reg_0),
         .D(C[5]),
-        .Q(acc_03_fu_104[9]),
+        .Q(acc_03_fu_106[9]),
         .R(1'b0));
   LUT5 #(
     .INIT(32'h78888888)) 
-    \acc_9_reg_700[10]_i_6 
+    \acc_9_reg_702[10]_i_6 
        (.I0(q0_reg__0[6]),
-        .I1(tmp_7_reg_690),
-        .I2(p_ZN7weights7CONV2_WE_0_U_n_4),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[10]_i_6_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[10]_i_7 
-       (.I0(q0_reg__0[5]),
-        .I1(tmp_7_reg_690),
+        .I1(tmp_7_reg_692),
         .I2(p_ZN7weights7CONV2_WE_0_U_n_5),
         .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[10]_i_7_n_2 ));
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[10]_i_6_n_2 ));
   LUT5 #(
     .INIT(32'h78888888)) 
-    \acc_9_reg_700[10]_i_8 
-       (.I0(q0_reg__0[4]),
-        .I1(tmp_7_reg_690),
+    \acc_9_reg_702[10]_i_7 
+       (.I0(q0_reg__0[5]),
+        .I1(tmp_7_reg_692),
         .I2(p_ZN7weights7CONV2_WE_0_U_n_6),
         .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[10]_i_8_n_2 ));
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[10]_i_7_n_2 ));
   LUT5 #(
     .INIT(32'h78888888)) 
-    \acc_9_reg_700[10]_i_9 
-       (.I0(q0_reg__0[3]),
-        .I1(tmp_7_reg_690),
+    \acc_9_reg_702[10]_i_8 
+       (.I0(q0_reg__0[4]),
+        .I1(tmp_7_reg_692),
         .I2(p_ZN7weights7CONV2_WE_0_U_n_7),
         .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[10]_i_9_n_2 ));
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[10]_i_8_n_2 ));
   LUT5 #(
     .INIT(32'h78888888)) 
-    \acc_9_reg_700[14]_i_6 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[14]_i_6_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[14]_i_7 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[14]_i_7_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[14]_i_8 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[14]_i_8_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[14]_i_9 
-       (.I0(q0_reg__0[7]),
-        .I1(tmp_7_reg_690),
-        .I2(p_ZN7weights7CONV2_WE_0_U_n_3),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[14]_i_9_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[18]_i_6 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[18]_i_6_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[18]_i_7 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[18]_i_7_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[18]_i_8 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[18]_i_8_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[18]_i_9 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[18]_i_9_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[22]_i_6 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[22]_i_6_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[22]_i_7 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[22]_i_7_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[22]_i_8 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[22]_i_8_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[22]_i_9 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[22]_i_9_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[23]_i_2 
-       (.I0(q0_reg__0[8]),
-        .I1(tmp_7_reg_690),
-        .I2(RESIZE0),
-        .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[23]_i_2_n_2 ));
-  LUT5 #(
-    .INIT(32'h78888888)) 
-    \acc_9_reg_700[6]_i_5 
-       (.I0(q0_reg__0[2]),
-        .I1(tmp_7_reg_690),
+    \acc_9_reg_702[10]_i_9 
+       (.I0(q0_reg__0[3]),
+        .I1(tmp_7_reg_692),
         .I2(p_ZN7weights7CONV2_WE_0_U_n_8),
         .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[6]_i_5_n_2 ));
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[10]_i_9_n_2 ));
   LUT5 #(
     .INIT(32'h78888888)) 
-    \acc_9_reg_700[6]_i_6 
-       (.I0(q0_reg__0[1]),
-        .I1(tmp_7_reg_690),
+    \acc_9_reg_702[14]_i_6 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[14]_i_6_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[14]_i_7 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[14]_i_7_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[14]_i_8 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(p_ZN7weights7CONV2_WE_0_U_n_3),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[14]_i_8_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[14]_i_9 
+       (.I0(q0_reg__0[7]),
+        .I1(tmp_7_reg_692),
+        .I2(p_ZN7weights7CONV2_WE_0_U_n_4),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[14]_i_9_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[18]_i_6 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[18]_i_6_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[18]_i_7 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[18]_i_7_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[18]_i_8 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[18]_i_8_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[18]_i_9 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[18]_i_9_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[22]_i_6 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[22]_i_6_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[22]_i_7 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[22]_i_7_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[22]_i_8 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[22]_i_8_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[22]_i_9 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[22]_i_9_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[23]_i_2 
+       (.I0(q0_reg__0[8]),
+        .I1(tmp_7_reg_692),
+        .I2(RESIZE0),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[23]_i_2_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[6]_i_5 
+       (.I0(q0_reg__0[2]),
+        .I1(tmp_7_reg_692),
         .I2(p_ZN7weights7CONV2_WE_0_U_n_9),
         .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[6]_i_6_n_2 ));
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[6]_i_5_n_2 ));
   LUT5 #(
     .INIT(32'h78888888)) 
-    \acc_9_reg_700[6]_i_7 
-       (.I0(q0_reg__0[0]),
-        .I1(tmp_7_reg_690),
+    \acc_9_reg_702[6]_i_6 
+       (.I0(q0_reg__0[1]),
+        .I1(tmp_7_reg_692),
         .I2(p_ZN7weights7CONV2_WE_0_U_n_10),
         .I3(icmp_ln112),
-        .I4(tmp_reg_685),
-        .O(\acc_9_reg_700[6]_i_7_n_2 ));
-  FDRE \acc_9_reg_700_reg[10] 
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[6]_i_6_n_2 ));
+  LUT5 #(
+    .INIT(32'h78888888)) 
+    \acc_9_reg_702[6]_i_7 
+       (.I0(q0_reg__0[0]),
+        .I1(tmp_7_reg_692),
+        .I2(p_ZN7weights7CONV2_WE_0_U_n_11),
+        .I3(icmp_ln112),
+        .I4(tmp_reg_687),
+        .O(\acc_9_reg_702[6]_i_7_n_2 ));
+  FDRE \acc_9_reg_702_reg[10] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[6]),
-        .Q(acc_9_reg_700[10]),
+        .Q(acc_9_reg_702[10]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[11] 
+  FDRE \acc_9_reg_702_reg[11] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[7]),
-        .Q(acc_9_reg_700[11]),
+        .Q(acc_9_reg_702[11]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[12] 
+  FDRE \acc_9_reg_702_reg[12] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[8]),
-        .Q(acc_9_reg_700[12]),
+        .Q(acc_9_reg_702[12]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[13] 
+  FDRE \acc_9_reg_702_reg[13] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[9]),
-        .Q(acc_9_reg_700[13]),
+        .Q(acc_9_reg_702[13]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[14] 
+  FDRE \acc_9_reg_702_reg[14] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[10]),
-        .Q(acc_9_reg_700[14]),
+        .Q(acc_9_reg_702[14]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[15] 
+  FDRE \acc_9_reg_702_reg[15] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[11]),
-        .Q(acc_9_reg_700[15]),
+        .Q(acc_9_reg_702[15]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[16] 
+  FDRE \acc_9_reg_702_reg[16] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[12]),
-        .Q(acc_9_reg_700[16]),
+        .Q(acc_9_reg_702[16]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[17] 
+  FDRE \acc_9_reg_702_reg[17] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[13]),
-        .Q(acc_9_reg_700[17]),
+        .Q(acc_9_reg_702[17]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[18] 
+  FDRE \acc_9_reg_702_reg[18] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[14]),
-        .Q(acc_9_reg_700[18]),
+        .Q(acc_9_reg_702[18]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[19] 
+  FDRE \acc_9_reg_702_reg[19] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[15]),
-        .Q(acc_9_reg_700[19]),
+        .Q(acc_9_reg_702[19]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[20] 
+  FDRE \acc_9_reg_702_reg[20] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[16]),
-        .Q(acc_9_reg_700[20]),
+        .Q(acc_9_reg_702[20]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[21] 
+  FDRE \acc_9_reg_702_reg[21] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[17]),
-        .Q(acc_9_reg_700[21]),
+        .Q(acc_9_reg_702[21]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[22] 
+  FDRE \acc_9_reg_702_reg[22] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[18]),
-        .Q(acc_9_reg_700[22]),
+        .Q(acc_9_reg_702[22]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[23] 
+  FDRE \acc_9_reg_702_reg[23] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[19]),
-        .Q(acc_9_reg_700[23]),
+        .Q(acc_9_reg_702[23]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[4] 
+  FDRE \acc_9_reg_702_reg[4] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[0]),
-        .Q(acc_9_reg_700[4]),
+        .Q(acc_9_reg_702[4]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[5] 
+  FDRE \acc_9_reg_702_reg[5] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[1]),
-        .Q(acc_9_reg_700[5]),
+        .Q(acc_9_reg_702[5]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[6] 
+  FDRE \acc_9_reg_702_reg[6] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[2]),
-        .Q(acc_9_reg_700[6]),
+        .Q(acc_9_reg_702[6]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[7] 
+  FDRE \acc_9_reg_702_reg[7] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[3]),
-        .Q(acc_9_reg_700[7]),
+        .Q(acc_9_reg_702[7]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[8] 
+  FDRE \acc_9_reg_702_reg[8] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[4]),
-        .Q(acc_9_reg_700[8]),
+        .Q(acc_9_reg_702[8]),
         .R(1'b0));
-  FDRE \acc_9_reg_700_reg[9] 
+  FDRE \acc_9_reg_702_reg[9] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(p_0_in__0[5]),
-        .Q(acc_9_reg_700[9]),
+        .Q(acc_9_reg_702[9]),
         .R(1'b0));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 acc_fu_542_p2__0_carry
+  CARRY4 acc_fu_544_p2__0_carry
        (.CI(1'b0),
-        .CO({acc_fu_542_p2__0_carry_n_2,acc_fu_542_p2__0_carry_n_3,acc_fu_542_p2__0_carry_n_4,acc_fu_542_p2__0_carry_n_5}),
+        .CO({acc_fu_544_p2__0_carry_n_2,acc_fu_544_p2__0_carry_n_3,acc_fu_544_p2__0_carry_n_4,acc_fu_544_p2__0_carry_n_5}),
         .CYINIT(1'b0),
         .DI({p_ZN7weights7CONV2_WE_2_U_n_11,p_ZN7weights7CONV2_WE_2_U_n_12,p_ZN7weights7CONV2_WE_2_U_n_13,1'b0}),
-        .O(acc_fu_542_p2[7:4]),
+        .O(acc_fu_544_p2[7:4]),
         .S({p_ZN7weights7CONV2_WE_2_U_n_33,p_ZN7weights7CONV2_WE_2_U_n_34,p_ZN7weights7CONV2_WE_2_U_n_35,p_ZN7weights7CONV2_WE_2_U_n_36}));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 acc_fu_542_p2__0_carry__0
-       (.CI(acc_fu_542_p2__0_carry_n_2),
-        .CO({acc_fu_542_p2__0_carry__0_n_2,acc_fu_542_p2__0_carry__0_n_3,acc_fu_542_p2__0_carry__0_n_4,acc_fu_542_p2__0_carry__0_n_5}),
+  CARRY4 acc_fu_544_p2__0_carry__0
+       (.CI(acc_fu_544_p2__0_carry_n_2),
+        .CO({acc_fu_544_p2__0_carry__0_n_2,acc_fu_544_p2__0_carry__0_n_3,acc_fu_544_p2__0_carry__0_n_4,acc_fu_544_p2__0_carry__0_n_5}),
         .CYINIT(1'b0),
         .DI({p_ZN7weights7CONV2_WE_2_U_n_14,p_ZN7weights7CONV2_WE_2_U_n_15,p_ZN7weights7CONV2_WE_2_U_n_16,p_ZN7weights7CONV2_WE_2_U_n_17}),
-        .O(acc_fu_542_p2[11:8]),
+        .O(acc_fu_544_p2[11:8]),
         .S({p_ZN7weights7CONV2_WE_2_U_n_37,p_ZN7weights7CONV2_WE_2_U_n_38,p_ZN7weights7CONV2_WE_2_U_n_39,p_ZN7weights7CONV2_WE_2_U_n_40}));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 acc_fu_542_p2__0_carry__1
-       (.CI(acc_fu_542_p2__0_carry__0_n_2),
-        .CO({acc_fu_542_p2__0_carry__1_n_2,acc_fu_542_p2__0_carry__1_n_3,acc_fu_542_p2__0_carry__1_n_4,acc_fu_542_p2__0_carry__1_n_5}),
+  CARRY4 acc_fu_544_p2__0_carry__1
+       (.CI(acc_fu_544_p2__0_carry__0_n_2),
+        .CO({acc_fu_544_p2__0_carry__1_n_2,acc_fu_544_p2__0_carry__1_n_3,acc_fu_544_p2__0_carry__1_n_4,acc_fu_544_p2__0_carry__1_n_5}),
         .CYINIT(1'b0),
         .DI({p_ZN7weights7CONV2_WE_2_U_n_18,p_ZN7weights7CONV2_WE_2_U_n_19,p_ZN7weights7CONV2_WE_2_U_n_20,p_ZN7weights7CONV2_WE_2_U_n_21}),
-        .O(acc_fu_542_p2[15:12]),
+        .O(acc_fu_544_p2[15:12]),
         .S({p_ZN7weights7CONV2_WE_2_U_n_41,p_ZN7weights7CONV2_WE_2_U_n_42,p_ZN7weights7CONV2_WE_2_U_n_43,p_ZN7weights7CONV2_WE_2_U_n_44}));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 acc_fu_542_p2__0_carry__2
-       (.CI(acc_fu_542_p2__0_carry__1_n_2),
-        .CO({acc_fu_542_p2__0_carry__2_n_2,acc_fu_542_p2__0_carry__2_n_3,acc_fu_542_p2__0_carry__2_n_4,acc_fu_542_p2__0_carry__2_n_5}),
+  CARRY4 acc_fu_544_p2__0_carry__2
+       (.CI(acc_fu_544_p2__0_carry__1_n_2),
+        .CO({acc_fu_544_p2__0_carry__2_n_2,acc_fu_544_p2__0_carry__2_n_3,acc_fu_544_p2__0_carry__2_n_4,acc_fu_544_p2__0_carry__2_n_5}),
         .CYINIT(1'b0),
         .DI({p_ZN7weights7CONV2_WE_2_U_n_22,p_ZN7weights7CONV2_WE_2_U_n_23,p_ZN7weights7CONV2_WE_2_U_n_24,p_ZN7weights7CONV2_WE_2_U_n_25}),
-        .O(acc_fu_542_p2[19:16]),
+        .O(acc_fu_544_p2[19:16]),
         .S({p_ZN7weights7CONV2_WE_2_U_n_45,p_ZN7weights7CONV2_WE_2_U_n_46,p_ZN7weights7CONV2_WE_2_U_n_47,p_ZN7weights7CONV2_WE_2_U_n_48}));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 acc_fu_542_p2__0_carry__3
-       (.CI(acc_fu_542_p2__0_carry__2_n_2),
-        .CO({NLW_acc_fu_542_p2__0_carry__3_CO_UNCONNECTED[3],acc_fu_542_p2__0_carry__3_n_3,acc_fu_542_p2__0_carry__3_n_4,acc_fu_542_p2__0_carry__3_n_5}),
+  CARRY4 acc_fu_544_p2__0_carry__3
+       (.CI(acc_fu_544_p2__0_carry__2_n_2),
+        .CO({NLW_acc_fu_544_p2__0_carry__3_CO_UNCONNECTED[3],acc_fu_544_p2__0_carry__3_n_3,acc_fu_544_p2__0_carry__3_n_4,acc_fu_544_p2__0_carry__3_n_5}),
         .CYINIT(1'b0),
         .DI({1'b0,p_ZN7weights7CONV2_WE_2_U_n_26,p_ZN7weights7CONV2_WE_2_U_n_27,p_ZN7weights7CONV2_WE_2_U_n_28}),
-        .O(acc_fu_542_p2[23:20]),
+        .O(acc_fu_544_p2[23:20]),
         .S({p_ZN7weights7CONV2_WE_2_U_n_29,p_ZN7weights7CONV2_WE_2_U_n_30,p_ZN7weights7CONV2_WE_2_U_n_31,p_ZN7weights7CONV2_WE_2_U_n_32}));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 add_ln112_fu_349_p2_carry
+  CARRY4 add_ln112_fu_351_p2_carry
        (.CI(1'b0),
-        .CO({add_ln112_fu_349_p2_carry_n_2,add_ln112_fu_349_p2_carry_n_3,add_ln112_fu_349_p2_carry_n_4,add_ln112_fu_349_p2_carry_n_5}),
+        .CO({add_ln112_fu_351_p2_carry_n_2,add_ln112_fu_351_p2_carry_n_3,add_ln112_fu_351_p2_carry_n_4,add_ln112_fu_351_p2_carry_n_5}),
         .CYINIT(1'b0),
-        .DI(phi_mul_fu_100_reg[3:0]),
-        .O({add_ln112_fu_349_p2_carry_n_6,add_ln112_fu_349_p2_carry_n_7,add_ln112_fu_349_p2_carry_n_8,add_ln112_fu_349_p2_carry_n_9}),
-        .S({add_ln112_fu_349_p2_carry_i_1_n_2,add_ln112_fu_349_p2_carry_i_2_n_2,add_ln112_fu_349_p2_carry_i_3_n_2,add_ln112_fu_349_p2_carry_i_4_n_2}));
+        .DI(phi_mul_fu_102_reg[3:0]),
+        .O({add_ln112_fu_351_p2_carry_n_6,add_ln112_fu_351_p2_carry_n_7,add_ln112_fu_351_p2_carry_n_8,add_ln112_fu_351_p2_carry_n_9}),
+        .S({add_ln112_fu_351_p2_carry_i_1_n_2,add_ln112_fu_351_p2_carry_i_2_n_2,add_ln112_fu_351_p2_carry_i_3_n_2,add_ln112_fu_351_p2_carry_i_4_n_2}));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 add_ln112_fu_349_p2_carry__0
-       (.CI(add_ln112_fu_349_p2_carry_n_2),
-        .CO({NLW_add_ln112_fu_349_p2_carry__0_CO_UNCONNECTED[3],add_ln112_fu_349_p2_carry__0_n_3,add_ln112_fu_349_p2_carry__0_n_4,add_ln112_fu_349_p2_carry__0_n_5}),
+  CARRY4 add_ln112_fu_351_p2_carry__0
+       (.CI(add_ln112_fu_351_p2_carry_n_2),
+        .CO({NLW_add_ln112_fu_351_p2_carry__0_CO_UNCONNECTED[3],add_ln112_fu_351_p2_carry__0_n_3,add_ln112_fu_351_p2_carry__0_n_4,add_ln112_fu_351_p2_carry__0_n_5}),
         .CYINIT(1'b0),
-        .DI({1'b0,phi_mul_fu_100_reg[6:4]}),
-        .O({add_ln112_fu_349_p2_carry__0_n_6,add_ln112_fu_349_p2_carry__0_n_7,add_ln112_fu_349_p2_carry__0_n_8,add_ln112_fu_349_p2_carry__0_n_9}),
-        .S({add_ln112_fu_349_p2_carry__0_i_1_n_2,add_ln112_fu_349_p2_carry__0_i_2_n_2,add_ln112_fu_349_p2_carry__0_i_3_n_2,add_ln112_fu_349_p2_carry__0_i_4_n_2}));
+        .DI({1'b0,phi_mul_fu_102_reg[6:4]}),
+        .O({add_ln112_fu_351_p2_carry__0_n_6,add_ln112_fu_351_p2_carry__0_n_7,add_ln112_fu_351_p2_carry__0_n_8,add_ln112_fu_351_p2_carry__0_n_9}),
+        .S({add_ln112_fu_351_p2_carry__0_i_1_n_2,add_ln112_fu_351_p2_carry__0_i_2_n_2,add_ln112_fu_351_p2_carry__0_i_3_n_2,add_ln112_fu_351_p2_carry__0_i_4_n_2}));
   LUT2 #(
     .INIT(4'h6)) 
-    add_ln112_fu_349_p2_carry__0_i_1
-       (.I0(phi_mul_fu_100_reg[7]),
-        .I1(add_ln112_fu_349_p2_carry__0_0[7]),
-        .O(add_ln112_fu_349_p2_carry__0_i_1_n_2));
+    add_ln112_fu_351_p2_carry__0_i_1
+       (.I0(phi_mul_fu_102_reg[7]),
+        .I1(add_ln112_fu_351_p2_carry__0_0[7]),
+        .O(add_ln112_fu_351_p2_carry__0_i_1_n_2));
   LUT2 #(
     .INIT(4'h6)) 
-    add_ln112_fu_349_p2_carry__0_i_2
-       (.I0(phi_mul_fu_100_reg[6]),
-        .I1(add_ln112_fu_349_p2_carry__0_0[6]),
-        .O(add_ln112_fu_349_p2_carry__0_i_2_n_2));
+    add_ln112_fu_351_p2_carry__0_i_2
+       (.I0(phi_mul_fu_102_reg[6]),
+        .I1(add_ln112_fu_351_p2_carry__0_0[6]),
+        .O(add_ln112_fu_351_p2_carry__0_i_2_n_2));
   LUT2 #(
     .INIT(4'h6)) 
-    add_ln112_fu_349_p2_carry__0_i_3
-       (.I0(phi_mul_fu_100_reg[5]),
-        .I1(add_ln112_fu_349_p2_carry__0_0[5]),
-        .O(add_ln112_fu_349_p2_carry__0_i_3_n_2));
+    add_ln112_fu_351_p2_carry__0_i_3
+       (.I0(phi_mul_fu_102_reg[5]),
+        .I1(add_ln112_fu_351_p2_carry__0_0[5]),
+        .O(add_ln112_fu_351_p2_carry__0_i_3_n_2));
   LUT2 #(
     .INIT(4'h6)) 
-    add_ln112_fu_349_p2_carry__0_i_4
-       (.I0(phi_mul_fu_100_reg[4]),
-        .I1(add_ln112_fu_349_p2_carry__0_0[4]),
-        .O(add_ln112_fu_349_p2_carry__0_i_4_n_2));
+    add_ln112_fu_351_p2_carry__0_i_4
+       (.I0(phi_mul_fu_102_reg[4]),
+        .I1(add_ln112_fu_351_p2_carry__0_0[4]),
+        .O(add_ln112_fu_351_p2_carry__0_i_4_n_2));
   LUT2 #(
     .INIT(4'h6)) 
-    add_ln112_fu_349_p2_carry_i_1
-       (.I0(phi_mul_fu_100_reg[3]),
-        .I1(add_ln112_fu_349_p2_carry__0_0[3]),
-        .O(add_ln112_fu_349_p2_carry_i_1_n_2));
+    add_ln112_fu_351_p2_carry_i_1
+       (.I0(phi_mul_fu_102_reg[3]),
+        .I1(add_ln112_fu_351_p2_carry__0_0[3]),
+        .O(add_ln112_fu_351_p2_carry_i_1_n_2));
   LUT2 #(
     .INIT(4'h6)) 
-    add_ln112_fu_349_p2_carry_i_2
-       (.I0(phi_mul_fu_100_reg[2]),
-        .I1(add_ln112_fu_349_p2_carry__0_0[2]),
-        .O(add_ln112_fu_349_p2_carry_i_2_n_2));
+    add_ln112_fu_351_p2_carry_i_2
+       (.I0(phi_mul_fu_102_reg[2]),
+        .I1(add_ln112_fu_351_p2_carry__0_0[2]),
+        .O(add_ln112_fu_351_p2_carry_i_2_n_2));
   LUT2 #(
     .INIT(4'h6)) 
-    add_ln112_fu_349_p2_carry_i_3
-       (.I0(phi_mul_fu_100_reg[1]),
-        .I1(add_ln112_fu_349_p2_carry__0_0[1]),
-        .O(add_ln112_fu_349_p2_carry_i_3_n_2));
+    add_ln112_fu_351_p2_carry_i_3
+       (.I0(phi_mul_fu_102_reg[1]),
+        .I1(add_ln112_fu_351_p2_carry__0_0[1]),
+        .O(add_ln112_fu_351_p2_carry_i_3_n_2));
   LUT2 #(
     .INIT(4'h6)) 
-    add_ln112_fu_349_p2_carry_i_4
-       (.I0(phi_mul_fu_100_reg[0]),
-        .I1(add_ln112_fu_349_p2_carry__0_0[0]),
-        .O(add_ln112_fu_349_p2_carry_i_4_n_2));
+    add_ln112_fu_351_p2_carry_i_4
+       (.I0(phi_mul_fu_102_reg[0]),
+        .I1(add_ln112_fu_351_p2_carry__0_0[0]),
+        .O(add_ln112_fu_351_p2_carry_i_4_n_2));
   FDRE #(
     .INIT(1'b0)) 
     ap_enable_reg_pp0_iter1_reg
        (.C(ap_clk),
         .CE(1'b1),
-        .D(ic_fu_1080),
+        .D(ic_fu_1100),
         .Q(ap_enable_reg_pp0_iter1),
         .R(reset));
   FDRE #(
@@ -15976,8 +15959,8 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
        (.C(C[15:0]),
         .D(D),
         .E(ap_enable_reg_pp0_iter4_reg_0),
-        .acc_fu_542_p2(acc_fu_542_p2),
-        .add_ln108_fu_329_p2(add_ln108_fu_329_p2),
+        .acc_fu_544_p2(acc_fu_544_p2),
+        .add_ln108_fu_331_p2(add_ln108_fu_331_p2),
         .\ap_CS_fsm_reg[14] (p_reg_reg),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter4(ap_enable_reg_pp0_iter4),
@@ -15992,7 +15975,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_0(flow_control_loop_pipe_sequential_init_U_n_20),
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_1(flow_control_loop_pipe_sequential_init_U_n_21),
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_10(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg),
-        .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_11(\ic_fu_108[4]_i_3_n_2 ),
+        .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_11(\ic_fu_110[4]_i_3_n_2 ),
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_2(flow_control_loop_pipe_sequential_init_U_n_22),
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_3(flow_control_loop_pipe_sequential_init_U_n_23),
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_4(flow_control_loop_pipe_sequential_init_U_n_24),
@@ -16001,308 +15984,308 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_7(flow_control_loop_pipe_sequential_init_U_n_27),
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_8(flow_control_loop_pipe_sequential_init_U_n_28),
         .grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_9(flow_control_loop_pipe_sequential_init_U_n_29),
-        .ic_fu_1080(ic_fu_1080),
-        .\ic_fu_108_reg[4] (\ic_fu_108_reg_n_2_[3] ),
-        .\ic_fu_108_reg[4]_0 (\ic_fu_108_reg_n_2_[1] ),
-        .\ic_fu_108_reg[4]_1 (\ic_fu_108_reg_n_2_[0] ),
-        .\ic_fu_108_reg[4]_2 (\ic_fu_108_reg_n_2_[2] ),
-        .\ic_fu_108_reg[4]_3 (\ic_fu_108_reg_n_2_[4] ),
+        .ic_fu_1100(ic_fu_1100),
+        .\ic_fu_110_reg[4] (\ic_fu_110_reg_n_2_[3] ),
+        .\ic_fu_110_reg[4]_0 (\ic_fu_110_reg_n_2_[1] ),
+        .\ic_fu_110_reg[4]_1 (\ic_fu_110_reg_n_2_[0] ),
+        .\ic_fu_110_reg[4]_2 (\ic_fu_110_reg_n_2_[2] ),
+        .\ic_fu_110_reg[4]_3 (\ic_fu_110_reg_n_2_[4] ),
         .p_reg_reg(p_reg_reg_0),
         .p_reg_reg_0(p_reg_reg_1),
         .reset(reset));
-  FDRE \ic_6_reg_616_pp0_iter1_reg_reg[0] 
+  FDRE \ic_6_reg_618_pp0_iter1_reg_reg[0] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(ic_6_reg_616[0]),
-        .Q(ic_6_reg_616_pp0_iter1_reg[0]),
+        .D(ic_6_reg_618[0]),
+        .Q(ic_6_reg_618_pp0_iter1_reg[0]),
         .R(1'b0));
-  FDRE \ic_6_reg_616_pp0_iter1_reg_reg[1] 
+  FDRE \ic_6_reg_618_pp0_iter1_reg_reg[1] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(ic_6_reg_616[1]),
-        .Q(ic_6_reg_616_pp0_iter1_reg[1]),
+        .D(ic_6_reg_618[1]),
+        .Q(ic_6_reg_618_pp0_iter1_reg[1]),
         .R(1'b0));
-  FDRE \ic_6_reg_616_pp0_iter1_reg_reg[2] 
+  FDRE \ic_6_reg_618_pp0_iter1_reg_reg[2] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(ic_6_reg_616[2]),
-        .Q(ic_6_reg_616_pp0_iter1_reg[2]),
+        .D(ic_6_reg_618[2]),
+        .Q(ic_6_reg_618_pp0_iter1_reg[2]),
         .R(1'b0));
-  FDRE \ic_6_reg_616_pp0_iter1_reg_reg[3] 
+  FDRE \ic_6_reg_618_pp0_iter1_reg_reg[3] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(ic_6_reg_616[3]),
-        .Q(ic_6_reg_616_pp0_iter1_reg[3]),
+        .D(ic_6_reg_618[3]),
+        .Q(ic_6_reg_618_pp0_iter1_reg[3]),
         .R(1'b0));
-  FDRE \ic_6_reg_616_pp0_iter1_reg_reg[4] 
+  FDRE \ic_6_reg_618_pp0_iter1_reg_reg[4] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(ic_6_reg_616[4]),
-        .Q(ic_6_reg_616_pp0_iter1_reg[4]),
+        .D(ic_6_reg_618[4]),
+        .Q(ic_6_reg_618_pp0_iter1_reg[4]),
         .R(1'b0));
-  FDRE \ic_6_reg_616_reg[0] 
+  FDRE \ic_6_reg_618_reg[0] 
        (.C(ap_clk),
         .CE(1'b1),
         .D(ap_sig_allocacmp_ic_6),
-        .Q(ic_6_reg_616[0]),
+        .Q(ic_6_reg_618[0]),
         .R(1'b0));
-  FDRE \ic_6_reg_616_reg[1] 
+  FDRE \ic_6_reg_618_reg[1] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\ic_fu_108_reg_n_2_[1] ),
-        .Q(ic_6_reg_616[1]),
+        .D(\ic_fu_110_reg_n_2_[1] ),
+        .Q(ic_6_reg_618[1]),
         .R(ap_loop_init));
-  FDRE \ic_6_reg_616_reg[2] 
+  FDRE \ic_6_reg_618_reg[2] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\ic_fu_108_reg_n_2_[2] ),
-        .Q(ic_6_reg_616[2]),
+        .D(\ic_fu_110_reg_n_2_[2] ),
+        .Q(ic_6_reg_618[2]),
         .R(ap_loop_init));
-  FDRE \ic_6_reg_616_reg[3] 
+  FDRE \ic_6_reg_618_reg[3] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\ic_fu_108_reg_n_2_[3] ),
-        .Q(ic_6_reg_616[3]),
+        .D(\ic_fu_110_reg_n_2_[3] ),
+        .Q(ic_6_reg_618[3]),
         .R(ap_loop_init));
-  FDRE \ic_6_reg_616_reg[4] 
+  FDRE \ic_6_reg_618_reg[4] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\ic_fu_108_reg_n_2_[4] ),
-        .Q(ic_6_reg_616[4]),
+        .D(\ic_fu_110_reg_n_2_[4] ),
+        .Q(ic_6_reg_618[4]),
         .R(ap_loop_init));
   LUT5 #(
     .INIT(32'hFFFFFFEF)) 
-    \ic_fu_108[4]_i_3 
-       (.I0(\ic_fu_108_reg_n_2_[0] ),
-        .I1(\ic_fu_108_reg_n_2_[3] ),
-        .I2(\ic_fu_108_reg_n_2_[4] ),
-        .I3(\ic_fu_108_reg_n_2_[2] ),
-        .I4(\ic_fu_108_reg_n_2_[1] ),
-        .O(\ic_fu_108[4]_i_3_n_2 ));
+    \ic_fu_110[4]_i_3 
+       (.I0(\ic_fu_110_reg_n_2_[0] ),
+        .I1(\ic_fu_110_reg_n_2_[3] ),
+        .I2(\ic_fu_110_reg_n_2_[4] ),
+        .I3(\ic_fu_110_reg_n_2_[2] ),
+        .I4(\ic_fu_110_reg_n_2_[1] ),
+        .O(\ic_fu_110[4]_i_3_n_2 ));
   FDRE #(
     .INIT(1'b0)) 
-    \ic_fu_108_reg[0] 
+    \ic_fu_110_reg[0] 
        (.C(ap_clk),
-        .CE(ic_fu_1080),
-        .D(add_ln108_fu_329_p2[0]),
-        .Q(\ic_fu_108_reg_n_2_[0] ),
+        .CE(ic_fu_1100),
+        .D(add_ln108_fu_331_p2[0]),
+        .Q(\ic_fu_110_reg_n_2_[0] ),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \ic_fu_108_reg[1] 
+    \ic_fu_110_reg[1] 
        (.C(ap_clk),
-        .CE(ic_fu_1080),
-        .D(add_ln108_fu_329_p2[1]),
-        .Q(\ic_fu_108_reg_n_2_[1] ),
+        .CE(ic_fu_1100),
+        .D(add_ln108_fu_331_p2[1]),
+        .Q(\ic_fu_110_reg_n_2_[1] ),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \ic_fu_108_reg[2] 
+    \ic_fu_110_reg[2] 
        (.C(ap_clk),
-        .CE(ic_fu_1080),
-        .D(add_ln108_fu_329_p2[2]),
-        .Q(\ic_fu_108_reg_n_2_[2] ),
+        .CE(ic_fu_1100),
+        .D(add_ln108_fu_331_p2[2]),
+        .Q(\ic_fu_110_reg_n_2_[2] ),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \ic_fu_108_reg[3] 
+    \ic_fu_110_reg[3] 
        (.C(ap_clk),
-        .CE(ic_fu_1080),
-        .D(add_ln108_fu_329_p2[3]),
-        .Q(\ic_fu_108_reg_n_2_[3] ),
+        .CE(ic_fu_1100),
+        .D(add_ln108_fu_331_p2[3]),
+        .Q(\ic_fu_110_reg_n_2_[3] ),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
-    \ic_fu_108_reg[4] 
+    \ic_fu_110_reg[4] 
        (.C(ap_clk),
-        .CE(ic_fu_1080),
-        .D(add_ln108_fu_329_p2[4]),
-        .Q(\ic_fu_108_reg_n_2_[4] ),
+        .CE(ic_fu_1100),
+        .D(add_ln108_fu_331_p2[4]),
+        .Q(\ic_fu_110_reg_n_2_[4] ),
         .R(1'b0));
   design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_0_ROM_AUTO_1R p_ZN7weights7CONV2_WE_0_U
-       (.ADDRARDADDR({sel,ic_6_reg_616_pp0_iter1_reg[3:0]}),
-        .DOADO({RESIZE0,p_ZN7weights7CONV2_WE_0_U_n_3,p_ZN7weights7CONV2_WE_0_U_n_4,p_ZN7weights7CONV2_WE_0_U_n_5,p_ZN7weights7CONV2_WE_0_U_n_6,p_ZN7weights7CONV2_WE_0_U_n_7,p_ZN7weights7CONV2_WE_0_U_n_8,p_ZN7weights7CONV2_WE_0_U_n_9,p_ZN7weights7CONV2_WE_0_U_n_10}),
+       (.ADDRARDADDR({sel,ic_6_reg_618_pp0_iter1_reg[3:0]}),
+        .DOADO({RESIZE0,p_ZN7weights7CONV2_WE_0_U_n_3,p_ZN7weights7CONV2_WE_0_U_n_4,p_ZN7weights7CONV2_WE_0_U_n_5,p_ZN7weights7CONV2_WE_0_U_n_6,p_ZN7weights7CONV2_WE_0_U_n_7,p_ZN7weights7CONV2_WE_0_U_n_8,p_ZN7weights7CONV2_WE_0_U_n_9,p_ZN7weights7CONV2_WE_0_U_n_10,p_ZN7weights7CONV2_WE_0_U_n_11}),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter2(ap_enable_reg_pp0_iter2));
   design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R p_ZN7weights7CONV2_WE_1_U
-       (.ADDRARDADDR({sel,ic_6_reg_616_pp0_iter1_reg[3:0]}),
+       (.ADDRARDADDR({sel,ic_6_reg_618_pp0_iter1_reg[3:0]}),
         .D(p_0_in__0),
         .DOADO(q0_reg__0),
-        .S({\acc_9_reg_700[6]_i_5_n_2 ,\acc_9_reg_700[6]_i_6_n_2 ,\acc_9_reg_700[6]_i_7_n_2 }),
-        .\acc_9_reg_700_reg[10] ({\acc_9_reg_700[10]_i_6_n_2 ,\acc_9_reg_700[10]_i_7_n_2 ,\acc_9_reg_700[10]_i_8_n_2 ,\acc_9_reg_700[10]_i_9_n_2 }),
-        .\acc_9_reg_700_reg[14] ({\acc_9_reg_700[14]_i_6_n_2 ,\acc_9_reg_700[14]_i_7_n_2 ,\acc_9_reg_700[14]_i_8_n_2 ,\acc_9_reg_700[14]_i_9_n_2 }),
-        .\acc_9_reg_700_reg[18] ({\acc_9_reg_700[18]_i_6_n_2 ,\acc_9_reg_700[18]_i_7_n_2 ,\acc_9_reg_700[18]_i_8_n_2 ,\acc_9_reg_700[18]_i_9_n_2 }),
-        .\acc_9_reg_700_reg[22] ({\acc_9_reg_700[22]_i_6_n_2 ,\acc_9_reg_700[22]_i_7_n_2 ,\acc_9_reg_700[22]_i_8_n_2 ,\acc_9_reg_700[22]_i_9_n_2 }),
-        .\acc_9_reg_700_reg[23] (\acc_9_reg_700[23]_i_2_n_2 ),
+        .S({\acc_9_reg_702[6]_i_5_n_2 ,\acc_9_reg_702[6]_i_6_n_2 ,\acc_9_reg_702[6]_i_7_n_2 }),
+        .\acc_9_reg_702_reg[10] ({\acc_9_reg_702[10]_i_6_n_2 ,\acc_9_reg_702[10]_i_7_n_2 ,\acc_9_reg_702[10]_i_8_n_2 ,\acc_9_reg_702[10]_i_9_n_2 }),
+        .\acc_9_reg_702_reg[14] ({\acc_9_reg_702[14]_i_6_n_2 ,\acc_9_reg_702[14]_i_7_n_2 ,\acc_9_reg_702[14]_i_8_n_2 ,\acc_9_reg_702[14]_i_9_n_2 }),
+        .\acc_9_reg_702_reg[18] ({\acc_9_reg_702[18]_i_6_n_2 ,\acc_9_reg_702[18]_i_7_n_2 ,\acc_9_reg_702[18]_i_8_n_2 ,\acc_9_reg_702[18]_i_9_n_2 }),
+        .\acc_9_reg_702_reg[22] ({\acc_9_reg_702[22]_i_6_n_2 ,\acc_9_reg_702[22]_i_7_n_2 ,\acc_9_reg_702[22]_i_8_n_2 ,\acc_9_reg_702[22]_i_9_n_2 }),
+        .\acc_9_reg_702_reg[23] (\acc_9_reg_702[23]_i_2_n_2 ),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter2(ap_enable_reg_pp0_iter2),
-        .tmp_7_reg_690(tmp_7_reg_690));
+        .tmp_7_reg_692(tmp_7_reg_692));
   design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R p_ZN7weights7CONV2_WE_2_U
        (.ADDRARDADDR(sel),
         .C(C[19:16]),
         .DI({p_ZN7weights7CONV2_WE_2_U_n_11,p_ZN7weights7CONV2_WE_2_U_n_12,p_ZN7weights7CONV2_WE_2_U_n_13}),
-        .Q(acc_9_reg_700),
+        .Q(acc_9_reg_702),
         .S({p_ZN7weights7CONV2_WE_2_U_n_29,p_ZN7weights7CONV2_WE_2_U_n_30,p_ZN7weights7CONV2_WE_2_U_n_31,p_ZN7weights7CONV2_WE_2_U_n_32}),
-        .acc_03_fu_104(acc_03_fu_104),
-        .\acc_03_fu_104_reg[14] ({p_ZN7weights7CONV2_WE_2_U_n_41,p_ZN7weights7CONV2_WE_2_U_n_42,p_ZN7weights7CONV2_WE_2_U_n_43,p_ZN7weights7CONV2_WE_2_U_n_44}),
-        .\acc_03_fu_104_reg[18] ({p_ZN7weights7CONV2_WE_2_U_n_45,p_ZN7weights7CONV2_WE_2_U_n_46,p_ZN7weights7CONV2_WE_2_U_n_47,p_ZN7weights7CONV2_WE_2_U_n_48}),
-        .\acc_9_reg_700_reg[10] ({p_ZN7weights7CONV2_WE_2_U_n_14,p_ZN7weights7CONV2_WE_2_U_n_15,p_ZN7weights7CONV2_WE_2_U_n_16,p_ZN7weights7CONV2_WE_2_U_n_17}),
-        .\acc_9_reg_700_reg[14] ({p_ZN7weights7CONV2_WE_2_U_n_18,p_ZN7weights7CONV2_WE_2_U_n_19,p_ZN7weights7CONV2_WE_2_U_n_20,p_ZN7weights7CONV2_WE_2_U_n_21}),
-        .\acc_9_reg_700_reg[18] ({p_ZN7weights7CONV2_WE_2_U_n_22,p_ZN7weights7CONV2_WE_2_U_n_23,p_ZN7weights7CONV2_WE_2_U_n_24,p_ZN7weights7CONV2_WE_2_U_n_25}),
-        .\acc_9_reg_700_reg[21] ({p_ZN7weights7CONV2_WE_2_U_n_26,p_ZN7weights7CONV2_WE_2_U_n_27,p_ZN7weights7CONV2_WE_2_U_n_28}),
-        .acc_fu_542_p2(acc_fu_542_p2[23:20]),
+        .acc_03_fu_106(acc_03_fu_106),
+        .\acc_03_fu_106_reg[14] ({p_ZN7weights7CONV2_WE_2_U_n_41,p_ZN7weights7CONV2_WE_2_U_n_42,p_ZN7weights7CONV2_WE_2_U_n_43,p_ZN7weights7CONV2_WE_2_U_n_44}),
+        .\acc_03_fu_106_reg[18] ({p_ZN7weights7CONV2_WE_2_U_n_45,p_ZN7weights7CONV2_WE_2_U_n_46,p_ZN7weights7CONV2_WE_2_U_n_47,p_ZN7weights7CONV2_WE_2_U_n_48}),
+        .\acc_9_reg_702_reg[10] ({p_ZN7weights7CONV2_WE_2_U_n_14,p_ZN7weights7CONV2_WE_2_U_n_15,p_ZN7weights7CONV2_WE_2_U_n_16,p_ZN7weights7CONV2_WE_2_U_n_17}),
+        .\acc_9_reg_702_reg[14] ({p_ZN7weights7CONV2_WE_2_U_n_18,p_ZN7weights7CONV2_WE_2_U_n_19,p_ZN7weights7CONV2_WE_2_U_n_20,p_ZN7weights7CONV2_WE_2_U_n_21}),
+        .\acc_9_reg_702_reg[18] ({p_ZN7weights7CONV2_WE_2_U_n_22,p_ZN7weights7CONV2_WE_2_U_n_23,p_ZN7weights7CONV2_WE_2_U_n_24,p_ZN7weights7CONV2_WE_2_U_n_25}),
+        .\acc_9_reg_702_reg[21] ({p_ZN7weights7CONV2_WE_2_U_n_26,p_ZN7weights7CONV2_WE_2_U_n_27,p_ZN7weights7CONV2_WE_2_U_n_28}),
+        .acc_fu_544_p2(acc_fu_544_p2[23:20]),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter2(ap_enable_reg_pp0_iter2),
         .ap_loop_init_int(ap_loop_init_int),
-        .ic_6_reg_616_pp0_iter1_reg(ic_6_reg_616_pp0_iter1_reg),
+        .ic_6_reg_618_pp0_iter1_reg(ic_6_reg_618_pp0_iter1_reg),
         .p_reg_reg(p_reg_reg),
         .p_reg_reg_0(p_reg_reg_0[9]),
         .q0_reg_0({p_ZN7weights7CONV2_WE_2_U_n_33,p_ZN7weights7CONV2_WE_2_U_n_34,p_ZN7weights7CONV2_WE_2_U_n_35,p_ZN7weights7CONV2_WE_2_U_n_36}),
         .q0_reg_1({p_ZN7weights7CONV2_WE_2_U_n_37,p_ZN7weights7CONV2_WE_2_U_n_38,p_ZN7weights7CONV2_WE_2_U_n_39,p_ZN7weights7CONV2_WE_2_U_n_40}),
-        .tmp_8_reg_695(tmp_8_reg_695),
+        .tmp_8_reg_697(tmp_8_reg_697),
         .xor_ln112_reg_803(xor_ln112_reg_803),
         .zext_ln113(zext_ln113));
   (* SOFT_HLUTNM = "soft_lutpair203" *) 
   LUT1 #(
     .INIT(2'h1)) 
-    \phi_mul_fu_100[0]_i_1 
-       (.I0(phi_mul_fu_100_reg[0]),
-        .O(add_ln112_3_fu_343_p2[0]));
+    \phi_mul_fu_102[0]_i_1 
+       (.I0(phi_mul_fu_102_reg[0]),
+        .O(add_ln112_3_fu_345_p2[0]));
   (* SOFT_HLUTNM = "soft_lutpair203" *) 
   LUT2 #(
     .INIT(4'h9)) 
-    \phi_mul_fu_100[1]_i_1 
-       (.I0(phi_mul_fu_100_reg[1]),
-        .I1(phi_mul_fu_100_reg[0]),
-        .O(add_ln112_3_fu_343_p2[1]));
+    \phi_mul_fu_102[1]_i_1 
+       (.I0(phi_mul_fu_102_reg[1]),
+        .I1(phi_mul_fu_102_reg[0]),
+        .O(add_ln112_3_fu_345_p2[1]));
   (* SOFT_HLUTNM = "soft_lutpair202" *) 
   LUT3 #(
     .INIT(8'h1E)) 
-    \phi_mul_fu_100[2]_i_1 
-       (.I0(phi_mul_fu_100_reg[1]),
-        .I1(phi_mul_fu_100_reg[0]),
-        .I2(phi_mul_fu_100_reg[2]),
-        .O(add_ln112_3_fu_343_p2[2]));
+    \phi_mul_fu_102[2]_i_1 
+       (.I0(phi_mul_fu_102_reg[1]),
+        .I1(phi_mul_fu_102_reg[0]),
+        .I2(phi_mul_fu_102_reg[2]),
+        .O(add_ln112_3_fu_345_p2[2]));
   (* SOFT_HLUTNM = "soft_lutpair202" *) 
   LUT4 #(
     .INIT(16'hE01F)) 
-    \phi_mul_fu_100[3]_i_1 
-       (.I0(phi_mul_fu_100_reg[1]),
-        .I1(phi_mul_fu_100_reg[0]),
-        .I2(phi_mul_fu_100_reg[2]),
-        .I3(phi_mul_fu_100_reg[3]),
-        .O(add_ln112_3_fu_343_p2[3]));
+    \phi_mul_fu_102[3]_i_1 
+       (.I0(phi_mul_fu_102_reg[1]),
+        .I1(phi_mul_fu_102_reg[0]),
+        .I2(phi_mul_fu_102_reg[2]),
+        .I3(phi_mul_fu_102_reg[3]),
+        .O(add_ln112_3_fu_345_p2[3]));
   (* SOFT_HLUTNM = "soft_lutpair201" *) 
   LUT5 #(
     .INIT(32'h001FFFE0)) 
-    \phi_mul_fu_100[4]_i_1 
-       (.I0(phi_mul_fu_100_reg[1]),
-        .I1(phi_mul_fu_100_reg[0]),
-        .I2(phi_mul_fu_100_reg[2]),
-        .I3(phi_mul_fu_100_reg[3]),
-        .I4(phi_mul_fu_100_reg[4]),
-        .O(add_ln112_3_fu_343_p2[4]));
+    \phi_mul_fu_102[4]_i_1 
+       (.I0(phi_mul_fu_102_reg[1]),
+        .I1(phi_mul_fu_102_reg[0]),
+        .I2(phi_mul_fu_102_reg[2]),
+        .I3(phi_mul_fu_102_reg[3]),
+        .I4(phi_mul_fu_102_reg[4]),
+        .O(add_ln112_3_fu_345_p2[4]));
   LUT6 #(
     .INIT(64'h57575777A8A8A888)) 
-    \phi_mul_fu_100[5]_i_1 
-       (.I0(phi_mul_fu_100_reg[4]),
-        .I1(phi_mul_fu_100_reg[3]),
-        .I2(phi_mul_fu_100_reg[2]),
-        .I3(phi_mul_fu_100_reg[0]),
-        .I4(phi_mul_fu_100_reg[1]),
-        .I5(phi_mul_fu_100_reg[5]),
-        .O(add_ln112_3_fu_343_p2[5]));
+    \phi_mul_fu_102[5]_i_1 
+       (.I0(phi_mul_fu_102_reg[4]),
+        .I1(phi_mul_fu_102_reg[3]),
+        .I2(phi_mul_fu_102_reg[2]),
+        .I3(phi_mul_fu_102_reg[0]),
+        .I4(phi_mul_fu_102_reg[1]),
+        .I5(phi_mul_fu_102_reg[5]),
+        .O(add_ln112_3_fu_345_p2[5]));
   (* SOFT_HLUTNM = "soft_lutpair200" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
-    \phi_mul_fu_100[6]_i_1 
-       (.I0(phi_mul_fu_100_reg[5]),
-        .I1(\phi_mul_fu_100[7]_i_2_n_2 ),
-        .I2(phi_mul_fu_100_reg[4]),
-        .I3(phi_mul_fu_100_reg[6]),
-        .O(add_ln112_3_fu_343_p2[6]));
+    \phi_mul_fu_102[6]_i_1 
+       (.I0(phi_mul_fu_102_reg[5]),
+        .I1(\phi_mul_fu_102[7]_i_2_n_2 ),
+        .I2(phi_mul_fu_102_reg[4]),
+        .I3(phi_mul_fu_102_reg[6]),
+        .O(add_ln112_3_fu_345_p2[6]));
   (* SOFT_HLUTNM = "soft_lutpair200" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
-    \phi_mul_fu_100[7]_i_1 
-       (.I0(phi_mul_fu_100_reg[6]),
-        .I1(phi_mul_fu_100_reg[4]),
-        .I2(\phi_mul_fu_100[7]_i_2_n_2 ),
-        .I3(phi_mul_fu_100_reg[5]),
-        .I4(phi_mul_fu_100_reg[7]),
-        .O(add_ln112_3_fu_343_p2[7]));
+    \phi_mul_fu_102[7]_i_1 
+       (.I0(phi_mul_fu_102_reg[6]),
+        .I1(phi_mul_fu_102_reg[4]),
+        .I2(\phi_mul_fu_102[7]_i_2_n_2 ),
+        .I3(phi_mul_fu_102_reg[5]),
+        .I4(phi_mul_fu_102_reg[7]),
+        .O(add_ln112_3_fu_345_p2[7]));
   (* SOFT_HLUTNM = "soft_lutpair201" *) 
   LUT4 #(
     .INIT(16'hEEEA)) 
-    \phi_mul_fu_100[7]_i_2 
-       (.I0(phi_mul_fu_100_reg[3]),
-        .I1(phi_mul_fu_100_reg[2]),
-        .I2(phi_mul_fu_100_reg[0]),
-        .I3(phi_mul_fu_100_reg[1]),
-        .O(\phi_mul_fu_100[7]_i_2_n_2 ));
+    \phi_mul_fu_102[7]_i_2 
+       (.I0(phi_mul_fu_102_reg[3]),
+        .I1(phi_mul_fu_102_reg[2]),
+        .I2(phi_mul_fu_102_reg[0]),
+        .I3(phi_mul_fu_102_reg[1]),
+        .O(\phi_mul_fu_102[7]_i_2_n_2 ));
   FDRE #(
     .INIT(1'b0)) 
-    \phi_mul_fu_100_reg[0] 
+    \phi_mul_fu_102_reg[0] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter1),
-        .D(add_ln112_3_fu_343_p2[0]),
-        .Q(phi_mul_fu_100_reg[0]),
+        .D(add_ln112_3_fu_345_p2[0]),
+        .Q(phi_mul_fu_102_reg[0]),
         .R(ap_loop_init));
   FDRE #(
     .INIT(1'b0)) 
-    \phi_mul_fu_100_reg[1] 
+    \phi_mul_fu_102_reg[1] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter1),
-        .D(add_ln112_3_fu_343_p2[1]),
-        .Q(phi_mul_fu_100_reg[1]),
+        .D(add_ln112_3_fu_345_p2[1]),
+        .Q(phi_mul_fu_102_reg[1]),
         .R(ap_loop_init));
   FDRE #(
     .INIT(1'b0)) 
-    \phi_mul_fu_100_reg[2] 
+    \phi_mul_fu_102_reg[2] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter1),
-        .D(add_ln112_3_fu_343_p2[2]),
-        .Q(phi_mul_fu_100_reg[2]),
+        .D(add_ln112_3_fu_345_p2[2]),
+        .Q(phi_mul_fu_102_reg[2]),
         .R(ap_loop_init));
   FDRE #(
     .INIT(1'b0)) 
-    \phi_mul_fu_100_reg[3] 
+    \phi_mul_fu_102_reg[3] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter1),
-        .D(add_ln112_3_fu_343_p2[3]),
-        .Q(phi_mul_fu_100_reg[3]),
+        .D(add_ln112_3_fu_345_p2[3]),
+        .Q(phi_mul_fu_102_reg[3]),
         .R(ap_loop_init));
   FDRE #(
     .INIT(1'b0)) 
-    \phi_mul_fu_100_reg[4] 
+    \phi_mul_fu_102_reg[4] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter1),
-        .D(add_ln112_3_fu_343_p2[4]),
-        .Q(phi_mul_fu_100_reg[4]),
+        .D(add_ln112_3_fu_345_p2[4]),
+        .Q(phi_mul_fu_102_reg[4]),
         .R(ap_loop_init));
   FDRE #(
     .INIT(1'b0)) 
-    \phi_mul_fu_100_reg[5] 
+    \phi_mul_fu_102_reg[5] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter1),
-        .D(add_ln112_3_fu_343_p2[5]),
-        .Q(phi_mul_fu_100_reg[5]),
+        .D(add_ln112_3_fu_345_p2[5]),
+        .Q(phi_mul_fu_102_reg[5]),
         .R(ap_loop_init));
   FDRE #(
     .INIT(1'b0)) 
-    \phi_mul_fu_100_reg[6] 
+    \phi_mul_fu_102_reg[6] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter1),
-        .D(add_ln112_3_fu_343_p2[6]),
-        .Q(phi_mul_fu_100_reg[6]),
+        .D(add_ln112_3_fu_345_p2[6]),
+        .Q(phi_mul_fu_102_reg[6]),
         .R(ap_loop_init));
   FDRE #(
     .INIT(1'b0)) 
-    \phi_mul_fu_100_reg[7] 
+    \phi_mul_fu_102_reg[7] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter1),
-        .D(add_ln112_3_fu_343_p2[7]),
-        .Q(phi_mul_fu_100_reg[7]),
+        .D(add_ln112_3_fu_345_p2[7]),
+        .Q(phi_mul_fu_102_reg[7]),
         .R(ap_loop_init));
   LUT5 #(
     .INIT(32'hFFE400E4)) 
@@ -16311,7 +16294,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(ram_reg_i_20__1_n_7),
         .I2(p_2_in[2]),
         .I3(ram_reg[0]),
-        .I4(add_ln112_fu_349_p2_carry_n_7),
+        .I4(add_ln112_fu_351_p2_carry_n_7),
         .O(\trunc_ln106_reg_793_reg[1] [2]));
   LUT5 #(
     .INIT(32'hFFE400E4)) 
@@ -16320,7 +16303,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(ram_reg_i_20__1_n_8),
         .I2(p_2_in[1]),
         .I3(ram_reg[0]),
-        .I4(add_ln112_fu_349_p2_carry_n_8),
+        .I4(add_ln112_fu_351_p2_carry_n_8),
         .O(\trunc_ln106_reg_793_reg[1] [1]));
   LUT5 #(
     .INIT(32'hFFE400E4)) 
@@ -16329,7 +16312,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(ram_reg_i_20__1_n_9),
         .I2(p_2_in[0]),
         .I3(ram_reg[0]),
-        .I4(add_ln112_fu_349_p2_carry_n_9),
+        .I4(add_ln112_fu_351_p2_carry_n_9),
         .O(\trunc_ln106_reg_793_reg[1] [0]));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 ram_reg_i_18__1
@@ -16338,7 +16321,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({ram_reg_i_18__1_n_6,ram_reg_i_18__1_n_7,ram_reg_i_18__1_n_8,ram_reg_i_18__1_n_9}),
-        .S(phi_mul_fu_100_reg[7:4]));
+        .S(phi_mul_fu_102_reg[7:4]));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 ram_reg_i_19__0
        (.CI(ram_reg_i_21__1_n_2),
@@ -16346,13 +16329,13 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O(p_2_in[7:4]),
-        .S(phi_mul_fu_100_reg[7:4]));
+        .S(phi_mul_fu_102_reg[7:4]));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 ram_reg_i_20__1
        (.CI(1'b0),
         .CO({ram_reg_i_20__1_n_2,ram_reg_i_20__1_n_3,ram_reg_i_20__1_n_4,ram_reg_i_20__1_n_5}),
         .CYINIT(1'b0),
-        .DI(phi_mul_fu_100_reg[3:0]),
+        .DI(phi_mul_fu_102_reg[3:0]),
         .O({ram_reg_i_20__1_n_6,ram_reg_i_20__1_n_7,ram_reg_i_20__1_n_8,ram_reg_i_20__1_n_9}),
         .S({ram_reg_i_22_n_2,ram_reg_i_23_n_2,ram_reg_i_24_n_2,ram_reg_i_25_n_2}));
   (* ADDER_THRESHOLD = "35" *) 
@@ -16360,61 +16343,61 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
        (.CI(1'b0),
         .CO({ram_reg_i_21__1_n_2,ram_reg_i_21__1_n_3,ram_reg_i_21__1_n_4,ram_reg_i_21__1_n_5}),
         .CYINIT(1'b0),
-        .DI(phi_mul_fu_100_reg[3:0]),
+        .DI(phi_mul_fu_102_reg[3:0]),
         .O(p_2_in[3:0]),
         .S({ram_reg_i_26_n_2,ram_reg_i_27_n_2,ram_reg_i_28_n_2,ram_reg_i_29_n_2}));
   LUT2 #(
     .INIT(4'h6)) 
     ram_reg_i_22
-       (.I0(phi_mul_fu_100_reg[3]),
-        .I1(zext_ln106_2_cast_reg_611_reg[3]),
+       (.I0(phi_mul_fu_102_reg[3]),
+        .I1(zext_ln106_2_cast_reg_613_reg[3]),
         .O(ram_reg_i_22_n_2));
   LUT2 #(
     .INIT(4'h6)) 
     ram_reg_i_23
-       (.I0(phi_mul_fu_100_reg[2]),
-        .I1(zext_ln106_2_cast_reg_611_reg[2]),
+       (.I0(phi_mul_fu_102_reg[2]),
+        .I1(zext_ln106_2_cast_reg_613_reg[2]),
         .O(ram_reg_i_23_n_2));
   LUT2 #(
     .INIT(4'h6)) 
     ram_reg_i_24
-       (.I0(phi_mul_fu_100_reg[1]),
-        .I1(zext_ln106_2_cast_reg_611_reg[1]),
+       (.I0(phi_mul_fu_102_reg[1]),
+        .I1(zext_ln106_2_cast_reg_613_reg[1]),
         .O(ram_reg_i_24_n_2));
   LUT2 #(
     .INIT(4'h6)) 
     ram_reg_i_25
-       (.I0(phi_mul_fu_100_reg[0]),
-        .I1(zext_ln106_2_cast_reg_611_reg[0]),
+       (.I0(phi_mul_fu_102_reg[0]),
+        .I1(zext_ln106_2_cast_reg_613_reg[0]),
         .O(ram_reg_i_25_n_2));
   LUT2 #(
     .INIT(4'h6)) 
     ram_reg_i_26
-       (.I0(phi_mul_fu_100_reg[3]),
-        .I1(zext_ln112_cast_reg_606_reg[3]),
+       (.I0(phi_mul_fu_102_reg[3]),
+        .I1(zext_ln112_cast_reg_608_reg[3]),
         .O(ram_reg_i_26_n_2));
   LUT2 #(
     .INIT(4'h6)) 
     ram_reg_i_27
-       (.I0(phi_mul_fu_100_reg[2]),
-        .I1(zext_ln112_cast_reg_606_reg[2]),
+       (.I0(phi_mul_fu_102_reg[2]),
+        .I1(zext_ln112_cast_reg_608_reg[2]),
         .O(ram_reg_i_27_n_2));
   LUT2 #(
     .INIT(4'h6)) 
     ram_reg_i_28
-       (.I0(phi_mul_fu_100_reg[1]),
-        .I1(zext_ln112_cast_reg_606_reg[1]),
+       (.I0(phi_mul_fu_102_reg[1]),
+        .I1(zext_ln112_cast_reg_608_reg[1]),
         .O(ram_reg_i_28_n_2));
   LUT2 #(
     .INIT(4'h6)) 
     ram_reg_i_29
-       (.I0(phi_mul_fu_100_reg[0]),
-        .I1(zext_ln112_cast_reg_606_reg[0]),
+       (.I0(phi_mul_fu_102_reg[0]),
+        .I1(zext_ln112_cast_reg_608_reg[0]),
         .O(ram_reg_i_29_n_2));
   LUT5 #(
     .INIT(32'hAACCF0AA)) 
     ram_reg_i_2__2
-       (.I0(add_ln112_fu_349_p2_carry__0_n_6),
+       (.I0(add_ln112_fu_351_p2_carry__0_n_6),
         .I1(p_2_in[7]),
         .I2(ram_reg_i_18__1_n_6),
         .I3(ram_reg[1]),
@@ -16427,7 +16410,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(p_2_in[7]),
         .I2(ram_reg_i_18__1_n_6),
         .I3(ram_reg[1]),
-        .I4(add_ln112_fu_349_p2_carry__0_n_6),
+        .I4(add_ln112_fu_351_p2_carry__0_n_6),
         .O(\trunc_ln106_reg_793_reg[0] [7]));
   LUT4 #(
     .INIT(16'h0888)) 
@@ -16440,7 +16423,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
   LUT5 #(
     .INIT(32'hAACCF0AA)) 
     ram_reg_i_3__3
-       (.I0(add_ln112_fu_349_p2_carry__0_n_7),
+       (.I0(add_ln112_fu_351_p2_carry__0_n_7),
         .I1(p_2_in[6]),
         .I2(ram_reg_i_18__1_n_7),
         .I3(ram_reg[1]),
@@ -16453,12 +16436,12 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(p_2_in[6]),
         .I2(ram_reg_i_18__1_n_7),
         .I3(ram_reg[1]),
-        .I4(add_ln112_fu_349_p2_carry__0_n_7),
+        .I4(add_ln112_fu_351_p2_carry__0_n_7),
         .O(\trunc_ln106_reg_793_reg[0] [6]));
   LUT5 #(
     .INIT(32'hAACCF0AA)) 
     ram_reg_i_4__3
-       (.I0(add_ln112_fu_349_p2_carry__0_n_8),
+       (.I0(add_ln112_fu_351_p2_carry__0_n_8),
         .I1(p_2_in[5]),
         .I2(ram_reg_i_18__1_n_8),
         .I3(ram_reg[1]),
@@ -16471,12 +16454,12 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(p_2_in[5]),
         .I2(ram_reg_i_18__1_n_8),
         .I3(ram_reg[1]),
-        .I4(add_ln112_fu_349_p2_carry__0_n_8),
+        .I4(add_ln112_fu_351_p2_carry__0_n_8),
         .O(\trunc_ln106_reg_793_reg[0] [5]));
   LUT5 #(
     .INIT(32'hAACCF0AA)) 
     ram_reg_i_5__3
-       (.I0(add_ln112_fu_349_p2_carry__0_n_9),
+       (.I0(add_ln112_fu_351_p2_carry__0_n_9),
         .I1(p_2_in[4]),
         .I2(ram_reg_i_18__1_n_9),
         .I3(ram_reg[1]),
@@ -16489,7 +16472,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(ram_reg_i_18__1_n_6),
         .I2(p_2_in[7]),
         .I3(ram_reg[0]),
-        .I4(add_ln112_fu_349_p2_carry__0_n_6),
+        .I4(add_ln112_fu_351_p2_carry__0_n_6),
         .O(\trunc_ln106_reg_793_reg[1] [7]));
   LUT5 #(
     .INIT(32'hFFE400E4)) 
@@ -16498,12 +16481,12 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(p_2_in[4]),
         .I2(ram_reg_i_18__1_n_9),
         .I3(ram_reg[1]),
-        .I4(add_ln112_fu_349_p2_carry__0_n_9),
+        .I4(add_ln112_fu_351_p2_carry__0_n_9),
         .O(\trunc_ln106_reg_793_reg[0] [4]));
   LUT5 #(
     .INIT(32'hAACCF0AA)) 
     ram_reg_i_6__3
-       (.I0(add_ln112_fu_349_p2_carry_n_6),
+       (.I0(add_ln112_fu_351_p2_carry_n_6),
         .I1(p_2_in[3]),
         .I2(ram_reg_i_20__1_n_6),
         .I3(ram_reg[1]),
@@ -16516,7 +16499,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(ram_reg_i_18__1_n_7),
         .I2(p_2_in[6]),
         .I3(ram_reg[0]),
-        .I4(add_ln112_fu_349_p2_carry__0_n_7),
+        .I4(add_ln112_fu_351_p2_carry__0_n_7),
         .O(\trunc_ln106_reg_793_reg[1] [6]));
   LUT5 #(
     .INIT(32'hFFE400E4)) 
@@ -16525,12 +16508,12 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(p_2_in[3]),
         .I2(ram_reg_i_20__1_n_6),
         .I3(ram_reg[1]),
-        .I4(add_ln112_fu_349_p2_carry_n_6),
+        .I4(add_ln112_fu_351_p2_carry_n_6),
         .O(\trunc_ln106_reg_793_reg[0] [3]));
   LUT5 #(
     .INIT(32'hAACCF0AA)) 
     ram_reg_i_7__3
-       (.I0(add_ln112_fu_349_p2_carry_n_7),
+       (.I0(add_ln112_fu_351_p2_carry_n_7),
         .I1(p_2_in[2]),
         .I2(ram_reg_i_20__1_n_7),
         .I3(ram_reg[1]),
@@ -16543,7 +16526,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(ram_reg_i_18__1_n_8),
         .I2(p_2_in[5]),
         .I3(ram_reg[0]),
-        .I4(add_ln112_fu_349_p2_carry__0_n_8),
+        .I4(add_ln112_fu_351_p2_carry__0_n_8),
         .O(\trunc_ln106_reg_793_reg[1] [5]));
   LUT5 #(
     .INIT(32'hFFE400E4)) 
@@ -16552,12 +16535,12 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(p_2_in[2]),
         .I2(ram_reg_i_20__1_n_7),
         .I3(ram_reg[1]),
-        .I4(add_ln112_fu_349_p2_carry_n_7),
+        .I4(add_ln112_fu_351_p2_carry_n_7),
         .O(\trunc_ln106_reg_793_reg[0] [2]));
   LUT5 #(
     .INIT(32'hAACCF0AA)) 
     ram_reg_i_8__3
-       (.I0(add_ln112_fu_349_p2_carry_n_8),
+       (.I0(add_ln112_fu_351_p2_carry_n_8),
         .I1(p_2_in[1]),
         .I2(ram_reg_i_20__1_n_8),
         .I3(ram_reg[1]),
@@ -16570,7 +16553,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(ram_reg_i_18__1_n_9),
         .I2(p_2_in[4]),
         .I3(ram_reg[0]),
-        .I4(add_ln112_fu_349_p2_carry__0_n_9),
+        .I4(add_ln112_fu_351_p2_carry__0_n_9),
         .O(\trunc_ln106_reg_793_reg[1] [4]));
   LUT5 #(
     .INIT(32'hFFE400E4)) 
@@ -16579,12 +16562,12 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(p_2_in[1]),
         .I2(ram_reg_i_20__1_n_8),
         .I3(ram_reg[1]),
-        .I4(add_ln112_fu_349_p2_carry_n_8),
+        .I4(add_ln112_fu_351_p2_carry_n_8),
         .O(\trunc_ln106_reg_793_reg[0] [1]));
   LUT5 #(
     .INIT(32'hAACCF0AA)) 
     ram_reg_i_9__0
-       (.I0(add_ln112_fu_349_p2_carry_n_9),
+       (.I0(add_ln112_fu_351_p2_carry_n_9),
         .I1(p_2_in[0]),
         .I2(ram_reg_i_20__1_n_9),
         .I3(ram_reg[1]),
@@ -16597,7 +16580,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(ram_reg_i_20__1_n_6),
         .I2(p_2_in[3]),
         .I3(ram_reg[0]),
-        .I4(add_ln112_fu_349_p2_carry_n_6),
+        .I4(add_ln112_fu_351_p2_carry_n_6),
         .O(\trunc_ln106_reg_793_reg[1] [3]));
   LUT5 #(
     .INIT(32'hFFE400E4)) 
@@ -16606,102 +16589,102 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4
         .I1(p_2_in[0]),
         .I2(ram_reg_i_20__1_n_9),
         .I3(ram_reg[1]),
-        .I4(add_ln112_fu_349_p2_carry_n_9),
+        .I4(add_ln112_fu_351_p2_carry_n_9),
         .O(\trunc_ln106_reg_793_reg[0] [0]));
   (* SOFT_HLUTNM = "soft_lutpair199" *) 
   LUT5 #(
     .INIT(32'h00CCF0AA)) 
-    \tmp_7_reg_690[0]_i_1 
-       (.I0(\tmp_reg_685_reg[0]_1 ),
+    \tmp_7_reg_692[0]_i_1 
+       (.I0(\tmp_reg_687_reg[0]_1 ),
         .I1(DOBDO),
-        .I2(\tmp_reg_685_reg[0]_0 ),
+        .I2(\tmp_reg_687_reg[0]_0 ),
         .I3(ram_reg[1]),
         .I4(ram_reg[0]),
-        .O(tmp_7_fu_424_p9));
-  FDRE \tmp_7_reg_690_reg[0] 
+        .O(tmp_7_fu_426_p9));
+  FDRE \tmp_7_reg_692_reg[0] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(tmp_7_fu_424_p9),
-        .Q(tmp_7_reg_690),
+        .D(tmp_7_fu_426_p9),
+        .Q(tmp_7_reg_692),
         .R(1'b0));
   (* SOFT_HLUTNM = "soft_lutpair199" *) 
   LUT5 #(
     .INIT(32'h00CCF0AA)) 
-    \tmp_8_reg_695[0]_i_1 
+    \tmp_8_reg_697[0]_i_1 
        (.I0(DOBDO),
-        .I1(\tmp_reg_685_reg[0]_0 ),
-        .I2(\tmp_reg_685_reg[0]_1 ),
+        .I1(\tmp_reg_687_reg[0]_0 ),
+        .I2(\tmp_reg_687_reg[0]_1 ),
         .I3(ram_reg[1]),
         .I4(ram_reg[0]),
-        .O(tmp_8_fu_443_p9));
-  FDRE \tmp_8_reg_695_reg[0] 
+        .O(tmp_8_fu_445_p9));
+  FDRE \tmp_8_reg_697_reg[0] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(tmp_8_fu_443_p9),
-        .Q(tmp_8_reg_695),
+        .D(tmp_8_fu_445_p9),
+        .Q(tmp_8_reg_697),
         .R(1'b0));
   LUT5 #(
     .INIT(32'h00CCF0AA)) 
-    \tmp_reg_685[0]_i_1 
-       (.I0(\tmp_reg_685_reg[0]_0 ),
-        .I1(\tmp_reg_685_reg[0]_1 ),
+    \tmp_reg_687[0]_i_1 
+       (.I0(\tmp_reg_687_reg[0]_0 ),
+        .I1(\tmp_reg_687_reg[0]_1 ),
         .I2(DOBDO),
         .I3(ram_reg[1]),
         .I4(ram_reg[0]),
-        .O(tmp_fu_405_p9));
-  FDRE \tmp_reg_685_reg[0] 
+        .O(tmp_fu_407_p9));
+  FDRE \tmp_reg_687_reg[0] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(tmp_fu_405_p9),
-        .Q(tmp_reg_685),
+        .D(tmp_fu_407_p9),
+        .Q(tmp_reg_687),
         .R(1'b0));
-  FDRE \zext_ln106_2_cast_reg_611_reg[0] 
+  FDRE \zext_ln106_2_cast_reg_613_reg[0] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\zext_ln106_2_cast_reg_611_reg[3]_0 [0]),
-        .Q(zext_ln106_2_cast_reg_611_reg[0]),
+        .D(\zext_ln106_2_cast_reg_613_reg[3]_0 [0]),
+        .Q(zext_ln106_2_cast_reg_613_reg[0]),
         .R(1'b0));
-  FDRE \zext_ln106_2_cast_reg_611_reg[1] 
+  FDRE \zext_ln106_2_cast_reg_613_reg[1] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\zext_ln106_2_cast_reg_611_reg[3]_0 [1]),
-        .Q(zext_ln106_2_cast_reg_611_reg[1]),
+        .D(\zext_ln106_2_cast_reg_613_reg[3]_0 [1]),
+        .Q(zext_ln106_2_cast_reg_613_reg[1]),
         .R(1'b0));
-  FDRE \zext_ln106_2_cast_reg_611_reg[2] 
+  FDRE \zext_ln106_2_cast_reg_613_reg[2] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\zext_ln106_2_cast_reg_611_reg[3]_0 [2]),
-        .Q(zext_ln106_2_cast_reg_611_reg[2]),
+        .D(\zext_ln106_2_cast_reg_613_reg[3]_0 [2]),
+        .Q(zext_ln106_2_cast_reg_613_reg[2]),
         .R(1'b0));
-  FDRE \zext_ln106_2_cast_reg_611_reg[3] 
+  FDRE \zext_ln106_2_cast_reg_613_reg[3] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\zext_ln106_2_cast_reg_611_reg[3]_0 [3]),
-        .Q(zext_ln106_2_cast_reg_611_reg[3]),
+        .D(\zext_ln106_2_cast_reg_613_reg[3]_0 [3]),
+        .Q(zext_ln106_2_cast_reg_613_reg[3]),
         .R(1'b0));
-  FDRE \zext_ln112_cast_reg_606_reg[0] 
+  FDRE \zext_ln112_cast_reg_608_reg[0] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\zext_ln112_cast_reg_606_reg[3]_0 [0]),
-        .Q(zext_ln112_cast_reg_606_reg[0]),
+        .D(\zext_ln112_cast_reg_608_reg[3]_0 [0]),
+        .Q(zext_ln112_cast_reg_608_reg[0]),
         .R(1'b0));
-  FDRE \zext_ln112_cast_reg_606_reg[1] 
+  FDRE \zext_ln112_cast_reg_608_reg[1] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\zext_ln112_cast_reg_606_reg[3]_0 [1]),
-        .Q(zext_ln112_cast_reg_606_reg[1]),
+        .D(\zext_ln112_cast_reg_608_reg[3]_0 [1]),
+        .Q(zext_ln112_cast_reg_608_reg[1]),
         .R(1'b0));
-  FDRE \zext_ln112_cast_reg_606_reg[2] 
+  FDRE \zext_ln112_cast_reg_608_reg[2] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\zext_ln112_cast_reg_606_reg[3]_0 [2]),
-        .Q(zext_ln112_cast_reg_606_reg[2]),
+        .D(\zext_ln112_cast_reg_608_reg[3]_0 [2]),
+        .Q(zext_ln112_cast_reg_608_reg[2]),
         .R(1'b0));
-  FDRE \zext_ln112_cast_reg_606_reg[3] 
+  FDRE \zext_ln112_cast_reg_608_reg[3] 
        (.C(ap_clk),
         .CE(1'b1),
-        .D(\zext_ln112_cast_reg_606_reg[3]_0 [3]),
-        .Q(zext_ln112_cast_reg_606_reg[3]),
+        .D(\zext_ln112_cast_reg_608_reg[3]_0 [3]),
+        .Q(zext_ln112_cast_reg_608_reg[3]),
         .R(1'b0));
 endmodule
 
@@ -16711,23 +16694,23 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     ap_clk,
     ap_enable_reg_pp0_iter2,
     ADDRARDADDR);
-  output [8:0]DOADO;
+  output [9:0]DOADO;
   input ap_clk;
   input ap_enable_reg_pp0_iter2;
   input [8:0]ADDRARDADDR;
 
   wire [8:0]ADDRARDADDR;
-  wire [8:0]DOADO;
+  wire [9:0]DOADO;
   wire ap_clk;
   wire ap_enable_reg_pp0_iter2;
-  wire [15:9]NLW_q0_reg_DOADO_UNCONNECTED;
+  wire [15:10]NLW_q0_reg_DOADO_UNCONNECTED;
   wire [15:0]NLW_q0_reg_DOBDO_UNCONNECTED;
   wire [1:0]NLW_q0_reg_DOPADOP_UNCONNECTED;
   wire [1:0]NLW_q0_reg_DOPBDOP_UNCONNECTED;
 
-  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d9" *) 
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d10" *) 
   (* METHODOLOGY_DRC_VIOS = "{SYNTH-6 {cell *THIS*}}" *) 
-  (* RTL_RAM_BITS = "4608" *) 
+  (* RTL_RAM_BITS = "5120" *) 
   (* RTL_RAM_NAME = "imu_snn_conv2_lif_maxpool/grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291/p_ZN7weights7CONV2_WE_0_U/q0_reg" *) 
   (* RTL_RAM_STYLE = "NONE" *) 
   (* RTL_RAM_TYPE = "RAM_SP" *) 
@@ -16735,7 +16718,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
   (* ram_addr_end = "1023" *) 
   (* ram_offset = "0" *) 
   (* ram_slice_begin = "0" *) 
-  (* ram_slice_end = "8" *) 
+  (* ram_slice_end = "9" *) 
   RAMB18E1 #(
     .DOA_REG(0),
     .DOB_REG(0),
@@ -16747,38 +16730,38 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h01E20010000301A001EA01750033001A0052008F01FC0030001F003400AC01E5),
-    .INIT_01(256'h0045000000BC01DF01FF009301DC003301AD0014002F004401DF003801F90029),
-    .INIT_02(256'h003301FC013B01D6001201B5009101C10096006801D1000D01E501A9003101E9),
-    .INIT_03(256'h003500B90097007A006E00060008005101CE01D901BF004F0047002601C0019C),
-    .INIT_04(256'h008F0013000301E201D101D001B1007F008701EB01BC002D003E0083001F01A1),
-    .INIT_05(256'h00C400660050000401F4019501AA01AF01A4007C001401F801B5000B01B8006D),
-    .INIT_06(256'h00090087004F01EC01C80078002B004A001E01EE00600084002B0040005E0030),
-    .INIT_07(256'h00BA007301E801B401C8000F019C01F301EB01B5006901940024015901F7001A),
-    .INIT_08(256'h01EA01A301B3002701BD01EF01DF00650193004B001701C8003801DF000F01D4),
-    .INIT_09(256'h0051000501EE01AB01B5019C001201ED000D002E01B70027003001EB004801A5),
-    .INIT_0A(256'h01BD0038014C01ED007D01DB01EE0139006C01DB01E9006701A7004401B9000E),
-    .INIT_0B(256'h01D6001E0060001B01C601D3006001F501E101FB01DE004A002601D601F301BE),
-    .INIT_0C(256'h01F900830030000300090190019E016E018901DF002C000E01FE017A01DB01D5),
-    .INIT_0D(256'h019C01A10018018401EB004B01CB0084005E0050017D018C006501AD01C20198),
-    .INIT_0E(256'h001B01E8004101F801ED006900760017001801A5000D001A0176004301D801F4),
-    .INIT_0F(256'h004901610019005601E401FC01AC0012001A0031003E01D40058008D01D901FF),
-    .INIT_10(256'h01CF001201E40036018D004C0174003C018501B4005D00260078004B00600055),
-    .INIT_11(256'h00330027007301AA004E00580052003401F001EC008F01A401BF002501DE01C5),
-    .INIT_12(256'h0193008401F901C601E9003B0036016301F301C70031004701E7003801FA01C6),
-    .INIT_13(256'h001B01AD000A004501E9007B01F500470023014201EF00250004003001D4003B),
-    .INIT_14(256'h004801D101DE01D30030013D01F901F1000A01D3001F006B007601CB01F3008F),
-    .INIT_15(256'h0035015601B1001301B001D7000F01F901AD002001F701CB01DD01EF01ED0019),
-    .INIT_16(256'h002E01F101D0003C01EF005501A3001E01CF01D9004A00140139003A01AF0004),
-    .INIT_17(256'h0001006C001301F2004001E700870195001800170187000501C6015401E60186),
-    .INIT_18(256'h01E9006601790087019E015C01FD0165003E0003002B00480197019901CE001A),
-    .INIT_19(256'h005001E5003A01C301B801ED01C0007E01FC01F801C5017D01FF01E100030037),
-    .INIT_1A(256'h006201A401E901EE01CE01F701E4001201A3001901B0005101FB000E006601DA),
-    .INIT_1B(256'h0150000F01C101E101D001A901B9001E003500B901B2001101EA001300060076),
-    .INIT_1C(256'h007E000F00360048005701CE01D90021000C01F101DC0140003201A2006101E9),
-    .INIT_1D(256'h01D301E501C8002C019101E7019A018D01E8004401B001B0000201AB01E601BC),
-    .INIT_1E(256'h01BE005F01CB005301E901EC01E101A7003F018C01910030004A000B00120135),
-    .INIT_1F(256'h016E01AC01BD003401F9018C003F002B01F3009801A80099004001D401DF0024),
+    .INIT_00(256'h03CC008A00AD03CE000D03690057003503E3003903F2001D002B03FA004D001B),
+    .INIT_01(256'h039003D70001033403F703FF03B90039039003EC03E703F1029E001F02F90028),
+    .INIT_02(256'h00220021039103910013039E0019038F003603FC0026002D03CE03AB03F303F9),
+    .INIT_03(256'h0074004E005400A503CE039803A3002B03AE03B903C803A50090003603E1035E),
+    .INIT_04(256'h004F005303CF03EB03B503E70379003E004F03FF03AB0075008A0016005B03AC),
+    .INIT_05(256'h006303FD0037001603F7039F03D903D5001C03F7000403CC03F003BD03CA005D),
+    .INIT_06(256'h000003CB001B03B403DC004A03CB001700820020000500640058001800680043),
+    .INIT_07(256'h0054005C039003D2001303E4038B0040006D03A600AD03A4037E037A03F40020),
+    .INIT_08(256'h0011001E0015005803D603BE002D03D1037A000D03EF03EC0053038103AD03BA),
+    .INIT_09(256'h000E003F003303D503DE03D4002B03F90382000C03D6002E00260000003003BB),
+    .INIT_0A(256'h00230043037003E20072000C03DA03B9001C03410023001203D6001E03C50008),
+    .INIT_0B(256'h03E700760088003700280001005A0041037F009103BC009700570011000E004A),
+    .INIT_0C(256'h03EF03E10016000C002A033B03C8038F035803A4006103C103E60378001803E9),
+    .INIT_0D(256'h03C60004001103BB03F200580001006B03D2001403E803B9004203CA002703B5),
+    .INIT_0E(256'h03FD03B703C80004001C004D004203F303A403AF001003F503B00022000603D1),
+    .INIT_0F(256'h0051039E0007003403E2001F03BF0001038F004F0044000B005A008A03D4002E),
+    .INIT_10(256'h0376004E03A7004903DE004903EA006103AA03E70003002700070074005C03FC),
+    .INIT_11(256'h001B004F003E03E203E203FC00850003004B0016003003EE03D9007903C6039B),
+    .INIT_12(256'h001300AB03B603E40057001603FC03CE03AC03BA005B002E0374001203B603D2),
+    .INIT_13(256'h004203650079001100210076001E0025003403C4002A001D03E9002303FC0042),
+    .INIT_14(256'h000B004F039603E10014037A03F80091000903E1000B003700140025004A0072),
+    .INIT_15(256'h03E403A00354001003BA03D7000900360340002C03DC00000038001A03E70033),
+    .INIT_16(256'h03F10004002A0025001E007903DF008B0373007D005A008D03BA0075005903B9),
+    .INIT_17(256'h03E600C10003006A002603C503F1001D03A303F103EF03D0032703C7000003AD),
+    .INIT_18(256'h03B1002C03B5005E039B030F03D003D9001E000803F2007203C5035503B70045),
+    .INIT_19(256'h03FC03E60072039A03FF03BF001F002D03960373034703B103F703D2002A002E),
+    .INIT_1A(256'h00620012030B03F303B603AB0379009503C6001903C0005F036803F80049003E),
+    .INIT_1B(256'h0399001303F1039F03BD03E3038303DF03D703FC036B0038001603A603AF001D),
+    .INIT_1C(256'h003400130035001500580370036A003B000903A903DA0333035103C90073000E),
+    .INIT_1D(256'h002103C5036F0015038603C503DC002203A103F203EF03B103CA03CF002A03CC),
+    .INIT_1E(256'h03CD03D8004E0019001703F503AE03D2004E03F503CB001200C80032003E03EA),
+    .INIT_1F(256'h001803AE0353003A03F203C500420055003D003503DD004B004703E000350018),
     .INIT_20(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_21(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_22(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -16832,11 +16815,11 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
         .ADDRBWRADDR({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .CLKARDCLK(ap_clk),
         .CLKBWRCLK(1'b0),
-        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .DIBDI({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .DIPADIP({1'b0,1'b0}),
         .DIPBDIP({1'b1,1'b1}),
-        .DOADO({NLW_q0_reg_DOADO_UNCONNECTED[15:9],DOADO}),
+        .DOADO({NLW_q0_reg_DOADO_UNCONNECTED[15:10],DOADO}),
         .DOBDO(NLW_q0_reg_DOBDO_UNCONNECTED[15:0]),
         .DOPADOP(NLW_q0_reg_DOPADOP_UNCONNECTED[1:0]),
         .DOPBDOP(NLW_q0_reg_DOPBDOP_UNCONNECTED[1:0]),
@@ -16860,71 +16843,71 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     ap_enable_reg_pp0_iter2,
     ADDRARDADDR,
     S,
-    \acc_9_reg_700_reg[10] ,
-    \acc_9_reg_700_reg[14] ,
-    \acc_9_reg_700_reg[18] ,
-    \acc_9_reg_700_reg[22] ,
-    \acc_9_reg_700_reg[23] ,
-    tmp_7_reg_690);
+    \acc_9_reg_702_reg[10] ,
+    \acc_9_reg_702_reg[14] ,
+    \acc_9_reg_702_reg[18] ,
+    \acc_9_reg_702_reg[22] ,
+    \acc_9_reg_702_reg[23] ,
+    tmp_7_reg_692);
   output [8:0]DOADO;
   output [19:0]D;
   input ap_clk;
   input ap_enable_reg_pp0_iter2;
   input [8:0]ADDRARDADDR;
   input [2:0]S;
-  input [3:0]\acc_9_reg_700_reg[10] ;
-  input [3:0]\acc_9_reg_700_reg[14] ;
-  input [3:0]\acc_9_reg_700_reg[18] ;
-  input [3:0]\acc_9_reg_700_reg[22] ;
-  input [0:0]\acc_9_reg_700_reg[23] ;
-  input [0:0]tmp_7_reg_690;
+  input [3:0]\acc_9_reg_702_reg[10] ;
+  input [3:0]\acc_9_reg_702_reg[14] ;
+  input [3:0]\acc_9_reg_702_reg[18] ;
+  input [3:0]\acc_9_reg_702_reg[22] ;
+  input [0:0]\acc_9_reg_702_reg[23] ;
+  input [0:0]tmp_7_reg_692;
 
   wire [8:0]ADDRARDADDR;
   wire [19:0]D;
   wire [8:0]DOADO;
   wire [2:0]S;
-  wire \acc_9_reg_700[14]_i_2_n_2 ;
-  wire \acc_9_reg_700[14]_i_3_n_2 ;
-  wire \acc_9_reg_700[14]_i_4_n_2 ;
-  wire \acc_9_reg_700[18]_i_2_n_2 ;
-  wire \acc_9_reg_700[18]_i_3_n_2 ;
-  wire \acc_9_reg_700[18]_i_4_n_2 ;
-  wire \acc_9_reg_700[18]_i_5_n_2 ;
-  wire \acc_9_reg_700[22]_i_3_n_2 ;
-  wire \acc_9_reg_700[22]_i_4_n_2 ;
-  wire \acc_9_reg_700[22]_i_5_n_2 ;
-  wire [3:0]\acc_9_reg_700_reg[10] ;
-  wire \acc_9_reg_700_reg[10]_i_1_n_2 ;
-  wire \acc_9_reg_700_reg[10]_i_1_n_3 ;
-  wire \acc_9_reg_700_reg[10]_i_1_n_4 ;
-  wire \acc_9_reg_700_reg[10]_i_1_n_5 ;
-  wire [3:0]\acc_9_reg_700_reg[14] ;
-  wire \acc_9_reg_700_reg[14]_i_1_n_2 ;
-  wire \acc_9_reg_700_reg[14]_i_1_n_3 ;
-  wire \acc_9_reg_700_reg[14]_i_1_n_4 ;
-  wire \acc_9_reg_700_reg[14]_i_1_n_5 ;
-  wire [3:0]\acc_9_reg_700_reg[18] ;
-  wire \acc_9_reg_700_reg[18]_i_1_n_2 ;
-  wire \acc_9_reg_700_reg[18]_i_1_n_3 ;
-  wire \acc_9_reg_700_reg[18]_i_1_n_4 ;
-  wire \acc_9_reg_700_reg[18]_i_1_n_5 ;
-  wire [3:0]\acc_9_reg_700_reg[22] ;
-  wire \acc_9_reg_700_reg[22]_i_1_n_2 ;
-  wire \acc_9_reg_700_reg[22]_i_1_n_3 ;
-  wire \acc_9_reg_700_reg[22]_i_1_n_4 ;
-  wire \acc_9_reg_700_reg[22]_i_1_n_5 ;
-  wire [0:0]\acc_9_reg_700_reg[23] ;
-  wire \acc_9_reg_700_reg[6]_i_1_n_2 ;
-  wire \acc_9_reg_700_reg[6]_i_1_n_3 ;
-  wire \acc_9_reg_700_reg[6]_i_1_n_4 ;
-  wire \acc_9_reg_700_reg[6]_i_1_n_5 ;
+  wire \acc_9_reg_702[14]_i_2_n_2 ;
+  wire \acc_9_reg_702[14]_i_3_n_2 ;
+  wire \acc_9_reg_702[14]_i_4_n_2 ;
+  wire \acc_9_reg_702[18]_i_2_n_2 ;
+  wire \acc_9_reg_702[18]_i_3_n_2 ;
+  wire \acc_9_reg_702[18]_i_4_n_2 ;
+  wire \acc_9_reg_702[18]_i_5_n_2 ;
+  wire \acc_9_reg_702[22]_i_3_n_2 ;
+  wire \acc_9_reg_702[22]_i_4_n_2 ;
+  wire \acc_9_reg_702[22]_i_5_n_2 ;
+  wire [3:0]\acc_9_reg_702_reg[10] ;
+  wire \acc_9_reg_702_reg[10]_i_1_n_2 ;
+  wire \acc_9_reg_702_reg[10]_i_1_n_3 ;
+  wire \acc_9_reg_702_reg[10]_i_1_n_4 ;
+  wire \acc_9_reg_702_reg[10]_i_1_n_5 ;
+  wire [3:0]\acc_9_reg_702_reg[14] ;
+  wire \acc_9_reg_702_reg[14]_i_1_n_2 ;
+  wire \acc_9_reg_702_reg[14]_i_1_n_3 ;
+  wire \acc_9_reg_702_reg[14]_i_1_n_4 ;
+  wire \acc_9_reg_702_reg[14]_i_1_n_5 ;
+  wire [3:0]\acc_9_reg_702_reg[18] ;
+  wire \acc_9_reg_702_reg[18]_i_1_n_2 ;
+  wire \acc_9_reg_702_reg[18]_i_1_n_3 ;
+  wire \acc_9_reg_702_reg[18]_i_1_n_4 ;
+  wire \acc_9_reg_702_reg[18]_i_1_n_5 ;
+  wire [3:0]\acc_9_reg_702_reg[22] ;
+  wire \acc_9_reg_702_reg[22]_i_1_n_2 ;
+  wire \acc_9_reg_702_reg[22]_i_1_n_3 ;
+  wire \acc_9_reg_702_reg[22]_i_1_n_4 ;
+  wire \acc_9_reg_702_reg[22]_i_1_n_5 ;
+  wire [0:0]\acc_9_reg_702_reg[23] ;
+  wire \acc_9_reg_702_reg[6]_i_1_n_2 ;
+  wire \acc_9_reg_702_reg[6]_i_1_n_3 ;
+  wire \acc_9_reg_702_reg[6]_i_1_n_4 ;
+  wire \acc_9_reg_702_reg[6]_i_1_n_5 ;
   wire ap_clk;
   wire ap_enable_reg_pp0_iter2;
-  wire [21:4]empty_83_fu_498_p3;
-  wire [0:0]tmp_7_reg_690;
-  wire [3:0]\NLW_acc_9_reg_700_reg[23]_i_1_CO_UNCONNECTED ;
-  wire [3:1]\NLW_acc_9_reg_700_reg[23]_i_1_O_UNCONNECTED ;
-  wire [0:0]\NLW_acc_9_reg_700_reg[6]_i_1_O_UNCONNECTED ;
+  wire [21:4]empty_83_fu_500_p3;
+  wire [0:0]tmp_7_reg_692;
+  wire [3:0]\NLW_acc_9_reg_702_reg[23]_i_1_CO_UNCONNECTED ;
+  wire [3:1]\NLW_acc_9_reg_702_reg[23]_i_1_O_UNCONNECTED ;
+  wire [0:0]\NLW_acc_9_reg_702_reg[6]_i_1_O_UNCONNECTED ;
   wire [15:9]NLW_q0_reg_DOADO_UNCONNECTED;
   wire [15:0]NLW_q0_reg_DOBDO_UNCONNECTED;
   wire [1:0]NLW_q0_reg_DOPADOP_UNCONNECTED;
@@ -16932,165 +16915,165 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
 
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[10]_i_2 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[10]_i_2 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[6]),
-        .O(empty_83_fu_498_p3[10]));
+        .O(empty_83_fu_500_p3[10]));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[10]_i_3 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[10]_i_3 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[5]),
-        .O(empty_83_fu_498_p3[9]));
+        .O(empty_83_fu_500_p3[9]));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[10]_i_4 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[10]_i_4 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[4]),
-        .O(empty_83_fu_498_p3[8]));
+        .O(empty_83_fu_500_p3[8]));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[10]_i_5 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[10]_i_5 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[3]),
-        .O(empty_83_fu_498_p3[7]));
+        .O(empty_83_fu_500_p3[7]));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[14]_i_2 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[14]_i_2 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[14]_i_2_n_2 ));
+        .O(\acc_9_reg_702[14]_i_2_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[14]_i_3 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[14]_i_3 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[14]_i_3_n_2 ));
+        .O(\acc_9_reg_702[14]_i_3_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[14]_i_4 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[14]_i_4 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[14]_i_4_n_2 ));
+        .O(\acc_9_reg_702[14]_i_4_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[14]_i_5 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[14]_i_5 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[7]),
-        .O(empty_83_fu_498_p3[11]));
+        .O(empty_83_fu_500_p3[11]));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[18]_i_2 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[18]_i_2 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[18]_i_2_n_2 ));
+        .O(\acc_9_reg_702[18]_i_2_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[18]_i_3 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[18]_i_3 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[18]_i_3_n_2 ));
+        .O(\acc_9_reg_702[18]_i_3_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[18]_i_4 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[18]_i_4 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[18]_i_4_n_2 ));
+        .O(\acc_9_reg_702[18]_i_4_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[18]_i_5 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[18]_i_5 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[18]_i_5_n_2 ));
+        .O(\acc_9_reg_702[18]_i_5_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[22]_i_2 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[22]_i_2 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(empty_83_fu_498_p3[21]));
+        .O(empty_83_fu_500_p3[21]));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[22]_i_3 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[22]_i_3 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[22]_i_3_n_2 ));
+        .O(\acc_9_reg_702[22]_i_3_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[22]_i_4 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[22]_i_4 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[22]_i_4_n_2 ));
+        .O(\acc_9_reg_702[22]_i_4_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[22]_i_5 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[22]_i_5 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[8]),
-        .O(\acc_9_reg_700[22]_i_5_n_2 ));
+        .O(\acc_9_reg_702[22]_i_5_n_2 ));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[6]_i_2 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[6]_i_2 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[2]),
-        .O(empty_83_fu_498_p3[6]));
+        .O(empty_83_fu_500_p3[6]));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[6]_i_3 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[6]_i_3 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[1]),
-        .O(empty_83_fu_498_p3[5]));
+        .O(empty_83_fu_500_p3[5]));
   LUT2 #(
     .INIT(4'h8)) 
-    \acc_9_reg_700[6]_i_4 
-       (.I0(tmp_7_reg_690),
+    \acc_9_reg_702[6]_i_4 
+       (.I0(tmp_7_reg_692),
         .I1(DOADO[0]),
-        .O(empty_83_fu_498_p3[4]));
+        .O(empty_83_fu_500_p3[4]));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \acc_9_reg_700_reg[10]_i_1 
-       (.CI(\acc_9_reg_700_reg[6]_i_1_n_2 ),
-        .CO({\acc_9_reg_700_reg[10]_i_1_n_2 ,\acc_9_reg_700_reg[10]_i_1_n_3 ,\acc_9_reg_700_reg[10]_i_1_n_4 ,\acc_9_reg_700_reg[10]_i_1_n_5 }),
+  CARRY4 \acc_9_reg_702_reg[10]_i_1 
+       (.CI(\acc_9_reg_702_reg[6]_i_1_n_2 ),
+        .CO({\acc_9_reg_702_reg[10]_i_1_n_2 ,\acc_9_reg_702_reg[10]_i_1_n_3 ,\acc_9_reg_702_reg[10]_i_1_n_4 ,\acc_9_reg_702_reg[10]_i_1_n_5 }),
         .CYINIT(1'b0),
-        .DI(empty_83_fu_498_p3[10:7]),
+        .DI(empty_83_fu_500_p3[10:7]),
         .O(D[6:3]),
-        .S(\acc_9_reg_700_reg[10] ));
+        .S(\acc_9_reg_702_reg[10] ));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \acc_9_reg_700_reg[14]_i_1 
-       (.CI(\acc_9_reg_700_reg[10]_i_1_n_2 ),
-        .CO({\acc_9_reg_700_reg[14]_i_1_n_2 ,\acc_9_reg_700_reg[14]_i_1_n_3 ,\acc_9_reg_700_reg[14]_i_1_n_4 ,\acc_9_reg_700_reg[14]_i_1_n_5 }),
+  CARRY4 \acc_9_reg_702_reg[14]_i_1 
+       (.CI(\acc_9_reg_702_reg[10]_i_1_n_2 ),
+        .CO({\acc_9_reg_702_reg[14]_i_1_n_2 ,\acc_9_reg_702_reg[14]_i_1_n_3 ,\acc_9_reg_702_reg[14]_i_1_n_4 ,\acc_9_reg_702_reg[14]_i_1_n_5 }),
         .CYINIT(1'b0),
-        .DI({\acc_9_reg_700[14]_i_2_n_2 ,\acc_9_reg_700[14]_i_3_n_2 ,\acc_9_reg_700[14]_i_4_n_2 ,empty_83_fu_498_p3[11]}),
+        .DI({\acc_9_reg_702[14]_i_2_n_2 ,\acc_9_reg_702[14]_i_3_n_2 ,\acc_9_reg_702[14]_i_4_n_2 ,empty_83_fu_500_p3[11]}),
         .O(D[10:7]),
-        .S(\acc_9_reg_700_reg[14] ));
+        .S(\acc_9_reg_702_reg[14] ));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \acc_9_reg_700_reg[18]_i_1 
-       (.CI(\acc_9_reg_700_reg[14]_i_1_n_2 ),
-        .CO({\acc_9_reg_700_reg[18]_i_1_n_2 ,\acc_9_reg_700_reg[18]_i_1_n_3 ,\acc_9_reg_700_reg[18]_i_1_n_4 ,\acc_9_reg_700_reg[18]_i_1_n_5 }),
+  CARRY4 \acc_9_reg_702_reg[18]_i_1 
+       (.CI(\acc_9_reg_702_reg[14]_i_1_n_2 ),
+        .CO({\acc_9_reg_702_reg[18]_i_1_n_2 ,\acc_9_reg_702_reg[18]_i_1_n_3 ,\acc_9_reg_702_reg[18]_i_1_n_4 ,\acc_9_reg_702_reg[18]_i_1_n_5 }),
         .CYINIT(1'b0),
-        .DI({\acc_9_reg_700[18]_i_2_n_2 ,\acc_9_reg_700[18]_i_3_n_2 ,\acc_9_reg_700[18]_i_4_n_2 ,\acc_9_reg_700[18]_i_5_n_2 }),
+        .DI({\acc_9_reg_702[18]_i_2_n_2 ,\acc_9_reg_702[18]_i_3_n_2 ,\acc_9_reg_702[18]_i_4_n_2 ,\acc_9_reg_702[18]_i_5_n_2 }),
         .O(D[14:11]),
-        .S(\acc_9_reg_700_reg[18] ));
+        .S(\acc_9_reg_702_reg[18] ));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \acc_9_reg_700_reg[22]_i_1 
-       (.CI(\acc_9_reg_700_reg[18]_i_1_n_2 ),
-        .CO({\acc_9_reg_700_reg[22]_i_1_n_2 ,\acc_9_reg_700_reg[22]_i_1_n_3 ,\acc_9_reg_700_reg[22]_i_1_n_4 ,\acc_9_reg_700_reg[22]_i_1_n_5 }),
+  CARRY4 \acc_9_reg_702_reg[22]_i_1 
+       (.CI(\acc_9_reg_702_reg[18]_i_1_n_2 ),
+        .CO({\acc_9_reg_702_reg[22]_i_1_n_2 ,\acc_9_reg_702_reg[22]_i_1_n_3 ,\acc_9_reg_702_reg[22]_i_1_n_4 ,\acc_9_reg_702_reg[22]_i_1_n_5 }),
         .CYINIT(1'b0),
-        .DI({empty_83_fu_498_p3[21],\acc_9_reg_700[22]_i_3_n_2 ,\acc_9_reg_700[22]_i_4_n_2 ,\acc_9_reg_700[22]_i_5_n_2 }),
+        .DI({empty_83_fu_500_p3[21],\acc_9_reg_702[22]_i_3_n_2 ,\acc_9_reg_702[22]_i_4_n_2 ,\acc_9_reg_702[22]_i_5_n_2 }),
         .O(D[18:15]),
-        .S(\acc_9_reg_700_reg[22] ));
+        .S(\acc_9_reg_702_reg[22] ));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \acc_9_reg_700_reg[23]_i_1 
-       (.CI(\acc_9_reg_700_reg[22]_i_1_n_2 ),
-        .CO(\NLW_acc_9_reg_700_reg[23]_i_1_CO_UNCONNECTED [3:0]),
+  CARRY4 \acc_9_reg_702_reg[23]_i_1 
+       (.CI(\acc_9_reg_702_reg[22]_i_1_n_2 ),
+        .CO(\NLW_acc_9_reg_702_reg[23]_i_1_CO_UNCONNECTED [3:0]),
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
-        .O({\NLW_acc_9_reg_700_reg[23]_i_1_O_UNCONNECTED [3:1],D[19]}),
-        .S({1'b0,1'b0,1'b0,\acc_9_reg_700_reg[23] }));
+        .O({\NLW_acc_9_reg_702_reg[23]_i_1_O_UNCONNECTED [3:1],D[19]}),
+        .S({1'b0,1'b0,1'b0,\acc_9_reg_702_reg[23] }));
   (* ADDER_THRESHOLD = "35" *) 
-  CARRY4 \acc_9_reg_700_reg[6]_i_1 
+  CARRY4 \acc_9_reg_702_reg[6]_i_1 
        (.CI(1'b0),
-        .CO({\acc_9_reg_700_reg[6]_i_1_n_2 ,\acc_9_reg_700_reg[6]_i_1_n_3 ,\acc_9_reg_700_reg[6]_i_1_n_4 ,\acc_9_reg_700_reg[6]_i_1_n_5 }),
+        .CO({\acc_9_reg_702_reg[6]_i_1_n_2 ,\acc_9_reg_702_reg[6]_i_1_n_3 ,\acc_9_reg_702_reg[6]_i_1_n_4 ,\acc_9_reg_702_reg[6]_i_1_n_5 }),
         .CYINIT(1'b0),
-        .DI({empty_83_fu_498_p3[6:4],1'b0}),
-        .O({D[2:0],\NLW_acc_9_reg_700_reg[6]_i_1_O_UNCONNECTED [0]}),
+        .DI({empty_83_fu_500_p3[6:4],1'b0}),
+        .O({D[2:0],\NLW_acc_9_reg_702_reg[6]_i_1_O_UNCONNECTED [0]}),
         .S({S,1'b0}));
   (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d9" *) 
   (* METHODOLOGY_DRC_VIOS = "{SYNTH-6 {cell *THIS*}}" *) 
@@ -17114,38 +17097,38 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h019C002A01BC01CC004D019201DB01CA003E01FB01DA01EF01D2005F00570052),
-    .INIT_01(256'h004B006C01FE006E0009002C01A701EF01F4002101D701CD002F01C6004101E1),
-    .INIT_02(256'h0027002E01B0003301F0007301E7005100A9006D0165004501E701DA01D6002E),
-    .INIT_03(256'h016F009F002C003F001100AA00A1000C001001BF01CF01DF01BB0045004B0173),
-    .INIT_04(256'h01DE015E005C01D001C401BC000B01C0000501BA0026003000510043000001D0),
-    .INIT_05(256'h001201E501E0002401FE000E0035000701B401EE002A0195007C01BA018A000D),
-    .INIT_06(256'h003701E101E6005E002C007200630033001501B101EE00540189005301F90028),
-    .INIT_07(256'h009D0016003B002401DC003A01AE01B9017A001C01CB018A002801D4001001F4),
-    .INIT_08(256'h01E101CE01FD002300040029019001F000490016004F019801C701D000260017),
-    .INIT_09(256'h01FE0190015F01CE01900029004100360092000C003D007000040015003201D6),
-    .INIT_0A(256'h01F60073017401DD01DA000F000501B0002D006901DC007F0043001701870030),
-    .INIT_0B(256'h0009000D0011006E01C401BD000201C900050041001D0058000C0040001B0140),
-    .INIT_0C(256'h003A000F0021004701F2002D01A80006003600460038000A004801A001AC000E),
-    .INIT_0D(256'h002A01F7000701FB017B01C000610015008C01D10199017D000F000F01B80043),
-    .INIT_0E(256'h0186000401D40010005F01E20079007401FB0063018201F0002501A7003101A3),
-    .INIT_0F(256'h01F301E801FD001001F7014F01D20033005D018501B9002F008B01F201BB001B),
-    .INIT_10(256'h01FD002401F901EB01C40024017E003601DE003401BE01AE0024006B00290049),
-    .INIT_11(256'h006C01E6004B004500B60067019101EA018901B500C401B700460189000E009E),
-    .INIT_12(256'h01AF004701AA003001770058005C0016006000740191004A0089001701BC0034),
-    .INIT_13(256'h019C01C4004301E4001301E3000A019B01BB018B002C019D007001F9013901C5),
-    .INIT_14(256'h00800037017901D40041004501F600070019006D000801EB01AD01BF005D01B7),
-    .INIT_15(256'h005C0178001A01F501B301AF01EE01EF01DA01E001F2003701A7003A01EF01CB),
-    .INIT_16(256'h004F01C901300020003701F601EE01DB01E50014000401EC012A004501C70003),
-    .INIT_17(256'h00D300AD00700036009901C101F8004C01E001D7005F006D00580164006E0075),
-    .INIT_18(256'h008C001D01F4003F003F019D0012016000500193004B01BB0003000F018D0021),
-    .INIT_19(256'h0022003301D0000F01DF004C01C801F80015019A01EE016B018D01BA01AC0026),
-    .INIT_1A(256'h00070172001C001901F5000F01DB01F301BB01E100030042005101F0005401EF),
-    .INIT_1B(256'h01B101CA0015006A01CE018A01D301B2006F002901D001AA0197019801D5004A),
-    .INIT_1C(256'h005501E10038006B01EE001501BC001501C8000A00630007006001E4005F01E1),
-    .INIT_1D(256'h01C7001D01D301E701AE01CD001C017401EC019F01F501AC01CC01EA0183002F),
-    .INIT_1E(256'h001401BE0050002A01EE0031004B01DE0075001601AC000101EF00220175000A),
-    .INIT_1F(256'h013F0028018801B20028019401CE01D8002701EC01F4006701AC0198006501EA),
+    .INIT_00(256'h01B100740000001C00A201C401CF01E601B501C201BA01B201CA005700470076),
+    .INIT_01(256'h01FB0069012601E9004201B4018001E1003C01F201AE01A2017A01A7017101E8),
+    .INIT_02(256'h00170065001501D80006006201A8000C0067001B01C7004201A801F101A00034),
+    .INIT_03(256'h01B4003901FF007701B00078004301FD01D401B601FA016701D9008200B5015B),
+    .INIT_04(256'h01A001C401EC01B501BB01C701AD019301F001D10008005D008701FD003A01D7),
+    .INIT_05(256'h01FF01C401E2001301E001F8003901FB000E01C3001801A60078017501C70024),
+    .INIT_06(256'h0008017E01C601ED002B002F01E40000008601F301AF005001E4000F00180050),
+    .INIT_07(256'h002D000701D8001F0056001B01AF01FE01EB01F4000901A9018A01C9001A01F8),
+    .INIT_08(256'h000F002600340045007001FC01F901800010000E005001DE001D018F01DE0022),
+    .INIT_09(256'h01CC01E701C701E5019A00240042002A01DC01EF000E004000200007000C01DA),
+    .INIT_0A(256'h003F0050016901C001F4001901F901DE01FA019A0000001B0069000C01AE0014),
+    .INIT_0B(256'h01EF0035001A0099000601CA01B301FD019200C4001000490010008301CD01D6),
+    .INIT_0C(256'h01E3017B01B8004F01C901E901AB01E201DA01D2004701A80059018901F201B9),
+    .INIT_0D(256'h0044003A0001000E018501C0004B000E000A019C01F601CE003001F30024001E),
+    .INIT_0E(256'h01A101BE01780013006500080019003401AD01F301CE01E101F601DC004F0191),
+    .INIT_0F(256'h01E3001001F801D801F301AC01FA003301CF01E801C200670051003301D80046),
+    .INIT_10(256'h01E9003E01AD000901EB01F801B9003A0007002201AD01B901FC006600130008),
+    .INIT_11(256'h0064001C01FC0050001001F301DE01E501DB01AB006201A8007D01E801C40044),
+    .INIT_12(256'h000D008C019D004401F2002E003F005C0003002B01D4003A0001000C01FB002F),
+    .INIT_13(256'h01B1017D00C001BE002C01E6004601B801B800260050017D002201D7019701CA),
+    .INIT_14(256'h00240058013301DC0034002C01D200560023003101F701A7017B01F9007D0199),
+    .INIT_15(256'h01FC01B4019701F401D401BD01C80014019A01F701EA00560013004E01D301FF),
+    .INIT_16(256'h000A01DB01EF01FB006001CD003E00490184008E0015002B01B30043000C01D6),
+    .INIT_17(256'h004D00710022003A006A01A5015F0041018A01830044001F01B1019800210045),
+    .INIT_18(256'h001900080029003900310191003501B401FB01C1001C01C1000F01E10190004C),
+    .INIT_19(256'h0010000D000B000D01E0005201CD01F001C3014201B801A2017501D6001B0022),
+    .INIT_1A(256'h01E901C401A9000B01D001ED01A1005801F001A901FE002601C901C1002C0086),
+    .INIT_1B(256'h01C501C5001A001701E101AC01CD018D000701D501AA01B9001E0166019E01FA),
+    .INIT_1C(256'h01CD0008002701F401EF01C80150000901AB01AD004E000B018D0008002D01E9),
+    .INIT_1D(256'h002301FB016E01DB01B801D0004301E301C0016D003101DE01A1000601EA0045),
+    .INIT_1E(256'h00350157008901D701F10016003C0005004E005001CC01D7004D003E01D5005C),
+    .INIT_1F(256'h01C30036013001D6001301C500020014001901E401FE003901CB01A2008001F1),
     .INIT_20(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_21(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_22(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -17224,50 +17207,50 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
    (ADDRARDADDR,
     C,
     DI,
-    \acc_9_reg_700_reg[10] ,
-    \acc_9_reg_700_reg[14] ,
-    \acc_9_reg_700_reg[18] ,
-    \acc_9_reg_700_reg[21] ,
+    \acc_9_reg_702_reg[10] ,
+    \acc_9_reg_702_reg[14] ,
+    \acc_9_reg_702_reg[18] ,
+    \acc_9_reg_702_reg[21] ,
     S,
     q0_reg_0,
     q0_reg_1,
-    \acc_03_fu_104_reg[14] ,
-    \acc_03_fu_104_reg[18] ,
+    \acc_03_fu_106_reg[14] ,
+    \acc_03_fu_106_reg[18] ,
     ap_clk,
     ap_enable_reg_pp0_iter2,
-    ic_6_reg_616_pp0_iter1_reg,
+    ic_6_reg_618_pp0_iter1_reg,
     xor_ln112_reg_803,
-    tmp_8_reg_695,
-    acc_fu_542_p2,
+    tmp_8_reg_697,
+    acc_fu_544_p2,
     ap_loop_init_int,
     p_reg_reg,
     p_reg_reg_0,
     Q,
-    acc_03_fu_104,
+    acc_03_fu_106,
     zext_ln113);
   output [4:0]ADDRARDADDR;
   output [3:0]C;
   output [2:0]DI;
-  output [3:0]\acc_9_reg_700_reg[10] ;
-  output [3:0]\acc_9_reg_700_reg[14] ;
-  output [3:0]\acc_9_reg_700_reg[18] ;
-  output [2:0]\acc_9_reg_700_reg[21] ;
+  output [3:0]\acc_9_reg_702_reg[10] ;
+  output [3:0]\acc_9_reg_702_reg[14] ;
+  output [3:0]\acc_9_reg_702_reg[18] ;
+  output [2:0]\acc_9_reg_702_reg[21] ;
   output [3:0]S;
   output [3:0]q0_reg_0;
   output [3:0]q0_reg_1;
-  output [3:0]\acc_03_fu_104_reg[14] ;
-  output [3:0]\acc_03_fu_104_reg[18] ;
+  output [3:0]\acc_03_fu_106_reg[14] ;
+  output [3:0]\acc_03_fu_106_reg[18] ;
   input ap_clk;
   input ap_enable_reg_pp0_iter2;
-  input [4:0]ic_6_reg_616_pp0_iter1_reg;
+  input [4:0]ic_6_reg_618_pp0_iter1_reg;
   input [0:0]xor_ln112_reg_803;
-  input [0:0]tmp_8_reg_695;
-  input [3:0]acc_fu_542_p2;
+  input [0:0]tmp_8_reg_697;
+  input [3:0]acc_fu_544_p2;
   input ap_loop_init_int;
   input p_reg_reg;
   input [0:0]p_reg_reg_0;
   input [19:0]Q;
-  input [19:0]acc_03_fu_104;
+  input [19:0]acc_03_fu_106;
   input [4:0]zext_ln113;
 
   wire [4:0]ADDRARDADDR;
@@ -17275,25 +17258,25 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
   wire [2:0]DI;
   wire [19:0]Q;
   wire [3:0]S;
-  wire [19:0]acc_03_fu_104;
-  wire [3:0]\acc_03_fu_104_reg[14] ;
-  wire [3:0]\acc_03_fu_104_reg[18] ;
-  wire [3:0]\acc_9_reg_700_reg[10] ;
-  wire [3:0]\acc_9_reg_700_reg[14] ;
-  wire [3:0]\acc_9_reg_700_reg[18] ;
-  wire [2:0]\acc_9_reg_700_reg[21] ;
-  wire [3:0]acc_fu_542_p2;
+  wire [19:0]acc_03_fu_106;
+  wire [3:0]\acc_03_fu_106_reg[14] ;
+  wire [3:0]\acc_03_fu_106_reg[18] ;
+  wire [3:0]\acc_9_reg_702_reg[10] ;
+  wire [3:0]\acc_9_reg_702_reg[14] ;
+  wire [3:0]\acc_9_reg_702_reg[18] ;
+  wire [2:0]\acc_9_reg_702_reg[21] ;
+  wire [3:0]acc_fu_544_p2;
   wire ap_clk;
   wire ap_enable_reg_pp0_iter2;
   wire ap_loop_init_int;
-  wire [22:4]empty_84_reg_705;
-  wire [4:0]ic_6_reg_616_pp0_iter1_reg;
+  wire [22:4]empty_84_reg_707;
+  wire [4:0]ic_6_reg_618_pp0_iter1_reg;
   wire p_reg_reg;
   wire [0:0]p_reg_reg_0;
   wire [3:0]q0_reg_0;
   wire [3:0]q0_reg_1;
   wire q0_reg_i_1__2_n_2;
-  wire [0:0]tmp_8_reg_695;
+  wire [0:0]tmp_8_reg_697;
   wire [0:0]xor_ln112_reg_803;
   wire [4:0]zext_ln113;
   wire [15:9]NLW_q0_reg_DOADO_UNCONNECTED;
@@ -17303,320 +17286,320 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
 
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__0_i_1
+    acc_fu_544_p2__0_carry__0_i_1
        (.I0(Q[6]),
-        .I1(acc_03_fu_104[6]),
-        .I2(empty_84_reg_705[10]),
-        .O(\acc_9_reg_700_reg[10] [3]));
+        .I1(acc_03_fu_106[6]),
+        .I2(empty_84_reg_707[10]),
+        .O(\acc_9_reg_702_reg[10] [3]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__0_i_2
+    acc_fu_544_p2__0_carry__0_i_2
        (.I0(Q[5]),
-        .I1(acc_03_fu_104[5]),
-        .I2(empty_84_reg_705[9]),
-        .O(\acc_9_reg_700_reg[10] [2]));
+        .I1(acc_03_fu_106[5]),
+        .I2(empty_84_reg_707[9]),
+        .O(\acc_9_reg_702_reg[10] [2]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__0_i_3
+    acc_fu_544_p2__0_carry__0_i_3
        (.I0(Q[4]),
-        .I1(acc_03_fu_104[4]),
-        .I2(empty_84_reg_705[8]),
-        .O(\acc_9_reg_700_reg[10] [1]));
+        .I1(acc_03_fu_106[4]),
+        .I2(empty_84_reg_707[8]),
+        .O(\acc_9_reg_702_reg[10] [1]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__0_i_4
+    acc_fu_544_p2__0_carry__0_i_4
        (.I0(Q[3]),
-        .I1(acc_03_fu_104[3]),
-        .I2(empty_84_reg_705[7]),
-        .O(\acc_9_reg_700_reg[10] [0]));
+        .I1(acc_03_fu_106[3]),
+        .I2(empty_84_reg_707[7]),
+        .O(\acc_9_reg_702_reg[10] [0]));
   LUT6 #(
     .INIT(64'h17E8E817E81717E8)) 
-    acc_fu_542_p2__0_carry__0_i_5
-       (.I0(empty_84_reg_705[10]),
-        .I1(acc_03_fu_104[6]),
+    acc_fu_544_p2__0_carry__0_i_5
+       (.I0(empty_84_reg_707[10]),
+        .I1(acc_03_fu_106[6]),
         .I2(Q[6]),
-        .I3(empty_84_reg_705[11]),
-        .I4(acc_03_fu_104[7]),
+        .I3(empty_84_reg_707[11]),
+        .I4(acc_03_fu_106[7]),
         .I5(Q[7]),
         .O(q0_reg_1[3]));
   LUT6 #(
     .INIT(64'h17E8E817E81717E8)) 
-    acc_fu_542_p2__0_carry__0_i_6
-       (.I0(empty_84_reg_705[9]),
-        .I1(acc_03_fu_104[5]),
+    acc_fu_544_p2__0_carry__0_i_6
+       (.I0(empty_84_reg_707[9]),
+        .I1(acc_03_fu_106[5]),
         .I2(Q[5]),
-        .I3(empty_84_reg_705[10]),
-        .I4(acc_03_fu_104[6]),
+        .I3(empty_84_reg_707[10]),
+        .I4(acc_03_fu_106[6]),
         .I5(Q[6]),
         .O(q0_reg_1[2]));
   LUT6 #(
     .INIT(64'h17E8E817E81717E8)) 
-    acc_fu_542_p2__0_carry__0_i_7
-       (.I0(empty_84_reg_705[8]),
-        .I1(acc_03_fu_104[4]),
+    acc_fu_544_p2__0_carry__0_i_7
+       (.I0(empty_84_reg_707[8]),
+        .I1(acc_03_fu_106[4]),
         .I2(Q[4]),
-        .I3(empty_84_reg_705[9]),
-        .I4(acc_03_fu_104[5]),
+        .I3(empty_84_reg_707[9]),
+        .I4(acc_03_fu_106[5]),
         .I5(Q[5]),
         .O(q0_reg_1[1]));
   LUT6 #(
     .INIT(64'h17E8E817E81717E8)) 
-    acc_fu_542_p2__0_carry__0_i_8
-       (.I0(empty_84_reg_705[7]),
-        .I1(acc_03_fu_104[3]),
+    acc_fu_544_p2__0_carry__0_i_8
+       (.I0(empty_84_reg_707[7]),
+        .I1(acc_03_fu_106[3]),
         .I2(Q[3]),
-        .I3(empty_84_reg_705[8]),
-        .I4(acc_03_fu_104[4]),
+        .I3(empty_84_reg_707[8]),
+        .I4(acc_03_fu_106[4]),
         .I5(Q[4]),
         .O(q0_reg_1[0]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__1_i_1
+    acc_fu_544_p2__0_carry__1_i_1
        (.I0(Q[10]),
-        .I1(acc_03_fu_104[10]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[14] [3]));
+        .I1(acc_03_fu_106[10]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[14] [3]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__1_i_2
+    acc_fu_544_p2__0_carry__1_i_2
        (.I0(Q[9]),
-        .I1(acc_03_fu_104[9]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[14] [2]));
+        .I1(acc_03_fu_106[9]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[14] [2]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__1_i_3
+    acc_fu_544_p2__0_carry__1_i_3
        (.I0(Q[8]),
-        .I1(acc_03_fu_104[8]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[14] [1]));
+        .I1(acc_03_fu_106[8]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[14] [1]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__1_i_4
+    acc_fu_544_p2__0_carry__1_i_4
        (.I0(Q[7]),
-        .I1(acc_03_fu_104[7]),
-        .I2(empty_84_reg_705[11]),
-        .O(\acc_9_reg_700_reg[14] [0]));
+        .I1(acc_03_fu_106[7]),
+        .I2(empty_84_reg_707[11]),
+        .O(\acc_9_reg_702_reg[14] [0]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__1_i_5
-       (.I0(acc_03_fu_104[10]),
+    acc_fu_544_p2__0_carry__1_i_5
+       (.I0(acc_03_fu_106[10]),
         .I1(Q[10]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[11]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[11]),
         .I4(Q[11]),
-        .O(\acc_03_fu_104_reg[14] [3]));
+        .O(\acc_03_fu_106_reg[14] [3]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__1_i_6
-       (.I0(acc_03_fu_104[9]),
+    acc_fu_544_p2__0_carry__1_i_6
+       (.I0(acc_03_fu_106[9]),
         .I1(Q[9]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[10]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[10]),
         .I4(Q[10]),
-        .O(\acc_03_fu_104_reg[14] [2]));
+        .O(\acc_03_fu_106_reg[14] [2]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__1_i_7
-       (.I0(acc_03_fu_104[8]),
+    acc_fu_544_p2__0_carry__1_i_7
+       (.I0(acc_03_fu_106[8]),
         .I1(Q[8]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[9]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[9]),
         .I4(Q[9]),
-        .O(\acc_03_fu_104_reg[14] [1]));
+        .O(\acc_03_fu_106_reg[14] [1]));
   LUT6 #(
     .INIT(64'h17E8E817E81717E8)) 
-    acc_fu_542_p2__0_carry__1_i_8
-       (.I0(empty_84_reg_705[11]),
-        .I1(acc_03_fu_104[7]),
+    acc_fu_544_p2__0_carry__1_i_8
+       (.I0(empty_84_reg_707[11]),
+        .I1(acc_03_fu_106[7]),
         .I2(Q[7]),
-        .I3(empty_84_reg_705[22]),
-        .I4(acc_03_fu_104[8]),
+        .I3(empty_84_reg_707[22]),
+        .I4(acc_03_fu_106[8]),
         .I5(Q[8]),
-        .O(\acc_03_fu_104_reg[14] [0]));
+        .O(\acc_03_fu_106_reg[14] [0]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__2_i_1
+    acc_fu_544_p2__0_carry__2_i_1
        (.I0(Q[14]),
-        .I1(acc_03_fu_104[14]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[18] [3]));
+        .I1(acc_03_fu_106[14]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[18] [3]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__2_i_2
+    acc_fu_544_p2__0_carry__2_i_2
        (.I0(Q[13]),
-        .I1(acc_03_fu_104[13]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[18] [2]));
+        .I1(acc_03_fu_106[13]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[18] [2]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__2_i_3
+    acc_fu_544_p2__0_carry__2_i_3
        (.I0(Q[12]),
-        .I1(acc_03_fu_104[12]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[18] [1]));
+        .I1(acc_03_fu_106[12]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[18] [1]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__2_i_4
+    acc_fu_544_p2__0_carry__2_i_4
        (.I0(Q[11]),
-        .I1(acc_03_fu_104[11]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[18] [0]));
+        .I1(acc_03_fu_106[11]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[18] [0]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__2_i_5
-       (.I0(acc_03_fu_104[14]),
+    acc_fu_544_p2__0_carry__2_i_5
+       (.I0(acc_03_fu_106[14]),
         .I1(Q[14]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[15]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[15]),
         .I4(Q[15]),
-        .O(\acc_03_fu_104_reg[18] [3]));
+        .O(\acc_03_fu_106_reg[18] [3]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__2_i_6
-       (.I0(acc_03_fu_104[13]),
+    acc_fu_544_p2__0_carry__2_i_6
+       (.I0(acc_03_fu_106[13]),
         .I1(Q[13]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[14]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[14]),
         .I4(Q[14]),
-        .O(\acc_03_fu_104_reg[18] [2]));
+        .O(\acc_03_fu_106_reg[18] [2]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__2_i_7
-       (.I0(acc_03_fu_104[12]),
+    acc_fu_544_p2__0_carry__2_i_7
+       (.I0(acc_03_fu_106[12]),
         .I1(Q[12]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[13]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[13]),
         .I4(Q[13]),
-        .O(\acc_03_fu_104_reg[18] [1]));
+        .O(\acc_03_fu_106_reg[18] [1]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__2_i_8
-       (.I0(acc_03_fu_104[11]),
+    acc_fu_544_p2__0_carry__2_i_8
+       (.I0(acc_03_fu_106[11]),
         .I1(Q[11]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[12]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[12]),
         .I4(Q[12]),
-        .O(\acc_03_fu_104_reg[18] [0]));
+        .O(\acc_03_fu_106_reg[18] [0]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__3_i_1
+    acc_fu_544_p2__0_carry__3_i_1
        (.I0(Q[17]),
-        .I1(acc_03_fu_104[17]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[21] [2]));
+        .I1(acc_03_fu_106[17]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[21] [2]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__3_i_2
+    acc_fu_544_p2__0_carry__3_i_2
        (.I0(Q[16]),
-        .I1(acc_03_fu_104[16]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[21] [1]));
+        .I1(acc_03_fu_106[16]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[21] [1]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry__3_i_3
+    acc_fu_544_p2__0_carry__3_i_3
        (.I0(Q[15]),
-        .I1(acc_03_fu_104[15]),
-        .I2(empty_84_reg_705[22]),
-        .O(\acc_9_reg_700_reg[21] [0]));
+        .I1(acc_03_fu_106[15]),
+        .I2(empty_84_reg_707[22]),
+        .O(\acc_9_reg_702_reg[21] [0]));
   LUT5 #(
     .INIT(32'h42BDBD42)) 
-    acc_fu_542_p2__0_carry__3_i_4
-       (.I0(empty_84_reg_705[22]),
-        .I1(acc_03_fu_104[18]),
+    acc_fu_544_p2__0_carry__3_i_4
+       (.I0(empty_84_reg_707[22]),
+        .I1(acc_03_fu_106[18]),
         .I2(Q[18]),
         .I3(Q[19]),
-        .I4(acc_03_fu_104[19]),
+        .I4(acc_03_fu_106[19]),
         .O(S[3]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__3_i_5
-       (.I0(acc_03_fu_104[17]),
+    acc_fu_544_p2__0_carry__3_i_5
+       (.I0(acc_03_fu_106[17]),
         .I1(Q[17]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[18]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[18]),
         .I4(Q[18]),
         .O(S[2]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__3_i_6
-       (.I0(acc_03_fu_104[16]),
+    acc_fu_544_p2__0_carry__3_i_6
+       (.I0(acc_03_fu_106[16]),
         .I1(Q[16]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[17]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[17]),
         .I4(Q[17]),
         .O(S[1]));
   LUT5 #(
     .INIT(32'h18E7E718)) 
-    acc_fu_542_p2__0_carry__3_i_7
-       (.I0(acc_03_fu_104[15]),
+    acc_fu_544_p2__0_carry__3_i_7
+       (.I0(acc_03_fu_106[15]),
         .I1(Q[15]),
-        .I2(empty_84_reg_705[22]),
-        .I3(acc_03_fu_104[16]),
+        .I2(empty_84_reg_707[22]),
+        .I3(acc_03_fu_106[16]),
         .I4(Q[16]),
         .O(S[0]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry_i_1
+    acc_fu_544_p2__0_carry_i_1
        (.I0(Q[2]),
-        .I1(acc_03_fu_104[2]),
-        .I2(empty_84_reg_705[6]),
+        .I1(acc_03_fu_106[2]),
+        .I2(empty_84_reg_707[6]),
         .O(DI[2]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry_i_2
+    acc_fu_544_p2__0_carry_i_2
        (.I0(Q[1]),
-        .I1(acc_03_fu_104[1]),
-        .I2(empty_84_reg_705[5]),
+        .I1(acc_03_fu_106[1]),
+        .I2(empty_84_reg_707[5]),
         .O(DI[1]));
   LUT3 #(
     .INIT(8'hE8)) 
-    acc_fu_542_p2__0_carry_i_3
+    acc_fu_544_p2__0_carry_i_3
        (.I0(Q[0]),
-        .I1(acc_03_fu_104[0]),
-        .I2(empty_84_reg_705[4]),
+        .I1(acc_03_fu_106[0]),
+        .I2(empty_84_reg_707[4]),
         .O(DI[0]));
   LUT6 #(
     .INIT(64'h17E8E817E81717E8)) 
-    acc_fu_542_p2__0_carry_i_4
-       (.I0(empty_84_reg_705[6]),
-        .I1(acc_03_fu_104[2]),
+    acc_fu_544_p2__0_carry_i_4
+       (.I0(empty_84_reg_707[6]),
+        .I1(acc_03_fu_106[2]),
         .I2(Q[2]),
-        .I3(empty_84_reg_705[7]),
-        .I4(acc_03_fu_104[3]),
+        .I3(empty_84_reg_707[7]),
+        .I4(acc_03_fu_106[3]),
         .I5(Q[3]),
         .O(q0_reg_0[3]));
   LUT6 #(
     .INIT(64'h17E8E817E81717E8)) 
-    acc_fu_542_p2__0_carry_i_5
-       (.I0(empty_84_reg_705[5]),
-        .I1(acc_03_fu_104[1]),
+    acc_fu_544_p2__0_carry_i_5
+       (.I0(empty_84_reg_707[5]),
+        .I1(acc_03_fu_106[1]),
         .I2(Q[1]),
-        .I3(empty_84_reg_705[6]),
-        .I4(acc_03_fu_104[2]),
+        .I3(empty_84_reg_707[6]),
+        .I4(acc_03_fu_106[2]),
         .I5(Q[2]),
         .O(q0_reg_0[2]));
   LUT6 #(
     .INIT(64'h17E8E817E81717E8)) 
-    acc_fu_542_p2__0_carry_i_6
-       (.I0(empty_84_reg_705[4]),
-        .I1(acc_03_fu_104[0]),
+    acc_fu_544_p2__0_carry_i_6
+       (.I0(empty_84_reg_707[4]),
+        .I1(acc_03_fu_106[0]),
         .I2(Q[0]),
-        .I3(empty_84_reg_705[5]),
-        .I4(acc_03_fu_104[1]),
+        .I3(empty_84_reg_707[5]),
+        .I4(acc_03_fu_106[1]),
         .I5(Q[1]),
         .O(q0_reg_0[1]));
   LUT3 #(
     .INIT(8'h96)) 
-    acc_fu_542_p2__0_carry_i_7
-       (.I0(empty_84_reg_705[4]),
+    acc_fu_544_p2__0_carry_i_7
+       (.I0(empty_84_reg_707[4]),
         .I1(Q[0]),
-        .I2(acc_03_fu_104[0]),
+        .I2(acc_03_fu_106[0]),
         .O(q0_reg_0[0]));
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_17__0
-       (.I0(acc_fu_542_p2[3]),
+       (.I0(acc_fu_544_p2[3]),
         .I1(ap_loop_init_int),
         .I2(p_reg_reg),
         .I3(p_reg_reg_0),
@@ -17624,7 +17607,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_18__0
-       (.I0(acc_fu_542_p2[2]),
+       (.I0(acc_fu_544_p2[2]),
         .I1(ap_loop_init_int),
         .I2(p_reg_reg),
         .I3(p_reg_reg_0),
@@ -17632,7 +17615,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_19__0
-       (.I0(acc_fu_542_p2[1]),
+       (.I0(acc_fu_544_p2[1]),
         .I1(ap_loop_init_int),
         .I2(p_reg_reg),
         .I3(p_reg_reg_0),
@@ -17640,7 +17623,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_20__0
-       (.I0(acc_fu_542_p2[0]),
+       (.I0(acc_fu_544_p2[0]),
         .I1(ap_loop_init_int),
         .I2(p_reg_reg),
         .I3(p_reg_reg_0),
@@ -17667,38 +17650,38 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h016D01A8004F01D801EA01C201FF01D701CF001001AD01FF000B0175001B006D),
-    .INIT_01(256'h0046006A0070003E01B4000901B6009A001B01EC006501FB009601DA01DA001B),
-    .INIT_02(256'h001A01D1003801FE001401BC005E0045003D01AC0160005D01DA0194000601EE),
-    .INIT_03(256'h001501DC008B018D0082006C005D01DF01940027007500D900B8000D016501F4),
-    .INIT_04(256'h00C7001100760057004D019B000501BA006D01BC0013019101DB004601E201FD),
-    .INIT_05(256'h01C50060003C01F4018E01A701F300140015001901FA0029007B0030002801FF),
-    .INIT_06(256'h00A5001E0071003D0063019801E50083016C0193002A000D004A001A016701A6),
-    .INIT_07(256'h002001CC001201F4000201FD01AF003801F1005900020013000A01780023003B),
-    .INIT_08(256'h018E0177018D01CD019E0074012E019501A3000701D800310002007401B60171),
-    .INIT_09(256'h01A7002101A4006F016901C7004201570076000701CD0010003901CC01D701BC),
-    .INIT_0A(256'h01BC006F004C01D601DA01D501D8014501DA0025003F001B01C901FC003D0089),
-    .INIT_0B(256'h000801C10010001E01F00030003C0027000E001A00120089004B0030001601D9),
-    .INIT_0C(256'h008D0012019F01AD003901E301FE01F90024000A01F9001E01DB01F701C1005F),
-    .INIT_0D(256'h018201C7003A0046018901E40073008500B101B001BA002C002101FE0021019D),
-    .INIT_0E(256'h01DE006E005C017300B201EE001B007B0065003B0015001E01D8003001E70043),
-    .INIT_0F(256'h008A019301BD0038008901EA005D016001C4000B002F0052002A0084004201DD),
-    .INIT_10(256'h016C017801DD01AA01AD0017000001FC002E000701CA003901E901E600670025),
-    .INIT_11(256'h018E01EA01B8002201870074006101C801ED01DB01CC01C70001014A01CC01E1),
-    .INIT_12(256'h01D8004001BB003500050050005501E90082003401B70019000E003C00740053),
-    .INIT_13(256'h01EA014C0037005C01F101C401EA017401D30175000E01BE01EC00500198001F),
-    .INIT_14(256'h0012003201E901C801CA019D01BB01E201C401CB01E801F9019E01BF01C00051),
-    .INIT_15(256'h003F01C00006002001EF006D01E9002101DC000601E001D201CC004F001101B4),
-    .INIT_16(256'h001201AD01EB01E3018B003501F9014B01E1000C01C5001E015B000A018F01DE),
-    .INIT_17(256'h01830082004D0000001B01AB01C90045012A00B501F701D501EC0017009B01D6),
-    .INIT_18(256'h000D01EF001701D90038019C0013000C01F30047006C003601BC003400620061),
-    .INIT_19(256'h01E8004F01A3015E01EF000E002101AC0070001901CC019A01E7001F01FF01DB),
-    .INIT_1A(256'h0022000801D2004001B401FA01C701A301A80042000201E301F2001D01F401EC),
-    .INIT_1B(256'h012601E7004801FF01D1000501EE0186009901CC0068004D01E201B500030062),
-    .INIT_1C(256'h0080005F01CE002C01F4000701B6001301D9004C0007005000540178001B0057),
-    .INIT_1D(256'h0014004D0058002A002B019401FE01A800250007000C016B01EC019D01DC004B),
-    .INIT_1E(256'h00700070004F01ED005401C901BE01E801C201BA006C00110004004C01630172),
-    .INIT_1F(256'h01EF003E01BD01C001E8001201A601BD009001E700140015018601B7019B009F),
+    .INIT_00(256'h01B501CD0074003C001B01F701B001F0014401FC019901D1000801BB003100AD),
+    .INIT_01(256'h01BE0080003701FE01A9019E01D0008F00510195005F0026007601A4014A0044),
+    .INIT_02(256'h01D6002000B5019400180177004C01D70036019001780062019801A501B301F5),
+    .INIT_03(256'h00180168001801DA00320051004001D8018400080078003C0062009201DC01B0),
+    .INIT_04(256'h0033003D01C40017003001A401860176006A000301D801FF0041001B001D01E0),
+    .INIT_05(256'h01E70028000E0005019701EE0037000F01FE01EF002001F2007F01A100350030),
+    .INIT_06(256'h004201CF001B01DC00590191016A0039002801D301E7003F006C01C201C101FF),
+    .INIT_07(256'h01D901CF01CF001100530019018B00750039005E0047006501780158006A0059),
+    .INIT_08(256'h001101D4019D01E100490012019601400142001001EC0052004B005C017B01A4),
+    .INIT_09(256'h01B0006E01C6002F016B01D90037019C01C701E401DF01F8003E01D301D1019F),
+    .INIT_0A(256'h01E2003B01C201B001FD01D501E7016801B80157003601FD000E000C00330044),
+    .INIT_0B(256'h01E201B901EE003601FD001501AB004301C8006D01F500860037004F01EF0081),
+    .INIT_0C(256'h008A01AB013501D10195000F01A601A501970185005901FD01C501BF01F001DD),
+    .INIT_0D(256'h01FD000700020041017B01BF001E004F003401570002003F008A01D5003A01A4),
+    .INIT_0E(256'h01AF01F5019801AA005A000F01A6002D01ED01C101EA001E01CF004F001D01E4),
+    .INIT_0F(256'h01F001DC01AE000400390003005B01B10106003601DE004D01DE0086001201F5),
+    .INIT_10(256'h01D201C9017901F001D201EF01D90022003401EC01AE001601EE0004002B0001),
+    .INIT_11(256'h01E6001A01C00014013F0015005101DA000D01C301F60194002901B2017201DE),
+    .INIT_12(256'h01FD0096018400420044001A0051002F0035001A01D40029018B004B00B80012),
+    .INIT_13(256'h01D4015E006D01F8000901F9006501C701C201D60038015A01B800110013001E),
+    .INIT_14(256'h0014000C0178000501ED01C60194000F01F501AF01E801AF01BC0007000E0020),
+    .INIT_15(256'h01FC01C9016B00400012005C01BA002D01B6003701B90001000C007F01FD01D4),
+    .INIT_16(256'h0018000200D501AC01BA003B003F01AA019B005600250051019401ED018C01F6),
+    .INIT_17(256'h01950016003B01FD004701C3015401FF0183001901FC019D0190002600680008),
+    .INIT_18(256'h019D01C000480002001A01E000810080017200660046002001C3002300480048),
+    .INIT_19(256'h003B0007000E0168004F0031001001F2006E0019017101F000130085008201DE),
+    .INIT_1A(256'h0015009801690088015601C001B2000801C3002E01A301C6013E002001940069),
+    .INIT_1B(256'h018A01CD0016000A000901F80017015D002401BB01ED0034005C01DB018C0005),
+    .INIT_1C(256'h01FF009001BC01DC01FF01EB014601DD017F001101F5004D0169013201D60065),
+    .INIT_1D(256'h0075000F00000039005A01CE000B01C3004D01F10044018801CE017F002B0059),
+    .INIT_1E(256'h007E01DE005601A2006E01DC01B8001501EF0003007B01B60039007B01BB01F7),
+    .INIT_1F(256'h0047006A012A01D801D301DA01F501DF004101CE01EC002501AB01C601EC004E),
     .INIT_20(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_21(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_22(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -17748,7 +17731,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     .WRITE_WIDTH_A(18),
     .WRITE_WIDTH_B(0)) 
     q0_reg
-       (.ADDRARDADDR({1'b0,ADDRARDADDR,ic_6_reg_616_pp0_iter1_reg[3:0],1'b0,1'b0,1'b0,1'b0}),
+       (.ADDRARDADDR({1'b0,ADDRARDADDR,ic_6_reg_618_pp0_iter1_reg[3:0],1'b0,1'b0,1'b0,1'b0}),
         .ADDRBWRADDR({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .CLKARDCLK(ap_clk),
         .CLKBWRCLK(1'b0),
@@ -17756,7 +17739,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
         .DIBDI({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .DIPADIP({1'b0,1'b0}),
         .DIPBDIP({1'b1,1'b1}),
-        .DOADO({NLW_q0_reg_DOADO_UNCONNECTED[15:9],empty_84_reg_705[22],empty_84_reg_705[11:4]}),
+        .DOADO({NLW_q0_reg_DOADO_UNCONNECTED[15:9],empty_84_reg_707[22],empty_84_reg_707[11:4]}),
         .DOBDO(NLW_q0_reg_DOBDO_UNCONNECTED[15:0]),
         .DOPADOP(NLW_q0_reg_DOPADOP_UNCONNECTED[1:0]),
         .DOPBDOP(NLW_q0_reg_DOPBDOP_UNCONNECTED[1:0]),
@@ -17774,7 +17757,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     .INIT(64'h7FFFFFFF80000000)) 
     q0_reg_i_1
        (.I0(zext_ln113[2]),
-        .I1(ic_6_reg_616_pp0_iter1_reg[4]),
+        .I1(ic_6_reg_618_pp0_iter1_reg[4]),
         .I2(zext_ln113[0]),
         .I3(zext_ln113[1]),
         .I4(zext_ln113[3]),
@@ -17784,21 +17767,21 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     .INIT(4'h7)) 
     q0_reg_i_1__2
        (.I0(xor_ln112_reg_803),
-        .I1(tmp_8_reg_695),
+        .I1(tmp_8_reg_697),
         .O(q0_reg_i_1__2_n_2));
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     q0_reg_i_2__0
        (.I0(zext_ln113[1]),
         .I1(zext_ln113[0]),
-        .I2(ic_6_reg_616_pp0_iter1_reg[4]),
+        .I2(ic_6_reg_618_pp0_iter1_reg[4]),
         .I3(zext_ln113[2]),
         .I4(zext_ln113[3]),
         .O(ADDRARDADDR[3]));
   LUT4 #(
     .INIT(16'h7F80)) 
     q0_reg_i_3__0
-       (.I0(ic_6_reg_616_pp0_iter1_reg[4]),
+       (.I0(ic_6_reg_618_pp0_iter1_reg[4]),
         .I1(zext_ln113[0]),
         .I2(zext_ln113[1]),
         .I3(zext_ln113[2]),
@@ -17807,14 +17790,14 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_
     .INIT(8'h78)) 
     q0_reg_i_4__0
        (.I0(zext_ln113[0]),
-        .I1(ic_6_reg_616_pp0_iter1_reg[4]),
+        .I1(ic_6_reg_618_pp0_iter1_reg[4]),
         .I2(zext_ln113[1]),
         .O(ADDRARDADDR[1]));
   LUT2 #(
     .INIT(4'h6)) 
     q0_reg_i_5__0
        (.I0(zext_ln113[0]),
-        .I1(ic_6_reg_616_pp0_iter1_reg[4]),
+        .I1(ic_6_reg_618_pp0_iter1_reg[4]),
         .O(ADDRARDADDR[0]));
 endmodule
 
@@ -17839,24 +17822,24 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1
   wire \q0[5]_i_1__0_n_2 ;
   wire \q0[6]_i_1__0_n_2 ;
   wire \q0[7]_i_1__0_n_2 ;
-  wire \q0[8]_i_1__0_n_2 ;
+  wire \q0[8]_i_1_n_2 ;
   wire \q0[9]_i_1_n_2 ;
   wire [9:0]\q0_reg[9]_0 ;
   wire [0:0]\q0_reg[9]_1 ;
 
   (* SOFT_HLUTNM = "soft_lutpair210" *) 
   LUT5 #(
-    .INIT(32'h5762D255)) 
+    .INIT(32'hE4F29863)) 
     \q0[0]_i_1__0 
        (.I0(Q[4]),
         .I1(Q[3]),
-        .I2(Q[0]),
-        .I3(Q[2]),
-        .I4(Q[1]),
+        .I2(Q[2]),
+        .I3(Q[1]),
+        .I4(Q[0]),
         .O(\q0[0]_i_1__0_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair210" *) 
   LUT5 #(
-    .INIT(32'hDA0CAE13)) 
+    .INIT(32'h93EC279F)) 
     \q0[1]_i_1__0 
        (.I0(Q[4]),
         .I1(Q[3]),
@@ -17866,37 +17849,37 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1
         .O(\q0[1]_i_1__0_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair211" *) 
   LUT5 #(
-    .INIT(32'hF4E47318)) 
+    .INIT(32'h9C0FBBD9)) 
     \q0[2]_i_1__0 
+       (.I0(Q[4]),
+        .I1(Q[3]),
+        .I2(Q[0]),
+        .I3(Q[1]),
+        .I4(Q[2]),
+        .O(\q0[2]_i_1__0_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair211" *) 
+  LUT5 #(
+    .INIT(32'h63421A33)) 
+    \q0[3]_i_1__0 
        (.I0(Q[4]),
         .I1(Q[3]),
         .I2(Q[2]),
         .I3(Q[1]),
         .I4(Q[0]),
-        .O(\q0[2]_i_1__0_n_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair211" *) 
+        .O(\q0[3]_i_1__0_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair212" *) 
   LUT5 #(
-    .INIT(32'hFA511620)) 
-    \q0[3]_i_1__0 
+    .INIT(32'h379330E0)) 
+    \q0[4]_i_1__0 
        (.I0(Q[4]),
         .I1(Q[3]),
         .I2(Q[0]),
         .I3(Q[2]),
         .I4(Q[1]),
-        .O(\q0[3]_i_1__0_n_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair212" *) 
-  LUT5 #(
-    .INIT(32'h0703E5F0)) 
-    \q0[4]_i_1__0 
-       (.I0(Q[4]),
-        .I1(Q[3]),
-        .I2(Q[2]),
-        .I3(Q[1]),
-        .I4(Q[0]),
         .O(\q0[4]_i_1__0_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair212" *) 
   LUT5 #(
-    .INIT(32'h912A8D15)) 
+    .INIT(32'hE991E4C2)) 
     \q0[5]_i_1__0 
        (.I0(Q[4]),
         .I1(Q[3]),
@@ -17906,43 +17889,43 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1
         .O(\q0[5]_i_1__0_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair213" *) 
   LUT5 #(
-    .INIT(32'h2DD9F0A0)) 
+    .INIT(32'h343E056E)) 
     \q0[6]_i_1__0 
        (.I0(Q[4]),
         .I1(Q[3]),
-        .I2(Q[1]),
-        .I3(Q[2]),
+        .I2(Q[2]),
+        .I3(Q[1]),
         .I4(Q[0]),
         .O(\q0[6]_i_1__0_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair213" *) 
   LUT5 #(
-    .INIT(32'h43711F97)) 
+    .INIT(32'h758809A3)) 
     \q0[7]_i_1__0 
        (.I0(Q[4]),
         .I1(Q[3]),
-        .I2(Q[0]),
+        .I2(Q[2]),
         .I3(Q[1]),
-        .I4(Q[2]),
+        .I4(Q[0]),
         .O(\q0[7]_i_1__0_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair214" *) 
   LUT5 #(
-    .INIT(32'h696049D3)) 
-    \q0[8]_i_1__0 
+    .INIT(32'h6F128787)) 
+    \q0[8]_i_1 
        (.I0(Q[4]),
-        .I1(Q[3]),
-        .I2(Q[1]),
-        .I3(Q[2]),
-        .I4(Q[0]),
-        .O(\q0[8]_i_1__0_n_2 ));
+        .I1(Q[0]),
+        .I2(Q[3]),
+        .I3(Q[1]),
+        .I4(Q[2]),
+        .O(\q0[8]_i_1_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair214" *) 
   LUT5 #(
-    .INIT(32'h65195F13)) 
+    .INIT(32'h7508B323)) 
     \q0[9]_i_1 
        (.I0(Q[4]),
         .I1(Q[3]),
-        .I2(Q[0]),
+        .I2(Q[2]),
         .I3(Q[1]),
-        .I4(Q[2]),
+        .I4(Q[0]),
         .O(\q0[9]_i_1_n_2 ));
   FDRE \q0_reg[0] 
        (.C(ap_clk),
@@ -17995,7 +17978,7 @@ module design_1_imu_snn_0_0_imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1
   FDRE \q0_reg[8] 
        (.C(ap_clk),
         .CE(\q0_reg[9]_1 ),
-        .D(\q0[8]_i_1__0_n_2 ),
+        .D(\q0[8]_i_1_n_2 ),
         .Q(\q0_reg[9]_0 [8]),
         .R(1'b0));
   FDRE \q0_reg[9] 
@@ -21395,78 +21378,78 @@ module design_1_imu_snn_0_0_imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7wei
   RAMB18E1 #(
     .DOA_REG(0),
     .DOB_REG(0),
-    .INITP_00(256'hE41DCF5F50AA22A2549A28FAEE6DEE5EBF9311E5CEADEF5A728820FAEEB0ED15),
-    .INITP_01(256'hCC48EE5F520A4762EF252405B45B31931158CED039D101B7628B84C4ABB0F0A5),
-    .INITP_02(256'h237391E3444821DA168A98EAF9DED9FF3BD69484ED74E65DC4F9FF59AF25E615),
-    .INITP_03(256'hACB4FC1D0F7A9EEBE60F2D1A5C65871531D71DE8CC5EEB69560E9CE2708A1A9A),
-    .INITP_04(256'hAB31392133FB91A19171CF1EB0A331A3A25611B0305D1CEA8DA4EE55D66FEB5B),
-    .INITP_05(256'h3B933082AA66B481D2CD4FF270AC036A2430312491CA16A640EE7B5E12F391A8),
-    .INITP_06(256'h33F6D1A7B3D2B5A78EA56B1CD2DB43753B3621A0510B607A89D21C8027D731E4),
-    .INITP_07(256'h11DC9DE88F108F15D2EFE34A5C2D7FFFB28A68CAD6ED6773CD6CE75DABDF31A0),
-    .INIT_00(256'hACF9CD57F8C4B90DF944F7E6250E2B05EFE7CC0ADBFA06FD327016EE17FD41D3),
-    .INIT_01(256'h31F6E3FF523DFC2FDA382B35CF3708094521BC02002D191EE4F2D0F6F902DC0D),
-    .INIT_02(256'hF1F22E1AE6D7ED4DEB13E918ACDA11CDD9DFEA02D6F9FDF80AF224E4D008E02D),
-    .INIT_03(256'hDC27D5CF94F7CDF9EC3E04CE2F26AAEC391814FC444535FACEEDFA3810E10AC4),
-    .INIT_04(256'hE3D7FE07D7E5EF2A26FADC0DCDF211E8C7F0BA10CBF0D60330DB33B2A7E4E51B),
-    .INIT_05(256'h2DE11BE133C00911F42532CCF305AF091D13FE12E3340C0AF8AFE6F0AB35BC15),
-    .INIT_06(256'h1DF23FC72E3D111AF720F703B113F5364205D705353CE319D503F20D0B13BA21),
-    .INIT_07(256'hCADAF20707DF2A1D551802DBF19F2CE2C4930810E9C0BDF964D30DA683D9FBFA),
-    .INIT_08(256'hC930FB13EA01F3C9ED2BFADC39051805F2CEF1E91C062E12FD35DE0737D229D8),
-    .INIT_09(256'h10E1FA1E0F43E438FE212D0CCA22FAF3F91C282728F20815E4F9142504FB2E2F),
-    .INIT_0A(256'h401DD5F9E84102E8DFEA28D61D1408FE2B3102021D3F03FDC20DE7FC65D3FACD),
-    .INIT_0B(256'h0C1E69CF0E282FCF0BE405F2C4572E46D9E56736E6EDEE47E9E305DC02231F2B),
-    .INIT_0C(256'hD303F5E91CEC1A550FF72FECD33FF3F9081FE9CF493B1CE6E40C1AF50247A8CD),
-    .INIT_0D(256'hB3F6C927ECDCFEF83117F01917D92CD42316F3233AD701100D5B000E1EDE37E9),
-    .INIT_0E(256'h05F035F50331F827001F0F03E53ADF1422E50D482FD6E1F133DDEB00142DD42D),
-    .INIT_0F(256'hA8E7351DBCFE163B36F00017D7233224F1D7EB18B6E3E90E21E404C8AFC6D0D4),
-    .INIT_10(256'h9904DF42E0FEF8E5182FF32F38EC1DE6F4D5D21F17D6CC095B4A20F817AF5CFA),
-    .INIT_11(256'hFBC5231E00FE0F3EFCEEC3F7B00E00E0CFFDF9FDFACBBEED1FF12FE5E62F29F7),
-    .INIT_12(256'h8DEDE418E8B86ED72EF7C7F762D2350FD18BF21107AEB01408E220DEB2CC01C8),
-    .INIT_13(256'h1924B6D5EA22F2AAD0BF219E03EEE215F70926AE10F30B0CE81300351AF90614),
-    .INIT_14(256'hFDCDDDADF50707E0EBDA06C19BF8B603CFF711B4D8081CCBC4F0E7BBBBF2F4F4),
-    .INIT_15(256'h40000CE727EDE900DF060809C530AE00FB2739EBEF2D1A21BCE9CA31E62CB511),
-    .INIT_16(256'h34DF0C1432FC2A4D12E8401FE72F043C0D03E21229540DF9E0CB1AECE20FD33B),
-    .INIT_17(256'h2425C31C0026F1BA08ABE4B02033E0DAC80907DB011F25EED2FED626070EEEFA),
-    .INIT_18(256'h4CC7F9B221270F44D8093A07EE07D7350A0B01D6F53ABF34F40702E8E816DD04),
-    .INIT_19(256'h2ECA17DC2CE4E42901192A10ABF1F918CB4208CDE0E1300BC8F3D926142BCB3A),
-    .INIT_1A(256'hDADE2620DAE6073119F804F3B7D7DA0DDCCADF23F310DEFF0BE8F218BC2405F4),
-    .INIT_1B(256'h1902E7EA162102B981F22BED08F9E4F01A173ABDE5A918F1ADDEA550CE3B0C27),
-    .INIT_1C(256'h0FFE1EFEDCE6410018E4E93F8DFF40D1DA0F1F1B01D5D2F645592FB60FB741B1),
-    .INIT_1D(256'hE1B1F32F17ECE44810290E35C2FBC7D73D0FB60CFBDE06E71E1D34FCBF35BF2B),
-    .INIT_1E(256'h42150A0BF9F8DDF401C4F1D1E207CB16BE0D49D4D9EDE124DDE1D326F71CDAF7),
-    .INIT_1F(256'hCD04E90BEEF61502EA12FFE961D8590DFAEDF1F2FDF6000E594034FDEBE114E4),
-    .INIT_20(256'hE0DF47E217E6D84027E9FF0CD1E9E0DFDFC7F519FB18C2F71FB921F9842BDBD4),
-    .INIT_21(256'h99270A27F8B109E7D242C9216DC53B2DD2C3FF27FDCDBB0B28FD01C62CDE31D5),
-    .INIT_22(256'h4211E3E9140B5C130CD014F5D4FB34EE022A1ECAD7F5114AD7FBDB40DD39DC1B),
-    .INIT_23(256'hF90CDE0E2125CF302AFF0FF03FF8F00B061B0CE92C4825CCCE0DEAF667281D1E),
-    .INIT_24(256'hFA07E1B7043F180BE033E2261D06F0FA2E42BEF36E1325DDA229DB408640FAD5),
-    .INIT_25(256'hDA3C0ED801075DC10DB5FEF125175BC9B8C64C1EFBEAE7EE321715DCF0FFE30F),
-    .INIT_26(256'h2134E2E5242EECEBAEFBF0B6EE1CDAECF30E40A7152804FFAD0FEB38322419F9),
-    .INIT_27(256'hD10BEF00F63AA2F91616E5B4430228FC1506DDCDF9201AEC1A14EE253A0B3BF0),
-    .INIT_28(256'h0E1512A40917F70586AFCDC92D2CECFAE91A06920A0C0CE3B625F60FFF200D3D),
-    .INIT_29(256'h00C451230C0E0361E5DCDA14C5EFD81208EAF7F7D109F9EC3FC529A5CCDDBE08),
-    .INIT_2A(256'hEA1D38EE212717AB99BA1004DC1ED42405193EE53BA8DA43CD1CFA3B02F5E13D),
-    .INIT_2B(256'h1D2AE61318F8031D0436FEBD08370B31126FFDD129300FE0041CF74D26E93E12),
-    .INIT_2C(256'h31CFE8EA4F322135BC0DFF04C7F2051E211A1F1A0028FAFA0AD0F40BF939B42D),
-    .INIT_2D(256'hC5CE22FF2E20F717EACE292A86D719BD20F52212FABFEDCBF2D6E8FF0514CE09),
-    .INIT_2E(256'hAF3EBC26EC2FA9110DEDF6071FE0F703EB0CF4E533C11909F402223A102319D9),
-    .INIT_2F(256'h3E01E0F8C518ECECCC032ECF3104E1EE3420D0CB293E5D17DE440A382116F027),
-    .INIT_30(256'h0310D40433FFFFFCB1D00ECC1FF6F4E2470AF4BC252546EACCEFFE3C28E70C3D),
-    .INIT_31(256'hD427120DEA3A12D4C2FC13E9025AC52B000037E3FABF3509B719180314230C3F),
-    .INIT_32(256'h1BE403F33D0D09FF10122900BD39F7FE31F7DB16040C0E0511C5E8E3F83FA61F),
-    .INIT_33(256'h2130D7E0D220D7DD132BFCC813E7EA060607D40E0F0D16E3E00EE42A2D0F181A),
-    .INIT_34(256'hDEC85BD40636F126F3E00BF8A62BD5E139980F462A17D4D500CCEDFA13CE11C3),
-    .INIT_35(256'hA2232A0EBCE7F109FC1FF11C5CF36AD302E3D918C809F6F948442BE3F0A96309),
-    .INIT_36(256'hFA0AF9FB1302FEDBF2F220CF0F0EC30CE70AE0B53EEF1ED0B130E51629EEECF7),
-    .INIT_37(256'h2E16DEC51A37BBE8F8E6EBEB03E7E821F2FA06C314443BEDDA0FF7427CE0F7FD),
-    .INIT_38(256'hFD22A70FE407F0FFD5D949C6FAFFA0F0051AD8F209044AF2D235EF481F022947),
-    .INIT_39(256'hD7E70E0DCCE519E947D4D725DAC2360CFBB7C4191AE8B6F60AE706AAD6E123BE),
-    .INIT_3A(256'hDCB72AE700F4EE2CDAE1F119B5D91ECC28E4F32A31CEFCEC26DFDEEF1235EBEA),
-    .INIT_3B(256'hF923DBE24B2CD65BDB412D2FDE02C8150EF7A703C5941637F3AD120AE24B733C),
-    .INIT_3C(256'h15DA1DFFFBF41425240CFC24AAEE12D004CBB7F0DBE5F7EAEDDBFAC8A6F6FFFC),
-    .INIT_3D(256'hFECD1CFE1506F327F7EAE9119CD1EEEACFF2ED030B23E3F410E7120DA51EF726),
-    .INIT_3E(256'h84030E08BFEDFCDB1C2D03F9271E0F0BD8001E25FEB5F1FD590129D71CD858C2),
-    .INIT_3F(256'h37073DC70D1212EABCD611F4E6EF251EDF0D54EDF6FC08F7FCE5FF1BCE101E0F),
+    .INITP_00(256'hCE5D0D59913862A1410A1B68EE05395C211B6087CAACD25060882035A694691C),
+    .INITP_01(256'hCEC4095FD09A06D0B7B500AEFE91959FDCC00FDA296012A7E29A82D40F9050B7),
+    .INITP_02(256'h2131E8A36A08235809EBFA2B70DA958A3D94508FCE1501DE46F90746AFB6541E),
+    .INITP_03(256'hCE55095E0C739A86CF0D2D5A3BB0C19F6B8A1B708C7FEA284C48BD0278881310),
+    .INITP_04(256'h2B30F83630FBD8839051CF1630E88482200AC0E0C6D509D8AFB5F5A5C645834B),
+    .INITP_05(256'h39904086BFB69487938902E1C46C0340600A1170C0C0968A428A135050E9BB0A),
+    .INITP_06(256'h3B32D9869595B59FDE8D6B58D29803D519EFFBA0630A617808208C86ECE02556),
+    .INITP_07(256'h54809F8893C802824A6CF3686A0C77702A0EAB6290B166B14E4D63596CCBBE3A),
+    .INIT_00(256'hAE25DA39099BCB07E05D07CB33E8201D02EFE805FB2617FC042401FBF4C90209),
+    .INIT_01(256'h3CF2DF13031C0B0FFC1C1D4EBB48171A261CCE100B0014461511D2E32CF60CEC),
+    .INIT_02(256'hF19B5821FC15DA43F132FD26C1C74618F9CF00E60609E21525DF35CC03161F3A),
+    .INIT_03(256'h1A68FC0A2E1F1DF1252418E9DD3AD1F319FCF92D3A6F0F2BC30B036D35F1E1C8),
+    .INIT_04(256'hA27CE918D1C3AE192B1822320CE42CE8114CF8F4C41239E4468C3AA1E2CA0A16),
+    .INIT_05(256'h68C21D2A09002CEF541B074AC91FDC0C0F2316D5FD0AEED143C9F50BD981044E),
+    .INIT_06(256'hEE9D39C94A5A0EDF050BF0F5B02C1F0A30A1C4216459C13DE027DA513F0522F1),
+    .INIT_07(256'hAB501C0FFFDEEB2010E748DDFFB01EDC0C3B4525B8F009C5406A2BB3A3340FFA),
+    .INIT_08(256'h185E0212DFD0FAAED57409BE65050A2B07DD10EA57594E0AEA54EFEA0CBFDAF4),
+    .INIT_09(256'hF0CEF4285C4CD84BE52A2EDDE234EE0BD84034462C0BD844B8F61ECB1EDE5522),
+    .INIT_0A(256'h79E48E38CB3E378F1CFBDF2D295B3A1C13081CEF3438EF25CF23D2504DE5D3C1),
+    .INIT_0B(256'h84E872C9F8C22131E8AB59021260011B10462B85AFDCE4F2E3FC7F9FFA14A257),
+    .INIT_0C(256'hB9FCD7CEEBB4E12BC15F2BB422441BEFF23620F069FF4DF8FB1822CBC8F0ED7F),
+    .INIT_0D(256'hCC36BDFE22ADD1F2FD47FFB83BC307F11D0D0406340F1E13E11BCF26EAB5E400),
+    .INIT_0E(256'hFBF937FD5A46102AE52D25D0E442FA3A150C1C7345F2D937F2D102EB172E0711),
+    .INIT_0F(256'h95813626D3E4DF32F5F93A1A30DB1D0C1C6B60349F1933C9098C11D5A7E4EDF7),
+    .INIT_10(256'hC633C70EDED2D9B0CC60FDED61ECEF0C00F401F92BFA0A0F170707F3FCBCF80B),
+    .INIT_11(256'h00AD514902E5E951DAC4F0E8EA0C16DC132F1B2E02F2CCFF25C774081EF6F60A),
+    .INIT_12(256'h8B660814E2C3F62726032BE533F713D95D4742360C3110BBF15056A9C6F2FE1B),
+    .INIT_13(256'h1E46AFD4A9F50AC0DE0A1FD83FFF0F1B08E230C017121747FB182E12F275BEF1),
+    .INIT_14(256'h1FD4EA9F3E2A5754FFE530F1F824FD5BF51E36D501CB24C1C05F4607E550C611),
+    .INIT_15(256'h3E021328EE0316E8FFC3D954980CC6FDE3CFE5F4E724B434390DB324DB44F9D9),
+    .INIT_16(256'h4EEDDC4AF527E63B490C3F34F33D23541C14D7125E40C7F128E814ECF313324D),
+    .INIT_17(256'h31ABB04336571EBD2D14EEFC391E38E1E87EA235FD34225FDB13A08721099BF1),
+    .INIT_18(256'h20E3F4EDBD3E0C25FE244C3EF7200253362410D50652AFEC1B1F0ED0240B2B14),
+    .INIT_19(256'h6388300EF8ED343320FD3338E1563B1C9375D8B6E59B06D407361E355550E029),
+    .INIT_1A(256'hEF204843CFD40F0D25A0E6F0B1AFECECD0BFCA21E034A102441AD03BEE413203),
+    .INIT_1B(256'h1FD9EF18C157FEFEEF393A44E937FA45274312EDF709D7D106FBE1D004324238),
+    .INIT_1C(256'h3F60C2F6FD08CBC9E83AE8F97F381F07F8FD3800101D4DF4F43D0CF2FEB9EAA7),
+    .INIT_1D(256'hBA4A1431FDD5E3FB140C1238F1EA0DE73427FA38EEE92AD64FD823BCD21FD40E),
+    .INIT_1E(256'h21610022C2E9300E41CFE6F45116FCF0AF0743E6E211B64CD142003804C3AF04),
+    .INIT_1F(256'hD9802716F7E3DB2E13C313F41ABD0BE5112F1D03EA2E24EB36DB1BE4D6FFF922),
+    .INIT_20(256'hF58E590403EAFA0D1BE3121018D219F4FA060D1D1130C6E6237B3404E634FED8),
+    .INIT_21(256'hAC54E820F7A2DAEBDE4CE4FB3BB30CF7F6EAF6F529FC01EDF909DC0025B417F3),
+    .INIT_22(256'hA89904110FEDFB6BE4F756DD0CB770D55E94091EAB0D47BBE6931CADB81E1F15),
+    .INIT_23(256'h0387C451707E24006F500B0FFD54F136E36507215528522ABAD2D4152E192342),
+    .INIT_24(256'h160BEFC12810681FEBDFED23FF180F23FB21052102FD0328C72B0B5741079E06),
+    .INIT_25(256'hC24A26EB371F55441C7612F2694C48E1BDE8236DFDCDD2EF0F3972C60CF69F24),
+    .INIT_26(256'h4F33F6D5470C1B39EDDCDEDAE728EDFDCEF53ECBCE300E43A56714501A39F3F7),
+    .INIT_27(256'h2015C12EB84FD0D14A3ACDB3812D103BF0DFEFC3F20908063B0CE7F904C6CD17),
+    .INIT_28(256'h71CA21EC1F3B3939CFA1C62AF45B3EFC9D3AE3C8D602DCE600280311EA5FFC45),
+    .INIT_29(256'h20AC32393B89FA5DDB200E4AF715FA6641400BE70E18C8D242E21A9A3926062C),
+    .INIT_2A(256'hE3D534054D4B483CBBA61E171D3F064BD14154F14A8BDA30C08B5935F623A652),
+    .INIT_2B(256'h29E5FC290F460C2721572F0CD04FFC5E30370EEB1E4D07DD2EE7FAD3071E432A),
+    .INIT_2C(256'hF993121F0FFB0C3C0DF2F128F1D432171F22334D1527DFE956A63307060A2B27),
+    .INIT_2D(256'hEA3309F8752DEFF4C7324023AF1E39F4100512492C0CCD20C6EEF4233E2801E7),
+    .INIT_2E(256'hD84EC8F9EFEECFFFC93EFAE147BEFA21F6140AEB24E82C0FE8141D1810B8F1C2),
+    .INIT_2F(256'h5D12F8FCF23043EEC02B10E13057544A29C3020938016148F691222915F8A30E),
+    .INIT_30(256'hACE8EE27F1D24B6CFCD3F002513D380D0C21D8100EFD0DF107F877FB37D8AA7F),
+    .INIT_31(256'h0759192ABF241E1F2815E6366243101EEF0A1E17F1EB130BCB5F5E0605EDC83D),
+    .INIT_32(256'h2CD7DB200268F6DD16342D28CD7DF64644F4FE192F071ECF4BBED3A8EC4C1B22),
+    .INIT_33(256'h673B17C2E6151ACCEBD4D20BBEE0EDF3B5CDEDF9CD0DF8EBFF31DB2F153B2B1A),
+    .INIT_34(256'h9FC734DE3B3ED82ECC172BE5C93405171F011D5A2D3DD2EDCDA819A833AF35D2),
+    .INIT_35(256'hEBA35DF9E6FEE533F107050FE0D43FD10BEFC92DE262DCCC27B61EEDDA27252D),
+    .INIT_36(256'hC71C02EA0DBE1FE8AF2F2FDE6EF601D8FA0BFFF861E247E9BF4204EAE99ED0A5),
+    .INIT_37(256'h527A97F0FE0DFBE53531D0DF252CF944DEDE38E3F13C07F5E86B416252C99001),
+    .INIT_38(256'h21DBEA25D7EE7624FF5E2239B34AE1D28111D9EBE2D3FD210A32ECE4BC36FB3A),
+    .INIT_39(256'h0B722010E4CCE00E11D30A26F5BB1AFA32EFB5560C27E2FB19B215C3E5260BC8),
+    .INIT_3A(256'hF40211E7421B000FCB26F9F00E1837FA08F9DC4045F3FF50F202E8E7542C13FE),
+    .INIT_3B(256'h0D4CF118B240AB02022E346D9EF5ED3EFB06B2339D93A2D73CD2E7301447F83A),
+    .INIT_3C(256'h4AB7F732BE41FB0137200651A7F1010106E8BCBC26E5C6C030DDD5B3001F2211),
+    .INIT_3D(256'h51A11C54F545F80113E5E47291FB2A15CFF9C4E72B04B2B044DCF621F4653521),
+    .INIT_3E(256'hD15A17EF3625E3F2F9FD2A02D04F011F130100434808F84BF8262631311EE607),
+    .INIT_3F(256'h259028AC36F50028F10E5200271F0041D65D52F8E9AAF173DF334402AE071133),
     .INIT_A(18'h00000),
     .INIT_B(18'h00000),
     .RAM_MODE("TDP"),
@@ -21762,78 +21745,78 @@ module design_1_imu_snn_0_0_imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7wei
   RAMB18E1 #(
     .DOA_REG(0),
     .DOB_REG(0),
-    .INITP_00(256'h882D460E009DAADE9C4EEB024869E60EABD731B04E6D6A48100EBBDFEFA5FD35),
-    .INITP_01(256'hE02DE71B539E31758F254F95021E73F711F0C6FDABD37135D1AAE047EF777DDD),
-    .INITP_02(256'hC15895A5D28A2AD7507B89E2319A96FC3B73B9A0AD25FC1D0C0D0A14C33549AD),
-    .INITP_03(256'h8C21FC2D742A90E26A2D26481C67751D79EB15804801EC4890EAE88A525232CA),
-    .INITP_04(256'h3F75718137FA17A3F59EDFEC572277A3FBDA33851D5B9ECECD65ECDD000C6A0A),
-    .INITP_05(256'hA2F3F1879FE275F518125456322F39E7BFD723B51598C6D60629624871FC9DA1),
-    .INITP_06(256'hFBC421B137FF1DA0EB518E14595EE631EE656F14748871B67DF994E03FF215A4),
-    .INITP_07(256'h1D7A9DEC8577DE7D0C0E8B5E4468630A82DE088740CB5270856CCE1C3FB33180),
-    .INIT_00(256'hB9F0F502C2EEEEF7FF01E11A3EDB3ADDDBCAD1EBDFC303EA073AE9E51ED703D2),
-    .INIT_01(256'h1D0026EC4234045607000216E2FEF135F513FDE7ED56DCECD1F10FE1F5F5AFFF),
-    .INIT_02(256'h18FE020CEEDEFC4427E3FF24E7FB19F514EFE226D62CCC0E2BE554299E300C21),
-    .INIT_03(256'hFF1BE935A313BCEDDEF517F004E1ACD71C25FDC23B2822A7F940F0E839313C38),
-    .INIT_04(256'h18FD354ECB1D1F5409EBFB10DE1939F7D7E5C60F11F4BD0C48154B1AACF9EF16),
-    .INIT_05(256'hEB0513FBF3E2007E25FA0811EFFAFB25F1F3DC4BC754FCE73F092E351009C301),
-    .INIT_06(256'h31052C132D13124BD60929ECF0FA08FDFB2BCC26F241F20EC4ED1ACCEDFDDE0D),
-    .INIT_07(256'hE7240803E612442B4956D71DEFFD1BE22DA31B2F05BCF2240616290A6FC0F70C),
-    .INIT_08(256'hC8F2BE0CF3F0B3F11CDEB2DD33D7CDB832F9F3EFFFEF14BEF8E73BEEF3C940C8),
-    .INIT_09(256'hD8FF35CE052C36F2B513F420BA2DE112EBC1F13B1416280112AB340721EAC4FD),
-    .INIT_0A(256'hF607E905D252D6FDEBE311EE1201DBE332F8DCF4752A2AF71707E2E663FD3FFD),
-    .INIT_0B(256'h1A1D21BC1E045582B4CCDBA70E223F2D92FD39281695BB1FF0FBEFFCEDF227C8),
-    .INIT_0C(256'h1D352D07333BEA082C1E0CE6C8FAEA0A56FCEDED605FF4BBDDDCE0F95BF7B7E3),
-    .INIT_0D(256'hB11A2430BDD8DBD71F08CB2145E91CF807C50507F2E2F5FEEE4631B61CF36BD5),
-    .INIT_0E(256'h05F133EB0244EEEBF80B0FF4D1FAD60E1015FEFA4B0516F82DC4F6B10BE700F2),
-    .INIT_0F(256'hCDE0FE2112021F111D2FCF1AD6FC46E1CEE1CF4A1BDAC3DD4D1B5BD5D711FEF9),
-    .INIT_10(256'hAAF91B3B0A0EDADD2A24D4DA44CF0CC614D70E0FFD1722D5E12EDA08E4C154C3),
-    .INIT_11(256'h14030911F2E9112252250807CFDA21E80E131E3FDB0BE10E222A4FF301FC1C17),
-    .INIT_12(256'hDF17EB34F2F50EF33930BD2E4FD100EEDAB4E9D1D8BC082E2C300FCCD1F878C9),
-    .INIT_13(256'h0F31B2D9CB0BFFF518E5D8AA002CC0BCFA25FCDDFC052AAED50DFA321A1D0010),
-    .INIT_14(256'h0103F7BC240813ABE51300B39652D52EB82D1DE407EBF621F5FBE0BAE8C01E1C),
-    .INIT_15(256'h0AF111F7241F0A1501F1F6DBE60AD0E1E24E2818F21E04E5ECF5F1142B04F431),
-    .INIT_16(256'hFDF81AD33011F82BEA06482EB11ADA1D2F04FD07F75DF00AC7E218F61DFBF2FE),
-    .INIT_17(256'hF6EC192F231B0DBA20FC14C7D33F0713CC19228F14F63FE4FD19FA1440F21EF5),
-    .INIT_18(256'h34CC31F9462DF0292BE616EC191BD33E2B2AFFF51623E318EED92809EE1ED10F),
-    .INIT_19(256'hF30D17F5160B0C17F0D2F501D204B617C8FEF414B9341001D0160919DE22D813),
-    .INIT_1A(256'h1DCA0202D8181E3A32121D2C011A37F0E6F2ED49FAE6161A02FC2505C62F082C),
-    .INIT_1B(256'h04DAEAD1FB275EFDCAD5E00FBF17EFDB240564B11BD112CCEB14063D381F0C3C),
-    .INIT_1C(256'h021240D1FCBC190016EBDC0A24EEEBFB0EAFDCDD0DBE24F5372C1D9AFECA37C8),
-    .INIT_1D(256'h07E3FD34F807D259560BEA40DCF31CFD3E05BF281FF1E21A28E8391ED0083300),
-    .INIT_1E(256'h4EFBE7DA01F305210605F115E44BF0149B343DDE0828072FC9D3E73B0512F611),
-    .INIT_1F(256'hD21C0011E6D0050A2206F82A530951E4A88EF8F0EACD0F170A02F201BEE423CB),
-    .INIT_20(256'h001B07480A2B016629160007D7F7301619D2DE53CF2FD60D211A300CCA00F81A),
-    .INIT_21(256'hD6EA2604D5D83FC714E9D80C70C303C5D6C3E906E9DE0929FBF63ABBD2F614DF),
-    .INIT_22(256'h211209D1F1D057EF04FF16D5E101F6F4A22368EFC4D3FB22F8E6032FF3E8DD03),
-    .INIT_23(256'hECE5E1E9FB36FAFBF1F311E6EB23E4043401DAF50021EAD4F319343062E12FC8),
-    .INIT_24(256'h21E125EF0CF0C3D00F07FE1F3444F00001FECFC457E2FDABDD57E5303F11EBCD),
-    .INIT_25(256'hC4E0E4F004EC24C6DB0905F2C4FDED0BC0E028CCDBD4F1FEF8C5EC1AFAD41114),
-    .INIT_26(256'h1931B8F319FDDED1E5F4FDB7FE26C7073C0C00DD1DE7FFE8C918DD5C1D06FBF4),
-    .INIT_27(256'h265BBBE9C7F6B8F807EDBFE00AEA09D03CCADDD5103717E3CC3C0E43004127D5),
-    .INIT_28(256'h17FECAE40205349CD1F4ECC7F6FA0A0ADE1744CDF1E141DEE108EA1B062106F4),
-    .INIT_29(256'h05082A272CE2F8361D2CF427AB1416F61BE8D6541E3FCA463AEE5F18E3060440),
-    .INIT_2A(256'h380602DD1DF417BFCD1008D3BF3C1555CDFE111320BAAF02FDDC23F20FE8E239),
-    .INIT_2B(256'hFC18D6E2E7EDEBE0F6EC1CE41EF6DDF53A28C31B5311DAE9FC20E2E813E536E8),
-    .INIT_2C(256'h002FFFE51732DE3C053DCC30E7CED5DB2724DFEADA570DE3C3F0E9250CF9A8F1),
-    .INIT_2D(256'h1A0A57DED62E2648181A54F7024ADF2130CB0FF653ED2B0A2FC211D426D8C105),
-    .INIT_2E(256'hCD4011F9CAC2B2E7FDE8F624411CE70423B7C6D422E21BC6F8E4DCF20FED45F3),
-    .INIT_2F(256'hE92FC4041E21A105CEBEE3D84802F0FFDBFEE4D2353931E3AB0E060442EEF1DB),
-    .INIT_30(256'h391CCAD9F2FAD5CCEDACE4B62911D31307272DDF00F61AD8AB38B55812E23A1C),
-    .INIT_31(256'h21CED8CECEDC3098A9ABCFAAF9141CE3B40E28E520E70217EDE9E235120D1723),
-    .INIT_32(256'h2AE0F0E809F20457C51B1628F326180023F9CDFE353606F2F607E5DD01DDD83A),
-    .INIT_33(256'hC6EBAA47C3FD9E0D30E4D21729ED16D217FFEA0EE0FFF7FB114306E714FD2020),
-    .INIT_34(256'h16AB65B6F4360CFC16DE39E6C1FFE516D7F3F6173AC3FC105E1CF0FF07040DEB),
-    .INIT_35(256'hC3F1F73EFF04F9A73EFE0DD21B293BC2C6010611F1E7E72315420DD317CB1105),
-    .INIT_36(256'h2209E8E70FD8DAE5EAC5EBF2ECFCE1ED033C21AEE9E31AFDDF09D73751264B1F),
-    .INIT_37(256'hEEF6E2FCF828B3E0C5E6111047EE03123D19E102482F3BFAB63DD2F83C1806EC),
-    .INIT_38(256'h0917A7EFBAF7F6A6D613F6E52E2BCDEB3943DFF0221E16ACC857003C42001E0A),
-    .INIT_39(256'hC709375A05DA1EFA4BEFE92CE9C34C07D4F21215E4C9CA31422437FDD2ED340B),
-    .INIT_3A(256'h00E03503310E3F06EAD33900D533B8FB43EB24FD3709A81F1EF9FEE43220091E),
-    .INIT_3B(256'hD11D2F1D0733D826F8EB05F3EEE4EE2E13280705F4882340DD2D0E3401E57CDC),
-    .INIT_3C(256'h17F1383712E02C5112DCDC32B908250C1BFFFD1D0B19E3E109074A1CD422DE14),
-    .INIT_3D(256'h261F1C04EEE61E50430F2212DDF3FB1CF51C1318E727DADB50E80EF8D6E8EC0F),
-    .INIT_3E(256'hCF38212300FC00FB29FED7F930EDF1C6C39C08FBC6B4E9152BC6FEE5F5C358B9),
-    .INIT_3F(256'h0E0C05F6E1E138D303BDDFF8EA00F13CCD0944E3B3F616EDE3F6D21DF8F0212C),
+    .INITP_00(256'hDEAD0DD900D9E0854868FB02CECDFB5F815BA3A34A4C6A58486A9A77BFA5FD3F),
+    .INITP_01(256'hCFEDAB58D39E00F58FB4C89D93BD41FFD5D2879F2B617425D09AC2573FB719DD),
+    .INITP_02(256'h8308F0E66A0A63D0017FBA20709A879EBD33D98FCE2739594E1D0A568FB549BD),
+    .INITP_03(256'hCE45CBFD3C2192AFCF6D6C5D37B25C9FE82A57100D4DEA2A48E2BF83CA421350),
+    .INITP_04(256'h2B72D8AF345A1CA3F0DA8FD6554AB6A6211AEEC5DE9D895D9FE7F88F49346B44),
+    .INITP_05(256'h32F0F4A79FB2F9FD1010E257CE2D0B44FB06637874988792E2AA625061689D6A),
+    .INITP_06(256'h2BB044B7F7E51CAD4359A252D2DE83152BE9FA206A89717C7DE1908E7C728F86),
+    .INITP_07(256'hFD729DAC024BE2E74408BB72406873028B4EABA751DA02B0CF4DAA581DC8B3A2),
+    .INIT_00(256'hB30DFBF4B5D2D9E5E214DE0D20B43FF9DABCEEFAD5E91BFE010DDAF4E49FDFD7),
+    .INIT_01(256'h21F31502DF0F042419F8F6289F20F250DB2016EEFB0FDE0E01FFFAB917EAE5ED),
+    .INIT_02(256'h2D9E2221F626DC1C15F80A20F7E1193332C9DE08FA47AF2142C24CF8C941283D),
+    .INIT_03(256'hFB5402330F1A0FE107EA2FEAC90EE9E1F30DE5022F45FFF8C526EF2B4E02F6F9),
+    .INIT_04(256'hCF932435B6E9E307D5DD1103FBE545D3F5F1E7F4E912EBF436C73CFFB3CAF4F5),
+    .INIT_05(256'h35DD020FC800213266ECE159C3100823D0DAECE6E82DE1AE3F02132D1F40D93F),
+    .INIT_06(256'h258C2824691F1F28DEE83DDAF20B3BC5D9EEEF6218790232D22400081FE940EB),
+    .INIT_07(256'hBD9318EFC8F5EB05F90DEE0BDBDE17C43C221B2EC8F51CD4ECB629D9770704EF),
+    .INIT_08(256'h1505B6F9FDCFA2B1D617AEBB22C4A8CA2D0A2BFBE00630D3D9DC5CDFB29C02BE),
+    .INIT_09(256'hBBE12DD04F3D2612A8210CF4DB2AD615DEF8035D2D32F12403AD3BCE2EE0FEFC),
+    .INIT_0A(256'h02B2B638954BFCAE11DBD41E1B3D14EA0CB7ECE667F22B2E2A08BC2B3EF90FE0),
+    .INIT_0B(256'hBCE31AAF05D41CCC819D14B03332F546CF66094F0A82B2B4D93120E3CEFBC7FB),
+    .INIT_0C(256'hF1121CF8131795DCEC52D9BFF4DC15DE17E80317472411D8F6D6E8A7F1AAF398),
+    .INIT_0D(256'hD62E162CC3CE9BE5F92DC3ED33E20509ECC1100AC8131B14F2110FB3D5CD43D1),
+    .INIT_0E(256'hECF635F65A49FAFDF00E2CD2E5FBE50E0A2F123757241718F6B1F9A709F524E1),
+    .INIT_0F(256'h94740203FDC1CAD2CAFED103E2A218ADE831F345E519E08F23B945CEAE090402),
+    .INIT_10(256'hCB080A25FBFBB4C1ED43C9AB2CE10BDB01F12013DC2750F4D400EBF9A7B12AAA),
+    .INIT_11(256'h0ED5281DCACFE114240216ECF8D523DD3C2F1852F334EE191AFC5EE92EA6CB16),
+    .INIT_12(256'hBC950B0ED6D7A1190608EB1709C4E8A73429FFFFCC373DE2029E2DA6CF0E4ED2),
+    .INIT_13(256'hFE3AAFC3B0DE20FF0512BBE2363BDAD5E5E016FED41931F9E8262A15DAA5A2F0),
+    .INIT_14(256'h04F5F5A73C16460EF80F06CDFA52F056CA341F01307DD7EFD5451CE3F5F4D73E),
+    .INIT_15(256'h201C07230E261DE711AEDBE0D5DEDCBDD214C5FBE62CAD073439CD282F203813),
+    .INIT_16(256'h0BF5EF0FFC1FA8131A0B2F2FD50FE2131DFDF7010C2DB3EFFCEB17DD15094836),
+    .INIT_17(256'hF60D31406F48FAEC44641114B8313D20C165C1BF1D0A4D6BE6F7A93B49EEBC04),
+    .INIT_18(256'hF7DC1830CE24E50445F51E091E1CED403A1B04E60D2BCAD012EE25E7191A2127),
+    .INIT_19(256'h16DE301CFD02590BF89AEC08123DD1288505D2DDC9FDFDCAE3412E25294AD2F4),
+    .INIT_1A(256'h3F010318BDF008E31FD00610FCF12DBCE1DDCA16EE1AC50C0D1CE420F72CFD42),
+    .INIT_1B(256'hF1ADF706AB4B211D0C02EE36C113F01726F715DA1AFBEFA425140BB72B0F2647),
+    .INIT_1C(256'h1657F0E136EE89DFE126E1DB1720EA0B23A108E4F6F6A019F21803D6E3B3FC95),
+    .INIT_1D(256'hD17E1108DFDBC2EB2ED6DF1FFBC31AEF25E6F346F9FD020625B517F4CDF018D8),
+    .INIT_1E(256'h292BC8DBA4EB45212700D12A5A5600F2882248D10058F440A814EC47F3B5BAF7),
+    .INIT_1F(256'hC2A82211E3C3C7152FD1072821D516D2DADA0410D514FDF1F9C0F0EFBFEC00EC),
+    .INIT_20(256'h0ACB1F4CE01C1EF20901EFF607E444141DE8EF42E43EC2FF25D3330309FE0A12),
+    .INIT_21(256'hFF120FFDCBCCF3D8FCEADD021BA9EC96FCBBE4F9E920541AFA1E150AC8CCFCC3),
+    .INIT_22(256'h9E9726ECC1D2CD21F30B23CDD9DD0CDDE76D4C2FA01A2DB10DA531BCA1C900EE),
+    .INIT_23(256'h0964F2094B7349CA152721FBB773F931F16FE840E0FFFF61D0E2256E2BC233D7),
+    .INIT_24(256'h18DC10EC0EE038EB0DD11A1FFC3EFA31FA0AFEFF01F5D000EC35F54029D49A0A),
+    .INIT_25(256'hC0CBE9ED1A021F4AFDD60DFCEF56C22BD0211305F9D6ECE6D8E03DFB13E0C42A),
+    .INIT_26(256'h6027CBE309E8030826C602F3DC43C835160620EFEDF52F29C65ACE85030CB8E6),
+    .INIT_27(256'h7A538208A313DCC717FDA2CC1C08E01CFA9C04C3E713131DD63CFE25D1F9B6E5),
+    .INIT_28(256'h4CBAE8001F196BEA17DDD915DC13361B862631F3D9C219E605E1F019E237D115),
+    .INIT_29(256'hF6C8FE1E4A24E60AFE3DF82BE007FC091EF4CA1E312781250DD811E62A171C63),
+    .INIT_2A(256'h48C7E8DB2EFE3631FC0413CEF54A287DA12B1D0C3F90ABD6DF1D5AD209089968),
+    .INIT_2B(256'hFDE3F3EFEC24F9FA0E0B441805FADA0D48FCD929311BDDDA18ECF1ABED002710),
+    .INIT_2C(256'hEDE01112DEF0E1263026CC36F7CE05EB121D0E1BFE41E1F30BB9240701D10907),
+    .INIT_2D(256'h42523CEB4D330621094A35FC2B3B0F30F7DAF63B5A3DF94818E415EB3DE5FBE4),
+    .INIT_2E(256'hF1381CD6C18BB1C8B52EDFF95205E511EDBDD5E6F5083CE2EEE4D2AFFE8924B9),
+    .INIT_2F(256'h021FB7F51C20FE1EC8F0EAD330543339D69BF9DF3BE82A19B945F30129C28BEE),
+    .INIT_30(256'h02E1FCF7B5F104462AB8D6F34457EF57E0363921F1DFF5EAD25514330AD5C25F),
+    .INIT_31(256'h43FDDAC599E21DDFE1B2AD01460335EAA5072CF50C0E100FCA051125F7CE941C),
+    .INIT_32(256'h21D7D810F024F543D21E1037F84411FA25E4EFF94C2D0FCD13E4D6ADEBF13A51),
+    .INIT_33(256'h271DE118E104E5F6EEA8D73AE80113D7E2E8F9DFAD0CE81E135FF01C152C1017),
+    .INIT_34(256'hDBA83CCC2D32F50FF9F743E1DBFEFB39D14503343701EBFE2C081DB326D82DFF),
+    .INIT_35(256'h0497442B0519EFDC30FF29E3C8012BCEDA1DE2340E3C9A0D14C701F1162DDB1F),
+    .INIT_36(256'hEAFCFAD20AB6FAF99EEFE8192EDD07C002344EE8E7E1511EF208EE06FED425C8),
+    .INIT_37(256'h0B459722F21CE0BDCE27E5D98E39162A14F5242502EE6D039F58FFF501FB6CEB),
+    .INIT_38(256'h321A10F7C8DF79E2FBB10B56F469151BEF59E6F30715DBDCE368F11A1D1EEC30),
+    .INIT_39(256'hF1862F4FF0C3E6F318F10027F3BB28F2FF19E640E902C9225AE239F5E7220606),
+    .INIT_3A(256'h16F611FD730D45E4D8F119E5FD3FE70E0D040227332DB974EF29FEDB4B2D281B),
+    .INIT_3B(256'hE62D32499E28AAE514BB0806ABC1FE29E50EFC1DAF73B9E2FE31EE3C15F9E9F0),
+    .INIT_3C(256'h48C5004506040B1307D3C937D8060D220DFAEECE3F20B9AB1F0119151555E431),
+    .INIT_3D(256'h7CF3091703FB211333021130EE161C1FF213F1C8FE0ACBA539B7D4F11129E729),
+    .INIT_3E(256'h0A752708551BFB1216F6240BF339EEEAE1C8E626141FD65ADCFADE2747E3FFF3),
+    .INIT_3F(256'hFB99E6CAF9B51CF433A6E7E72925A543C44E44E880A81A59A628F801E6D80E46),
     .INIT_A(18'h00000),
     .INIT_B(18'h00000),
     .RAM_MODE("TDP"),
@@ -22287,78 +22270,78 @@ module design_1_imu_snn_0_0_imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7wei
   RAMB18E1 #(
     .DOA_REG(1),
     .DOB_REG(0),
-    .INITP_00(256'hDD14DC9F660AE2F6D168325AC52CF799EF4D2B0181CDC79AC89A23F287B56519),
-    .INITP_01(256'h5960DEDBD0C87677AF7545132AA97061559A8CFEAE11210458CAE6F7AE016D31),
-    .INITP_02(256'h2F710580680E23175C4EADE259DB85ECAE7B85A1FDB4DD9F50A64CC8EBE55557),
-    .INITP_03(256'h91B45E1D5459BFDAEE6CBA9EFD967F19007983C2480C6A5870699B1A524AAB56),
-    .INITP_04(256'hABF56B09A4F1852155B59E6B8A5223A5AADC210154E69ED2DFD454784A2EE65A),
-    .INITP_05(256'hAAED3901AE716129FA1A624F066BA383AA08622559C9C6FD4B605FD88AE317A0),
-    .INITP_06(256'hAE612105EF719D0099A55C18D089A6D62E652305424AA2968D7A9F0825FB3F21),
-    .INITP_07(256'hD46A9DE2D7F15D79C96EAADB412CC4D94C7F3302FA1A7657B9AFDEDDAF771320),
-    .INIT_00(256'hF438202507CBCCC7F62CECEB7AA61AE91BB8FE171BE660EE291809E4DF3031B4),
-    .INIT_01(256'hE6DC042EF92D1066F11F19FAB725DF4F030A7740191B98F2E7DEE9D91A16F31C),
-    .INIT_02(256'hF50A240D1C122BFBF9FC0434E6E212DBE0FD110501FFD2E7EB1431FADD23E01C),
-    .INIT_03(256'hF8F9E650D1FAC2F544CD0904FAE22DB44A19C921F405D09F392527601E2E1DD1),
-    .INIT_04(256'hE9B6470A0BF012FF1305DF22CAE02330F1EAF9FD42F9D1F6E00F1FC0B2261FE5),
-    .INIT_05(256'hD7A514F7290F15EF0AEBFC4CB6070E1B1050DAE91C21D42A03D533E6E407E518),
-    .INIT_06(256'h2AC9F71737F2C32135091139C912C03DFBF8C3423B0F9F3EE1CAFFD514EBB30B),
-    .INIT_07(256'hB9EF11F4DEE556AF182802EC10B4221DD78905B5F7FF0F31D40C2ECCBEFCF9C8),
-    .INIT_08(256'hA044B531DDF6AC11360F0911291023EA13BDE949EEE628B6450EECFB080A46A9),
-    .INIT_09(256'h17C30FD4F2271723DDE3192CC341E10CFDD9BF3935F6CA30D5D9DFD813D5BAEB),
-    .INIT_0A(256'hDE0BF823B8FD704535312CEF14391ADA2712A84518170FE91719282A0DF5610C),
-    .INIT_0B(256'h3CC60CDC3CF458BFCF0F21A1C539F032C4034E12CFC10C06E579E4D9D8D4D007),
-    .INIT_0C(256'h1006F00FC951F90CE150FB1FF40602FC16F5BCE21B20192702F8FE09221202EC),
-    .INIT_0D(256'hE02BCB0EEFD4F1C619FBCECF81CC2CFE119D0E141FB326CF1E071FC50802FCBA),
-    .INIT_0E(256'hFFF327D104152909E5F2011BE347233C05D1CCF636E2B03813DAEDC51CADF9FF),
-    .INIT_0F(256'h12E534ECEF1E46F52FE9F11B230A230FFDB949C5FBE6FF0DFCE017B1B125D9FB),
-    .INIT_10(256'hD5F5CD13E11ADBD9D2E6E4224EAB2FBC218904ED2DD12FD917F411F71ECAD9EE),
-    .INIT_11(256'h11C039F035102F2CFD0CD24603FFED2907D50923DFD50604E7F24B12B50B260A),
-    .INIT_12(256'hC3EBF2CDCAF04E7EDE55F4E21FD62B2CD86541D7DB9A0DEEB80B04AABEEBE6E4),
-    .INIT_13(256'hFE01F718F7C6D40E48CAD6AAD809EAB9DB4B2B0D0EC41CB8FF3ACD1E0C3856FB),
-    .INIT_14(256'h10C63EF0F03047CEF4D204F0A81EFEF9DB1A221E1BDA1AF6DDC9D803CCF70705),
-    .INIT_15(256'h48F515DBEEF6071131CA1428CCFAFF05E439FD10D2FB05D7D3FFF634023FD537),
-    .INIT_16(256'h30E5FE04EE4415381E214326B9ECE43512308B2B1618ADFB080623EF15EDC1C9),
-    .INIT_17(256'h1C26CB16DCE5F3C339A3C2E9350418D6212D480201D927A5EC231F38270C8111),
-    .INIT_18(256'h44C04CC50E2FE25C1CE4002EBB36E025ED27981BE056DCF715BE18E90DD5E91F),
-    .INIT_19(256'h2AAFDADD3718133C29E9CB34A32D02FEF86237DEED26DDE025060CFAE41BC950),
-    .INIT_1A(256'h0BD52416FB09301C33130232D3CE1E3821FDD221F711FA2628F841C5EE2C1904),
-    .INIT_1B(256'h49221E21180E1A4F01D1F9F4DB3C20CAD0893E080228F1D9E5FD2D802312FA5A),
-    .INIT_1C(256'hBBCEEDD8D9DA31C3F90D11D05EBFFE0F117FEBFFD8C1F1EE272118DBFC022AC5),
-    .INIT_1D(256'hE6FFD450E0E9E62A03EFC949DEE61D06E109DCC1E714C931C82D4ACBBBF1FB22),
-    .INIT_1E(256'h48D028E221E5543508A408F1CF5502FBDC4EE8EFA7D4FEE7D5FB17F8E104FB11),
-    .INIT_1F(256'hEB1927F320192EB09D39C2C52BD42E2314711CECDDA6EA1B120823EBAAE823C3),
-    .INIT_20(256'h2CD9280DEC03D51A2503E00FBAD5F92FE0DDF50519FBE92304F41CF9E818FF19),
-    .INIT_21(256'hCEC335F8E3ACECA8BDF501FA4BD4231C018A19F906CC121D0ED3E7CED7032206),
-    .INIT_22(256'h0CFA2CBA45DF8714D0EEFD100AEAFE12AF152CE3DCB0FC07A8CF11E80F3DE117),
-    .INIT_23(256'hC210DC289A17793FFAF720E5E5DA24152918B92B522B11E4024D0E293C021FC4),
-    .INIT_24(256'hBA1C0403C334985C4DE13FB8383CED0F221EC8220D1FF4E2C739FE1259E613F5),
-    .INIT_25(256'h1CF833CC01AD51ADAD13F0F824FD27F1DB1D33C5AA83E40D10C8E44CF505EBF6),
-    .INIT_26(256'hE735DC150CD80206E5AFD1D535132BD9F52913120FF8238D0E2AF8461F1529E1),
-    .INIT_27(256'hC857D82BC30CD0F7FAE4D0EF2BF715E552C4BC21EF14F9B9410B0053FE1327BD),
-    .INIT_28(256'hE22A0A44D509EE33FAE8D7040C3ED0E7366321E708FBDAC5F336CC4820572024),
-    .INIT_29(256'h33AD2729DD19EAEB23F7FD3708080B1C07D91DE4F7F2E5FBF3D919CFA02F0F34),
-    .INIT_2A(256'h1CF518ABDF3D23DDD6DB0D08D7701FFEF2CE230316B4FF00DDB1EFF5DFF509F8),
-    .INIT_2B(256'hE351EE4BE5369C1E434A1428FE0C0E0727F9A72B5F22F616112BEB0034F458E9),
-    .INIT_2C(256'h100B2F3001E7C63A04F2F445C71BDFE9E1618F12073194EFF9020B14261E8ECE),
-    .INIT_2D(256'hFFCEE4ECC711E41D1D0B10EFBB2FD93736C7C436760FC20305B10232F6EFEADE),
-    .INIT_2E(256'hC315C948C9F8D71F15DCDDDA4B0F13BB23B9CF27251B20B23D2ED826E70927E9),
-    .INIT_2F(256'hC03DBB5499198A3FFDE9D50BDB9D10C4125BE8F2FD25138E2F29092A120356F0),
-    .INIT_30(256'h1740D54207FE21D2EAB3F9A3E23FFCC02817F5CCECCCE1B42618EA3F03116FE7),
-    .INIT_31(256'hDA14140AFDA305D63AC9D2BBEF65FD26D34D23DDB8F7B2AF4B163B71E5366E02),
-    .INIT_32(256'h26E71528084BFB3C17F31900B811D555DC0A950D4461C936E8070EE913EACD04),
-    .INIT_33(256'h0222AA3DC6FFF10636F2DB04209A1AC44614CE19090CFACB2324162328E316FE),
-    .INIT_34(256'hC3E80DBB2C3B0B02C0282305A83126F8CD0AE8400BC4A73DE0A708B407B6FD28),
-    .INIT_35(256'hB91C13F5D7010E98D04ADE2465CD1EE31A7B04F0CBFF211D0E1516B8F20F0B0F),
-    .INIT_36(256'hECE8B75DCED1DDDB37C9DBC11F0707D6C82524E8CAFD0FB51750024821232D2E),
-    .INIT_37(256'hE54AD00ECDFCBD3B3BD6C10C022527B83D2B9F05310036CD163631522DEA16DA),
-    .INIT_38(256'hCA0FF74BFAECE0F5149BEFAD0ED8FDB30D241BCF0A32F0C35225F14F223F430D),
-    .INIT_39(256'hCC0AFCFDE5100ED9F132D527FBADF9E1F6AD2CC8EDDAF824EBE803C4A1EB10EC),
-    .INIT_3A(256'hB4E9EAD8F347E746324B42EADB4EC84433ECE1FF19CDEF3F35C72CF546C2B0CE),
-    .INIT_3B(256'h0FFA2420F8CA012022E9D8F8F4CAFCDF2B8AD0F8292B9FD80020230C0A09E839),
-    .INIT_3C(256'h18BB2E100A3038F2132AEB64BED72032E4FB09061CFC0A14F3EA2BEDEA0D10F8),
-    .INIT_3D(256'hFCC30E0BE91D0FE520F9C33BB4E0DB33F74FC71EFC22FF1FFDF35AE1DF15EEED),
-    .INIT_3E(256'hC4FD17EF13E4FCC5A7F4FED319020DC70E7120FBD2F407DC0BF7D8D6D00337A4),
-    .INIT_3F(256'hEAD836E324CE741816EEEA07CD1DEA11B55623DBF5FE19FEEFBCF9150625D730),
+    .INITP_00(256'hCD5DABD5274A42E64D6AB2DAC7DD6FDD235922E7420FE352C80A27708FB5EC7D),
+    .INITP_01(256'hD5550BDF929822F4AFB4CC7FCBB5EC7DD5DA8FDE2F19F46F52DA22F6B795CC7F),
+    .INITP_02(256'h330974E46A0E27501F4FFBA959DE87AA95F5CCADDD9DEBD7CCA06ECFEBEDEC57),
+    .INITP_03(256'hC5F56B5D1DF19D8FCFE5EADFA3B56C454A0B23540F7E6A22786A9702CA4A2B54),
+    .INITP_04(256'h2BF6EC2B3D6889AF55E29F82F85A0AA6AA1860EFD4C5ADD30FEDE82D4F7CE240),
+    .INITP_05(256'hE89A55BECFF5E87F331862E5CE65AA43820B627078CA17B8C2437FF8486A97AA),
+    .INITP_06(256'h3131C48FEDF5CD1FCBAD6A5AF099A2D4296F3B22CA5AB2701F629B8F09FA9F8A),
+    .INITP_07(256'hD4768D8A179962A74F6AB8CA602CB3408E7D2B10F21A3257CE2F6A5B0C6A932A),
+    .INIT_00(256'hE432252FE2A8B7C9E020C7E525A75BF0E6B5F14ADBFC4E2037DCFDDEBFEC1691),
+    .INIT_01(256'hFED50E35B112192C001313096E3DD164011AD12408DFC1FF1BF9CED52E29240B),
+    .INIT_02(256'h08BC3F381938FE080B0F192DF7EFF9FBF9E9E9071610ACDB17F727EB1C21ED29),
+    .INIT_03(256'h1124FC28071FF1B72CE352F9B21E37D3171ED11E1B32C92CE8DAF65B3AFCC9BE),
+    .INIT_04(256'h5E8D4A0B0695F2DCFAE401F3D89241EA0CEFD92ECDFDCBE8CEB40E91DBFB2AAB),
+    .INIT_05(256'h0BD21812F3F91AF455E9E85EC237FC17FB2FDE942202A704FDD50AFFEA40D953),
+    .INIT_06(256'h0B1BDE183BF794F52FFE4A2D9E2BBD1932DB023F756CD463EAD4A9114BD4F502),
+    .INIT_07(256'h5B96301DCFA621D400EA03CFF7A950C5D820B6228821EDFEDEAB38AA09E823A8),
+    .INIT_08(256'hC756D7FB28D7B7BAD72F02E106F41EE5D0A41E7398D25E0C16CEE6D1EDDBEC5A),
+    .INIT_09(256'h029D07E62D3CF34CC8FE5AF8D626CB03312FCA30702A862BC6E1E9A826D3FE02),
+    .INIT_0A(256'h019CCF327DD892D93C3203E9FFA53BCEECC9B4FB03C02E3216D1C72AD2D1FADD),
+    .INIT_0B(256'hCAB915D057E372F09BBA42C1FE1AB07BD4762A5BBAACFA9ADCE922EAE8F3D758),
+    .INIT_0C(256'hACC10704D21BCADE8E5CB5F31FBD4872BFBEB721D6C3225B1C9CFA7EC6C1348B),
+    .INIT_0D(256'hFF1EE113D5D3BBDDFE019BBE28D7370EC28F0945D1D23C013BBFFDA1BCEDE694),
+    .INIT_0E(256'hE1081FD63218F422D50F3DF8EA3E22183507D6115E24B034E5BEE5B812B71A07),
+    .INIT_0F(256'h6FA940EB09AC16DE02B015ED03AC1BA00904031C8311B5F3E9761AA6E8F7E0F1),
+    .INIT_10(256'hE7DFD212D709C5CAA4DDB705F9B94DA1D8A8F327D8BC231319A038AE00AABEB2),
+    .INIT_11(256'hF0B87F19ECE90447F105D91C200C0B0B11EBDA6EECFBF00CEFD65907E7BCF2F0),
+    .INIT_12(256'h73932FDAD6AF0ABFDF070DC9DDB6467CF2F5F655A403F0EBC366399011D5F3C1),
+    .INIT_13(256'hF43629C1109A1ED3EED3A2BB35D019EF92D79643B5BF5113F151FA37AAE700B9),
+    .INIT_14(256'h0DB225B5F5498BF6E3D92EF0EBEBAF05C91F1D196668E3CC8613E20BD030D21F),
+    .INIT_15(256'h4E5209FFA9C4E9C932AA1117B7D5DFDEF1D562C3C311B8D9E658A95BEC290BFF),
+    .INIT_16(256'h24D2F349D94DEE284B1B3B17EAE6E107272F90181CE986F536F110B825121920),
+    .INIT_17(256'h2A27C3EF101189C050320541FE0F29D93C7BDFC64DF3293996AE8C2016D10E35),
+    .INIT_18(256'hEDD73C08BD18F7322AEB1B29D02ADC0E1A1FB801C93DDFD836C708BF41F53033),
+    .INIT_19(256'h7589E3ECF924501E3CAFA73AC743EE31A260538B10E6E5942A520D180A41D148),
+    .INIT_1A(256'h24320A45CABEF1FB3BE4F8EEC7C4ED001EF27F03EA4F81113016E40E1B1FFC09),
+    .INIT_1B(256'h12E42945D149EB4E1B053007D917E8FF0430DC171D3FEAD710E506C723ED0348),
+    .INIT_1C(256'h9D11CF060705A3C0E013F8AC3DDF39EC039FEF479DDF263501E00F0801E2047C),
+    .INIT_1D(256'h93B31142D79DE3F7F6C0C32B09C030D2CDD9E72DA00ECB1BE7F324E0E5E4D8E3),
+    .INIT_1E(256'h0B4E14B89FDD7AFEEE8CF3E7620C29F3CF0049E699D829D7B48D2132ACB5E7CD),
+    .INIT_1F(256'hBDCB4B1305CD04E7EAF5CBE102AB21EB11CEEA43B602BFEC0EC32EEADCE216D0),
+    .INIT_20(256'h2CB95240C3CDECF535EDCDF5FCEB2615DDD6FE2F0B0FC72435CE25022A1B0B0F),
+    .INIT_21(256'h080C251DB19E98E6C2CDE603D3C339D9F28FE034CF0925104904DC1BE4E21DC9),
+    .INIT_22(256'h368489C226CE3A2DACFC181727A22AF4DF42ED5D90ED04D7A0673A351C12F2DE),
+    .INIT_23(256'hED68F244F23783010C373DE3B01B4F2707A79C4468252982DFE3B427F3ECF0CA),
+    .INIT_24(256'hE8F8F3DCEC2A1A1F21D85EDAE14DD05F392C2110F91ED601C320EE3D2EE8C038),
+    .INIT_25(256'h44E511AF02E44FDFC5E2FB091E1AD431C86B29DBFC8CE0FFCE2B1E480B0BC208),
+    .INIT_26(256'h551FE8D3E0E21DDA0188D03CF9251E28A9036F03EA1167C0C065B86CE6FDCECE),
+    .INIT_27(256'h236AD52BC249F2A4EEE7B6E71DF9F30DF678E720BFF118143402EB46C904D8B5),
+    .INIT_28(256'h1AF01E2FE421354823C6D33BF65EBE09C64D28D703DAE6C2C503BA28F654C754),
+    .INIT_29(256'hFE5B13580A49E81E47F22F171B18EAFB26F6D2EEE9DB6CFCF89AD880F0292D5E),
+    .INIT_2A(256'h41B7E892C07B410FEBC53216E55AED5A000638F4608BF9D3BB13E8E0CF1B0D1A),
+    .INIT_2B(256'hF3021B53294CF3294F3F2E4AFC23DDF52FFEBA22381DF82A12CBE6902917312E),
+    .INIT_2C(256'hDAE57745D5B6F6170CF7D02819FD34F4ED0AFD72FF00A90B30DF510C0F1BEDE7),
+    .INIT_2D(256'h070FE6F13719B9F6075121F5F11A080E29DFA74089618A34DFB6FA190FE003CB),
+    .INIT_2E(256'hE8FE0726D6D4D7EBC6FEA7AB35F82CB9B196F457D01453142EFDCCBFCCC1EC89),
+    .INIT_2F(256'hEBF08A07DE380012D12210F5B70EFC141DE626A146D22CF7FC24C5FDF6E3CF1D),
+    .INIT_30(256'h1302060FF60F4FE5E6A7DCEBBD40C625C1002AC9FCA3EBBFF820360BD51AD513),
+    .INIT_31(256'h0D4B1BB4CADDEBE61BBFC3013A1BF642A00C6CECC706FCDBF0213F7BCFF5D3EC),
+    .INIT_32(256'hF1DC175AFF63FA3441F42AFBC02CBA02FC10AAF64954C83D00C7F38C12001E38),
+    .INIT_33(256'h7777DA1CD01017FD02C4DD2ADFE5F6E60F0CCBDFE518F8CB1659F14C1F26FB0E),
+    .INIT_34(256'hB3CFF6DC42490C23AD3142F8C3070FF9FB69FC3A1E0D980BDFB2327F2E8A2B34),
+    .INIT_35(256'hFFC95A37B80BECF6FD3FCC44FEE523E10BCDAC50DC529F0E1AC620CCFA41F81A),
+    .INIT_36(256'h9DB4FC22F4BE0FC3D3DAD5F054C245CCA5F28B43A7D456EB111C29EED0DEF1BF),
+    .INIT_37(256'h586FA5F1043B17DA1006A0D022622BE1F2D91709068DB914FB2C2A1FC7D898DB),
+    .INIT_38(256'h183D5316E7CC40032925D51DBE19E918803F4F8A064EF6A22C6AEC41BA94FD74),
+    .INIT_39(256'hD59D0B4ED7E3DD07063DD32AFCD2FEAC00F7E63FE503C51135A71CE3E42DFAE7),
+    .INIT_3A(256'hEBE5D8DC3128CA220F455BC7D334E91A541AD8FD2E19EE6E02E903FD53E1EDE4),
+    .INIT_3B(256'hF20D4459D4B0F60737B9F8F5D9C901B6466FCC05BE3076A525110FFB20223149),
+    .INIT_3C(256'h33CEF23B0C300C14410BD31DE9F10131BF10D3DB2F08DCCD15EB0A161E3D201E),
+    .INIT_3D(256'h35DD201AF6FAFFF422DBB231E714E21BF4319BDCEB080108DABA1E2BFA5AD31B),
+    .INIT_3E(256'h0A360EEF04F9A9DFCB0B4DE3A96914E637F0CA0D3880B20BD4059D0C44DFFAD3),
+    .INIT_3F(256'hE38E4F9D45A46E2D27CECDED27FBB0328385470BE1A0236BBA0D1B1ED928AD1B),
     .INIT_A(18'h00000),
     .INIT_B(18'h00000),
     .RAM_MODE("TDP"),
@@ -22449,23 +22432,23 @@ module design_1_imu_snn_0_0_imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R
   wire \q0[5]_i_1__1_n_2 ;
   wire \q0[6]_i_1__1_n_2 ;
   wire \q0[7]_i_1__1_n_2 ;
-  wire \q0[8]_i_1__1_n_2 ;
+  wire \q0[8]_i_1__0_n_2 ;
   wire \q0[9]_i_1__0_n_2 ;
   wire [9:0]\q0_reg[9]_0 ;
   wire [0:0]\q0_reg[9]_1 ;
 
   LUT6 #(
-    .INIT(64'h488D1F774C135690)) 
+    .INIT(64'h1DC8D1DBF6DDE240)) 
     \q0[0]_i_1__1 
        (.I0(Q[5]),
         .I1(Q[4]),
-        .I2(Q[3]),
-        .I3(Q[1]),
-        .I4(Q[2]),
-        .I5(Q[0]),
+        .I2(Q[0]),
+        .I3(Q[2]),
+        .I4(Q[3]),
+        .I5(Q[1]),
         .O(\q0[0]_i_1__1_n_2 ));
   LUT6 #(
-    .INIT(64'h06E15ACCD888C17E)) 
+    .INIT(64'hBAB569720C64062C)) 
     \q0[1]_i_1__1 
        (.I0(Q[5]),
         .I1(Q[4]),
@@ -22475,47 +22458,47 @@ module design_1_imu_snn_0_0_imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R
         .I5(Q[0]),
         .O(\q0[1]_i_1__1_n_2 ));
   LUT6 #(
-    .INIT(64'hE415D2574BB7B3EE)) 
+    .INIT(64'h7E301C872FB7E00E)) 
     \q0[2]_i_1__1 
-       (.I0(Q[5]),
-        .I1(Q[4]),
-        .I2(Q[0]),
-        .I3(Q[3]),
-        .I4(Q[2]),
-        .I5(Q[1]),
-        .O(\q0[2]_i_1__1_n_2 ));
-  LUT6 #(
-    .INIT(64'h2064FEE0FAA262F8)) 
-    \q0[3]_i_1__1 
-       (.I0(Q[5]),
-        .I1(Q[4]),
-        .I2(Q[3]),
-        .I3(Q[0]),
-        .I4(Q[1]),
-        .I5(Q[2]),
-        .O(\q0[3]_i_1__1_n_2 ));
-  LUT6 #(
-    .INIT(64'hBF148A5E80525C59)) 
-    \q0[4]_i_1__1 
-       (.I0(Q[5]),
-        .I1(Q[4]),
-        .I2(Q[3]),
-        .I3(Q[2]),
-        .I4(Q[0]),
-        .I5(Q[1]),
-        .O(\q0[4]_i_1__1_n_2 ));
-  LUT6 #(
-    .INIT(64'h5C15FD257D4B3E96)) 
-    \q0[5]_i_1__1 
        (.I0(Q[5]),
         .I1(Q[4]),
         .I2(Q[3]),
         .I3(Q[2]),
         .I4(Q[1]),
         .I5(Q[0]),
+        .O(\q0[2]_i_1__1_n_2 ));
+  LUT6 #(
+    .INIT(64'hE84A0CB688838FA1)) 
+    \q0[3]_i_1__1 
+       (.I0(Q[5]),
+        .I1(Q[4]),
+        .I2(Q[3]),
+        .I3(Q[0]),
+        .I4(Q[2]),
+        .I5(Q[1]),
+        .O(\q0[3]_i_1__1_n_2 ));
+  LUT6 #(
+    .INIT(64'h53F2BD13B70F8292)) 
+    \q0[4]_i_1__1 
+       (.I0(Q[5]),
+        .I1(Q[4]),
+        .I2(Q[3]),
+        .I3(Q[0]),
+        .I4(Q[2]),
+        .I5(Q[1]),
+        .O(\q0[4]_i_1__1_n_2 ));
+  LUT6 #(
+    .INIT(64'h9DAC342C02BD43CA)) 
+    \q0[5]_i_1__1 
+       (.I0(Q[5]),
+        .I1(Q[4]),
+        .I2(Q[0]),
+        .I3(Q[3]),
+        .I4(Q[2]),
+        .I5(Q[1]),
         .O(\q0[5]_i_1__1_n_2 ));
   LUT6 #(
-    .INIT(64'h3B7E36468C08F9B7)) 
+    .INIT(64'hBDCB45F255015423)) 
     \q0[6]_i_1__1 
        (.I0(Q[5]),
         .I1(Q[4]),
@@ -22525,34 +22508,34 @@ module design_1_imu_snn_0_0_imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R
         .I5(Q[1]),
         .O(\q0[6]_i_1__1_n_2 ));
   LUT6 #(
-    .INIT(64'h18D6899EAFB7AA4A)) 
+    .INIT(64'h7F1DA294FE974139)) 
     \q0[7]_i_1__1 
        (.I0(Q[5]),
         .I1(Q[4]),
         .I2(Q[3]),
-        .I3(Q[2]),
-        .I4(Q[0]),
+        .I3(Q[0]),
+        .I4(Q[2]),
         .I5(Q[1]),
         .O(\q0[7]_i_1__1_n_2 ));
   LUT6 #(
-    .INIT(64'h18F215DAAD35BE42)) 
-    \q0[8]_i_1__1 
+    .INIT(64'h2CC58B77A039AE6E)) 
+    \q0[8]_i_1__0 
        (.I0(Q[5]),
         .I1(Q[4]),
         .I2(Q[3]),
         .I3(Q[2]),
-        .I4(Q[0]),
-        .I5(Q[1]),
-        .O(\q0[8]_i_1__1_n_2 ));
+        .I4(Q[1]),
+        .I5(Q[0]),
+        .O(\q0[8]_i_1__0_n_2 ));
   LUT6 #(
-    .INIT(64'h18F215DAAD35BA42)) 
+    .INIT(64'h2CE3AB7595B9AE6A)) 
     \q0[9]_i_1__0 
        (.I0(Q[5]),
         .I1(Q[4]),
         .I2(Q[3]),
         .I3(Q[2]),
-        .I4(Q[0]),
-        .I5(Q[1]),
+        .I4(Q[1]),
+        .I5(Q[0]),
         .O(\q0[9]_i_1__0_n_2 ));
   FDRE \q0_reg[0] 
        (.C(ap_clk),
@@ -22605,7 +22588,7 @@ module design_1_imu_snn_0_0_imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R
   FDRE \q0_reg[8] 
        (.C(ap_clk),
         .CE(\q0_reg[9]_1 ),
-        .D(\q0[8]_i_1__1_n_2 ),
+        .D(\q0[8]_i_1__0_n_2 ),
         .Q(\q0_reg[9]_0 [8]),
         .R(1'b0));
   FDRE \q0_reg[9] 
@@ -24953,7 +24936,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
         .I1(ap_ready),
         .I2(\icmp_ln285_reg_270_reg[0] ),
         .O(\ap_CS_fsm_reg[9] ));
-  (* SOFT_HLUTNM = "soft_lutpair399" *) 
+  (* SOFT_HLUTNM = "soft_lutpair401" *) 
   LUT5 #(
     .INIT(32'h00000070)) 
     \icmp_ln285_reg_270[0]_i_2 
@@ -24979,7 +24962,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
        (.I0(ap_loop_init_int),
         .I1(\indvar_flatten2_fu_76_reg[4]_0 ),
         .O(add_ln285_1_fu_149_p2[0]));
-  (* SOFT_HLUTNM = "soft_lutpair403" *) 
+  (* SOFT_HLUTNM = "soft_lutpair405" *) 
   LUT3 #(
     .INIT(8'h14)) 
     \indvar_flatten2_fu_76[1]_i_1 
@@ -24987,7 +24970,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
         .I1(\indvar_flatten2_fu_76_reg[4]_0 ),
         .I2(\indvar_flatten2_fu_76_reg[4]_1 ),
         .O(add_ln285_1_fu_149_p2[1]));
-  (* SOFT_HLUTNM = "soft_lutpair400" *) 
+  (* SOFT_HLUTNM = "soft_lutpair402" *) 
   LUT4 #(
     .INIT(16'h0708)) 
     \indvar_flatten2_fu_76[2]_i_1 
@@ -24996,7 +24979,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
         .I2(ap_loop_init_int),
         .I3(\indvar_flatten2_fu_76_reg[4] ),
         .O(add_ln285_1_fu_149_p2[2]));
-  (* SOFT_HLUTNM = "soft_lutpair400" *) 
+  (* SOFT_HLUTNM = "soft_lutpair402" *) 
   LUT5 #(
     .INIT(32'h007F0080)) 
     \indvar_flatten2_fu_76[3]_i_1 
@@ -25016,14 +24999,14 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
         .I4(\indvar_flatten2_fu_76[4]_i_2_n_2 ),
         .I5(\indvar_flatten2_fu_76_reg[4]_3 ),
         .O(add_ln285_1_fu_149_p2[4]));
-  (* SOFT_HLUTNM = "soft_lutpair401" *) 
+  (* SOFT_HLUTNM = "soft_lutpair403" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \indvar_flatten2_fu_76[4]_i_2 
        (.I0(ap_loop_init_int),
         .I1(\icmp_ln285_reg_270_reg[0] ),
         .O(\indvar_flatten2_fu_76[4]_i_2_n_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair403" *) 
+  (* SOFT_HLUTNM = "soft_lutpair405" *) 
   LUT3 #(
     .INIT(8'h21)) 
     \indvar_flatten2_fu_76[5]_i_1 
@@ -25031,7 +25014,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
         .I1(ap_loop_init_int),
         .I2(\indvar_flatten2_fu_76_reg[5]_0 ),
         .O(add_ln285_1_fu_149_p2[5]));
-  (* SOFT_HLUTNM = "soft_lutpair402" *) 
+  (* SOFT_HLUTNM = "soft_lutpair404" *) 
   LUT3 #(
     .INIT(8'h21)) 
     \indvar_flatten2_fu_76[6]_i_1 
@@ -25039,7 +25022,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
         .I1(ap_loop_init_int),
         .I2(\indvar_flatten2_fu_76_reg[6]_0 ),
         .O(add_ln285_1_fu_149_p2[6]));
-  (* SOFT_HLUTNM = "soft_lutpair402" *) 
+  (* SOFT_HLUTNM = "soft_lutpair404" *) 
   LUT3 #(
     .INIT(8'h21)) 
     \indvar_flatten2_fu_76[7]_i_1 
@@ -25047,7 +25030,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
         .I1(ap_loop_init_int),
         .I2(ap_loop_exit_ready_pp0_iter1_reg_reg),
         .O(add_ln285_1_fu_149_p2[7]));
-  (* SOFT_HLUTNM = "soft_lutpair399" *) 
+  (* SOFT_HLUTNM = "soft_lutpair401" *) 
   LUT4 #(
     .INIT(16'h0B04)) 
     \indvar_flatten2_fu_76[8]_i_2 
@@ -25056,7 +25039,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init
         .I2(ap_loop_init_int),
         .I3(ap_loop_exit_ready_pp0_iter1_reg_reg_0),
         .O(add_ln285_1_fu_149_p2[8]));
-  (* SOFT_HLUTNM = "soft_lutpair401" *) 
+  (* SOFT_HLUTNM = "soft_lutpair403" *) 
   LUT4 #(
     .INIT(16'hB000)) 
     \t_fu_84[6]_i_1 
@@ -25889,7 +25872,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   input \i_1_reg_682_reg[0] ;
   input \i_1_reg_682_reg[5] ;
   input \i_1_reg_682_reg[2] ;
-  input [4:0]\acc_fu_188_reg[10] ;
+  input [6:0]\acc_fu_188_reg[10] ;
   input [23:0]P;
   input ap_enable_reg_pp0_iter5;
   input [23:0]\acc_fu_188_reg[23] ;
@@ -25915,7 +25898,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   wire [1:0]D;
   wire [23:0]P;
   wire [1:0]Q;
-  wire [4:0]\acc_fu_188_reg[10] ;
+  wire [6:0]\acc_fu_188_reg[10] ;
   wire [23:0]\acc_fu_188_reg[23] ;
   wire [23:0]\acc_reg_3854_reg[10] ;
   wire [5:0]add_ln238_fu_443_p2;
@@ -25972,7 +25955,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[10]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[10]),
@@ -25982,7 +25965,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[11]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[11]),
@@ -25992,7 +25975,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[12]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[12]),
@@ -26002,7 +25985,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[13]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[13]),
@@ -26012,7 +25995,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[14]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[14]),
@@ -26022,7 +26005,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[15]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[15]),
@@ -26032,7 +26015,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[16]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[16]),
@@ -26042,7 +26025,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[17]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[17]),
@@ -26052,7 +26035,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[18]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[18]),
@@ -26062,7 +26045,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[19]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[19]),
@@ -26081,7 +26064,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[20]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[20]),
@@ -26091,7 +26074,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[21]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[21]),
@@ -26101,7 +26084,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[22]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[22]),
@@ -26111,7 +26094,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[23]_i_1 
-       (.I0(\acc_fu_188_reg[10] [4]),
+       (.I0(\acc_fu_188_reg[10] [6]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[23]),
@@ -26149,7 +26132,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[5]_i_1 
-       (.I0(\acc_fu_188_reg[10] [3]),
+       (.I0(\acc_fu_188_reg[10] [1]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[5]),
@@ -26159,26 +26142,27 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[6]_i_1 
-       (.I0(\acc_fu_188_reg[10] [1]),
+       (.I0(\acc_fu_188_reg[10] [2]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[6]),
         .I4(ap_enable_reg_pp0_iter5),
         .I5(\acc_fu_188_reg[23] [6]),
         .O(\acc_reg_3854_reg[10] [6]));
-  LUT5 #(
-    .INIT(32'hF8FFF888)) 
+  LUT6 #(
+    .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[7]_i_1 
-       (.I0(ap_loop_init_int),
-        .I1(\tmp_4_reg_691_reg[5] ),
-        .I2(P[7]),
-        .I3(ap_enable_reg_pp0_iter5),
-        .I4(\acc_fu_188_reg[23] [7]),
+       (.I0(\acc_fu_188_reg[10] [3]),
+        .I1(ap_loop_init_int),
+        .I2(\tmp_4_reg_691_reg[5] ),
+        .I3(P[7]),
+        .I4(ap_enable_reg_pp0_iter5),
+        .I5(\acc_fu_188_reg[23] [7]),
         .O(\acc_reg_3854_reg[10] [7]));
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[8]_i_1 
-       (.I0(\acc_fu_188_reg[10] [2]),
+       (.I0(\acc_fu_188_reg[10] [4]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[8]),
@@ -26188,7 +26172,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14
   LUT6 #(
     .INIT(64'hBF80BFBFBF808080)) 
     \acc_fu_188[9]_i_1 
-       (.I0(\acc_fu_188_reg[10] [3]),
+       (.I0(\acc_fu_188_reg[10] [5]),
         .I1(ap_loop_init_int),
         .I2(\tmp_4_reg_691_reg[5] ),
         .I3(P[9]),
@@ -29814,10 +29798,10 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
     grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_7,
     grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_8,
     grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_9,
-    add_ln108_fu_329_p2,
+    add_ln108_fu_331_p2,
     ap_sig_allocacmp_ic_6,
     E,
-    ic_fu_1080,
+    ic_fu_1100,
     ap_loop_init,
     grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_ready,
     D,
@@ -29825,14 +29809,14 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
     grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_10,
     reset,
     ap_clk,
-    acc_fu_542_p2,
+    acc_fu_544_p2,
     \ap_CS_fsm_reg[14] ,
     p_reg_reg,
-    \ic_fu_108_reg[4] ,
-    \ic_fu_108_reg[4]_0 ,
-    \ic_fu_108_reg[4]_1 ,
-    \ic_fu_108_reg[4]_2 ,
-    \ic_fu_108_reg[4]_3 ,
+    \ic_fu_110_reg[4] ,
+    \ic_fu_110_reg[4]_0 ,
+    \ic_fu_110_reg[4]_1 ,
+    \ic_fu_110_reg[4]_2 ,
+    \ic_fu_110_reg[4]_3 ,
     ap_enable_reg_pp0_iter4,
     grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_11,
     ap_rst_n,
@@ -29851,10 +29835,10 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   output grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_7;
   output grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_8;
   output grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_9;
-  output [4:0]add_ln108_fu_329_p2;
+  output [4:0]add_ln108_fu_331_p2;
   output [0:0]ap_sig_allocacmp_ic_6;
   output [0:0]E;
-  output ic_fu_1080;
+  output ic_fu_1100;
   output ap_loop_init;
   output grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_ready;
   output [1:0]D;
@@ -29862,14 +29846,14 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   output grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_10;
   input reset;
   input ap_clk;
-  input [19:0]acc_fu_542_p2;
+  input [19:0]acc_fu_544_p2;
   input \ap_CS_fsm_reg[14] ;
   input [9:0]p_reg_reg;
-  input \ic_fu_108_reg[4] ;
-  input \ic_fu_108_reg[4]_0 ;
-  input \ic_fu_108_reg[4]_1 ;
-  input \ic_fu_108_reg[4]_2 ;
-  input \ic_fu_108_reg[4]_3 ;
+  input \ic_fu_110_reg[4] ;
+  input \ic_fu_110_reg[4]_0 ;
+  input \ic_fu_110_reg[4]_1 ;
+  input \ic_fu_110_reg[4]_2 ;
+  input \ic_fu_110_reg[4]_3 ;
   input ap_enable_reg_pp0_iter4;
   input grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_11;
   input ap_rst_n;
@@ -29879,8 +29863,8 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   wire [15:0]C;
   wire [1:0]D;
   wire [0:0]E;
-  wire [19:0]acc_fu_542_p2;
-  wire [4:0]add_ln108_fu_329_p2;
+  wire [19:0]acc_fu_544_p2;
+  wire [4:0]add_ln108_fu_331_p2;
   wire \ap_CS_fsm_reg[14] ;
   wire ap_clk;
   wire ap_done_cache;
@@ -29907,44 +29891,44 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   wire grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_7;
   wire grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_8;
   wire grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_9;
-  wire ic_fu_1080;
-  wire \ic_fu_108[4]_i_4_n_2 ;
-  wire \ic_fu_108_reg[4] ;
-  wire \ic_fu_108_reg[4]_0 ;
-  wire \ic_fu_108_reg[4]_1 ;
-  wire \ic_fu_108_reg[4]_2 ;
-  wire \ic_fu_108_reg[4]_3 ;
+  wire ic_fu_1100;
+  wire \ic_fu_110[4]_i_4_n_2 ;
+  wire \ic_fu_110_reg[4] ;
+  wire \ic_fu_110_reg[4]_0 ;
+  wire \ic_fu_110_reg[4]_1 ;
+  wire \ic_fu_110_reg[4]_2 ;
+  wire \ic_fu_110_reg[4]_3 ;
   wire [9:0]p_reg_reg;
   wire [3:0]p_reg_reg_0;
   wire reset;
 
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[10]_i_1 
-       (.I0(acc_fu_542_p2[6]),
+    \acc_03_fu_106[10]_i_1 
+       (.I0(acc_fu_544_p2[6]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[6]),
         .O(C[6]));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[11]_i_1 
-       (.I0(acc_fu_542_p2[7]),
+    \acc_03_fu_106[11]_i_1 
+       (.I0(acc_fu_544_p2[7]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[7]),
         .O(C[7]));
   LUT3 #(
     .INIT(8'hEA)) 
-    \acc_03_fu_104[12]_i_1 
+    \acc_03_fu_106[12]_i_1 
        (.I0(ap_enable_reg_pp0_iter4),
         .I1(\ap_CS_fsm_reg[14] ),
         .I2(ap_loop_init_int),
         .O(E));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[12]_i_2 
-       (.I0(acc_fu_542_p2[8]),
+    \acc_03_fu_106[12]_i_2 
+       (.I0(acc_fu_544_p2[8]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[8]),
@@ -29952,135 +29936,135 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   (* SOFT_HLUTNM = "soft_lutpair194" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[13]_i_1 
+    \acc_03_fu_106[13]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[9]),
+        .I2(acc_fu_544_p2[9]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg));
   (* SOFT_HLUTNM = "soft_lutpair195" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[14]_i_1 
+    \acc_03_fu_106[14]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[10]),
+        .I2(acc_fu_544_p2[10]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_0));
   (* SOFT_HLUTNM = "soft_lutpair195" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[15]_i_1 
+    \acc_03_fu_106[15]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[11]),
+        .I2(acc_fu_544_p2[11]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_1));
   (* SOFT_HLUTNM = "soft_lutpair194" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[16]_i_1 
+    \acc_03_fu_106[16]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[12]),
+        .I2(acc_fu_544_p2[12]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_2));
   (* SOFT_HLUTNM = "soft_lutpair192" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[17]_i_1 
+    \acc_03_fu_106[17]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[13]),
+        .I2(acc_fu_544_p2[13]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_3));
   (* SOFT_HLUTNM = "soft_lutpair193" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[18]_i_1 
+    \acc_03_fu_106[18]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[14]),
+        .I2(acc_fu_544_p2[14]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_4));
   (* SOFT_HLUTNM = "soft_lutpair193" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[19]_i_1 
+    \acc_03_fu_106[19]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[15]),
+        .I2(acc_fu_544_p2[15]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_5));
   (* SOFT_HLUTNM = "soft_lutpair192" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[20]_i_1 
+    \acc_03_fu_106[20]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[16]),
+        .I2(acc_fu_544_p2[16]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_6));
   (* SOFT_HLUTNM = "soft_lutpair190" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[21]_i_1 
+    \acc_03_fu_106[21]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[17]),
+        .I2(acc_fu_544_p2[17]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_7));
   (* SOFT_HLUTNM = "soft_lutpair191" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[22]_i_1 
+    \acc_03_fu_106[22]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[18]),
+        .I2(acc_fu_544_p2[18]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_8));
   (* SOFT_HLUTNM = "soft_lutpair191" *) 
   LUT3 #(
     .INIT(8'h70)) 
-    \acc_03_fu_104[23]_i_2 
+    \acc_03_fu_106[23]_i_2 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
-        .I2(acc_fu_542_p2[19]),
+        .I2(acc_fu_544_p2[19]),
         .O(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_9));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[4]_i_1 
-       (.I0(acc_fu_542_p2[0]),
+    \acc_03_fu_106[4]_i_1 
+       (.I0(acc_fu_544_p2[0]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[0]),
         .O(C[0]));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[5]_i_1 
-       (.I0(acc_fu_542_p2[1]),
+    \acc_03_fu_106[5]_i_1 
+       (.I0(acc_fu_544_p2[1]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[1]),
         .O(C[1]));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[6]_i_1 
-       (.I0(acc_fu_542_p2[2]),
+    \acc_03_fu_106[6]_i_1 
+       (.I0(acc_fu_544_p2[2]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[2]),
         .O(C[2]));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[7]_i_1 
-       (.I0(acc_fu_542_p2[3]),
+    \acc_03_fu_106[7]_i_1 
+       (.I0(acc_fu_544_p2[3]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[3]),
         .O(C[3]));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[8]_i_1 
-       (.I0(acc_fu_542_p2[4]),
+    \acc_03_fu_106[8]_i_1 
+       (.I0(acc_fu_544_p2[4]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[4]),
         .O(C[4]));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_104[9]_i_1 
-       (.I0(acc_fu_542_p2[5]),
+    \acc_03_fu_106[9]_i_1 
+       (.I0(acc_fu_544_p2[5]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[5]),
@@ -30157,76 +30141,76 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   (* SOFT_HLUTNM = "soft_lutpair197" *) 
   LUT3 #(
     .INIT(8'h2A)) 
-    \ic_6_reg_616[0]_i_1 
-       (.I0(\ic_fu_108_reg[4]_1 ),
+    \ic_6_reg_618[0]_i_1 
+       (.I0(\ic_fu_110_reg[4]_1 ),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .O(ap_sig_allocacmp_ic_6));
   (* SOFT_HLUTNM = "soft_lutpair196" *) 
   LUT2 #(
     .INIT(4'h8)) 
-    \ic_6_reg_616[4]_i_1 
+    \ic_6_reg_618[4]_i_1 
        (.I0(\ap_CS_fsm_reg[14] ),
         .I1(ap_loop_init_int),
         .O(ap_loop_init));
   LUT2 #(
     .INIT(4'hB)) 
-    \ic_fu_108[0]_i_1 
+    \ic_fu_110[0]_i_1 
        (.I0(ap_loop_init_int),
-        .I1(\ic_fu_108_reg[4]_1 ),
-        .O(add_ln108_fu_329_p2[0]));
+        .I1(\ic_fu_110_reg[4]_1 ),
+        .O(add_ln108_fu_331_p2[0]));
   (* SOFT_HLUTNM = "soft_lutpair197" *) 
   LUT3 #(
     .INIT(8'h12)) 
-    \ic_fu_108[1]_i_1 
-       (.I0(\ic_fu_108_reg[4]_0 ),
+    \ic_fu_110[1]_i_1 
+       (.I0(\ic_fu_110_reg[4]_0 ),
         .I1(ap_loop_init_int),
-        .I2(\ic_fu_108_reg[4]_1 ),
-        .O(add_ln108_fu_329_p2[1]));
+        .I2(\ic_fu_110_reg[4]_1 ),
+        .O(add_ln108_fu_331_p2[1]));
   (* SOFT_HLUTNM = "soft_lutpair188" *) 
   LUT4 #(
     .INIT(16'h0708)) 
-    \ic_fu_108[2]_i_1 
-       (.I0(\ic_fu_108_reg[4]_1 ),
-        .I1(\ic_fu_108_reg[4]_0 ),
+    \ic_fu_110[2]_i_1 
+       (.I0(\ic_fu_110_reg[4]_1 ),
+        .I1(\ic_fu_110_reg[4]_0 ),
         .I2(ap_loop_init_int),
-        .I3(\ic_fu_108_reg[4]_2 ),
-        .O(add_ln108_fu_329_p2[2]));
+        .I3(\ic_fu_110_reg[4]_2 ),
+        .O(add_ln108_fu_331_p2[2]));
   (* SOFT_HLUTNM = "soft_lutpair188" *) 
   LUT5 #(
     .INIT(32'h007F0080)) 
-    \ic_fu_108[3]_i_1 
-       (.I0(\ic_fu_108_reg[4]_0 ),
-        .I1(\ic_fu_108_reg[4]_1 ),
-        .I2(\ic_fu_108_reg[4]_2 ),
+    \ic_fu_110[3]_i_1 
+       (.I0(\ic_fu_110_reg[4]_0 ),
+        .I1(\ic_fu_110_reg[4]_1 ),
+        .I2(\ic_fu_110_reg[4]_2 ),
         .I3(ap_loop_init_int),
-        .I4(\ic_fu_108_reg[4] ),
-        .O(add_ln108_fu_329_p2[3]));
+        .I4(\ic_fu_110_reg[4] ),
+        .O(add_ln108_fu_331_p2[3]));
   (* SOFT_HLUTNM = "soft_lutpair196" *) 
   LUT3 #(
     .INIT(8'hC8)) 
-    \ic_fu_108[4]_i_1 
+    \ic_fu_110[4]_i_1 
        (.I0(grp_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_fu_291_ap_start_reg_reg_11),
         .I1(\ap_CS_fsm_reg[14] ),
         .I2(ap_loop_init_int),
-        .O(ic_fu_1080));
+        .O(ic_fu_1100));
   LUT6 #(
     .INIT(64'h7FFF000080000000)) 
-    \ic_fu_108[4]_i_2 
-       (.I0(\ic_fu_108_reg[4] ),
-        .I1(\ic_fu_108_reg[4]_0 ),
-        .I2(\ic_fu_108_reg[4]_1 ),
-        .I3(\ic_fu_108_reg[4]_2 ),
-        .I4(\ic_fu_108[4]_i_4_n_2 ),
-        .I5(\ic_fu_108_reg[4]_3 ),
-        .O(add_ln108_fu_329_p2[4]));
+    \ic_fu_110[4]_i_2 
+       (.I0(\ic_fu_110_reg[4] ),
+        .I1(\ic_fu_110_reg[4]_0 ),
+        .I2(\ic_fu_110_reg[4]_1 ),
+        .I3(\ic_fu_110_reg[4]_2 ),
+        .I4(\ic_fu_110[4]_i_4_n_2 ),
+        .I5(\ic_fu_110_reg[4]_3 ),
+        .O(add_ln108_fu_331_p2[4]));
   (* SOFT_HLUTNM = "soft_lutpair198" *) 
   LUT2 #(
     .INIT(4'h7)) 
-    \ic_fu_108[4]_i_4 
+    \ic_fu_110[4]_i_4 
        (.I0(ap_loop_init_int),
         .I1(\ap_CS_fsm_reg[14] ),
-        .O(\ic_fu_108[4]_i_4_n_2 ));
+        .O(\ic_fu_110[4]_i_4_n_2 ));
   LUT4 #(
     .INIT(16'hFFFE)) 
     p_reg_reg_i_1__0
@@ -30238,7 +30222,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_21__0
-       (.I0(acc_fu_542_p2[15]),
+       (.I0(acc_fu_544_p2[15]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[9]),
@@ -30246,7 +30230,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_22__0
-       (.I0(acc_fu_542_p2[14]),
+       (.I0(acc_fu_544_p2[14]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[9]),
@@ -30254,7 +30238,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_23__0
-       (.I0(acc_fu_542_p2[13]),
+       (.I0(acc_fu_544_p2[13]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[9]),
@@ -30262,7 +30246,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_24__0
-       (.I0(acc_fu_542_p2[12]),
+       (.I0(acc_fu_544_p2[12]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[9]),
@@ -30270,7 +30254,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_25__0
-       (.I0(acc_fu_542_p2[11]),
+       (.I0(acc_fu_544_p2[11]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[9]),
@@ -30278,7 +30262,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_26__0
-       (.I0(acc_fu_542_p2[10]),
+       (.I0(acc_fu_544_p2[10]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[9]),
@@ -30286,7 +30270,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_26
   LUT4 #(
     .INIT(16'hEA2A)) 
     p_reg_reg_i_27__0
-       (.I0(acc_fu_542_p2[9]),
+       (.I0(acc_fu_544_p2[9]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[14] ),
         .I3(p_reg_reg[9]),
@@ -30309,6 +30293,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
     grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_8,
     grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_9,
     grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_10,
+    grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11,
     tmp_product,
     \ic_fu_134_reg[0] ,
     mul_ln67_fu_827_p0,
@@ -30326,13 +30311,13 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
     p_reg_reg,
     \mul_ln67_reg_1487_reg[2] ,
     \mul_ln67_reg_1487_reg[2]_0 ,
-    grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11,
     grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12,
+    grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13,
     ap_enable_reg_pp0_iter5,
     ap_rst_n,
     ap_loop_exit_ready_pp0_iter4_reg,
     p_reg_reg_0,
-    grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13);
+    grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_14);
   output ap_loop_init_int;
   output [19:0]C;
   output grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg;
@@ -30347,6 +30332,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
   output grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_8;
   output grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_9;
   output grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_10;
+  output grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11;
   output [4:0]tmp_product;
   output \ic_fu_134_reg[0] ;
   output [2:0]mul_ln67_fu_827_p0;
@@ -30361,16 +30347,16 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
   input ap_clk;
   input [19:0]acc_fu_1383_p2;
   input \ap_CS_fsm_reg[15] ;
-  input [8:0]p_reg_reg;
+  input [7:0]p_reg_reg;
   input \mul_ln67_reg_1487_reg[2] ;
   input \mul_ln67_reg_1487_reg[2]_0 ;
-  input grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11;
   input grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12;
+  input grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13;
   input ap_enable_reg_pp0_iter5;
   input ap_rst_n;
   input ap_loop_exit_ready_pp0_iter4_reg;
   input [3:0]p_reg_reg_0;
-  input grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13;
+  input grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_14;
 
   wire [19:0]C;
   wire [1:0]D;
@@ -30395,6 +30381,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
   wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11;
   wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12;
   wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13;
+  wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_14;
   wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_2;
   wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_3;
   wire grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_4;
@@ -30409,34 +30396,34 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
   wire [2:0]mul_ln67_fu_827_p0;
   wire \mul_ln67_reg_1487_reg[2] ;
   wire \mul_ln67_reg_1487_reg[2]_0 ;
-  wire [8:0]p_reg_reg;
+  wire [7:0]p_reg_reg;
   wire [3:0]p_reg_reg_0;
   wire reset;
   wire [4:0]tmp_product;
 
-  LUT4 #(
-    .INIT(16'hEA2A)) 
-    \acc_03_fu_130[10]_i_1 
-       (.I0(acc_fu_1383_p2[6]),
-        .I1(ap_loop_init_int),
-        .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[6]),
-        .O(C[6]));
   LUT3 #(
     .INIT(8'hEA)) 
-    \acc_03_fu_130[11]_i_1 
+    \acc_03_fu_130[10]_i_1 
        (.I0(ap_enable_reg_pp0_iter5),
         .I1(\ap_CS_fsm_reg[15] ),
         .I2(ap_loop_init_int),
         .O(E));
   LUT4 #(
     .INIT(16'hEA2A)) 
-    \acc_03_fu_130[11]_i_2 
-       (.I0(acc_fu_1383_p2[7]),
+    \acc_03_fu_130[10]_i_2 
+       (.I0(acc_fu_1383_p2[6]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[7]),
-        .O(C[7]));
+        .I3(p_reg_reg[6]),
+        .O(C[6]));
+  (* SOFT_HLUTNM = "soft_lutpair141" *) 
+  LUT3 #(
+    .INIT(8'h70)) 
+    \acc_03_fu_130[11]_i_1 
+       (.I0(\ap_CS_fsm_reg[15] ),
+        .I1(ap_loop_init_int),
+        .I2(acc_fu_1383_p2[7]),
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg));
   (* SOFT_HLUTNM = "soft_lutpair141" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30444,7 +30431,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[8]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_0));
   (* SOFT_HLUTNM = "soft_lutpair139" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30452,7 +30439,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[9]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_0));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_1));
   (* SOFT_HLUTNM = "soft_lutpair140" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30460,7 +30447,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[10]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_1));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_2));
   (* SOFT_HLUTNM = "soft_lutpair140" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30468,7 +30455,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[11]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_2));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_3));
   (* SOFT_HLUTNM = "soft_lutpair139" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30476,7 +30463,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[12]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_3));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_4));
   (* SOFT_HLUTNM = "soft_lutpair137" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30484,7 +30471,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[13]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_4));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_5));
   (* SOFT_HLUTNM = "soft_lutpair138" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30492,7 +30479,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[14]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_5));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_6));
   (* SOFT_HLUTNM = "soft_lutpair138" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30500,7 +30487,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[15]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_6));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_7));
   (* SOFT_HLUTNM = "soft_lutpair137" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30508,7 +30495,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[16]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_7));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_8));
   (* SOFT_HLUTNM = "soft_lutpair135" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30516,7 +30503,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[17]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_8));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_9));
   (* SOFT_HLUTNM = "soft_lutpair136" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30524,7 +30511,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[18]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_9));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_10));
   (* SOFT_HLUTNM = "soft_lutpair136" *) 
   LUT3 #(
     .INIT(8'h70)) 
@@ -30532,7 +30519,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
         .I2(acc_fu_1383_p2[19]),
-        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_10));
+        .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11));
   LUT4 #(
     .INIT(16'hEA2A)) 
     \acc_03_fu_130[4]_i_1 
@@ -30622,8 +30609,8 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
         .I1(\ap_CS_fsm_reg[15] ),
         .I2(\mul_ln67_reg_1487_reg[2]_0 ),
         .I3(\mul_ln67_reg_1487_reg[2] ),
-        .I4(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
-        .I5(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
+        .I4(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
+        .I5(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
         .O(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_ready));
   (* SOFT_HLUTNM = "soft_lutpair135" *) 
   LUT4 #(
@@ -30645,22 +30632,22 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
   LUT6 #(
     .INIT(64'hFFFFFFFFFF00FD00)) 
     grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_i_1
-       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
-        .I1(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
-        .I2(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
+       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
+        .I1(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
+        .I2(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_14),
         .I3(\ap_CS_fsm_reg[15] ),
         .I4(ap_loop_init_int),
         .I5(p_reg_reg_0[0]),
         .O(\ic_fu_134_reg[2] ));
-  (* SOFT_HLUTNM = "soft_lutpair141" *) 
+  (* SOFT_HLUTNM = "soft_lutpair142" *) 
   LUT3 #(
     .INIT(8'h2A)) 
     \ic_7_reg_1477[0]_i_1 
-       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
+       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
         .O(\ic_fu_134_reg[0] ));
-  (* SOFT_HLUTNM = "soft_lutpair142" *) 
+  (* SOFT_HLUTNM = "soft_lutpair143" *) 
   LUT3 #(
     .INIT(8'h70)) 
     \ic_7_reg_1477[3]_i_1 
@@ -30668,35 +30655,34 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
         .I1(ap_loop_init_int),
         .I2(\mul_ln67_reg_1487_reg[2] ),
         .O(mul_ln67_fu_827_p0[2]));
-  (* SOFT_HLUTNM = "soft_lutpair143" *) 
   LUT2 #(
     .INIT(4'hB)) 
     \ic_fu_134[0]_i_1 
        (.I0(ap_loop_init_int),
-        .I1(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
+        .I1(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
         .O(add_ln63_fu_807_p2[0]));
-  (* SOFT_HLUTNM = "soft_lutpair143" *) 
+  (* SOFT_HLUTNM = "soft_lutpair142" *) 
   LUT3 #(
     .INIT(8'h12)) 
     \ic_fu_134[1]_i_1 
        (.I0(\mul_ln67_reg_1487_reg[2]_0 ),
         .I1(ap_loop_init_int),
-        .I2(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
+        .I2(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
         .O(add_ln63_fu_807_p2[1]));
   (* SOFT_HLUTNM = "soft_lutpair133" *) 
   LUT4 #(
     .INIT(16'h0708)) 
     \ic_fu_134[2]_i_1 
-       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
+       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
         .I1(\mul_ln67_reg_1487_reg[2]_0 ),
         .I2(ap_loop_init_int),
-        .I3(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
+        .I3(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
         .O(add_ln63_fu_807_p2[2]));
   LUT6 #(
     .INIT(64'hFFFF0000FFDF0000)) 
     \ic_fu_134[3]_i_1 
-       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
-        .I1(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
+       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
+        .I1(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
         .I2(\mul_ln67_reg_1487_reg[2] ),
         .I3(\mul_ln67_reg_1487_reg[2]_0 ),
         .I4(\ap_CS_fsm_reg[15] ),
@@ -30706,10 +30692,10 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
   LUT5 #(
     .INIT(32'h12303030)) 
     \ic_fu_134[3]_i_2 
-       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
+       (.I0(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
         .I1(ap_loop_init_int),
         .I2(\mul_ln67_reg_1487_reg[2] ),
-        .I3(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
+        .I3(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_13),
         .I4(\mul_ln67_reg_1487_reg[2]_0 ),
         .O(add_ln63_fu_807_p2[3]));
   (* SOFT_HLUTNM = "soft_lutpair134" *) 
@@ -30720,13 +30706,13 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
         .I1(ap_loop_init_int),
         .I2(\mul_ln67_reg_1487_reg[2]_0 ),
         .O(mul_ln67_fu_827_p0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair142" *) 
+  (* SOFT_HLUTNM = "soft_lutpair143" *) 
   LUT3 #(
     .INIT(8'h70)) 
     \mul_ln67_reg_1487[1]_i_1 
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
-        .I2(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
+        .I2(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
         .O(mul_ln67_fu_827_p0[1]));
   (* SOFT_HLUTNM = "soft_lutpair134" *) 
   LUT4 #(
@@ -30745,7 +30731,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
         .I1(\mul_ln67_reg_1487_reg[2]_0 ),
         .I2(\ap_CS_fsm_reg[15] ),
         .I3(ap_loop_init_int),
-        .I4(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
+        .I4(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
         .O(tmp_product[1]));
   (* SOFT_HLUTNM = "soft_lutpair131" *) 
   LUT5 #(
@@ -30753,7 +30739,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
     \mul_ln67_reg_1487[4]_i_1 
        (.I0(\ap_CS_fsm_reg[15] ),
         .I1(ap_loop_init_int),
-        .I2(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
+        .I2(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
         .I3(\mul_ln67_reg_1487_reg[2]_0 ),
         .I4(\mul_ln67_reg_1487_reg[2] ),
         .O(tmp_product[2]));
@@ -30765,7 +30751,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
         .I1(\mul_ln67_reg_1487_reg[2]_0 ),
         .I2(\ap_CS_fsm_reg[15] ),
         .I3(ap_loop_init_int),
-        .I4(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
+        .I4(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
         .O(tmp_product[3]));
   (* SOFT_HLUTNM = "soft_lutpair130" *) 
   LUT5 #(
@@ -30775,7 +30761,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
         .I1(\mul_ln67_reg_1487_reg[2] ),
         .I2(\ap_CS_fsm_reg[15] ),
         .I3(ap_loop_init_int),
-        .I4(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_11),
+        .I4(grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317_ap_start_reg_reg_12),
         .O(tmp_product[4]));
   LUT4 #(
     .INIT(16'hFFFE)) 
@@ -30791,7 +30777,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[19]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[19]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30799,7 +30785,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[18]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[18]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30807,7 +30793,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[17]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[17]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30815,7 +30801,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[16]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[16]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30823,7 +30809,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[15]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[15]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30831,7 +30817,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[14]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[14]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30839,7 +30825,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[13]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[13]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30847,7 +30833,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[12]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[12]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30855,7 +30841,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[11]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[11]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30863,7 +30849,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[10]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[10]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30871,7 +30857,7 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[9]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[9]));
   LUT4 #(
     .INIT(16'hEA2A)) 
@@ -30879,8 +30865,16 @@ module design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_32
        (.I0(acc_fu_1383_p2[8]),
         .I1(ap_loop_init_int),
         .I2(\ap_CS_fsm_reg[15] ),
-        .I3(p_reg_reg[8]),
+        .I3(p_reg_reg[7]),
         .O(C[8]));
+  LUT4 #(
+    .INIT(16'hEA2A)) 
+    p_reg_reg_i_29
+       (.I0(acc_fu_1383_p2[7]),
+        .I1(ap_loop_init_int),
+        .I2(\ap_CS_fsm_reg[15] ),
+        .I3(p_reg_reg[7]),
+        .O(C[7]));
 endmodule
 
 (* ORIG_REF_NAME = "imu_snn_gap_fc_lif_logits_argmax" *) 
@@ -30936,7 +30930,9 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
   wire [2:0]Q;
   wire \acc_reg_3854_reg_n_2_[10] ;
   wire \acc_reg_3854_reg_n_2_[4] ;
+  wire \acc_reg_3854_reg_n_2_[5] ;
   wire \acc_reg_3854_reg_n_2_[6] ;
+  wire \acc_reg_3854_reg_n_2_[7] ;
   wire \acc_reg_3854_reg_n_2_[8] ;
   wire \acc_reg_3854_reg_n_2_[9] ;
   wire [5:0]add_ln212_fu_1689_p2;
@@ -31393,6 +31389,9 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
   wire weights_FC2_B_U_n_2;
   wire weights_FC2_B_U_n_3;
   wire weights_FC2_B_U_n_4;
+  wire weights_FC2_B_U_n_5;
+  wire weights_FC2_B_U_n_6;
+  wire weights_FC2_B_U_n_7;
 
   FDRE \acc_reg_3854_reg[10] 
        (.C(ap_clk),
@@ -31403,25 +31402,37 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
   FDRE \acc_reg_3854_reg[4] 
        (.C(ap_clk),
         .CE(ap_CS_fsm_state13),
-        .D(grp_gap_fc_lif_logits_argmax_fu_303_logits_out_address0),
+        .D(weights_FC2_B_U_n_7),
         .Q(\acc_reg_3854_reg_n_2_[4] ),
+        .R(1'b0));
+  FDRE \acc_reg_3854_reg[5] 
+       (.C(ap_clk),
+        .CE(ap_CS_fsm_state13),
+        .D(weights_FC2_B_U_n_6),
+        .Q(\acc_reg_3854_reg_n_2_[5] ),
         .R(1'b0));
   FDRE \acc_reg_3854_reg[6] 
        (.C(ap_clk),
         .CE(ap_CS_fsm_state13),
-        .D(weights_FC2_B_U_n_4),
+        .D(logits_out_address0[0]),
         .Q(\acc_reg_3854_reg_n_2_[6] ),
+        .R(1'b0));
+  FDRE \acc_reg_3854_reg[7] 
+       (.C(ap_clk),
+        .CE(ap_CS_fsm_state13),
+        .D(weights_FC2_B_U_n_5),
+        .Q(\acc_reg_3854_reg_n_2_[7] ),
         .R(1'b0));
   FDRE \acc_reg_3854_reg[8] 
        (.C(ap_clk),
         .CE(ap_CS_fsm_state13),
-        .D(weights_FC2_B_U_n_3),
+        .D(weights_FC2_B_U_n_4),
         .Q(\acc_reg_3854_reg_n_2_[8] ),
         .R(1'b0));
   FDRE \acc_reg_3854_reg[9] 
        (.C(ap_clk),
         .CE(ap_CS_fsm_state13),
-        .D(logits_out_address0[1]),
+        .D(weights_FC2_B_U_n_3),
         .Q(\acc_reg_3854_reg_n_2_[9] ),
         .R(1'b0));
   LUT1 #(
@@ -31429,14 +31440,14 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
     \add_ln212_reg_3638[0]_i_1 
        (.I0(\o_fu_172_reg_n_2_[0] ),
         .O(add_ln212_fu_1689_p2[0]));
-  (* SOFT_HLUTNM = "soft_lutpair397" *) 
+  (* SOFT_HLUTNM = "soft_lutpair399" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \add_ln212_reg_3638[1]_i_1 
        (.I0(\o_fu_172_reg_n_2_[0] ),
         .I1(\o_fu_172_reg_n_2_[1] ),
         .O(add_ln212_fu_1689_p2[1]));
-  (* SOFT_HLUTNM = "soft_lutpair397" *) 
+  (* SOFT_HLUTNM = "soft_lutpair399" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \add_ln212_reg_3638[2]_i_1 
@@ -31444,7 +31455,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .I1(\o_fu_172_reg_n_2_[1] ),
         .I2(\o_fu_172_reg_n_2_[2] ),
         .O(add_ln212_fu_1689_p2[2]));
-  (* SOFT_HLUTNM = "soft_lutpair389" *) 
+  (* SOFT_HLUTNM = "soft_lutpair391" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \add_ln212_reg_3638[3]_i_1 
@@ -31453,7 +31464,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .I2(\o_fu_172_reg_n_2_[2] ),
         .I3(\o_fu_172_reg_n_2_[3] ),
         .O(add_ln212_fu_1689_p2[3]));
-  (* SOFT_HLUTNM = "soft_lutpair389" *) 
+  (* SOFT_HLUTNM = "soft_lutpair391" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \add_ln212_reg_3638[4]_i_1 
@@ -31514,14 +31525,14 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
     \add_ln236_reg_3713[0]_i_1 
        (.I0(tmp_7_reg_3849[5]),
         .O(add_ln236_fu_1991_p2[0]));
-  (* SOFT_HLUTNM = "soft_lutpair398" *) 
+  (* SOFT_HLUTNM = "soft_lutpair400" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \add_ln236_reg_3713[1]_i_1 
        (.I0(tmp_7_reg_3849[5]),
         .I1(tmp_7_reg_3849[6]),
         .O(add_ln236_fu_1991_p2[1]));
-  (* SOFT_HLUTNM = "soft_lutpair398" *) 
+  (* SOFT_HLUTNM = "soft_lutpair400" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \add_ln236_reg_3713[2]_i_1 
@@ -31547,7 +31558,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(add_ln236_fu_1991_p2[2]),
         .Q(add_ln236_reg_3713[2]),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair393" *) 
+  (* SOFT_HLUTNM = "soft_lutpair395" *) 
   LUT3 #(
     .INIT(8'hF4)) 
     \ap_CS_fsm[0]_i_1__2 
@@ -31565,7 +31576,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .I4(\int_pred_out_reg[2] ),
         .I5(\ap_CS_fsm_reg_n_2_[0] ),
         .O(D[0]));
-  (* SOFT_HLUTNM = "soft_lutpair391" *) 
+  (* SOFT_HLUTNM = "soft_lutpair393" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     \ap_CS_fsm[11]_i_1__1 
@@ -31583,7 +31594,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .I4(\o_fu_172_reg_n_2_[0] ),
         .I5(\o_fu_172_reg_n_2_[1] ),
         .O(icmp_ln212_fu_1683_p2));
-  (* SOFT_HLUTNM = "soft_lutpair390" *) 
+  (* SOFT_HLUTNM = "soft_lutpair392" *) 
   LUT4 #(
     .INIT(16'hF700)) 
     \ap_CS_fsm[12]_i_1__0 
@@ -31592,7 +31603,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .I2(tmp_7_reg_3849[6]),
         .I3(ce0),
         .O(\ap_CS_fsm[12]_i_1__0_n_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair390" *) 
+  (* SOFT_HLUTNM = "soft_lutpair392" *) 
   LUT4 #(
     .INIT(16'h2000)) 
     \ap_CS_fsm[16]_i_2 
@@ -31601,7 +31612,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .I2(tmp_7_reg_3849[5]),
         .I3(tmp_7_reg_3849[7]),
         .O(ap_NS_fsm1));
-  (* SOFT_HLUTNM = "soft_lutpair388" *) 
+  (* SOFT_HLUTNM = "soft_lutpair390" *) 
   LUT5 #(
     .INIT(32'hFFFF4500)) 
     \ap_CS_fsm[20]_i_1 
@@ -31617,7 +31628,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
        (.I0(ap_CS_fsm_state5),
         .I1(ap_CS_fsm_state11),
         .O(ap_NS_fsm[5]));
-  (* SOFT_HLUTNM = "soft_lutpair391" *) 
+  (* SOFT_HLUTNM = "soft_lutpair393" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \ap_CS_fsm[6]_i_1 
@@ -31786,7 +31797,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(ap_NS_fsm[9]),
         .Q(ap_CS_fsm_state10),
         .R(reset));
-  (* SOFT_HLUTNM = "soft_lutpair392" *) 
+  (* SOFT_HLUTNM = "soft_lutpair394" *) 
   LUT3 #(
     .INIT(8'h01)) 
     ap_predicate_pred1244_state11_i_3
@@ -31800,7 +31811,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(ap_predicate_pred1244_state11_i_3_n_2),
         .Q(ap_predicate_pred1244_state11),
         .R(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170_n_4));
-  (* SOFT_HLUTNM = "soft_lutpair394" *) 
+  (* SOFT_HLUTNM = "soft_lutpair396" *) 
   LUT3 #(
     .INIT(8'h04)) 
     ap_predicate_pred1254_state11_i_1
@@ -31814,7 +31825,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(ap_predicate_pred1254_state11_i_1_n_2),
         .Q(ap_predicate_pred1254_state11),
         .R(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170_n_4));
-  (* SOFT_HLUTNM = "soft_lutpair396" *) 
+  (* SOFT_HLUTNM = "soft_lutpair398" *) 
   LUT3 #(
     .INIT(8'h04)) 
     ap_predicate_pred1261_state11_i_1
@@ -31828,7 +31839,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(ap_predicate_pred1261_state11_i_1_n_2),
         .Q(ap_predicate_pred1261_state11),
         .R(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170_n_4));
-  (* SOFT_HLUTNM = "soft_lutpair395" *) 
+  (* SOFT_HLUTNM = "soft_lutpair397" *) 
   LUT3 #(
     .INIT(8'h08)) 
     ap_predicate_pred1268_state11_i_1
@@ -31842,7 +31853,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(ap_predicate_pred1268_state11_i_1_n_2),
         .Q(ap_predicate_pred1268_state11),
         .R(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170_n_4));
-  (* SOFT_HLUTNM = "soft_lutpair392" *) 
+  (* SOFT_HLUTNM = "soft_lutpair394" *) 
   LUT3 #(
     .INIT(8'h02)) 
     ap_predicate_pred1275_state11_i_1
@@ -31856,7 +31867,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(ap_predicate_pred1275_state11_i_1_n_2),
         .Q(ap_predicate_pred1275_state11),
         .R(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170_n_4));
-  (* SOFT_HLUTNM = "soft_lutpair394" *) 
+  (* SOFT_HLUTNM = "soft_lutpair396" *) 
   LUT3 #(
     .INIT(8'h20)) 
     ap_predicate_pred1282_state11_i_1
@@ -31870,7 +31881,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(ap_predicate_pred1282_state11_i_1_n_2),
         .Q(ap_predicate_pred1282_state11),
         .R(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170_n_4));
-  (* SOFT_HLUTNM = "soft_lutpair396" *) 
+  (* SOFT_HLUTNM = "soft_lutpair398" *) 
   LUT3 #(
     .INIT(8'h20)) 
     ap_predicate_pred1289_state11_i_1
@@ -31884,7 +31895,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(ap_predicate_pred1289_state11_i_1_n_2),
         .Q(ap_predicate_pred1289_state11),
         .R(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7_fu_1170_n_4));
-  (* SOFT_HLUTNM = "soft_lutpair395" *) 
+  (* SOFT_HLUTNM = "soft_lutpair397" *) 
   LUT3 #(
     .INIT(8'h80)) 
     ap_predicate_pred1296_state11_i_1
@@ -34566,7 +34577,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
   design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9 grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_fu_1186
        (.D(ap_NS_fsm[14:13]),
         .Q({grp_gap_fc_lif_logits_argmax_fu_303_logits_out_we0,ap_CS_fsm_state14,ap_CS_fsm_state13}),
-        .\acc_fu_188_reg[10]_0 ({\acc_reg_3854_reg_n_2_[10] ,\acc_reg_3854_reg_n_2_[9] ,\acc_reg_3854_reg_n_2_[8] ,\acc_reg_3854_reg_n_2_[6] ,\acc_reg_3854_reg_n_2_[4] }),
+        .\acc_fu_188_reg[10]_0 ({\acc_reg_3854_reg_n_2_[10] ,\acc_reg_3854_reg_n_2_[9] ,\acc_reg_3854_reg_n_2_[8] ,\acc_reg_3854_reg_n_2_[7] ,\acc_reg_3854_reg_n_2_[6] ,\acc_reg_3854_reg_n_2_[5] ,\acc_reg_3854_reg_n_2_[4] }),
         .\ap_CS_fsm_reg[12] (grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_fu_1186_n_4),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter5_reg_0(ap_enable_reg_pp0_iter5_reg),
@@ -34646,7 +34657,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .D(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10_fu_1176_n_7),
         .Q(grp_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10_fu_1176_ap_start_reg_reg_n_2),
         .R(reset));
-  (* SOFT_HLUTNM = "soft_lutpair393" *) 
+  (* SOFT_HLUTNM = "soft_lutpair395" *) 
   LUT3 #(
     .INIT(8'hBA)) 
     grp_gap_fc_lif_logits_argmax_fu_303_ap_start_reg_i_1
@@ -34654,7 +34665,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .I1(grp_gap_fc_lif_logits_argmax_fu_303_ap_ready),
         .I2(\int_pred_out_reg[2] ),
         .O(\ap_CS_fsm_reg[19] ));
-  (* SOFT_HLUTNM = "soft_lutpair388" *) 
+  (* SOFT_HLUTNM = "soft_lutpair390" *) 
   LUT4 #(
     .INIT(16'hF200)) 
     int_ap_start_i_2
@@ -35880,7 +35891,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax
         .\q0_reg[6]_0 (q0),
         .\q0_reg[6]_1 (ce02_in));
   design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_weights_FC2_B_ROM_AUTO_1R weights_FC2_B_U
-       (.Q({weights_FC2_B_U_n_2,weights_FC2_B_U_n_3,weights_FC2_B_U_n_4}),
+       (.Q({weights_FC2_B_U_n_2,weights_FC2_B_U_n_3,weights_FC2_B_U_n_4,weights_FC2_B_U_n_5,weights_FC2_B_U_n_6,weights_FC2_B_U_n_7}),
         .ap_clk(ap_clk),
         .\q0_reg[6]_0 (ce0),
         .tmp_7_reg_3849(tmp_7_reg_3849));
@@ -55491,6 +55502,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
   wire reset;
   wire [10:6]sel;
   wire [15:4]tmp_2_reg_1145;
+  wire weights_FC1_W_U_n_10;
   wire weights_FC1_W_U_n_2;
   wire weights_FC1_W_U_n_3;
   wire weights_FC1_W_U_n_4;
@@ -55894,10 +55906,10 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
         .D(ap_sig_allocacmp_ic[6]),
         .Q(ic_reg_1136[6]),
         .R(1'b0));
-  design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_8s_28s_28_4_1 mac_muladd_16s_8s_28s_28_4_1_U365
+  design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1 mac_muladd_16s_9s_28s_28_4_1_U365
        (.A({tmp_2_reg_1145[15],tmp_2_reg_1145[10:4]}),
+        .B({weights_FC1_W_U_n_2,weights_FC1_W_U_n_3,weights_FC1_W_U_n_4,weights_FC1_W_U_n_5,weights_FC1_W_U_n_6,weights_FC1_W_U_n_7,weights_FC1_W_U_n_8,weights_FC1_W_U_n_9,weights_FC1_W_U_n_10}),
         .D(p_0_in),
-        .DOADO({weights_FC1_W_U_n_2,weights_FC1_W_U_n_3,weights_FC1_W_U_n_4,weights_FC1_W_U_n_5,weights_FC1_W_U_n_6,weights_FC1_W_U_n_7,weights_FC1_W_U_n_8,weights_FC1_W_U_n_9}),
         .Q(current_fu_316),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter5(ap_enable_reg_pp0_iter5));
@@ -56165,34 +56177,34 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
         .R(1'b0));
   design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R weights_FC1_W_U
        (.ADDRARDADDR({sel,ic_reg_1136[5:0]}),
-        .DOADO({weights_FC1_W_U_n_2,weights_FC1_W_U_n_3,weights_FC1_W_U_n_4,weights_FC1_W_U_n_5,weights_FC1_W_U_n_6,weights_FC1_W_U_n_7,weights_FC1_W_U_n_8,weights_FC1_W_U_n_9}),
+        .B({weights_FC1_W_U_n_2,weights_FC1_W_U_n_3,weights_FC1_W_U_n_4,weights_FC1_W_U_n_5,weights_FC1_W_U_n_6,weights_FC1_W_U_n_7,weights_FC1_W_U_n_8,weights_FC1_W_U_n_9,weights_FC1_W_U_n_10}),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter1(ap_enable_reg_pp0_iter1));
 endmodule
 
 (* ORIG_REF_NAME = "imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R" *) 
 module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R
-   (DOADO,
+   (B,
     ap_clk,
     ap_enable_reg_pp0_iter1,
     ADDRARDADDR);
-  output [7:0]DOADO;
+  output [8:0]B;
   input ap_clk;
   input ap_enable_reg_pp0_iter1;
   input [10:0]ADDRARDADDR;
 
   wire [10:0]ADDRARDADDR;
-  wire [7:0]DOADO;
+  wire [8:0]B;
   wire ap_clk;
   wire ap_enable_reg_pp0_iter1;
   wire [15:8]NLW_q0_reg_DOADO_UNCONNECTED;
   wire [15:0]NLW_q0_reg_DOBDO_UNCONNECTED;
-  wire [1:0]NLW_q0_reg_DOPADOP_UNCONNECTED;
+  wire [1:1]NLW_q0_reg_DOPADOP_UNCONNECTED;
   wire [1:0]NLW_q0_reg_DOPBDOP_UNCONNECTED;
 
-  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d8" *) 
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p1_d8" *) 
   (* METHODOLOGY_DRC_VIOS = "{SYNTH-6 {cell *THIS*}}" *) 
-  (* RTL_RAM_BITS = "16384" *) 
+  (* RTL_RAM_BITS = "18432" *) 
   (* RTL_RAM_NAME = "imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6/weights_FC1_W_U/q0_reg" *) 
   (* RTL_RAM_STYLE = "NONE" *) 
   (* RTL_RAM_TYPE = "RAM_SP" *) 
@@ -56200,82 +56212,82 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
   (* ram_addr_end = "2047" *) 
   (* ram_offset = "0" *) 
   (* ram_slice_begin = "0" *) 
-  (* ram_slice_end = "7" *) 
+  (* ram_slice_end = "8" *) 
   RAMB18E1 #(
     .DOA_REG(0),
     .DOB_REG(0),
-    .INITP_00(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INITP_01(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INITP_02(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INITP_03(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INITP_04(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'hCBE89F07E3E7D10DFA20D224AFF7F4DFE329C025250524FE101AF0BC01FA17EE),
-    .INIT_01(256'hE40FC8F4050D11C2EECDE62FB228E5DD14CC25E81F25DEEEE9F106021AEEDBD6),
-    .INIT_02(256'h0520CEEE2DFE23F606D02E2705DEEAC613DCCECD37D7DEE8F7BEDDEEE3BBDDF6),
-    .INIT_03(256'h32EFC6C7C9EAF812F31D0FFDC8C0351AFDBFDDF0B61BC627C91B21EED42CECF5),
-    .INIT_04(256'h05FDF42209F7E6A917B2D0FC3A06FA2016F60BFB2A0EED4D04B6EDFD3901AB1C),
-    .INIT_05(256'h2335FBF0CAEB0A01234421DD12C52D3F2C2AEBBA1EF6EE163C18470A211F25E2),
-    .INIT_06(256'hD63BF1F43208484B1642523818EF1ECEFF07DBE618F524CCF8460401E22243D5),
-    .INIT_07(256'h10FD13133017FEFAECF3EB2CB1212622EBC01125D72E1805E6211504D90BD41B),
-    .INIT_08(256'h0B30D1EC18E62DF60AC321302EFA0ADE01EBFEEF47CEEFED01B0E4C6E0BBC4D5),
-    .INIT_09(256'h36F2BED1F1ECF007E323F901CFC73214ECF1EC0AD83FF911E41E46D6E136E1E4),
-    .INIT_0A(256'h0DBDDF2DDAFC9CDCDBEF95050535F81B112BFD450B3E304302EBE40334FBE4FC),
-    .INIT_0B(256'hE42CE1FECA3513EC3AFF20190EEFDFF21C1D3BB358190CF22AF710224E032AF1),
-    .INIT_0C(256'hFC08F8DC33D51FE533ED150944DFBDF5BBDFF907EA01E504B6F9D5B529DEEBF7),
-    .INIT_0D(256'h21FCD8D715F4D43C0A20F2F520024020373007FD1403B840272C1B22F9EAFAB2),
-    .INIT_0E(256'hD6D9A4070413E90EDA2D0128CBDDE0E9E622D40E2A0B27D80423F2E301E932E2),
-    .INIT_0F(256'hDA16E2F10117F0C5F6ADF328AB22E2F80DDC09F3F31B02D4D5FCE20317E4D6C8),
-    .INIT_10(256'h04E6FB0A16FDC728054AF0FC04C7ABF8C1350E18D7252A0ACB55D0BE1BDD3406),
-    .INIT_11(256'hC0EDD9F81C2EDE2445050621343AF0FC16023E4028F2E913221FC23C29BFFADD),
-    .INIT_12(256'h2A033020EE11F9E4E80FFBD9F33B291F39CB0F05F1E2F60618113F43DD3A0A0A),
-    .INIT_13(256'h1A04213920C346D6CDEF21D303F6F2DBD113E712E5EE1EFB08E0FACBD41E2F19),
-    .INIT_14(256'hE6E4A206DDC3E835D711F63EB3D2F3BBF51DCB2A2221210EFF28E5CFF5FC1AC8),
-    .INIT_15(256'hCDFCD5BE031312BA14A5D819AF0DDBC005D41EED1331D7E5D8DCE90C0C00F6DB),
-    .INIT_16(256'hDE4218C951FE4A301C125CF639C40ADEFADB02E9CB09D7FFDF1F22081C121BE2),
-    .INIT_17(256'h1EC01A1063DDD0442240F4E61A1829512909DA5901E40F33155FD50DED15E011),
-    .INIT_18(256'hF322D9FE2ADEF6F3140FF52A25DBE908D637061DFC3E381CD90CD5C728DEFCFE),
-    .INIT_19(256'h14E0B5CFF92CE7132D23DB1CFF1D322C1F0D47F11D35C919172BF5362406FEC3),
-    .INIT_1A(256'h32E5300DE626F2E5010108E0FCF41A3715EC2F00C71DDF2518042E21242A041E),
-    .INIT_1B(256'hE017442636F1341518F702E24412FD043033EB3C14C62AFA3D04D60514E53120),
-    .INIT_1C(256'h1CDA10FCE935021BBE1505FDC74333FC0D1D0C180E0A24E5392D2233ED391005),
-    .INIT_1D(256'hF0FC372703262ABAE7D72E15DC27D5D2E4D91E06FD0916EBD8B9F2F6FDFA292C),
-    .INIT_1E(256'hEA46D81D2ED415F417BF21250A2208D115F3DDEB4BEBEAB1F8B9F5FDF7AFC6D9),
-    .INIT_1F(256'h1EE5AAEDEEE7EC0EF2F718DFF1C21B13E4E3E2E9CF37B529DD1B4AE3CA3506CE),
-    .INIT_20(256'h243A2C17253A3CF604CB1825F623150D39E40CC12CD5D2DE39D62440E431E301),
-    .INIT_21(256'h4A1B1A311CC72B0DD20611E4F0C1070EDCFBC000D72A261BF10156C2B93A180B),
-    .INIT_22(256'h1CDE55FFF34B01F1EE06E9E4130110350BE62CF4D81EE64F28071D412A54F642),
-    .INIT_23(256'hDDFC211644EC12F9152421EA5609F7F5225CF31C29C73B0A500EC80F0FF41845),
-    .INIT_24(256'h13F6F021FDE8E6BF33B9CF0739101034F2F319023813E53616CFE6EE1FF69D2D),
-    .INIT_25(256'h1632E304D3E01519192121E72ECC37331C2BE4D413FDEA20232A4B0DFB0B2BDA),
-    .INIT_26(256'hFC1710DFFD31313A014D19F3DCE11CFCFAF1F1DDACA5FDCAF3421513D40D5218),
-    .INIT_27(256'h0DC80F0745D105E30303F9D11B2AE1ECDE06CA48C8D431F609EECCE4A6FCEA23),
-    .INIT_28(256'h25E83215E4142505E2EDF9D2FB1B22091CB62906EDE1DD1B351F1F28E2310A29),
-    .INIT_29(256'h12182C281EB324DEE5F710C000FBEFD4C7FFCD07EEC64AD6F3D8E6CDF019252A),
-    .INIT_2A(256'hC402BF0AE1E2012B0229D329B5FE02B6CD1BCD1E38130CE21F03DECEE8F32EC6),
-    .INIT_2B(256'hE81DDDE0E61ECDBF17C2D02AB125C7CBEAD41BD71001D1EAD9DD1B0C1EEBC3DD),
-    .INIT_2C(256'h23CB0031E5EDB0EDFFFAD9F30E28FE3CFE4C284711273B44FFE1F2FF36F6D31D),
-    .INIT_2D(256'hDC2CF8F9E53E11EE1E02114E2BE0D50627202FC34507FA103EEC003746DB1FE2),
-    .INIT_2E(256'h12F4FA2CE6F6B4CDE3C6A3DE0823FB2B04EE2C2ED924DD4602C8DAE62AF8D024),
-    .INIT_2F(256'hE322E20ACCFA160C3620250827C20A081C3FFFE124CE1206310EF40D35D90D07),
-    .INIT_30(256'hCE4405D82B1C57260D1D522CEEFD1CD01F18CAEE43EA1BBBF323170ACB0325CF),
-    .INIT_31(256'h22C92CFD1B21F9F3ED01F41BCC461FF3E7B4123FFA230924CD2515F4F818F828),
-    .INIT_32(256'h2214FFF91E3338E805BC201E15494BFF3FDCF5DA5ADCD2E735F2163AEC1BE710),
-    .INIT_33(256'h4910401EECD638E9E10801E1EFDD0715CCF2B1E1DF3225F8E4FB32DBDA4E1B39),
-    .INIT_34(256'hE64117C822163442382D5F1D23D50CDEF9C9EED224D2CDE202173219F50D36EA),
-    .INIT_35(256'h0BCB062629CEFB07CC24F4C8F417171A00DAD333BF090830E91623D1BB22D315),
-    .INIT_36(256'hE21ED80625C623FD43FD260533DAC211CBE909FAF2FAD40ECBFDD4CB27E0F3FD),
-    .INIT_37(256'h18DFF0C601ECCB4D2830F2F218F33C4F302B09300F07D3312943FC210B17DECC),
-    .INIT_38(256'h1E043222D433FB07DAE404EEE31A4D2F39F2FDE9DFCCEF0023112F31DF35F809),
-    .INIT_39(256'h072313181CDC3EDCDA020EEA0CE8D2F0CAFBE901E3DF22DFEAD115C2E011323E),
-    .INIT_3A(256'hEEF6150CFDEAF21EF949DCF10BDAC80FB21E223ACF2C2907C932BBB928CE4322),
-    .INIT_3B(256'hD614D2CE3127E70E28FEDC1A173A09113924310B21EFBE011D13D82A2FC5F8C4),
-    .INIT_3C(256'h301DF51916ECE0B732DCCC003420F234F0E52DFB0921DA2EEDCAE4053AEBB320),
-    .INIT_3D(256'hFF2FDCF1C2F9FB34154610E61BC50F22052A07CAFF08F0142F2F5B08101A1BF2),
-    .INIT_3E(256'h0FF62C10DC09FBFCD0EA06EEED2D410F1FD7210BFDCDEEF81E2F161BED33FC0F),
-    .INIT_3F(256'h25223740FBC727E4E1E62DEFE8F2DCD8D10BCA12F3CD43E5EFEE03C5DC261A3D),
+    .INITP_00(256'h00E0588EB08DF5913F1C3F118F7442667E2C7A8BB5A7F5FD23EB51D3F62B2531),
+    .INITP_01(256'h0BCB40D370A9210106507A0FB087FFD1B92B01714F3008247D8CABDA1DE0446F),
+    .INITP_02(256'h4654700AB4C5F7D9B3EB51C3F4AD25394591AC7803B04E4A8053D425621F89B0),
+    .INITP_03(256'h6E2C7A0BB5E7B5DD418BC4F852992523C4D3E4BC700DFFD97B381307A76688B7),
+    .INITP_04(256'h81C3C0E6501DBD816F343F09AD64827E8597AF344B14CA2044942A1A10E15748),
+    .INITP_05(256'h3F0C0F348F70C2BEB92B1171463208260BEB51C3F6292169449FACF85090464A),
+    .INITP_06(256'hDE743A07AD46DAB6C4D0701E9087F7D94C14EADA51E17748C4D3E434D09D7FD9),
+    .INITP_07(256'h4DDFA5F84AD84E4A3A3C1F192F62C2E6B3631525A21E88B44597A5F84A986F4A),
+    .INIT_00(256'hFA9DB4E01DB1DA040B118B367624E2F028199C2E2CFB12DF1D0AEBE605320EB4),
+    .INIT_01(256'h0B12EB1B0A05EBA0E2CAEF186B29BADA31BD27E1275B19F5A7BF22FA162C9BCD),
+    .INIT_02(256'hAC06BBE311F234E9CE01FA480FC0C8D7E5EFC3BB31E703F3DEB1EAC8E8AE1DBE),
+    .INIT_03(256'h32EAFAEDB6F8A9380924DB19E0DB212D12C1F7D3B622E336F5223430DE05ABCA),
+    .INIT_04(256'hE9190D4EDAF8FDC20CD9C9F94FFB02370EFE281C2E12E96504F2E00A01ECD831),
+    .INIT_05(256'h1603E1D7DBEDFBD0554A0ADEEFE349302436EFE9F1F0DDD35B0B1CF9121A24E2),
+    .INIT_06(256'hDD04DDC632014F2FF1252C38FCFC01A1F3FAC6B412F822A6F90413E708263BB5),
+    .INIT_07(256'h1B143D512A0A013DFFDFFC150502023A15AB02EDFC4A2245E2283E3BF2ECA706),
+    .INIT_08(256'h240D28FCC9EC2ED49BC9DD3D21252A052AE40D1862C4021C3389D912AEDDE9FA),
+    .INIT_09(256'h3AA4D9C5E4CB1FE4E91F0425D5B32434DD0FEC2EC441E4E8F8F956F3CC36FA12),
+    .INIT_0A(256'h05D21643F9D797F61204A8F40F30043F26212953F709264A0915E2180BFA0014),
+    .INIT_0B(256'hD905C7E1D616168A0C1EFB119F26E9B72237220E24181C9818BFDBE72F2D0BF8),
+    .INIT_0C(256'hEF0CF1DA102D5811EE025B1C25D8E9C6DED3EFD5FEFCF5D4D6F82BCD122D16D9),
+    .INIT_0D(256'h1E0B483D34F1FF6711EB0DE65E06271403F1FFD7FC15EB631F3C453AD4DEF2E2),
+    .INIT_0E(256'h217EE9DB2C130F09F61ADD34840407DB1A1CAB08270415B21407171003441FB2),
+    .INIT_0F(256'h01122D25F612F3D0DFA027147B2DAFFF2FC906270742280C9EC903FC260780FE),
+    .INIT_10(256'h09EFF8183810ED3455282BFAF9D5E7FFD923140AAC5711F8E954FDE0370B0D19),
+    .INIT_11(256'hC63305231E230E1622DB0FEB2336D5BBFCFE34EF3EE22718440CB9013FD221FC),
+    .INIT_12(256'h4202430F0D04F8F0C01FFEF3143E351D4FBA031BF8CCE00820BF3D4BB945ED17),
+    .INIT_13(256'h17A7112A13AE69DCD90D3AE202060CFCCC24E550FDE9020C04E2E0A5C82A1930),
+    .INIT_14(256'hFD7ABDE619A30320F703C2577EFF0ABF200EA82C1FFE0CE41607D2E9FF350F9E),
+    .INIT_15(256'hFD01F4E50B01EE9CEFC2F8108118A5D727C810D417601EF07FA8200513319ADD),
+    .INIT_16(256'hED10F6D90FFF2A22CEF41B3F05CD0CCFF1DADFB50CF0CDCCDFC130F4FC2B22C0),
+    .INIT_17(256'h2FC335422CD2ED3F24F81BD72DF80F4800CACAEB03250347143A2327D707DA07),
+    .INIT_18(256'hCF1BD70901CAFFDE34E7E02914CCE507CD270F13E743272DC632F8BC35ECF8F6),
+    .INIT_19(256'h18E3EDF7B41CDDF63E0BD1FBDC18342A3F0915B40E45FDFF3212022D2EE6FDB7),
+    .INIT_1A(256'h22C9F0D0190A1E0C08222602BCE10BF1F8CCF8D7D4C99EB5FEB421F8C61118F3),
+    .INIT_1B(256'hE0E0301A1EBD2320BEA402A01737BAFFDFDAAD2D2BD01625F407F3A1FBDA160B),
+    .INIT_1C(256'h41E22BE21631F540AB1E17E1E55244E94908F10314F923DE430FFE59023BFEF3),
+    .INIT_1D(256'h0DF31802472244F7B10A2D12EC0FE3F5E7EA0D5715D1180ABCE4E6F4DB260F47),
+    .INIT_1E(256'hB011D6EB07DE32E8BAD7DF3214E5F1CBF101C8D64EF407D3CDB717ECF5BE20A9),
+    .INIT_1F(256'h2DCCE71DF3F494192000D503FCCC193611E1D3D5DC43E63D00143F47CE1BD8B0),
+    .INIT_20(256'h3A0C47F20F1C5604A8D9E3380D1937F439CF03EC43DFDAE34F9B4232C4380C00),
+    .INIT_21(256'h50B217270CBE3D30F60918DC04DD045C0005AD51F237E65903084CEDA92CFA26),
+    .INIT_22(256'h43FC4A29FE76D7F9140351D214FC173BEDF12D1BD52CEC41120DFB321C380574),
+    .INIT_23(256'hC60D0C1127F763F0F80A4FED57F6FBB8E764F429FAA6F2E6471DA7ED0EF76D4D),
+    .INIT_24(256'hE134E44AD8DA09E113ECCD0761FB0942DA05453A4316EC5814FDEFEFE8DEE92E),
+    .INIT_25(256'h1DF6ED08D1F2F1FD504AF2E606F05433203CE9F6DAFAD2F540312D07E40A2CCA),
+    .INIT_26(256'h14BF00CD1A2D132D143019FF86EA15CBFE13BBDBC4FC0C89FA2A1100190F35F6),
+    .INIT_27(256'hF0161309481F16F9E0A40800241395E0F8DD0C2224063B14D1D1DE130DF0F11B),
+    .INIT_28(256'h38F940F907162420D30C14EF0A214E0A22B61D220BDBAE0D3BCB2824A847EF22),
+    .INIT_29(256'h139A232202B44407EB142FB6F2FFF2E8BE10D558FCD42703F6E0D6ACE72D1845),
+    .INIT_2A(256'hF0B7DDEA14A6FC1C1712944A75350BA50E0CC723350508C534F3BE01FB3416A2),
+    .INIT_2B(256'h12170101EF12BA9AFADDE31B742A97D112BE14DE1A420FEA89A536031C2C84DC),
+    .INIT_2C(256'h24E91A380DC887033D05E8E40837FD5917273C5EF408063B1816D5181AF6EB3A),
+    .INIT_2D(256'hD40FE0DCD308077F0C11FA2ECC1AEFC127410AFE280801B13ED7C9F13B0A30FA),
+    .INIT_2E(256'hFE560C60DEE3CAE408DCBCFB45140835F7F6563B2613F358FF0CD6F0FDE6F531),
+    .INIT_2F(256'h0002CEF3D5FFFEE1595B1406F8E65B071546010FF2E2F9D1461BF9EA15F90C04),
+    .INIT_30(256'hF5DB0CB1130C3011D30817E9B0FC0EE60CCEDFC9EAD3AACCE0D208E7C3170CE8),
+    .INIT_31(256'hE4B9311D14CB1509EBD025B31A3EBDECF2DEC91D3BCD13340217DCB912E81B34),
+    .INIT_32(256'h32F917E8160968E4B7E0E924142C63F34ACFE1F360D6BEE63DB63534B922200C),
+    .INIT_33(256'h3F9A492AE2C14116010C15E305F00D57DCFCA358D21CF938F1E537E5BC3DF150),
+    .INIT_34(256'hF72406C21D124134E2262A2C0BCDECE6DDB6E0DC07CCAAD0E3A537FFE21137F6),
+    .INIT_35(256'hF0891B46098C0B30FDF4179A3C0A07330FD9A4F318110459053132FAE0F3F011),
+    .INIT_36(256'h7F0D8229D7D12FCD25E3121422B0AD119BE41EF4DE1FDB22A306F0B81FCBFE00),
+    .INIT_37(256'hF9E625F6DFEB7F4436FDB2E62AF81E333810FD9DE10FDB1A3F300B141CD3FB8F),
+    .INIT_38(256'h27F52E02FD3FF51EB9130CFAEE20472D38E6FA0FF1D2D6FD26A8293AAD56E007),
+    .INIT_39(256'h02BC061D1FD85AF9DE0426DD14FDE9F9C208ED4705DD08FBE4DBEC9DB9181B4F),
+    .INIT_3A(256'hBA0FE21B020AB520373361E3FCCD9116B7222421B03C0C0FAE5CD5C135C11B28),
+    .INIT_3B(256'hC857FBFD442ED2D70EECE0060034FDBE2A212C9829E406C41B1EC40E4FCD20B8),
+    .INIT_3C(256'h0848F940E3DAF8DA17EED40B4902E640E1F43D16121DCF54E3F9E01100CECE2C),
+    .INIT_3D(256'h0104D7F0CA03E7144D61EEE1F4DB3327234102EAD6F9CAEB52253DF4F61112EB),
+    .INIT_3E(256'h1BEF3202FB01E301B7F002EFFD323E1716BF2524F8D6CC042EC80D2EB844D41A),
+    .INIT_3F(256'h1BC5263DF0B848ECF0F24CF0EEEEFBECD71FCF420FCE2BFCF9F4E2A1D7320D4B),
     .INIT_A(18'h00000),
     .INIT_B(18'h00000),
     .RAM_MODE("TDP"),
@@ -56299,11 +56311,11 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
         .CLKBWRCLK(1'b0),
         .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .DIBDI({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .DIPADIP({1'b0,1'b0}),
+        .DIPADIP({1'b0,1'b1}),
         .DIPBDIP({1'b1,1'b1}),
-        .DOADO({NLW_q0_reg_DOADO_UNCONNECTED[15:8],DOADO}),
+        .DOADO({NLW_q0_reg_DOADO_UNCONNECTED[15:8],B[7:0]}),
         .DOBDO(NLW_q0_reg_DOBDO_UNCONNECTED[15:0]),
-        .DOPADOP(NLW_q0_reg_DOPADOP_UNCONNECTED[1:0]),
+        .DOPADOP({NLW_q0_reg_DOPADOP_UNCONNECTED[1],B[8]}),
         .DOPBDOP(NLW_q0_reg_DOPBDOP_UNCONNECTED[1:0]),
         .ENARDEN(ap_enable_reg_pp0_iter1),
         .ENBWREN(1'b0),
@@ -56764,7 +56776,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
   input \tmp_4_reg_691_reg[5]_0 ;
   input [0:0]grp_gap_fc_lif_logits_argmax_fu_303_logits_out_address0;
   input [2:0]q0_reg;
-  input [4:0]\acc_fu_188_reg[10]_0 ;
+  input [6:0]\acc_fu_188_reg[10]_0 ;
   input [7:0]\tmp_4_reg_691_reg[15]_0 ;
   input [7:0]\tmp_4_reg_691_reg[15]_i_6_0 ;
   input [7:0]\tmp_4_reg_691_reg[15]_i_6_1 ;
@@ -56801,7 +56813,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
   wire [1:0]D;
   wire [2:0]Q;
   wire [23:0]acc_fu_188;
-  wire [4:0]\acc_fu_188_reg[10]_0 ;
+  wire [6:0]\acc_fu_188_reg[10]_0 ;
   wire [5:0]add_ln238_fu_443_p2;
   wire \ap_CS_fsm_reg[12] ;
   wire ap_clk;
@@ -56825,30 +56837,30 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
   wire \i_fu_192_reg_n_2_[3] ;
   wire \i_fu_192_reg_n_2_[4] ;
   wire \i_fu_192_reg_n_2_[5] ;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_10;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_11;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_12;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_13;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_14;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_15;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_16;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_17;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_18;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_19;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_2;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_20;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_21;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_22;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_23;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_24;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_25;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_3;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_4;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_5;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_6;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_7;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_8;
-  wire mac_muladd_16s_9s_28s_28_4_1_U441_n_9;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_10;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_11;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_12;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_13;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_14;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_15;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_16;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_17;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_18;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_19;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_2;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_20;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_21;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_22;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_23;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_24;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_25;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_3;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_4;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_5;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_6;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_7;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_8;
+  wire mac_muladd_16s_10s_28s_28_4_1_U441_n_9;
   wire [23:0]p_0_in;
   wire [23:0]p_1_in;
   wire [2:0]q0_reg;
@@ -57005,6 +57017,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
   wire \tmp_4_reg_691_reg[9]_i_6_n_2 ;
   wire \tmp_4_reg_691_reg[9]_i_7_n_2 ;
   wire weights_FC2_W_U_n_10;
+  wire weights_FC2_W_U_n_11;
   wire weights_FC2_W_U_n_2;
   wire weights_FC2_W_U_n_3;
   wire weights_FC2_W_U_n_4;
@@ -57213,7 +57226,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[10] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_19),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_19),
         .Q(p_1_in[10]),
         .R(1'b0));
   FDRE #(
@@ -57221,7 +57234,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[11] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_18),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_18),
         .Q(p_1_in[11]),
         .R(1'b0));
   FDRE #(
@@ -57229,7 +57242,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[12] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_17),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_17),
         .Q(p_1_in[12]),
         .R(1'b0));
   FDRE #(
@@ -57237,7 +57250,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[13] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_16),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_16),
         .Q(p_1_in[13]),
         .R(1'b0));
   FDRE #(
@@ -57245,7 +57258,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[14] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_15),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_15),
         .Q(p_1_in[14]),
         .R(1'b0));
   FDRE #(
@@ -57253,7 +57266,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[15] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_14),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_14),
         .Q(p_1_in[15]),
         .R(1'b0));
   FDRE #(
@@ -57261,7 +57274,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[16] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_13),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_13),
         .Q(p_1_in[0]),
         .R(1'b0));
   FDRE #(
@@ -57269,7 +57282,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[17] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_12),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_12),
         .Q(p_1_in[1]),
         .R(1'b0));
   FDRE #(
@@ -57277,7 +57290,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[18] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_11),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_11),
         .Q(p_1_in[2]),
         .R(1'b0));
   FDRE #(
@@ -57285,7 +57298,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[19] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_10),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_10),
         .Q(p_1_in[3]),
         .R(1'b0));
   FDRE #(
@@ -57293,7 +57306,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[20] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_9),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_9),
         .Q(p_1_in[4]),
         .R(1'b0));
   FDRE #(
@@ -57301,7 +57314,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[21] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_8),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_8),
         .Q(p_1_in[5]),
         .R(1'b0));
   FDRE #(
@@ -57309,7 +57322,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[22] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_7),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_7),
         .Q(p_1_in[6]),
         .R(1'b0));
   FDRE #(
@@ -57317,7 +57330,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[23] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_6),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_6),
         .Q(p_1_in[7]),
         .R(1'b0));
   FDRE #(
@@ -57325,7 +57338,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[8] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_21),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_21),
         .Q(p_1_in[8]),
         .R(1'b0));
   FDRE #(
@@ -57333,7 +57346,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     \add_i_i_phi_fu_184_reg[9] 
        (.C(ap_clk),
         .CE(ap_enable_reg_pp0_iter5),
-        .D(mac_muladd_16s_9s_28s_28_4_1_U441_n_20),
+        .D(mac_muladd_16s_10s_28s_28_4_1_U441_n_20),
         .Q(p_1_in[9]),
         .R(1'b0));
   FDRE #(
@@ -57392,7 +57405,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
         .R(1'b0));
   design_1_imu_snn_0_0_imu_snn_flow_control_loop_pipe_sequential_init_14 flow_control_loop_pipe_sequential_init_U
        (.D(D),
-        .P({mac_muladd_16s_9s_28s_28_4_1_U441_n_2,mac_muladd_16s_9s_28s_28_4_1_U441_n_3,mac_muladd_16s_9s_28s_28_4_1_U441_n_4,mac_muladd_16s_9s_28s_28_4_1_U441_n_5,mac_muladd_16s_9s_28s_28_4_1_U441_n_6,mac_muladd_16s_9s_28s_28_4_1_U441_n_7,mac_muladd_16s_9s_28s_28_4_1_U441_n_8,mac_muladd_16s_9s_28s_28_4_1_U441_n_9,mac_muladd_16s_9s_28s_28_4_1_U441_n_10,mac_muladd_16s_9s_28s_28_4_1_U441_n_11,mac_muladd_16s_9s_28s_28_4_1_U441_n_12,mac_muladd_16s_9s_28s_28_4_1_U441_n_13,mac_muladd_16s_9s_28s_28_4_1_U441_n_14,mac_muladd_16s_9s_28s_28_4_1_U441_n_15,mac_muladd_16s_9s_28s_28_4_1_U441_n_16,mac_muladd_16s_9s_28s_28_4_1_U441_n_17,mac_muladd_16s_9s_28s_28_4_1_U441_n_18,mac_muladd_16s_9s_28s_28_4_1_U441_n_19,mac_muladd_16s_9s_28s_28_4_1_U441_n_20,mac_muladd_16s_9s_28s_28_4_1_U441_n_21,mac_muladd_16s_9s_28s_28_4_1_U441_n_22,mac_muladd_16s_9s_28s_28_4_1_U441_n_23,mac_muladd_16s_9s_28s_28_4_1_U441_n_24,mac_muladd_16s_9s_28s_28_4_1_U441_n_25}),
+        .P({mac_muladd_16s_10s_28s_28_4_1_U441_n_2,mac_muladd_16s_10s_28s_28_4_1_U441_n_3,mac_muladd_16s_10s_28s_28_4_1_U441_n_4,mac_muladd_16s_10s_28s_28_4_1_U441_n_5,mac_muladd_16s_10s_28s_28_4_1_U441_n_6,mac_muladd_16s_10s_28s_28_4_1_U441_n_7,mac_muladd_16s_10s_28s_28_4_1_U441_n_8,mac_muladd_16s_10s_28s_28_4_1_U441_n_9,mac_muladd_16s_10s_28s_28_4_1_U441_n_10,mac_muladd_16s_10s_28s_28_4_1_U441_n_11,mac_muladd_16s_10s_28s_28_4_1_U441_n_12,mac_muladd_16s_10s_28s_28_4_1_U441_n_13,mac_muladd_16s_10s_28s_28_4_1_U441_n_14,mac_muladd_16s_10s_28s_28_4_1_U441_n_15,mac_muladd_16s_10s_28s_28_4_1_U441_n_16,mac_muladd_16s_10s_28s_28_4_1_U441_n_17,mac_muladd_16s_10s_28s_28_4_1_U441_n_18,mac_muladd_16s_10s_28s_28_4_1_U441_n_19,mac_muladd_16s_10s_28s_28_4_1_U441_n_20,mac_muladd_16s_10s_28s_28_4_1_U441_n_21,mac_muladd_16s_10s_28s_28_4_1_U441_n_22,mac_muladd_16s_10s_28s_28_4_1_U441_n_23,mac_muladd_16s_10s_28s_28_4_1_U441_n_24,mac_muladd_16s_10s_28s_28_4_1_U441_n_25}),
         .Q(Q[1:0]),
         .\acc_fu_188_reg[10] (\acc_fu_188_reg[10]_0 ),
         .\acc_fu_188_reg[23] (acc_fu_188),
@@ -57523,10 +57536,10 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
         .D(add_ln238_fu_443_p2[5]),
         .Q(\i_fu_192_reg_n_2_[5] ),
         .R(1'b0));
-  design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1 mac_muladd_16s_9s_28s_28_4_1_U441
+  design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_10s_28s_28_4_1 mac_muladd_16s_10s_28s_28_4_1_U441
        (.A({tmp_4_reg_691[15],tmp_4_reg_691[11:5]}),
-        .DOADO({weights_FC2_W_U_n_2,weights_FC2_W_U_n_3,weights_FC2_W_U_n_4,weights_FC2_W_U_n_5,weights_FC2_W_U_n_6,weights_FC2_W_U_n_7,weights_FC2_W_U_n_8,weights_FC2_W_U_n_9,weights_FC2_W_U_n_10}),
-        .P({mac_muladd_16s_9s_28s_28_4_1_U441_n_2,mac_muladd_16s_9s_28s_28_4_1_U441_n_3,mac_muladd_16s_9s_28s_28_4_1_U441_n_4,mac_muladd_16s_9s_28s_28_4_1_U441_n_5,mac_muladd_16s_9s_28s_28_4_1_U441_n_6,mac_muladd_16s_9s_28s_28_4_1_U441_n_7,mac_muladd_16s_9s_28s_28_4_1_U441_n_8,mac_muladd_16s_9s_28s_28_4_1_U441_n_9,mac_muladd_16s_9s_28s_28_4_1_U441_n_10,mac_muladd_16s_9s_28s_28_4_1_U441_n_11,mac_muladd_16s_9s_28s_28_4_1_U441_n_12,mac_muladd_16s_9s_28s_28_4_1_U441_n_13,mac_muladd_16s_9s_28s_28_4_1_U441_n_14,mac_muladd_16s_9s_28s_28_4_1_U441_n_15,mac_muladd_16s_9s_28s_28_4_1_U441_n_16,mac_muladd_16s_9s_28s_28_4_1_U441_n_17,mac_muladd_16s_9s_28s_28_4_1_U441_n_18,mac_muladd_16s_9s_28s_28_4_1_U441_n_19,mac_muladd_16s_9s_28s_28_4_1_U441_n_20,mac_muladd_16s_9s_28s_28_4_1_U441_n_21,mac_muladd_16s_9s_28s_28_4_1_U441_n_22,mac_muladd_16s_9s_28s_28_4_1_U441_n_23,mac_muladd_16s_9s_28s_28_4_1_U441_n_24,mac_muladd_16s_9s_28s_28_4_1_U441_n_25}),
+        .DOADO({weights_FC2_W_U_n_2,weights_FC2_W_U_n_3,weights_FC2_W_U_n_4,weights_FC2_W_U_n_5,weights_FC2_W_U_n_6,weights_FC2_W_U_n_7,weights_FC2_W_U_n_8,weights_FC2_W_U_n_9,weights_FC2_W_U_n_10,weights_FC2_W_U_n_11}),
+        .P({mac_muladd_16s_10s_28s_28_4_1_U441_n_2,mac_muladd_16s_10s_28s_28_4_1_U441_n_3,mac_muladd_16s_10s_28s_28_4_1_U441_n_4,mac_muladd_16s_10s_28s_28_4_1_U441_n_5,mac_muladd_16s_10s_28s_28_4_1_U441_n_6,mac_muladd_16s_10s_28s_28_4_1_U441_n_7,mac_muladd_16s_10s_28s_28_4_1_U441_n_8,mac_muladd_16s_10s_28s_28_4_1_U441_n_9,mac_muladd_16s_10s_28s_28_4_1_U441_n_10,mac_muladd_16s_10s_28s_28_4_1_U441_n_11,mac_muladd_16s_10s_28s_28_4_1_U441_n_12,mac_muladd_16s_10s_28s_28_4_1_U441_n_13,mac_muladd_16s_10s_28s_28_4_1_U441_n_14,mac_muladd_16s_10s_28s_28_4_1_U441_n_15,mac_muladd_16s_10s_28s_28_4_1_U441_n_16,mac_muladd_16s_10s_28s_28_4_1_U441_n_17,mac_muladd_16s_10s_28s_28_4_1_U441_n_18,mac_muladd_16s_10s_28s_28_4_1_U441_n_19,mac_muladd_16s_10s_28s_28_4_1_U441_n_20,mac_muladd_16s_10s_28s_28_4_1_U441_n_21,mac_muladd_16s_10s_28s_28_4_1_U441_n_22,mac_muladd_16s_10s_28s_28_4_1_U441_n_23,mac_muladd_16s_10s_28s_28_4_1_U441_n_24,mac_muladd_16s_10s_28s_28_4_1_U441_n_25}),
         .Q(acc_fu_188),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter5(ap_enable_reg_pp0_iter5));
@@ -58474,7 +58487,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
         .S(\i_fu_192_reg_n_2_[2] ));
   design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R weights_FC2_W_U
        (.ADDRARDADDR({sel,i_1_reg_682[4:0]}),
-        .DOADO({weights_FC2_W_U_n_2,weights_FC2_W_U_n_3,weights_FC2_W_U_n_4,weights_FC2_W_U_n_5,weights_FC2_W_U_n_6,weights_FC2_W_U_n_7,weights_FC2_W_U_n_8,weights_FC2_W_U_n_9,weights_FC2_W_U_n_10}),
+        .DOADO({weights_FC2_W_U_n_2,weights_FC2_W_U_n_3,weights_FC2_W_U_n_4,weights_FC2_W_U_n_5,weights_FC2_W_U_n_6,weights_FC2_W_U_n_7,weights_FC2_W_U_n_8,weights_FC2_W_U_n_9,weights_FC2_W_U_n_10,weights_FC2_W_U_n_11}),
         .ap_clk(ap_clk),
         .ap_enable_reg_pp0_iter1(ap_enable_reg_pp0_iter1));
   LUT3 #(
@@ -58541,23 +58554,23 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     ap_clk,
     ap_enable_reg_pp0_iter1,
     ADDRARDADDR);
-  output [8:0]DOADO;
+  output [9:0]DOADO;
   input ap_clk;
   input ap_enable_reg_pp0_iter1;
   input [7:0]ADDRARDADDR;
 
   wire [7:0]ADDRARDADDR;
-  wire [8:0]DOADO;
+  wire [9:0]DOADO;
   wire ap_clk;
   wire ap_enable_reg_pp0_iter1;
-  wire [15:9]NLW_q0_reg_DOADO_UNCONNECTED;
+  wire [15:10]NLW_q0_reg_DOADO_UNCONNECTED;
   wire [15:0]NLW_q0_reg_DOBDO_UNCONNECTED;
   wire [1:0]NLW_q0_reg_DOPADOP_UNCONNECTED;
   wire [1:0]NLW_q0_reg_DOPBDOP_UNCONNECTED;
 
-  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d9" *) 
+  (* \MEM.PORTA.DATA_BIT_LAYOUT  = "p0_d10" *) 
   (* METHODOLOGY_DRC_VIOS = "{SYNTH-6 {cell *THIS*}}" *) 
-  (* RTL_RAM_BITS = "2304" *) 
+  (* RTL_RAM_BITS = "2560" *) 
   (* RTL_RAM_NAME = "imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9/weights_FC2_W_U/q0_reg" *) 
   (* RTL_RAM_STYLE = "NONE" *) 
   (* RTL_RAM_TYPE = "RAM_SP" *) 
@@ -58565,7 +58578,7 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
   (* ram_addr_end = "1023" *) 
   (* ram_offset = "0" *) 
   (* ram_slice_begin = "0" *) 
-  (* ram_slice_end = "8" *) 
+  (* ram_slice_end = "9" *) 
   RAMB18E1 #(
     .DOA_REG(0),
     .DOB_REG(0),
@@ -58577,16 +58590,16 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
     .INITP_05(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_06(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INITP_07(256'h0000000000000000000000000000000000000000000000000000000000000000),
-    .INIT_00(256'h01C7002400370179018601910057013301970147004C01BA013A0056019601BF),
-    .INIT_01(256'h006C00520173004A01590135004501520060005301A5006401850048002B0053),
-    .INIT_02(256'h00E5013A013F00410049018501770136019E0044015C008B006C002A00AC0194),
-    .INIT_03(256'h01680044016A015B005800900050005B019D014D019B01640163004201540059),
-    .INIT_04(256'h01A9004100550180007B01500050018301A00166011501990074012C01BB018A),
-    .INIT_05(256'h0061012E01800037017C0090004E0090013B01430172006400A9011400400049),
-    .INIT_06(256'h0157012100330062007401520158005B01860064003B0175019B004001AB0192),
-    .INIT_07(256'h014700560080013F007D01A5011F01200080004F0163015B0173003700610196),
-    .INIT_08(256'h01880057014E0050018D00A001830048008A0160005D01A00081016401C5008D),
-    .INIT_09(256'h01B5018400600187018101780187009501AB00400077014C018501550149017F),
+    .INIT_00(256'h036B005003A803AC03900360008A0309033F02E2004800A003050043036D03A3),
+    .INIT_01(256'h0099003C033000730327035B006203AE0049003E03850086033B0035003B0063),
+    .INIT_02(256'h00F0031303AB003300B0036C035603210369006B03460065008B001C00E30388),
+    .INIT_03(256'h03520043033E033E008B0077005603A3001702E20386035603350034031D0076),
+    .INIT_04(256'h0392003B00C50399007203810053005F03E0005D033D03610067032E0385038B),
+    .INIT_05(256'h005F032B000600450382008C003500B0031303720385006F0089031F0054003F),
+    .INIT_06(256'h037002E803A200670386032603360026031903900062032D0373007103790356),
+    .INIT_07(256'h032F008400890310009702EF02CF035300850062032703360330006A007C031B),
+    .INIT_08(256'h03E80033038B002E03C500E3037E004A00C303AA00560385007C032E03FF00D5),
+    .INIT_09(256'h03A4034D004A037303910366039703750341003F00C10333008803350306035A),
     .INIT_0A(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0B(256'h0000000000000000000000000000000000000000000000000000000000000000),
     .INIT_0C(256'h0000000000000000000000000000000000000000000000000000000000000000),
@@ -58662,11 +58675,11 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP
         .ADDRBWRADDR({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .CLKARDCLK(ap_clk),
         .CLKBWRCLK(1'b0),
-        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .DIADI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .DIBDI({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .DIPADIP({1'b0,1'b0}),
         .DIPBDIP({1'b1,1'b1}),
-        .DOADO({NLW_q0_reg_DOADO_UNCONNECTED[15:9],DOADO}),
+        .DOADO({NLW_q0_reg_DOADO_UNCONNECTED[15:10],DOADO}),
         .DOBDO(NLW_q0_reg_DOBDO_UNCONNECTED[15:0]),
         .DOPADOP(NLW_q0_reg_DOPADOP_UNCONNECTED[1:0]),
         .DOPBDOP(NLW_q0_reg_DOPBDOP_UNCONNECTED[1:0]),
@@ -59360,17 +59373,17 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_weights_FC1_B_ROM_A
 
   (* SOFT_HLUTNM = "soft_lutpair277" *) 
   LUT5 #(
-    .INIT(32'h6128D291)) 
+    .INIT(32'h18157792)) 
     \q0[0]_i_1__2 
        (.I0(Q[4]),
-        .I1(Q[3]),
-        .I2(Q[2]),
-        .I3(Q[1]),
+        .I1(Q[1]),
+        .I2(Q[3]),
+        .I3(Q[2]),
         .I4(Q[0]),
         .O(\q0[0]_i_1__2_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair277" *) 
   LUT5 #(
-    .INIT(32'hF057BBF3)) 
+    .INIT(32'h6274D6CB)) 
     \q0[1]_i_1__2 
        (.I0(Q[4]),
         .I1(Q[3]),
@@ -59380,46 +59393,46 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_weights_FC1_B_ROM_A
         .O(\q0[1]_i_1__2_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair278" *) 
   LUT5 #(
-    .INIT(32'hC45B1C4C)) 
+    .INIT(32'h844213AD)) 
     \q0[2]_i_1__2 
        (.I0(Q[4]),
         .I1(Q[3]),
-        .I2(Q[1]),
-        .I3(Q[2]),
-        .I4(Q[0]),
+        .I2(Q[0]),
+        .I3(Q[1]),
+        .I4(Q[2]),
         .O(\q0[2]_i_1__2_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair278" *) 
   LUT5 #(
-    .INIT(32'h2253A9AE)) 
+    .INIT(32'h96D715F3)) 
     \q0[3]_i_1__2 
-       (.I0(Q[4]),
-        .I1(Q[3]),
-        .I2(Q[0]),
-        .I3(Q[2]),
-        .I4(Q[1]),
-        .O(\q0[3]_i_1__2_n_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair279" *) 
-  LUT5 #(
-    .INIT(32'hE03AE184)) 
-    \q0[4]_i_1__2 
        (.I0(Q[4]),
         .I1(Q[3]),
         .I2(Q[2]),
         .I3(Q[1]),
         .I4(Q[0]),
+        .O(\q0[3]_i_1__2_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair279" *) 
+  LUT5 #(
+    .INIT(32'h33B25D75)) 
+    \q0[4]_i_1__2 
+       (.I0(Q[4]),
+        .I1(Q[3]),
+        .I2(Q[1]),
+        .I3(Q[0]),
+        .I4(Q[2]),
         .O(\q0[4]_i_1__2_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair279" *) 
   LUT5 #(
-    .INIT(32'h008A7F10)) 
+    .INIT(32'h7AA62295)) 
     \q0[5]_i_1__2 
        (.I0(Q[4]),
-        .I1(Q[2]),
-        .I2(Q[3]),
-        .I3(Q[0]),
+        .I1(Q[3]),
+        .I2(Q[0]),
+        .I3(Q[2]),
         .I4(Q[1]),
         .O(\q0[5]_i_1__2_n_2 ));
   LUT5 #(
-    .INIT(32'h00222004)) 
+    .INIT(32'h12202425)) 
     \q0[6]_i_1__2 
        (.I0(Q[4]),
         .I1(Q[3]),
@@ -59477,57 +59490,98 @@ module design_1_imu_snn_0_0_imu_snn_gap_fc_lif_logits_argmax_weights_FC2_B_ROM_A
     \q0_reg[6]_0 ,
     ap_clk,
     tmp_7_reg_3849);
-  output [2:0]Q;
+  output [5:0]Q;
   input [0:0]\q0_reg[6]_0 ;
   input ap_clk;
   input [2:0]tmp_7_reg_3849;
 
-  wire [2:0]Q;
+  wire [5:0]Q;
   wire ap_clk;
-  wire \q0[2]_i_1__3_n_2 ;
+  wire \q0[0]_i_1__3_n_2 ;
+  wire \q0[1]_i_1__3_n_2 ;
+  wire \q0[3]_i_1__3_n_2 ;
   wire \q0[4]_i_1__3_n_2 ;
+  wire \q0[5]_i_1__3_n_2 ;
   wire \q0[6]_i_1__3_n_2 ;
   wire [0:0]\q0_reg[6]_0 ;
   wire [2:0]tmp_7_reg_3849;
 
   (* SOFT_HLUTNM = "soft_lutpair387" *) 
-  LUT2 #(
-    .INIT(4'hB)) 
-    \q0[2]_i_1__3 
-       (.I0(tmp_7_reg_3849[0]),
-        .I1(tmp_7_reg_3849[1]),
-        .O(\q0[2]_i_1__3_n_2 ));
-  LUT2 #(
-    .INIT(4'h1)) 
-    \q0[4]_i_1__3 
+  LUT3 #(
+    .INIT(8'hFE)) 
+    \q0[0]_i_1__3 
+       (.I0(tmp_7_reg_3849[1]),
+        .I1(tmp_7_reg_3849[2]),
+        .I2(tmp_7_reg_3849[0]),
+        .O(\q0[0]_i_1__3_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair389" *) 
+  LUT1 #(
+    .INIT(2'h1)) 
+    \q0[1]_i_1__3 
        (.I0(tmp_7_reg_3849[2]),
-        .I1(tmp_7_reg_3849[1]),
+        .O(\q0[1]_i_1__3_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair388" *) 
+  LUT1 #(
+    .INIT(2'h1)) 
+    \q0[3]_i_1__3 
+       (.I0(tmp_7_reg_3849[1]),
+        .O(\q0[3]_i_1__3_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair388" *) 
+  LUT2 #(
+    .INIT(4'hE)) 
+    \q0[4]_i_1__3 
+       (.I0(tmp_7_reg_3849[1]),
+        .I1(tmp_7_reg_3849[0]),
         .O(\q0[4]_i_1__3_n_2 ));
   (* SOFT_HLUTNM = "soft_lutpair387" *) 
-  LUT3 #(
-    .INIT(8'h01)) 
+  LUT2 #(
+    .INIT(4'hE)) 
+    \q0[5]_i_1__3 
+       (.I0(tmp_7_reg_3849[2]),
+        .I1(tmp_7_reg_3849[1]),
+        .O(\q0[5]_i_1__3_n_2 ));
+  (* SOFT_HLUTNM = "soft_lutpair389" *) 
+  LUT2 #(
+    .INIT(4'h1)) 
     \q0[6]_i_1__3 
        (.I0(tmp_7_reg_3849[2]),
         .I1(tmp_7_reg_3849[0]),
-        .I2(tmp_7_reg_3849[1]),
         .O(\q0[6]_i_1__3_n_2 ));
-  FDRE \q0_reg[2] 
+  FDRE \q0_reg[0] 
        (.C(ap_clk),
         .CE(\q0_reg[6]_0 ),
-        .D(\q0[2]_i_1__3_n_2 ),
+        .D(\q0[0]_i_1__3_n_2 ),
         .Q(Q[0]),
+        .R(1'b0));
+  FDRE \q0_reg[1] 
+       (.C(ap_clk),
+        .CE(\q0_reg[6]_0 ),
+        .D(\q0[1]_i_1__3_n_2 ),
+        .Q(Q[1]),
+        .R(1'b0));
+  FDRE \q0_reg[3] 
+       (.C(ap_clk),
+        .CE(\q0_reg[6]_0 ),
+        .D(\q0[3]_i_1__3_n_2 ),
+        .Q(Q[2]),
         .R(1'b0));
   FDRE \q0_reg[4] 
        (.C(ap_clk),
         .CE(\q0_reg[6]_0 ),
         .D(\q0[4]_i_1__3_n_2 ),
-        .Q(Q[1]),
+        .Q(Q[3]),
+        .R(1'b0));
+  FDRE \q0_reg[5] 
+       (.C(ap_clk),
+        .CE(\q0_reg[6]_0 ),
+        .D(\q0[5]_i_1__3_n_2 ),
+        .Q(Q[4]),
         .R(1'b0));
   FDRE \q0_reg[6] 
        (.C(ap_clk),
         .CE(\q0_reg[6]_0 ),
         .D(\q0[6]_i_1__3_n_2 ),
-        .Q(Q[2]),
+        .Q(Q[5]),
         .R(1'b0));
 endmodule
 
@@ -74206,7 +74260,7 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP
         .I4(ic_fu_80_reg[0]),
         .I5(ic_fu_80_reg[1]),
         .O(add_ln288_fu_212_p2[8]));
-  (* SOFT_HLUTNM = "soft_lutpair406" *) 
+  (* SOFT_HLUTNM = "soft_lutpair408" *) 
   LUT4 #(
     .INIT(16'hBA8A)) 
     \add_ln288_reg_274[8]_i_2 
@@ -74269,7 +74323,7 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP
         .D(add_ln288_fu_212_p2[8]),
         .Q(ADDRARDADDR[8]),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair407" *) 
+  (* SOFT_HLUTNM = "soft_lutpair409" *) 
   LUT2 #(
     .INIT(4'h2)) 
     ap_block_pp0_stage0_subdone_grp0_done_reg_i_1
@@ -74292,7 +74346,7 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP
         .D(ap_enable_reg_pp0_iter1_reg_0),
         .Q(ap_enable_reg_pp0_iter1),
         .R(reset));
-  (* SOFT_HLUTNM = "soft_lutpair407" *) 
+  (* SOFT_HLUTNM = "soft_lutpair409" *) 
   LUT3 #(
     .INIT(8'hC8)) 
     ap_enable_reg_pp0_iter2_i_1
@@ -74449,7 +74503,7 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP
         .D(\gmem_addr_read_reg_279_reg[15]_1 [9]),
         .Q(\gmem_addr_read_reg_279_reg[15]_0 [9]),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair406" *) 
+  (* SOFT_HLUTNM = "soft_lutpair408" *) 
   LUT5 #(
     .INIT(32'h65666A66)) 
     \ic_fu_80[0]_i_1 
@@ -74640,7 +74694,7 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP
         .I1(ap_block_pp0_stage0_subdone_grp0_done_reg),
         .I2(ap_enable_reg_pp0_iter2),
         .O(WEA));
-  (* SOFT_HLUTNM = "soft_lutpair405" *) 
+  (* SOFT_HLUTNM = "soft_lutpair407" *) 
   LUT5 #(
     .INIT(32'hFB08FFFF)) 
     \t_fu_84[0]_i_1 
@@ -74660,7 +74714,7 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP
         .I4(t_fu_84[0]),
         .I5(t_fu_84[1]),
         .O(t_3_fu_218_p2[1]));
-  (* SOFT_HLUTNM = "soft_lutpair404" *) 
+  (* SOFT_HLUTNM = "soft_lutpair406" *) 
   LUT4 #(
     .INIT(16'h2A80)) 
     \t_fu_84[2]_i_1 
@@ -74669,7 +74723,7 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP
         .I2(t_fu_84[0]),
         .I3(t_fu_84[2]),
         .O(t_3_fu_218_p2[2]));
-  (* SOFT_HLUTNM = "soft_lutpair404" *) 
+  (* SOFT_HLUTNM = "soft_lutpair406" *) 
   LUT5 #(
     .INIT(32'h2AAA8000)) 
     \t_fu_84[3]_i_1 
@@ -74716,7 +74770,7 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP
         .I3(t_fu_84[2]),
         .I4(t_fu_84[4]),
         .O(\t_fu_84[6]_i_4_n_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair405" *) 
+  (* SOFT_HLUTNM = "soft_lutpair407" *) 
   LUT4 #(
     .INIT(16'h2733)) 
     \t_fu_84[6]_i_5 
@@ -77373,323 +77427,8 @@ module design_1_imu_snn_0_0_imu_snn_imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_snn_mac_muladd_16s_8s_28s_28_4_1" *) 
-module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_8s_28s_28_4_1
-   (D,
-    ap_clk,
-    DOADO,
-    A,
-    ap_enable_reg_pp0_iter5,
-    Q);
-  output [23:0]D;
-  input ap_clk;
-  input [7:0]DOADO;
-  input [7:0]A;
-  input ap_enable_reg_pp0_iter5;
-  input [23:0]Q;
-
-  wire [7:0]A;
-  wire [23:0]D;
-  wire [7:0]DOADO;
-  wire [23:0]Q;
-  wire ap_clk;
-  wire ap_enable_reg_pp0_iter5;
-
-  design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0 imu_snn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_U
-       (.A(A),
-        .D(D),
-        .DOADO(DOADO),
-        .Q(Q),
-        .ap_clk(ap_clk),
-        .ap_enable_reg_pp0_iter5(ap_enable_reg_pp0_iter5));
-endmodule
-
-(* ORIG_REF_NAME = "imu_snn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0" *) 
-module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0
-   (D,
-    ap_clk,
-    DOADO,
-    A,
-    ap_enable_reg_pp0_iter5,
-    Q);
-  output [23:0]D;
-  input ap_clk;
-  input [7:0]DOADO;
-  input [7:0]A;
-  input ap_enable_reg_pp0_iter5;
-  input [23:0]Q;
-
-  wire [7:0]A;
-  wire [23:0]D;
-  wire [7:0]DOADO;
-  wire [23:0]Q;
-  wire ap_clk;
-  wire ap_enable_reg_pp0_iter5;
-  wire [23:0]ap_sig_allocacmp_current_load;
-  wire p_reg_reg_n_104;
-  wire p_reg_reg_n_105;
-  wire p_reg_reg_n_106;
-  wire p_reg_reg_n_107;
-  wire NLW_p_reg_reg_CARRYCASCOUT_UNCONNECTED;
-  wire NLW_p_reg_reg_MULTSIGNOUT_UNCONNECTED;
-  wire NLW_p_reg_reg_OVERFLOW_UNCONNECTED;
-  wire NLW_p_reg_reg_PATTERNBDETECT_UNCONNECTED;
-  wire NLW_p_reg_reg_PATTERNDETECT_UNCONNECTED;
-  wire NLW_p_reg_reg_UNDERFLOW_UNCONNECTED;
-  wire [29:0]NLW_p_reg_reg_ACOUT_UNCONNECTED;
-  wire [17:0]NLW_p_reg_reg_BCOUT_UNCONNECTED;
-  wire [3:0]NLW_p_reg_reg_CARRYOUT_UNCONNECTED;
-  wire [47:28]NLW_p_reg_reg_P_UNCONNECTED;
-  wire [47:0]NLW_p_reg_reg_PCOUT_UNCONNECTED;
-
-  DSP48E1 #(
-    .ACASCREG(2),
-    .ADREG(1),
-    .ALUMODEREG(0),
-    .AREG(2),
-    .AUTORESET_PATDET("NO_RESET"),
-    .A_INPUT("DIRECT"),
-    .BCASCREG(1),
-    .BREG(1),
-    .B_INPUT("DIRECT"),
-    .CARRYINREG(0),
-    .CARRYINSELREG(0),
-    .CREG(0),
-    .DREG(1),
-    .INMODEREG(0),
-    .MASK(48'h3FFFFFFFFFFF),
-    .MREG(1),
-    .OPMODEREG(0),
-    .PATTERN(48'h000000000000),
-    .PREG(1),
-    .SEL_MASK("MASK"),
-    .SEL_PATTERN("PATTERN"),
-    .USE_DPORT("FALSE"),
-    .USE_MULT("MULTIPLY"),
-    .USE_PATTERN_DETECT("NO_PATDET"),
-    .USE_SIMD("ONE48")) 
-    p_reg_reg
-       (.A({A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A,1'b0,1'b0,1'b0,1'b0}),
-        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .ACOUT(NLW_p_reg_reg_ACOUT_UNCONNECTED[29:0]),
-        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
-        .B({DOADO[7],DOADO[7],DOADO[7],DOADO[7],DOADO[7],DOADO[7],DOADO[7],DOADO[7],DOADO[7],DOADO[7],DOADO}),
-        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .BCOUT(NLW_p_reg_reg_BCOUT_UNCONNECTED[17:0]),
-        .C({ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load,1'b0,1'b0,1'b0,1'b0}),
-        .CARRYCASCIN(1'b0),
-        .CARRYCASCOUT(NLW_p_reg_reg_CARRYCASCOUT_UNCONNECTED),
-        .CARRYIN(1'b0),
-        .CARRYINSEL({1'b0,1'b0,1'b0}),
-        .CARRYOUT(NLW_p_reg_reg_CARRYOUT_UNCONNECTED[3:0]),
-        .CEA1(1'b1),
-        .CEA2(1'b1),
-        .CEAD(1'b0),
-        .CEALUMODE(1'b0),
-        .CEB1(1'b0),
-        .CEB2(1'b1),
-        .CEC(1'b0),
-        .CECARRYIN(1'b0),
-        .CECTRL(1'b0),
-        .CED(1'b0),
-        .CEINMODE(1'b0),
-        .CEM(1'b1),
-        .CEP(1'b1),
-        .CLK(ap_clk),
-        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .MULTSIGNIN(1'b0),
-        .MULTSIGNOUT(NLW_p_reg_reg_MULTSIGNOUT_UNCONNECTED),
-        .OPMODE({1'b0,1'b1,1'b1,1'b0,1'b1,1'b0,1'b1}),
-        .OVERFLOW(NLW_p_reg_reg_OVERFLOW_UNCONNECTED),
-        .P({NLW_p_reg_reg_P_UNCONNECTED[47:28],D,p_reg_reg_n_104,p_reg_reg_n_105,p_reg_reg_n_106,p_reg_reg_n_107}),
-        .PATTERNBDETECT(NLW_p_reg_reg_PATTERNBDETECT_UNCONNECTED),
-        .PATTERNDETECT(NLW_p_reg_reg_PATTERNDETECT_UNCONNECTED),
-        .PCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .PCOUT(NLW_p_reg_reg_PCOUT_UNCONNECTED[47:0]),
-        .RSTA(1'b0),
-        .RSTALLCARRYIN(1'b0),
-        .RSTALUMODE(1'b0),
-        .RSTB(1'b0),
-        .RSTC(1'b0),
-        .RSTCTRL(1'b0),
-        .RSTD(1'b0),
-        .RSTINMODE(1'b0),
-        .RSTM(1'b0),
-        .RSTP(1'b0),
-        .UNDERFLOW(NLW_p_reg_reg_UNDERFLOW_UNCONNECTED));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_10__1
-       (.I0(D[14]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[14]),
-        .O(ap_sig_allocacmp_current_load[14]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_11__1
-       (.I0(D[13]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[13]),
-        .O(ap_sig_allocacmp_current_load[13]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_12__1
-       (.I0(D[12]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[12]),
-        .O(ap_sig_allocacmp_current_load[12]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_13__1
-       (.I0(D[11]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[11]),
-        .O(ap_sig_allocacmp_current_load[11]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_14__1
-       (.I0(D[10]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[10]),
-        .O(ap_sig_allocacmp_current_load[10]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_15__1
-       (.I0(D[9]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[9]),
-        .O(ap_sig_allocacmp_current_load[9]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_16__1
-       (.I0(D[8]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[8]),
-        .O(ap_sig_allocacmp_current_load[8]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_17__1
-       (.I0(D[7]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[7]),
-        .O(ap_sig_allocacmp_current_load[7]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_18__1
-       (.I0(D[6]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[6]),
-        .O(ap_sig_allocacmp_current_load[6]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_19__1
-       (.I0(D[5]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[5]),
-        .O(ap_sig_allocacmp_current_load[5]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_1__2
-       (.I0(D[23]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[23]),
-        .O(ap_sig_allocacmp_current_load[23]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_20__1
-       (.I0(D[4]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[4]),
-        .O(ap_sig_allocacmp_current_load[4]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_21__1
-       (.I0(D[3]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[3]),
-        .O(ap_sig_allocacmp_current_load[3]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_22__1
-       (.I0(D[2]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[2]),
-        .O(ap_sig_allocacmp_current_load[2]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_23__1
-       (.I0(D[1]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[1]),
-        .O(ap_sig_allocacmp_current_load[1]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_24__1
-       (.I0(D[0]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[0]),
-        .O(ap_sig_allocacmp_current_load[0]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_2__1
-       (.I0(D[22]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[22]),
-        .O(ap_sig_allocacmp_current_load[22]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_3__1
-       (.I0(D[21]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[21]),
-        .O(ap_sig_allocacmp_current_load[21]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_4__1
-       (.I0(D[20]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[20]),
-        .O(ap_sig_allocacmp_current_load[20]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_5__1
-       (.I0(D[19]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[19]),
-        .O(ap_sig_allocacmp_current_load[19]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_6__1
-       (.I0(D[18]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[18]),
-        .O(ap_sig_allocacmp_current_load[18]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_7__1
-       (.I0(D[17]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[17]),
-        .O(ap_sig_allocacmp_current_load[17]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_8__1
-       (.I0(D[16]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[16]),
-        .O(ap_sig_allocacmp_current_load[16]));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    p_reg_reg_i_9__1
-       (.I0(D[15]),
-        .I1(ap_enable_reg_pp0_iter5),
-        .I2(Q[15]),
-        .O(ap_sig_allocacmp_current_load[15]));
-endmodule
-
-(* ORIG_REF_NAME = "imu_snn_mac_muladd_16s_9s_28s_28_4_1" *) 
-module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1
+(* ORIG_REF_NAME = "imu_snn_mac_muladd_16s_10s_28s_28_4_1" *) 
+module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_10s_28s_28_4_1
    (P,
     ap_clk,
     DOADO,
@@ -77698,19 +77437,19 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1
     Q);
   output [23:0]P;
   input ap_clk;
-  input [8:0]DOADO;
+  input [9:0]DOADO;
   input [7:0]A;
   input ap_enable_reg_pp0_iter5;
   input [23:0]Q;
 
   wire [7:0]A;
-  wire [8:0]DOADO;
+  wire [9:0]DOADO;
   wire [23:0]P;
   wire [23:0]Q;
   wire ap_clk;
   wire ap_enable_reg_pp0_iter5;
 
-  design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0 imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U
+  design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_10s_28s_28_4_1_DSP48_0 imu_snn_mac_muladd_16s_10s_28s_28_4_1_DSP48_0_U
        (.A(A),
         .DOADO(DOADO),
         .P(P),
@@ -77719,8 +77458,8 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1
         .ap_enable_reg_pp0_iter5(ap_enable_reg_pp0_iter5));
 endmodule
 
-(* ORIG_REF_NAME = "imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0" *) 
-module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0
+(* ORIG_REF_NAME = "imu_snn_mac_muladd_16s_10s_28s_28_4_1_DSP48_0" *) 
+module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_10s_28s_28_4_1_DSP48_0
    (P,
     ap_clk,
     DOADO,
@@ -77729,13 +77468,13 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0
     Q);
   output [23:0]P;
   input ap_clk;
-  input [8:0]DOADO;
+  input [9:0]DOADO;
   input [7:0]A;
   input ap_enable_reg_pp0_iter5;
   input [23:0]Q;
 
   wire [7:0]A;
-  wire [8:0]DOADO;
+  wire [9:0]DOADO;
   wire [23:0]P;
   wire [23:0]Q;
   wire ap_clk;
@@ -77788,7 +77527,7 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0
         .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .ACOUT(NLW_p_reg_reg_ACOUT_UNCONNECTED[29:0]),
         .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
-        .B({DOADO[8],DOADO[8],DOADO[8],DOADO[8],DOADO[8],DOADO[8],DOADO[8],DOADO[8],DOADO[8],DOADO}),
+        .B({DOADO[9],DOADO[9],DOADO[9],DOADO[9],DOADO[9],DOADO[9],DOADO[9],DOADO[9],DOADO}),
         .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .BCOUT(NLW_p_reg_reg_BCOUT_UNCONNECTED[17:0]),
         .C({ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load[23],ap_sig_allocacmp_acc_load,1'b0,1'b0,1'b0,1'b0}),
@@ -78001,6 +77740,321 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0
         .I1(ap_enable_reg_pp0_iter5),
         .I2(Q[15]),
         .O(ap_sig_allocacmp_acc_load[15]));
+endmodule
+
+(* ORIG_REF_NAME = "imu_snn_mac_muladd_16s_9s_28s_28_4_1" *) 
+module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1
+   (D,
+    ap_clk,
+    B,
+    A,
+    ap_enable_reg_pp0_iter5,
+    Q);
+  output [23:0]D;
+  input ap_clk;
+  input [8:0]B;
+  input [7:0]A;
+  input ap_enable_reg_pp0_iter5;
+  input [23:0]Q;
+
+  wire [7:0]A;
+  wire [8:0]B;
+  wire [23:0]D;
+  wire [23:0]Q;
+  wire ap_clk;
+  wire ap_enable_reg_pp0_iter5;
+
+  design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0 imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_U
+       (.A(A),
+        .B(B),
+        .D(D),
+        .Q(Q),
+        .ap_clk(ap_clk),
+        .ap_enable_reg_pp0_iter5(ap_enable_reg_pp0_iter5));
+endmodule
+
+(* ORIG_REF_NAME = "imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0" *) 
+module design_1_imu_snn_0_0_imu_snn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0
+   (D,
+    ap_clk,
+    B,
+    A,
+    ap_enable_reg_pp0_iter5,
+    Q);
+  output [23:0]D;
+  input ap_clk;
+  input [8:0]B;
+  input [7:0]A;
+  input ap_enable_reg_pp0_iter5;
+  input [23:0]Q;
+
+  wire [7:0]A;
+  wire [8:0]B;
+  wire [23:0]D;
+  wire [23:0]Q;
+  wire ap_clk;
+  wire ap_enable_reg_pp0_iter5;
+  wire [23:0]ap_sig_allocacmp_current_load;
+  wire p_reg_reg_n_104;
+  wire p_reg_reg_n_105;
+  wire p_reg_reg_n_106;
+  wire p_reg_reg_n_107;
+  wire NLW_p_reg_reg_CARRYCASCOUT_UNCONNECTED;
+  wire NLW_p_reg_reg_MULTSIGNOUT_UNCONNECTED;
+  wire NLW_p_reg_reg_OVERFLOW_UNCONNECTED;
+  wire NLW_p_reg_reg_PATTERNBDETECT_UNCONNECTED;
+  wire NLW_p_reg_reg_PATTERNDETECT_UNCONNECTED;
+  wire NLW_p_reg_reg_UNDERFLOW_UNCONNECTED;
+  wire [29:0]NLW_p_reg_reg_ACOUT_UNCONNECTED;
+  wire [17:0]NLW_p_reg_reg_BCOUT_UNCONNECTED;
+  wire [3:0]NLW_p_reg_reg_CARRYOUT_UNCONNECTED;
+  wire [47:28]NLW_p_reg_reg_P_UNCONNECTED;
+  wire [47:0]NLW_p_reg_reg_PCOUT_UNCONNECTED;
+
+  DSP48E1 #(
+    .ACASCREG(2),
+    .ADREG(1),
+    .ALUMODEREG(0),
+    .AREG(2),
+    .AUTORESET_PATDET("NO_RESET"),
+    .A_INPUT("DIRECT"),
+    .BCASCREG(1),
+    .BREG(1),
+    .B_INPUT("DIRECT"),
+    .CARRYINREG(0),
+    .CARRYINSELREG(0),
+    .CREG(0),
+    .DREG(1),
+    .INMODEREG(0),
+    .MASK(48'h3FFFFFFFFFFF),
+    .MREG(1),
+    .OPMODEREG(0),
+    .PATTERN(48'h000000000000),
+    .PREG(1),
+    .SEL_MASK("MASK"),
+    .SEL_PATTERN("PATTERN"),
+    .USE_DPORT("FALSE"),
+    .USE_MULT("MULTIPLY"),
+    .USE_PATTERN_DETECT("NO_PATDET"),
+    .USE_SIMD("ONE48")) 
+    p_reg_reg
+       (.A({A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A[7],A,1'b0,1'b0,1'b0,1'b0}),
+        .ACIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .ACOUT(NLW_p_reg_reg_ACOUT_UNCONNECTED[29:0]),
+        .ALUMODE({1'b0,1'b0,1'b0,1'b0}),
+        .B({B[8],B[8],B[8],B[8],B[8],B[8],B[8],B[8],B[8],B}),
+        .BCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .BCOUT(NLW_p_reg_reg_BCOUT_UNCONNECTED[17:0]),
+        .C({ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load[23],ap_sig_allocacmp_current_load,1'b0,1'b0,1'b0,1'b0}),
+        .CARRYCASCIN(1'b0),
+        .CARRYCASCOUT(NLW_p_reg_reg_CARRYCASCOUT_UNCONNECTED),
+        .CARRYIN(1'b0),
+        .CARRYINSEL({1'b0,1'b0,1'b0}),
+        .CARRYOUT(NLW_p_reg_reg_CARRYOUT_UNCONNECTED[3:0]),
+        .CEA1(1'b1),
+        .CEA2(1'b1),
+        .CEAD(1'b0),
+        .CEALUMODE(1'b0),
+        .CEB1(1'b0),
+        .CEB2(1'b1),
+        .CEC(1'b0),
+        .CECARRYIN(1'b0),
+        .CECTRL(1'b0),
+        .CED(1'b0),
+        .CEINMODE(1'b0),
+        .CEM(1'b1),
+        .CEP(1'b1),
+        .CLK(ap_clk),
+        .D({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .INMODE({1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .MULTSIGNIN(1'b0),
+        .MULTSIGNOUT(NLW_p_reg_reg_MULTSIGNOUT_UNCONNECTED),
+        .OPMODE({1'b0,1'b1,1'b1,1'b0,1'b1,1'b0,1'b1}),
+        .OVERFLOW(NLW_p_reg_reg_OVERFLOW_UNCONNECTED),
+        .P({NLW_p_reg_reg_P_UNCONNECTED[47:28],D,p_reg_reg_n_104,p_reg_reg_n_105,p_reg_reg_n_106,p_reg_reg_n_107}),
+        .PATTERNBDETECT(NLW_p_reg_reg_PATTERNBDETECT_UNCONNECTED),
+        .PATTERNDETECT(NLW_p_reg_reg_PATTERNDETECT_UNCONNECTED),
+        .PCIN({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .PCOUT(NLW_p_reg_reg_PCOUT_UNCONNECTED[47:0]),
+        .RSTA(1'b0),
+        .RSTALLCARRYIN(1'b0),
+        .RSTALUMODE(1'b0),
+        .RSTB(1'b0),
+        .RSTC(1'b0),
+        .RSTCTRL(1'b0),
+        .RSTD(1'b0),
+        .RSTINMODE(1'b0),
+        .RSTM(1'b0),
+        .RSTP(1'b0),
+        .UNDERFLOW(NLW_p_reg_reg_UNDERFLOW_UNCONNECTED));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_10__1
+       (.I0(D[14]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[14]),
+        .O(ap_sig_allocacmp_current_load[14]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_11__1
+       (.I0(D[13]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[13]),
+        .O(ap_sig_allocacmp_current_load[13]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_12__1
+       (.I0(D[12]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[12]),
+        .O(ap_sig_allocacmp_current_load[12]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_13__1
+       (.I0(D[11]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[11]),
+        .O(ap_sig_allocacmp_current_load[11]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_14__1
+       (.I0(D[10]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[10]),
+        .O(ap_sig_allocacmp_current_load[10]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_15__1
+       (.I0(D[9]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[9]),
+        .O(ap_sig_allocacmp_current_load[9]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_16__1
+       (.I0(D[8]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[8]),
+        .O(ap_sig_allocacmp_current_load[8]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_17__1
+       (.I0(D[7]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[7]),
+        .O(ap_sig_allocacmp_current_load[7]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_18__1
+       (.I0(D[6]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[6]),
+        .O(ap_sig_allocacmp_current_load[6]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_19__1
+       (.I0(D[5]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[5]),
+        .O(ap_sig_allocacmp_current_load[5]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_1__2
+       (.I0(D[23]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[23]),
+        .O(ap_sig_allocacmp_current_load[23]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_20__1
+       (.I0(D[4]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[4]),
+        .O(ap_sig_allocacmp_current_load[4]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_21__1
+       (.I0(D[3]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[3]),
+        .O(ap_sig_allocacmp_current_load[3]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_22__1
+       (.I0(D[2]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[2]),
+        .O(ap_sig_allocacmp_current_load[2]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_23__1
+       (.I0(D[1]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[1]),
+        .O(ap_sig_allocacmp_current_load[1]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_24__1
+       (.I0(D[0]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[0]),
+        .O(ap_sig_allocacmp_current_load[0]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_2__1
+       (.I0(D[22]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[22]),
+        .O(ap_sig_allocacmp_current_load[22]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_3__1
+       (.I0(D[21]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[21]),
+        .O(ap_sig_allocacmp_current_load[21]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_4__1
+       (.I0(D[20]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[20]),
+        .O(ap_sig_allocacmp_current_load[20]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_5__1
+       (.I0(D[19]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[19]),
+        .O(ap_sig_allocacmp_current_load[19]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_6__1
+       (.I0(D[18]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[18]),
+        .O(ap_sig_allocacmp_current_load[18]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_7__1
+       (.I0(D[17]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[17]),
+        .O(ap_sig_allocacmp_current_load[17]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_8__1
+       (.I0(D[16]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[16]),
+        .O(ap_sig_allocacmp_current_load[16]));
+  LUT3 #(
+    .INIT(8'hB8)) 
+    p_reg_reg_i_9__1
+       (.I0(D[15]),
+        .I1(ap_enable_reg_pp0_iter5),
+        .I2(Q[15]),
+        .O(ap_sig_allocacmp_current_load[15]));
 endmodule
 
 (* ORIG_REF_NAME = "imu_snn_mac_muladd_24s_12ns_36s_36_2_1" *) 
@@ -79284,7 +79338,7 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_25
   wire p_reg_reg_i_31__0_n_2;
   wire p_reg_reg_i_32__0_n_2;
   wire p_reg_reg_i_33_n_2;
-  wire p_reg_reg_i_34__0_n_2;
+  wire p_reg_reg_i_34_n_2;
   wire p_reg_reg_i_35__0_n_2;
   wire p_reg_reg_i_36__0_n_2;
   wire p_reg_reg_i_37__0_n_2;
@@ -79296,14 +79350,14 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_25
   wire p_reg_reg_i_3__0_n_5;
   wire p_reg_reg_i_40__0_n_2;
   wire p_reg_reg_i_41_n_2;
-  wire p_reg_reg_i_42__0_n_2;
+  wire p_reg_reg_i_42_n_2;
   wire p_reg_reg_i_43__0_n_2;
   wire p_reg_reg_i_44__0_n_2;
   wire p_reg_reg_i_45__0_n_2;
   wire p_reg_reg_i_46__0_n_2;
   wire p_reg_reg_i_47__0_n_2;
   wire p_reg_reg_i_48_n_2;
-  wire p_reg_reg_i_49__0_n_2;
+  wire p_reg_reg_i_49_n_2;
   wire p_reg_reg_i_4__0_n_2;
   wire p_reg_reg_i_4__0_n_3;
   wire p_reg_reg_i_4__0_n_4;
@@ -79551,12 +79605,12 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_25
         .O(p_reg_reg_i_33_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
-    p_reg_reg_i_34__0
+    p_reg_reg_i_34
        (.I0(p_0_in),
         .I1(p_reg_reg_2[21]),
         .I2(Q[1]),
         .I3(grp_fu_665_p3[33]),
-        .O(p_reg_reg_i_34__0_n_2));
+        .O(p_reg_reg_i_34_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_35__0
@@ -79597,7 +79651,7 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_25
         .CYINIT(1'b0),
         .DI({p_reg_reg_i_29__0_n_2,p_reg_reg_i_30__0_n_2,p_reg_reg_i_31__0_n_2,p_reg_reg_i_32__0_n_2}),
         .O(A[22:19]),
-        .S({p_reg_reg_i_33_n_2,p_reg_reg_i_34__0_n_2,p_reg_reg_i_35__0_n_2,p_reg_reg_i_36__0_n_2}));
+        .S({p_reg_reg_i_33_n_2,p_reg_reg_i_34_n_2,p_reg_reg_i_35__0_n_2,p_reg_reg_i_36__0_n_2}));
   LUT2 #(
     .INIT(4'h8)) 
     p_reg_reg_i_40__0
@@ -79614,12 +79668,12 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_25
         .O(p_reg_reg_i_41_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
-    p_reg_reg_i_42__0
+    p_reg_reg_i_42
        (.I0(p_0_in),
         .I1(p_reg_reg_2[17]),
         .I2(Q[1]),
         .I3(grp_fu_665_p3[29]),
-        .O(p_reg_reg_i_42__0_n_2));
+        .O(p_reg_reg_i_42_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_43__0
@@ -79664,19 +79718,19 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_25
         .O(p_reg_reg_i_48_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
-    p_reg_reg_i_49__0
+    p_reg_reg_i_49
        (.I0(p_0_in),
         .I1(p_reg_reg_2[13]),
         .I2(Q[1]),
         .I3(grp_fu_665_p3[25]),
-        .O(p_reg_reg_i_49__0_n_2));
+        .O(p_reg_reg_i_49_n_2));
   CARRY4 p_reg_reg_i_4__0
        (.CI(p_reg_reg_i_5__0_n_2),
         .CO({p_reg_reg_i_4__0_n_2,p_reg_reg_i_4__0_n_3,p_reg_reg_i_4__0_n_4,p_reg_reg_i_4__0_n_5}),
         .CYINIT(1'b0),
         .DI({p_reg_reg_i_37__0_n_2,p_reg_reg_i_38__0_n_2,p_reg_reg_i_39__0_n_2,p_reg_reg_i_40__0_n_2}),
         .O(A[18:15]),
-        .S({p_reg_reg_i_41_n_2,p_reg_reg_i_42__0_n_2,p_reg_reg_i_43__0_n_2,p_reg_reg_i_44__0_n_2}));
+        .S({p_reg_reg_i_41_n_2,p_reg_reg_i_42_n_2,p_reg_reg_i_43__0_n_2,p_reg_reg_i_44__0_n_2}));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_50__0
@@ -79698,7 +79752,7 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_25
         .CYINIT(1'b0),
         .DI({p_reg_reg_i_45__0_n_2,p_reg_reg_i_46__0_n_2,p_reg_reg_i_47__0_n_2,1'b0}),
         .O(A[14:11]),
-        .S({p_reg_reg_i_48_n_2,p_reg_reg_i_49__0_n_2,p_reg_reg_i_50__0_n_2,p_reg_reg_i_51__0_n_2}));
+        .S({p_reg_reg_i_48_n_2,p_reg_reg_i_49_n_2,p_reg_reg_i_50__0_n_2,p_reg_reg_i_51__0_n_2}));
   LUT3 #(
     .INIT(8'hB8)) 
     p_reg_reg_i_6__0
@@ -79866,12 +79920,11 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_31
   wire p_reg_reg_0;
   wire [5:0]p_reg_reg_1;
   wire [23:0]p_reg_reg_2;
-  wire p_reg_reg_i_29_n_2;
   wire p_reg_reg_i_30_n_2;
   wire p_reg_reg_i_31_n_2;
   wire p_reg_reg_i_32_n_2;
   wire p_reg_reg_i_33__0_n_2;
-  wire p_reg_reg_i_34_n_2;
+  wire p_reg_reg_i_34__0_n_2;
   wire p_reg_reg_i_35_n_2;
   wire p_reg_reg_i_36_n_2;
   wire p_reg_reg_i_37_n_2;
@@ -79883,14 +79936,14 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_31
   wire p_reg_reg_i_3_n_5;
   wire p_reg_reg_i_40_n_2;
   wire p_reg_reg_i_41__0_n_2;
-  wire p_reg_reg_i_42_n_2;
+  wire p_reg_reg_i_42__0_n_2;
   wire p_reg_reg_i_43_n_2;
   wire p_reg_reg_i_44_n_2;
   wire p_reg_reg_i_45_n_2;
   wire p_reg_reg_i_46_n_2;
   wire p_reg_reg_i_47_n_2;
   wire p_reg_reg_i_48__0_n_2;
-  wire p_reg_reg_i_49_n_2;
+  wire p_reg_reg_i_49__0_n_2;
   wire p_reg_reg_i_4_n_2;
   wire p_reg_reg_i_4_n_3;
   wire p_reg_reg_i_4_n_4;
@@ -79898,6 +79951,7 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_31
   wire p_reg_reg_i_50_n_2;
   wire p_reg_reg_i_51_n_2;
   wire p_reg_reg_i_52_n_2;
+  wire p_reg_reg_i_53_n_2;
   wire p_reg_reg_i_5_n_2;
   wire p_reg_reg_i_5_n_3;
   wire p_reg_reg_i_5_n_4;
@@ -80097,27 +80151,21 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_31
         .CYINIT(1'b0),
         .DI({1'b0,1'b0,1'b0,1'b0}),
         .O({NLW_p_reg_reg_i_2_O_UNCONNECTED[3:1],A[23]}),
-        .S({1'b0,1'b0,1'b0,p_reg_reg_i_29_n_2}));
-  LUT4 #(
-    .INIT(16'h5CAC)) 
-    p_reg_reg_i_29
-       (.I0(p_0_in),
-        .I1(p_reg_reg_2[23]),
-        .I2(Q[1]),
-        .I3(grp_fu_801_p3[35]),
-        .O(p_reg_reg_i_29_n_2));
+        .S({1'b0,1'b0,1'b0,p_reg_reg_i_30_n_2}));
   CARRY4 p_reg_reg_i_3
        (.CI(p_reg_reg_i_4_n_2),
         .CO({p_reg_reg_i_3_n_2,p_reg_reg_i_3_n_3,p_reg_reg_i_3_n_4,p_reg_reg_i_3_n_5}),
         .CYINIT(1'b0),
-        .DI({p_reg_reg_i_30_n_2,p_reg_reg_i_31_n_2,p_reg_reg_i_32_n_2,p_reg_reg_i_33__0_n_2}),
+        .DI({p_reg_reg_i_31_n_2,p_reg_reg_i_32_n_2,p_reg_reg_i_33__0_n_2,p_reg_reg_i_34__0_n_2}),
         .O(A[22:19]),
-        .S({p_reg_reg_i_34_n_2,p_reg_reg_i_35_n_2,p_reg_reg_i_36_n_2,p_reg_reg_i_37_n_2}));
-  LUT2 #(
-    .INIT(4'h8)) 
+        .S({p_reg_reg_i_35_n_2,p_reg_reg_i_36_n_2,p_reg_reg_i_37_n_2,p_reg_reg_i_38_n_2}));
+  LUT4 #(
+    .INIT(16'h5CAC)) 
     p_reg_reg_i_30
        (.I0(p_0_in),
-        .I1(Q[1]),
+        .I1(p_reg_reg_2[23]),
+        .I2(Q[1]),
+        .I3(grp_fu_801_p3[35]),
         .O(p_reg_reg_i_30_n_2));
   LUT2 #(
     .INIT(4'h8)) 
@@ -80137,43 +80185,43 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_31
        (.I0(p_0_in),
         .I1(Q[1]),
         .O(p_reg_reg_i_33__0_n_2));
-  LUT4 #(
-    .INIT(16'h5CAC)) 
-    p_reg_reg_i_34
+  LUT2 #(
+    .INIT(4'h8)) 
+    p_reg_reg_i_34__0
        (.I0(p_0_in),
-        .I1(p_reg_reg_2[22]),
-        .I2(Q[1]),
-        .I3(grp_fu_801_p3[34]),
-        .O(p_reg_reg_i_34_n_2));
+        .I1(Q[1]),
+        .O(p_reg_reg_i_34__0_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_35
        (.I0(p_0_in),
-        .I1(p_reg_reg_2[21]),
+        .I1(p_reg_reg_2[22]),
         .I2(Q[1]),
-        .I3(grp_fu_801_p3[33]),
+        .I3(grp_fu_801_p3[34]),
         .O(p_reg_reg_i_35_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_36
        (.I0(p_0_in),
-        .I1(p_reg_reg_2[20]),
+        .I1(p_reg_reg_2[21]),
         .I2(Q[1]),
-        .I3(grp_fu_801_p3[32]),
+        .I3(grp_fu_801_p3[33]),
         .O(p_reg_reg_i_36_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_37
        (.I0(p_0_in),
+        .I1(p_reg_reg_2[20]),
+        .I2(Q[1]),
+        .I3(grp_fu_801_p3[32]),
+        .O(p_reg_reg_i_37_n_2));
+  LUT4 #(
+    .INIT(16'h5CAC)) 
+    p_reg_reg_i_38
+       (.I0(p_0_in),
         .I1(p_reg_reg_2[19]),
         .I2(Q[1]),
         .I3(grp_fu_801_p3[31]),
-        .O(p_reg_reg_i_37_n_2));
-  LUT2 #(
-    .INIT(4'h8)) 
-    p_reg_reg_i_38
-       (.I0(p_0_in),
-        .I1(Q[1]),
         .O(p_reg_reg_i_38_n_2));
   LUT2 #(
     .INIT(4'h8)) 
@@ -80185,9 +80233,9 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_31
        (.CI(p_reg_reg_i_5_n_2),
         .CO({p_reg_reg_i_4_n_2,p_reg_reg_i_4_n_3,p_reg_reg_i_4_n_4,p_reg_reg_i_4_n_5}),
         .CYINIT(1'b0),
-        .DI({p_reg_reg_i_38_n_2,p_reg_reg_i_39_n_2,p_reg_reg_i_40_n_2,p_reg_reg_i_41__0_n_2}),
+        .DI({p_reg_reg_i_39_n_2,p_reg_reg_i_40_n_2,p_reg_reg_i_41__0_n_2,p_reg_reg_i_42__0_n_2}),
         .O(A[18:15]),
-        .S({p_reg_reg_i_42_n_2,p_reg_reg_i_43_n_2,p_reg_reg_i_44_n_2,p_reg_reg_i_45_n_2}));
+        .S({p_reg_reg_i_43_n_2,p_reg_reg_i_44_n_2,p_reg_reg_i_45_n_2,p_reg_reg_i_46_n_2}));
   LUT2 #(
     .INIT(4'h8)) 
     p_reg_reg_i_40
@@ -80200,43 +80248,43 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_31
        (.I0(p_0_in),
         .I1(Q[1]),
         .O(p_reg_reg_i_41__0_n_2));
-  LUT4 #(
-    .INIT(16'h5CAC)) 
-    p_reg_reg_i_42
+  LUT2 #(
+    .INIT(4'h8)) 
+    p_reg_reg_i_42__0
        (.I0(p_0_in),
-        .I1(p_reg_reg_2[18]),
-        .I2(Q[1]),
-        .I3(grp_fu_801_p3[30]),
-        .O(p_reg_reg_i_42_n_2));
+        .I1(Q[1]),
+        .O(p_reg_reg_i_42__0_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_43
        (.I0(p_0_in),
-        .I1(p_reg_reg_2[17]),
+        .I1(p_reg_reg_2[18]),
         .I2(Q[1]),
-        .I3(grp_fu_801_p3[29]),
+        .I3(grp_fu_801_p3[30]),
         .O(p_reg_reg_i_43_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_44
        (.I0(p_0_in),
-        .I1(p_reg_reg_2[16]),
+        .I1(p_reg_reg_2[17]),
         .I2(Q[1]),
-        .I3(grp_fu_801_p3[28]),
+        .I3(grp_fu_801_p3[29]),
         .O(p_reg_reg_i_44_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_45
        (.I0(p_0_in),
+        .I1(p_reg_reg_2[16]),
+        .I2(Q[1]),
+        .I3(grp_fu_801_p3[28]),
+        .O(p_reg_reg_i_45_n_2));
+  LUT4 #(
+    .INIT(16'h5CAC)) 
+    p_reg_reg_i_46
+       (.I0(p_0_in),
         .I1(p_reg_reg_2[15]),
         .I2(Q[1]),
         .I3(grp_fu_801_p3[27]),
-        .O(p_reg_reg_i_45_n_2));
-  LUT2 #(
-    .INIT(4'h8)) 
-    p_reg_reg_i_46
-       (.I0(p_0_in),
-        .I1(Q[1]),
         .O(p_reg_reg_i_46_n_2));
   LUT2 #(
     .INIT(4'h8)) 
@@ -80250,44 +80298,50 @@ module design_1_imu_snn_0_0_imu_snn_mac_muladd_24s_12ns_36s_36_4_1_DSP48_0_31
        (.I0(p_0_in),
         .I1(Q[1]),
         .O(p_reg_reg_i_48__0_n_2));
-  LUT4 #(
-    .INIT(16'h5CAC)) 
-    p_reg_reg_i_49
+  LUT2 #(
+    .INIT(4'h8)) 
+    p_reg_reg_i_49__0
        (.I0(p_0_in),
-        .I1(p_reg_reg_2[14]),
-        .I2(Q[1]),
-        .I3(grp_fu_801_p3[26]),
-        .O(p_reg_reg_i_49_n_2));
+        .I1(Q[1]),
+        .O(p_reg_reg_i_49__0_n_2));
   CARRY4 p_reg_reg_i_5
        (.CI(1'b0),
         .CO({p_reg_reg_i_5_n_2,p_reg_reg_i_5_n_3,p_reg_reg_i_5_n_4,p_reg_reg_i_5_n_5}),
         .CYINIT(1'b0),
-        .DI({p_reg_reg_i_46_n_2,p_reg_reg_i_47_n_2,p_reg_reg_i_48__0_n_2,1'b0}),
+        .DI({p_reg_reg_i_47_n_2,p_reg_reg_i_48__0_n_2,p_reg_reg_i_49__0_n_2,1'b0}),
         .O(A[14:11]),
-        .S({p_reg_reg_i_49_n_2,p_reg_reg_i_50_n_2,p_reg_reg_i_51_n_2,p_reg_reg_i_52_n_2}));
+        .S({p_reg_reg_i_50_n_2,p_reg_reg_i_51_n_2,p_reg_reg_i_52_n_2,p_reg_reg_i_53_n_2}));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_50
        (.I0(p_0_in),
-        .I1(p_reg_reg_2[13]),
+        .I1(p_reg_reg_2[14]),
         .I2(Q[1]),
-        .I3(grp_fu_801_p3[25]),
+        .I3(grp_fu_801_p3[26]),
         .O(p_reg_reg_i_50_n_2));
   LUT4 #(
     .INIT(16'h5CAC)) 
     p_reg_reg_i_51
        (.I0(p_0_in),
+        .I1(p_reg_reg_2[13]),
+        .I2(Q[1]),
+        .I3(grp_fu_801_p3[25]),
+        .O(p_reg_reg_i_51_n_2));
+  LUT4 #(
+    .INIT(16'h5CAC)) 
+    p_reg_reg_i_52
+       (.I0(p_0_in),
         .I1(p_reg_reg_2[12]),
         .I2(Q[1]),
         .I3(grp_fu_801_p3[24]),
-        .O(p_reg_reg_i_51_n_2));
+        .O(p_reg_reg_i_52_n_2));
   LUT3 #(
     .INIT(8'hB8)) 
-    p_reg_reg_i_52
+    p_reg_reg_i_53
        (.I0(grp_fu_801_p3[23]),
         .I1(Q[1]),
         .I2(p_reg_reg_2[11]),
-        .O(p_reg_reg_i_52_n_2));
+        .O(p_reg_reg_i_53_n_2));
   LUT3 #(
     .INIT(8'hB8)) 
     p_reg_reg_i_6

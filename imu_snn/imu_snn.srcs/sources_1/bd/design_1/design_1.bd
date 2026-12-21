@@ -2337,7 +2337,7 @@
       },
       "imu_snn_0": {
         "vlnv": "xilinx.com:hls:imu_snn:1.0",
-        "ip_revision": "2114919594",
+        "ip_revision": "2114925374",
         "xci_name": "design_1_imu_snn_0_0",
         "xci_path": "ip/design_1_imu_snn_0_0/design_1_imu_snn_0_0.xci",
         "inst_hier_path": "imu_snn_0",

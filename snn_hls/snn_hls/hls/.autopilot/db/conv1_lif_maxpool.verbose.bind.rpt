@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'conv1_lif_maxpool'
 ================================================================
-* Date:           Wed Dec 16 13:53:06 2026
+* Date:           Sun Dec 20 14:10:39 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        snn_hls
@@ -132,8 +132,8 @@ ST_2 : Operation 41 [1/1] (1.78ns)   --->   "%icmp_ln52 = icmp_eq  i5 %oc_3, i5 
 ST_2 : Operation 42 [1/1] (1.78ns)   --->   "%add_ln52 = add i5 %oc_3, i5 1" [imu_snn.cpp:52]   --->   Operation 42 'add' 'add_ln52' <Predicate = true> <Delay = 1.78> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.78> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
 ST_2 : Operation 43 [1/1] (0.00ns)   --->   "%br_ln52 = br i1 %icmp_ln52, void %for.body.split, void %for.end54" [imu_snn.cpp:52]   --->   Operation 43 'br' 'br_ln52' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 44 [1/1] (0.00ns)   --->   "%zext_ln52 = zext i5 %oc_3" [imu_snn.cpp:52]   --->   Operation 44 'zext' 'zext_ln52' <Predicate = (!icmp_ln52)> <Delay = 0.00>
-ST_2 : Operation 45 [1/1] (0.00ns)   --->   "%weights_CONV1_B_addr = getelementptr i9 %weights_CONV1_B, i64 0, i64 %zext_ln52" [imu_snn.cpp:61]   --->   Operation 45 'getelementptr' 'weights_CONV1_B_addr' <Predicate = (!icmp_ln52)> <Delay = 0.00>
-ST_2 : Operation 46 [2/2] (2.32ns)   --->   "%weights_CONV1_B_load = load i4 %weights_CONV1_B_addr" [imu_snn.cpp:61]   --->   Operation 46 'load' 'weights_CONV1_B_load' <Predicate = (!icmp_ln52)> <Delay = 2.32> <CoreInst = "ROM">   --->   Core 94 'ROM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 9> <Depth = 16> <ROM>
+ST_2 : Operation 45 [1/1] (0.00ns)   --->   "%weights_CONV1_B_addr = getelementptr i8 %weights_CONV1_B, i64 0, i64 %zext_ln52" [imu_snn.cpp:61]   --->   Operation 45 'getelementptr' 'weights_CONV1_B_addr' <Predicate = (!icmp_ln52)> <Delay = 0.00>
+ST_2 : Operation 46 [2/2] (2.32ns)   --->   "%weights_CONV1_B_load = load i4 %weights_CONV1_B_addr" [imu_snn.cpp:61]   --->   Operation 46 'load' 'weights_CONV1_B_load' <Predicate = (!icmp_ln52)> <Delay = 2.32> <CoreInst = "ROM">   --->   Core 94 'ROM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 16> <ROM>
 ST_2 : Operation 47 [1/1] (0.00ns)   --->   "%ret_ln83 = ret" [imu_snn.cpp:83]   --->   Operation 47 'ret' 'ret_ln83' <Predicate = (icmp_ln52)> <Delay = 0.00>
 
 State 3 <SV = 2> <Delay = 2.32>
@@ -144,8 +144,8 @@ ST_3 : Operation 51 [1/1] (0.00ns)   --->   "%zext_ln68 = zext i7 %tmp" [imu_snn
 ST_3 : Operation 52 [1/1] (1.91ns)   --->   "%sub_ln68 = sub i8 %p_shl, i8 %zext_ln68" [imu_snn.cpp:68]   --->   Operation 52 'sub' 'sub_ln68' <Predicate = true> <Delay = 1.91> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.91> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
 ST_3 : Operation 53 [1/1] (0.00ns)   --->   "%speclooptripcount_ln52 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 16, i64 16, i64 16" [imu_snn.cpp:52]   --->   Operation 53 'speclooptripcount' 'speclooptripcount_ln52' <Predicate = true> <Delay = 0.00>
 ST_3 : Operation 54 [1/1] (0.00ns)   --->   "%specloopname_ln52 = specloopname void @_ssdm_op_SpecLoopName, void @empty_27" [imu_snn.cpp:52]   --->   Operation 54 'specloopname' 'specloopname_ln52' <Predicate = true> <Delay = 0.00>
-ST_3 : Operation 55 [1/2] ( I:2.32ns O:2.32ns )   --->   "%weights_CONV1_B_load = load i4 %weights_CONV1_B_addr" [imu_snn.cpp:61]   --->   Operation 55 'load' 'weights_CONV1_B_load' <Predicate = true> <Delay = 2.32> <CoreInst = "ROM">   --->   Core 94 'ROM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 9> <Depth = 16> <ROM>
-ST_3 : Operation 56 [1/1] (0.00ns)   --->   "%acc = bitconcatenate i13 @_ssdm_op_BitConcatenate.i13.i9.i4, i9 %weights_CONV1_B_load, i4 0" [imu_snn.cpp:61]   --->   Operation 56 'bitconcatenate' 'acc' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 55 [1/2] ( I:2.32ns O:2.32ns )   --->   "%weights_CONV1_B_load = load i4 %weights_CONV1_B_addr" [imu_snn.cpp:61]   --->   Operation 55 'load' 'weights_CONV1_B_load' <Predicate = true> <Delay = 2.32> <CoreInst = "ROM">   --->   Core 94 'ROM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 16> <ROM>
+ST_3 : Operation 56 [1/1] (0.00ns)   --->   "%acc = bitconcatenate i12 @_ssdm_op_BitConcatenate.i12.i8.i4, i8 %weights_CONV1_B_load, i4 0" [imu_snn.cpp:61]   --->   Operation 56 'bitconcatenate' 'acc' <Predicate = true> <Delay = 0.00>
 ST_3 : Operation 57 [1/1] (1.58ns)   --->   "%br_ln55 = br void %VITIS_LOOP_59_3" [imu_snn.cpp:55]   --->   Operation 57 'br' 'br_ln55' <Predicate = true> <Delay = 1.58>
 
 State 4 <SV = 3> <Delay = 3.41>
@@ -242,12 +242,12 @@ ST_14 : Operation 127 [1/1] (0.00ns)   --->   "%trunc_ln61 = trunc i3 %urem_ln61
 ST_14 : Operation 128 [1/1] (0.97ns)   --->   "%xor_ln67 = xor i1 %tmp_18, i1 1" [imu_snn.cpp:67]   --->   Operation 128 'xor' 'xor_ln67' <Predicate = true> <Delay = 0.97> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.97> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
 ST_14 : Operation 129 [1/1] (0.97ns)   --->   "%xor_ln67_1 = xor i1 %tmp_19, i1 1" [imu_snn.cpp:67]   --->   Operation 129 'xor' 'xor_ln67_1' <Predicate = true> <Delay = 0.97> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.97> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
 ST_14 : Operation 130 [1/1] (0.97ns)   --->   "%xor_ln67_2 = xor i1 %tmp_20, i1 1" [imu_snn.cpp:67]   --->   Operation 130 'xor' 'xor_ln67_2' <Predicate = true> <Delay = 0.97> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.97> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
-ST_14 : Operation 131 [2/2] (1.58ns)   --->   "%call_ln61 = call void @conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, i13 %acc, i8 %sub_ln68, i7 %udiv_ln2_cast, i7 %udiv_ln67_1_cast, i4 %udiv_ln_cast, i4 %udiv_ln67_2_cast, i4 %udiv_ln67_3_cast, i3 %trunc_ln61, i1 %xor_ln67, i1 %icmp_ln67, i1 %xor_ln67_1, i1 %xor_ln67_2, i24 %acc_03_loc, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4" [imu_snn.cpp:61]   --->   Operation 131 'call' 'call_ln61' <Predicate = true> <Delay = 1.58> <CoreType = "Generic">   --->   Generic Core
+ST_14 : Operation 131 [2/2] (1.58ns)   --->   "%call_ln61 = call void @conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, i12 %acc, i8 %sub_ln68, i7 %udiv_ln2_cast, i7 %udiv_ln67_1_cast, i4 %udiv_ln_cast, i4 %udiv_ln67_2_cast, i4 %udiv_ln67_3_cast, i3 %trunc_ln61, i1 %xor_ln67, i1 %icmp_ln67, i1 %xor_ln67_1, i1 %xor_ln67_2, i24 %acc_03_loc, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4" [imu_snn.cpp:61]   --->   Operation 131 'call' 'call_ln61' <Predicate = true> <Delay = 1.58> <CoreType = "Generic">   --->   Generic Core
 ST_14 : Operation 132 [1/1] (0.00ns)   --->   "%sext_ln73 = sext i24 %mem" [imu_snn.cpp:73]   --->   Operation 132 'sext' 'sext_ln73' <Predicate = true> <Delay = 0.00>
 ST_14 : Operation 133 [3/3] (1.05ns) (grouped into DSP with root node add_ln73)   --->   "%mul_ln73 = mul i36 %sext_ln73, i36 3472" [imu_snn.cpp:73]   --->   Operation 133 'mul' 'mul_ln73' <Predicate = true> <Delay = 1.05> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
 
 State 15 <SV = 14> <Delay = 1.05>
-ST_15 : Operation 134 [1/2] (0.00ns)   --->   "%call_ln61 = call void @conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, i13 %acc, i8 %sub_ln68, i7 %udiv_ln2_cast, i7 %udiv_ln67_1_cast, i4 %udiv_ln_cast, i4 %udiv_ln67_2_cast, i4 %udiv_ln67_3_cast, i3 %trunc_ln61, i1 %xor_ln67, i1 %icmp_ln67, i1 %xor_ln67_1, i1 %xor_ln67_2, i24 %acc_03_loc, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4" [imu_snn.cpp:61]   --->   Operation 134 'call' 'call_ln61' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_15 : Operation 134 [1/2] (0.00ns)   --->   "%call_ln61 = call void @conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4, i12 %acc, i8 %sub_ln68, i7 %udiv_ln2_cast, i7 %udiv_ln67_1_cast, i4 %udiv_ln_cast, i4 %udiv_ln67_2_cast, i4 %udiv_ln67_3_cast, i3 %trunc_ln61, i1 %xor_ln67, i1 %icmp_ln67, i1 %xor_ln67_1, i1 %xor_ln67_2, i24 %acc_03_loc, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4" [imu_snn.cpp:61]   --->   Operation 134 'call' 'call_ln61' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 ST_15 : Operation 135 [2/3] (1.05ns) (grouped into DSP with root node add_ln73)   --->   "%mul_ln73 = mul i36 %sext_ln73, i36 3472" [imu_snn.cpp:73]   --->   Operation 135 'mul' 'mul_ln73' <Predicate = true> <Delay = 1.05> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
 
 State 16 <SV = 15> <Delay = 2.10>
@@ -841,7 +841,7 @@ br_ln55                                                     (br               ) 
 <pin id="81" dir="1" index="0" bw="1" slack="0"/>
 </pin_list>
 <bind>
-<StgValue><ssdm name="_ssdm_op_BitConcatenate.i13.i9.i4"/></StgValue>
+<StgValue><ssdm name="_ssdm_op_BitConcatenate.i12.i8.i4"/></StgValue>
 </bind>
 </comp>
 
@@ -1267,7 +1267,7 @@ br_ln55                                                     (br               ) 
 
 <comp id="180" class="1004" name="weights_CONV1_B_addr_gep_fu_180">
 <pin_list>
-<pin id="181" dir="0" index="0" bw="9" slack="0"/>
+<pin id="181" dir="0" index="0" bw="8" slack="0"/>
 <pin id="182" dir="0" index="1" bw="1" slack="0"/>
 <pin id="183" dir="0" index="2" bw="5" slack="0"/>
 <pin id="184" dir="1" index="3" bw="4" slack="0"/>
@@ -1281,9 +1281,9 @@ br_ln55                                                     (br               ) 
 <comp id="187" class="1004" name="grp_access_fu_187">
 <pin_list>
 <pin id="188" dir="0" index="0" bw="4" slack="0"/>
-<pin id="189" dir="0" index="1" bw="9" slack="2147483647"/>
+<pin id="189" dir="0" index="1" bw="8" slack="2147483647"/>
 <pin id="190" dir="0" index="2" bw="0" slack="2147483647"/>
-<pin id="191" dir="1" index="3" bw="9" slack="0"/>
+<pin id="191" dir="1" index="3" bw="8" slack="0"/>
 </pin_list>
 <bind>
 <opcode="load(27) " fcode="load"/>
@@ -1528,7 +1528,7 @@ br_ln55                                                     (br               ) 
 <comp id="317" class="1004" name="grp_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_fu_317">
 <pin_list>
 <pin id="318" dir="0" index="0" bw="0" slack="0"/>
-<pin id="319" dir="0" index="1" bw="13" slack="11"/>
+<pin id="319" dir="0" index="1" bw="12" slack="11"/>
 <pin id="320" dir="0" index="2" bw="8" slack="11"/>
 <pin id="321" dir="0" index="3" bw="7" slack="1"/>
 <pin id="322" dir="0" index="4" bw="7" slack="1"/>
@@ -1743,10 +1743,10 @@ br_ln55                                                     (br               ) 
 
 <comp id="441" class="1004" name="acc_fu_441">
 <pin_list>
-<pin id="442" dir="0" index="0" bw="13" slack="0"/>
-<pin id="443" dir="0" index="1" bw="9" slack="0"/>
+<pin id="442" dir="0" index="0" bw="12" slack="0"/>
+<pin id="443" dir="0" index="1" bw="8" slack="0"/>
 <pin id="444" dir="0" index="2" bw="1" slack="0"/>
-<pin id="445" dir="1" index="3" bw="13" slack="11"/>
+<pin id="445" dir="1" index="3" bw="12" slack="11"/>
 </pin_list>
 <bind>
 <opcode="bitconcatenate(1004) " fcode="bitconcatenate"/>
@@ -2563,8 +2563,8 @@ br_ln55                                                     (br               ) 
 
 <comp id="862" class="1005" name="acc_reg_862">
 <pin_list>
-<pin id="863" dir="0" index="0" bw="13" slack="11"/>
-<pin id="864" dir="1" index="1" bw="13" slack="11"/>
+<pin id="863" dir="0" index="0" bw="12" slack="11"/>
+<pin id="864" dir="1" index="1" bw="12" slack="11"/>
 </pin_list>
 <bind>
 <opset="acc "/>
@@ -3657,7 +3657,7 @@ N/A
 |                            |   FF   |
 +----------------------------+--------+
 |     acc_03_loc_reg_825     |   24   |
-|         acc_reg_862        |   13   |
+|         acc_reg_862        |   12   |
 |     add_ln52_1_reg_839     |    8   |
 |      add_ln52_reg_847      |    5   |
 |      add_ln55_reg_870      |    6   |
@@ -3703,7 +3703,7 @@ N/A
 |     zext_ln67_8_reg_942    |   129  |
 |      zext_ln67_reg_937     |   129  |
 +----------------------------+--------+
-|            Total           |   607  |
+|            Total           |   606  |
 +----------------------------+--------+
 
 * Multiplexer (MUX) list: 
@@ -3735,7 +3735,7 @@ N/A
 |  Function |   33   |   46   |  1563  |  2132  |
 |   Memory  |    -   |    -   |    -   |    -   |
 |Multiplexer|    -   |   19   |    0   |   113  |
-|  Register |    -   |    -   |   607  |    -   |
+|  Register |    -   |    -   |   606  |    -   |
 +-----------+--------+--------+--------+--------+
-|   Total   |   33   |   66   |  2170  |  2245  |
+|   Total   |   33   |   66   |  2169  |  2245  |
 +-----------+--------+--------+--------+--------+

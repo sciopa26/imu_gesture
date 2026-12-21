@@ -1,7 +1,7 @@
 {
   "0": {
     "basicblocks": 11,
-    "calls": "1 3 4 2",
+    "calls": "4 2 1 3",
     "control_depth": 2,
     "def_use_depth": 3,
     "file": "imu_cnn.cpp",
@@ -16,24 +16,42 @@
     "total_instructions": 1734
   },
   "1": {
-    "basicblocks": 21,
+    "basicblocks": 11,
     "calls": "",
     "control_depth": 4,
-    "def_use_depth": 18,
+    "def_use_depth": 12,
     "file": "imu_cnn.cpp",
-    "fileloc": 19,
-    "instructions": 197,
+    "fileloc": 95,
+    "instructions": 97,
     "loads": {
-      "G": 31
+      "G": 13
     },
-    "memory_accesses": 30,
-    "name": "conv1_relu_maxpool",
+    "memory_accesses": 12,
+    "name": "conv3_relu",
+    "stores": {
+      "G": 1
+    },
+    "total_instructions": 97
+  },
+  "2": {
+    "basicblocks": 17,
+    "calls": "",
+    "control_depth": 4,
+    "def_use_depth": 12,
+    "file": "imu_cnn.cpp",
+    "fileloc": 57,
+    "instructions": 128,
+    "loads": {
+      "G": 13
+    },
+    "memory_accesses": 12,
+    "name": "conv2_relu_maxpool",
     "stores": {
       "G": 3
     },
-    "total_instructions": 197
+    "total_instructions": 128
   },
-  "2": {
+  "3": {
     "basicblocks": 318,
     "calls": "",
     "control_depth": 4,
@@ -52,40 +70,22 @@
     },
     "total_instructions": 1209
   },
-  "3": {
-    "basicblocks": 17,
+  "4": {
+    "basicblocks": 21,
     "calls": "",
     "control_depth": 4,
-    "def_use_depth": 12,
+    "def_use_depth": 18,
     "file": "imu_cnn.cpp",
-    "fileloc": 57,
-    "instructions": 128,
+    "fileloc": 19,
+    "instructions": 197,
     "loads": {
-      "G": 13
+      "G": 31
     },
-    "memory_accesses": 12,
-    "name": "conv2_relu_maxpool",
+    "memory_accesses": 30,
+    "name": "conv1_relu_maxpool",
     "stores": {
       "G": 3
     },
-    "total_instructions": 128
-  },
-  "4": {
-    "basicblocks": 11,
-    "calls": "",
-    "control_depth": 4,
-    "def_use_depth": 12,
-    "file": "imu_cnn.cpp",
-    "fileloc": 95,
-    "instructions": 97,
-    "loads": {
-      "G": 13
-    },
-    "memory_accesses": 12,
-    "name": "conv3_relu",
-    "stores": {
-      "G": 1
-    },
-    "total_instructions": 97
+    "total_instructions": 197
   }
 }

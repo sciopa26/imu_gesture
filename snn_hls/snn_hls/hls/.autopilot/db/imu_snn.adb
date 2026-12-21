@@ -3772,11 +3772,11 @@
             </item>
             <item>
               <first>FF</first>
-              <second>1008</second>
+              <second>1006</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>1919</second>
+              <second>1918</second>
             </item>
           </second>
         </item>

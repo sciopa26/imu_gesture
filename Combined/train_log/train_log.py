@@ -15,9 +15,12 @@ ALL_KEYS = ["t"] + CHANNELS
 
 
 def get_next_index(out_dir: Path, class_name: str) -> int:
-    pattern = re.compile(rf"^{re.escape(class_name)}_(\d+)\.csv$")
+    """Return max numeric suffix + 1 for existing '<class_name>_<N>.csv' files."""
+    pattern = re.compile(rf"^{re.escape(class_name)}_(\d+)\.csv$", re.IGNORECASE)
     max_idx = 0
-    for f in out_dir.glob(f"{class_name}_*.csv"):
+    for f in out_dir.iterdir():
+        if not f.is_file():
+            continue
         m = pattern.match(f.name)
         if m:
             max_idx = max(max_idx, int(m.group(1)))
@@ -115,7 +118,7 @@ def main() -> None:
     )
     parser.add_argument(
         "class_name",
-        help="Gesture class name (e.g., square, circle, inf, tri)",
+        help="Gesture class name or folder path (e.g., square, dataset/square)",
     )
     parser.add_argument(
         "-u", "--url",
@@ -124,15 +127,20 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    class_name = args.class_name.strip()
-    out_dir = Path(class_name)
+    out_dir = Path(args.class_name.strip())
+    class_name = out_dir.resolve().name
+    folder_existed = out_dir.exists()
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    # TODO: If you also store CSVs with a different prefix or zero-padding width
+    #       (e.g., '_001.csv'), extend get_next_index() to parse that format too.
     file_idx = get_next_index(out_dir, class_name)
+    status = "existing folder" if folder_existed else "new folder"
+
     recorder = PhyphoxRecorder(args.url)
     recorder.start_background_poll()
 
-    print(f"Target folder : '{out_dir.resolve()}'")
+    print(f"Target folder : '{out_dir.resolve()}' ({status}, starting at #{file_idx:02d})")
     print(f"phyphox URL   : {args.url}")
     print("Make sure PLAY is active in phyphox. Press Ctrl+C to quit.\n")
 

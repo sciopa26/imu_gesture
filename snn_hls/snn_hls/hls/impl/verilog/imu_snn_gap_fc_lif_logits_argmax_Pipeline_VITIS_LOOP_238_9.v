@@ -115,7 +115,7 @@ reg    ap_condition_exit_pp0_iter0_stage0;
 wire    ap_loop_exit_ready;
 reg    ap_ready_int;
 wire   [7:0] weights_FC2_W_address0;
-wire  signed [8:0] weights_FC2_W_q0;
+wire  signed [9:0] weights_FC2_W_q0;
 wire    ap_block_pp0_stage0_11001;
 reg   [5:0] i_1_reg_682;
 reg   [0:0] icmp_ln238_reg_687;
@@ -204,7 +204,7 @@ initial begin
 end
 
 imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R #(
-    .DataWidth( 9 ),
+    .DataWidth( 10 ),
     .AddressRange( 160 ),
     .AddressWidth( 8 ))
 weights_FC2_W_U(
@@ -323,14 +323,14 @@ sparsemux_65_5_16_1_1_U440(
     .dout(tmp_4_fu_453_p67)
 );
 
-imu_snn_mac_muladd_16s_9s_28s_28_4_1 #(
+imu_snn_mac_muladd_16s_10s_28s_28_4_1 #(
     .ID( 1 ),
     .NUM_STAGE( 4 ),
     .din0_WIDTH( 16 ),
-    .din1_WIDTH( 9 ),
+    .din1_WIDTH( 10 ),
     .din2_WIDTH( 28 ),
     .dout_WIDTH( 28 ))
-mac_muladd_16s_9s_28s_28_4_1_U441(
+mac_muladd_16s_10s_28s_28_4_1_U441(
     .clk(ap_clk),
     .reset(ap_rst),
     .din0(tmp_4_reg_691_pp0_iter1_reg),

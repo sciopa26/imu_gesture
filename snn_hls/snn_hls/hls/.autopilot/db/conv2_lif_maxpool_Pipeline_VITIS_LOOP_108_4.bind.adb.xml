@@ -906,9 +906,9 @@ VITIS_LOOP_110_5.split_ifconv:4 %zext_ln113_2 = zext i9 %add_ln113
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="48" bw="9" op_0_bw="9" op_1_bw="64" op_2_bw="64">
+<Node id="48" bw="9" op_0_bw="10" op_1_bw="64" op_2_bw="64">
 <![CDATA[
-VITIS_LOOP_110_5.split_ifconv:5 %p_ZN7weights7CONV2_WE_0_addr = getelementptr i9 %p_ZN7weights7CONV2_WE_0, i64 0, i64 %zext_ln113_2
+VITIS_LOOP_110_5.split_ifconv:5 %p_ZN7weights7CONV2_WE_0_addr = getelementptr i10 %p_ZN7weights7CONV2_WE_0, i64 0, i64 %zext_ln113_2
 
 ]]></Node>
 <StgValue><ssdm name="p_ZN7weights7CONV2_WE_0_addr"/></StgValue>
@@ -1014,7 +1014,7 @@ VITIS_LOOP_110_5.split_ifconv:30 %tmp = sparsemux i1 @_ssdm_op_SparseMux.ap_auto
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="74" bw="9" op_0_bw="9">
+<Node id="74" bw="10" op_0_bw="9">
 <![CDATA[
 VITIS_LOOP_110_5.split_ifconv:31 %p_ZN7weights7CONV2_WE_0_load = load i9 %p_ZN7weights7CONV2_WE_0_addr
 
@@ -1188,7 +1188,7 @@ VITIS_LOOP_110_5.split_ifconv:49 %p_ZN7weights7CONV2_WE_2_load = load i9 %p_ZN7w
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="74" bw="9" op_0_bw="9">
+<Node id="74" bw="10" op_0_bw="9">
 <![CDATA[
 VITIS_LOOP_110_5.split_ifconv:31 %p_ZN7weights7CONV2_WE_0_load = load i9 %p_ZN7weights7CONV2_WE_0_addr
 
@@ -1203,9 +1203,9 @@ VITIS_LOOP_110_5.split_ifconv:31 %p_ZN7weights7CONV2_WE_0_load = load i9 %p_ZN7w
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="75" bw="13" op_0_bw="13" op_1_bw="9" op_2_bw="4">
+<Node id="75" bw="14" op_0_bw="14" op_1_bw="10" op_2_bw="4">
 <![CDATA[
-VITIS_LOOP_110_5.split_ifconv:32 %shl_ln5 = bitconcatenate i13 @_ssdm_op_BitConcatenate.i13.i9.i4, i9 %p_ZN7weights7CONV2_WE_0_load, i4 0
+VITIS_LOOP_110_5.split_ifconv:32 %shl_ln5 = bitconcatenate i14 @_ssdm_op_BitConcatenate.i14.i10.i4, i10 %p_ZN7weights7CONV2_WE_0_load, i4 0
 
 ]]></Node>
 <StgValue><ssdm name="shl_ln5"/></StgValue>
@@ -1218,9 +1218,9 @@ VITIS_LOOP_110_5.split_ifconv:32 %shl_ln5 = bitconcatenate i13 @_ssdm_op_BitConc
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="76" bw="24" op_0_bw="13">
+<Node id="76" bw="24" op_0_bw="14">
 <![CDATA[
-VITIS_LOOP_110_5.split_ifconv:33 %sext_ln113 = sext i13 %shl_ln5
+VITIS_LOOP_110_5.split_ifconv:33 %sext_ln113 = sext i14 %shl_ln5
 
 ]]></Node>
 <StgValue><ssdm name="sext_ln113"/></StgValue>
@@ -1952,7 +1952,7 @@ VITIS_LOOP_110_5.split_ifconv:59 %br_ln108 = br void %VITIS_LOOP_110_5
 </dataflow>
 <dataflow id="317" from="p_ZN7weights7CONV2_WE_0_addr" to="p_ZN7weights7CONV2_WE_0_load" fromId="64" toId="82">
 </dataflow>
-<dataflow id="319" from="_ssdm_op_BitConcatenate.i13.i9.i4" to="shl_ln5" fromId="318" toId="83">
+<dataflow id="319" from="_ssdm_op_BitConcatenate.i14.i10.i4" to="shl_ln5" fromId="318" toId="83">
 </dataflow>
 <dataflow id="320" from="p_ZN7weights7CONV2_WE_0_load" to="shl_ln5" fromId="82" toId="83">
 </dataflow>
@@ -1972,101 +1972,101 @@ VITIS_LOOP_110_5.split_ifconv:59 %br_ln108 = br void %VITIS_LOOP_110_5
 </dataflow>
 <dataflow id="330" from="p_ZN7weights7CONV2_WE_1_addr" to="p_ZN7weights7CONV2_WE_1_load" fromId="65" toId="87">
 </dataflow>
-<dataflow id="331" from="_ssdm_op_BitConcatenate.i13.i9.i4" to="shl_ln113_1" fromId="318" toId="88">
+<dataflow id="332" from="_ssdm_op_BitConcatenate.i13.i9.i4" to="shl_ln113_1" fromId="331" toId="88">
 </dataflow>
-<dataflow id="332" from="p_ZN7weights7CONV2_WE_1_load" to="shl_ln113_1" fromId="87" toId="88">
+<dataflow id="333" from="p_ZN7weights7CONV2_WE_1_load" to="shl_ln113_1" fromId="87" toId="88">
 </dataflow>
-<dataflow id="333" from="StgValue_321" to="shl_ln113_1" fromId="321" toId="88">
+<dataflow id="334" from="StgValue_321" to="shl_ln113_1" fromId="321" toId="88">
 </dataflow>
-<dataflow id="334" from="shl_ln113_1" to="sext_ln113_1" fromId="88" toId="89">
+<dataflow id="335" from="shl_ln113_1" to="sext_ln113_1" fromId="88" toId="89">
 </dataflow>
-<dataflow id="335" from="tmp_7" to="empty_83" fromId="75" toId="90">
+<dataflow id="336" from="tmp_7" to="empty_83" fromId="75" toId="90">
 </dataflow>
-<dataflow id="336" from="sext_ln113_1" to="empty_83" fromId="89" toId="90">
+<dataflow id="337" from="sext_ln113_1" to="empty_83" fromId="89" toId="90">
 </dataflow>
-<dataflow id="337" from="StgValue_328" to="empty_83" fromId="328" toId="90">
+<dataflow id="338" from="StgValue_328" to="empty_83" fromId="328" toId="90">
 </dataflow>
-<dataflow id="338" from="empty_83" to="acc_9" fromId="90" toId="91">
+<dataflow id="339" from="empty_83" to="acc_9" fromId="90" toId="91">
 </dataflow>
-<dataflow id="339" from="empty_82" to="acc_9" fromId="86" toId="91">
+<dataflow id="340" from="empty_82" to="acc_9" fromId="86" toId="91">
 </dataflow>
-<dataflow id="340" from="p_ZN7weights7CONV2_WE_2_addr" to="p_ZN7weights7CONV2_WE_2_load" fromId="66" toId="92">
+<dataflow id="341" from="p_ZN7weights7CONV2_WE_2_addr" to="p_ZN7weights7CONV2_WE_2_load" fromId="66" toId="92">
 </dataflow>
-<dataflow id="341" from="_ssdm_op_BitConcatenate.i13.i9.i4" to="shl_ln113_2" fromId="318" toId="93">
+<dataflow id="342" from="_ssdm_op_BitConcatenate.i13.i9.i4" to="shl_ln113_2" fromId="331" toId="93">
 </dataflow>
-<dataflow id="342" from="p_ZN7weights7CONV2_WE_2_load" to="shl_ln113_2" fromId="92" toId="93">
+<dataflow id="343" from="p_ZN7weights7CONV2_WE_2_load" to="shl_ln113_2" fromId="92" toId="93">
 </dataflow>
-<dataflow id="343" from="StgValue_321" to="shl_ln113_2" fromId="321" toId="93">
+<dataflow id="344" from="StgValue_321" to="shl_ln113_2" fromId="321" toId="93">
 </dataflow>
-<dataflow id="344" from="shl_ln113_2" to="sext_ln113_2" fromId="93" toId="94">
+<dataflow id="345" from="shl_ln113_2" to="sext_ln113_2" fromId="93" toId="94">
 </dataflow>
-<dataflow id="345" from="tmp_8" to="and_ln112_1" fromId="80" toId="95">
+<dataflow id="346" from="tmp_8" to="and_ln112_1" fromId="80" toId="95">
 </dataflow>
-<dataflow id="346" from="rev_read" to="and_ln112_1" fromId="11" toId="95">
+<dataflow id="347" from="rev_read" to="and_ln112_1" fromId="11" toId="95">
 </dataflow>
-<dataflow id="347" from="and_ln112_1" to="empty_84" fromId="95" toId="96">
+<dataflow id="348" from="and_ln112_1" to="empty_84" fromId="95" toId="96">
 </dataflow>
-<dataflow id="348" from="sext_ln113_2" to="empty_84" fromId="94" toId="96">
+<dataflow id="349" from="sext_ln113_2" to="empty_84" fromId="94" toId="96">
 </dataflow>
-<dataflow id="349" from="StgValue_328" to="empty_84" fromId="328" toId="96">
+<dataflow id="350" from="StgValue_328" to="empty_84" fromId="328" toId="96">
 </dataflow>
-<dataflow id="350" from="acc_03" to="acc_03_load" fromId="9" toId="97">
+<dataflow id="351" from="acc_03" to="acc_03_load" fromId="9" toId="97">
 </dataflow>
-<dataflow id="352" from="_ssdm_op_SpecPipeline" to="specpipeline_ln109" fromId="351" toId="98">
+<dataflow id="353" from="_ssdm_op_SpecPipeline" to="specpipeline_ln109" fromId="352" toId="98">
 </dataflow>
-<dataflow id="353" from="StgValue_138" to="specpipeline_ln109" fromId="138" toId="98">
+<dataflow id="354" from="StgValue_138" to="specpipeline_ln109" fromId="138" toId="98">
 </dataflow>
-<dataflow id="355" from="StgValue_354" to="specpipeline_ln109" fromId="354" toId="98">
+<dataflow id="356" from="StgValue_355" to="specpipeline_ln109" fromId="355" toId="98">
 </dataflow>
-<dataflow id="356" from="StgValue_354" to="specpipeline_ln109" fromId="354" toId="98">
+<dataflow id="357" from="StgValue_355" to="specpipeline_ln109" fromId="355" toId="98">
 </dataflow>
-<dataflow id="357" from="StgValue_354" to="specpipeline_ln109" fromId="354" toId="98">
+<dataflow id="358" from="StgValue_355" to="specpipeline_ln109" fromId="355" toId="98">
 </dataflow>
-<dataflow id="359" from="StgValue_358" to="specpipeline_ln109" fromId="358" toId="98">
+<dataflow id="360" from="StgValue_359" to="specpipeline_ln109" fromId="359" toId="98">
 </dataflow>
-<dataflow id="361" from="empty_28" to="specpipeline_ln109" fromId="360" toId="98">
+<dataflow id="362" from="empty_28" to="specpipeline_ln109" fromId="361" toId="98">
 </dataflow>
-<dataflow id="363" from="_ssdm_op_SpecLoopTripCount" to="speclooptripcount_ln106" fromId="362" toId="99">
+<dataflow id="364" from="_ssdm_op_SpecLoopTripCount" to="speclooptripcount_ln106" fromId="363" toId="99">
 </dataflow>
-<dataflow id="365" from="StgValue_364" to="speclooptripcount_ln106" fromId="364" toId="99">
+<dataflow id="366" from="StgValue_365" to="speclooptripcount_ln106" fromId="365" toId="99">
 </dataflow>
-<dataflow id="366" from="StgValue_364" to="speclooptripcount_ln106" fromId="364" toId="99">
+<dataflow id="367" from="StgValue_365" to="speclooptripcount_ln106" fromId="365" toId="99">
 </dataflow>
-<dataflow id="367" from="StgValue_364" to="speclooptripcount_ln106" fromId="364" toId="99">
+<dataflow id="368" from="StgValue_365" to="speclooptripcount_ln106" fromId="365" toId="99">
 </dataflow>
-<dataflow id="369" from="_ssdm_op_SpecLoopName" to="specloopname_ln108" fromId="368" toId="100">
+<dataflow id="370" from="_ssdm_op_SpecLoopName" to="specloopname_ln108" fromId="369" toId="100">
 </dataflow>
-<dataflow id="371" from="empty_11" to="specloopname_ln108" fromId="370" toId="100">
+<dataflow id="372" from="empty_11" to="specloopname_ln108" fromId="371" toId="100">
 </dataflow>
-<dataflow id="372" from="empty_84" to="acc_10" fromId="96" toId="101">
+<dataflow id="373" from="empty_84" to="acc_10" fromId="96" toId="101">
 </dataflow>
-<dataflow id="373" from="acc_9" to="acc_10" fromId="91" toId="101">
+<dataflow id="374" from="acc_9" to="acc_10" fromId="91" toId="101">
 </dataflow>
-<dataflow id="374" from="acc_10" to="acc" fromId="101" toId="102">
+<dataflow id="375" from="acc_10" to="acc" fromId="101" toId="102">
 </dataflow>
-<dataflow id="375" from="acc_03_load" to="acc" fromId="97" toId="102">
+<dataflow id="376" from="acc_03_load" to="acc" fromId="97" toId="102">
 </dataflow>
-<dataflow id="376" from="acc" to="store_ln106" fromId="102" toId="103">
+<dataflow id="377" from="acc" to="store_ln106" fromId="102" toId="103">
 </dataflow>
-<dataflow id="377" from="acc_03" to="store_ln106" fromId="9" toId="103">
+<dataflow id="378" from="acc_03" to="store_ln106" fromId="9" toId="103">
 </dataflow>
-<dataflow id="378" from="acc_03" to="acc_03_load_1" fromId="9" toId="105">
+<dataflow id="379" from="acc_03" to="acc_03_load_1" fromId="9" toId="105">
 </dataflow>
-<dataflow id="380" from="_ssdm_op_Write.ap_auto.i24P0A" to="write_ln0" fromId="379" toId="106">
+<dataflow id="381" from="_ssdm_op_Write.ap_auto.i24P0A" to="write_ln0" fromId="380" toId="106">
 </dataflow>
-<dataflow id="381" from="acc_03_out" to="write_ln0" fromId="131" toId="106">
+<dataflow id="382" from="acc_03_out" to="write_ln0" fromId="131" toId="106">
 </dataflow>
-<dataflow id="382" from="acc_03_load_1" to="write_ln0" fromId="105" toId="106">
+<dataflow id="383" from="acc_03_load_1" to="write_ln0" fromId="105" toId="106">
 </dataflow>
-<dataflow id="383" from="icmp_ln108" to="StgValue_2" fromId="30" toId="2">
+<dataflow id="384" from="icmp_ln108" to="StgValue_2" fromId="30" toId="2">
 </dataflow>
-<dataflow id="384" from="tmp_12" to="StgValue_3" fromId="13" toId="3">
+<dataflow id="385" from="tmp_12" to="StgValue_3" fromId="13" toId="3">
 </dataflow>
-<dataflow id="385" from="tmp_12" to="StgValue_4" fromId="13" toId="4">
+<dataflow id="386" from="tmp_12" to="StgValue_4" fromId="13" toId="4">
 </dataflow>
-<dataflow id="386" from="tmp_7" to="StgValue_5" fromId="75" toId="5">
+<dataflow id="387" from="tmp_7" to="StgValue_5" fromId="75" toId="5">
 </dataflow>
-<dataflow id="387" from="icmp_ln108" to="StgValue_5" fromId="30" toId="5">
+<dataflow id="388" from="icmp_ln108" to="StgValue_5" fromId="30" toId="5">
 </dataflow>
 </dataflows>
 

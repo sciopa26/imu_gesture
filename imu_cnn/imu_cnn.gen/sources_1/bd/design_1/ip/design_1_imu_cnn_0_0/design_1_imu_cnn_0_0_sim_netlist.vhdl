@@ -2,10 +2,10 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
--- Date        : Wed Dec 16 18:56:32 2026
+-- Date        : Wed Dec 16 18:56:30 2026
 -- Host        : daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0/design_1_imu_cnn_0_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_imu_cnn_0_0 -prefix
+--               design_1_imu_cnn_0_0_ design_1_imu_cnn_0_0_sim_netlist.vhdl
 -- Design      : design_1_imu_cnn_0_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -37,8 +37,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_control_s_axi_ram is
     p_0_in0_out : in STD_LOGIC_VECTOR ( 1 downto 0 );
     logits_out_address0 : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_control_s_axi_ram : entity is "imu_cnn_control_s_axi_ram";
 end design_1_imu_cnn_0_0_imu_cnn_control_s_axi_ram;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_control_s_axi_ram is
@@ -1807,8 +1805,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_R
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R : entity is "imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R is
@@ -2208,8 +2204,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_R
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R : entity is "imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R is
@@ -2570,8 +2564,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_R
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R : entity is "imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R is
@@ -2973,8 +2965,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_R
     \q0_reg[0]_0\ : in STD_LOGIC_VECTOR ( 6 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R : entity is "imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R is
@@ -3385,8 +3375,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_1R : entity is "imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_1R is
@@ -3550,8 +3538,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_R
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     Q : in STD_LOGIC_VECTOR ( 8 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R : entity is "imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R is
@@ -3714,8 +3700,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_R
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     Q : in STD_LOGIC_VECTOR ( 8 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R : entity is "imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R is
@@ -3880,8 +3864,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_
     ap_clk : in STD_LOGIC;
     tmp_18_fu_934_p3 : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_1R : entity is "imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_1R is
@@ -4134,8 +4116,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv3_RAM_2P_BRAM_1R1W is
     DIADI : in STD_LOGIC_VECTOR ( 14 downto 0 );
     WEA : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv3_RAM_2P_BRAM_1R1W : entity is "imu_cnn_conv3_RAM_2P_BRAM_1R1W";
 end design_1_imu_cnn_0_0_imu_cnn_conv3_RAM_2P_BRAM_1R1W;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv3_RAM_2P_BRAM_1R1W is
@@ -4302,8 +4282,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_
     ce01_out : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 10 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R : entity is "imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R is
@@ -4470,8 +4448,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_
     Q : in STD_LOGIC_VECTOR ( 0 to 0 );
     q0_reg_0 : in STD_LOGIC_VECTOR ( 5 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R : entity is "imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R is
@@ -4699,8 +4675,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_
     ap_enable_reg_pp0_iter4 : in STD_LOGIC;
     q0_reg_0 : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R : entity is "imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R is
@@ -4874,8 +4848,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv3_relu_weights_CONV3_B_ROM_AUTO_1R is
     ap_clk : in STD_LOGIC;
     \q0_reg[0]_0\ : in STD_LOGIC_VECTOR ( 5 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv3_relu_weights_CONV3_B_ROM_AUTO_1R : entity is "imu_cnn_conv3_relu_weights_CONV3_B_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_conv3_relu_weights_CONV3_B_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv3_relu_weights_CONV3_B_ROM_AUTO_1R is
@@ -5150,8 +5122,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_flow_control_loop_pipe_sequential_init is
     \indvar_flatten2_fu_96_reg[5]_0\ : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_flow_control_loop_pipe_sequential_init : entity is "imu_cnn_flow_control_loop_pipe_sequential_init";
 end design_1_imu_cnn_0_0_imu_cnn_flow_control_loop_pipe_sequential_init;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_flow_control_loop_pipe_sequential_init is
@@ -8217,8 +8187,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Bbkb : entity is "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Bbkb";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Bbkb;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Bbkb is
@@ -8632,8 +8600,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 0 to 0 );
     D : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Wcud : entity is "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Wcud";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Wcud;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Wcud is
@@ -8847,8 +8813,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171
     ap_enable_reg_pp0_iter1 : in STD_LOGIC;
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 7 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R : entity is "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R is
@@ -9011,8 +8975,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_
     ap_clk : in STD_LOGIC;
     tmp_8_reg_2744 : in STD_LOGIC_VECTOR ( 2 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R : entity is "imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R is
@@ -9577,8 +9539,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_mem is
     mem_reg_2 : in STD_LOGIC;
     ap_rst_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_mem : entity is "imu_cnn_gmem_m_axi_mem";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_mem;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_mem is
@@ -9725,8 +9685,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_reg_slice is
     \fifo_depth_gt1_gen.num_data_cnt_reg[4]_0\ : in STD_LOGIC;
     \data_p2_reg[32]_0\ : in STD_LOGIC_VECTOR ( 32 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_reg_slice : entity is "imu_cnn_gmem_m_axi_reg_slice";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_reg_slice;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_reg_slice is
@@ -15459,8 +15417,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_srl is
     ap_clk : in STD_LOGIC;
     SR : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_srl : entity is "imu_cnn_gmem_m_axi_srl";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_srl;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_srl is
@@ -18036,8 +17992,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fix
     DIADI : in STD_LOGIC_VECTOR ( 14 downto 0 );
     ram_reg_4 : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi : entity is "imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi";
 end design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi is
@@ -18567,8 +18521,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fix
     DIADI : in STD_LOGIC_VECTOR ( 14 downto 0 );
     ram_reg_4 : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM : entity is "imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM";
 end design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM is
@@ -19097,8 +19049,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fix
     ram_reg_4 : in STD_LOGIC_VECTOR ( 15 downto 0 );
     ram_reg_5 : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W : entity is "imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W";
 end design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W is
@@ -19959,8 +19909,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0 is
     first_iter_0_reg_1124_pp0_iter4_reg : in STD_LOGIC_VECTOR ( 0 to 0 );
     p_reg_reg_4 : in STD_LOGIC_VECTOR ( 9 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0 : entity is "imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0 is
@@ -22540,8 +22488,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0 is
     p_reg_reg_6 : in STD_LOGIC_VECTOR ( 15 downto 0 );
     p_reg_reg_7 : in STD_LOGIC_VECTOR ( 15 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0 : entity is "imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0 is
@@ -24064,8 +24010,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0 is
     ap_loop_init_int : in STD_LOGIC;
     \acc_fu_188_reg[8]\ : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0 : entity is "imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0 is
@@ -27086,8 +27030,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0 is
     ap_enable_reg_pp0_iter6 : in STD_LOGIC;
     first_iter_1_reg_9497_pp0_iter4_reg : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0 : entity is "imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0 is
@@ -27516,8 +27458,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1_DSP48_0 is
     ap_clk : in STD_LOGIC;
     P : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1_DSP48_0 : entity is "imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1_DSP48_0";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1_DSP48_0;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1_DSP48_0 is
@@ -27929,8 +27869,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mul_3ns_5ns_7_1_1 is
     D : out STD_LOGIC_VECTOR ( 0 to 0 );
     Q : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mul_3ns_5ns_7_1_1 : entity is "imu_cnn_mul_3ns_5ns_7_1_1";
 end design_1_imu_cnn_0_0_imu_cnn_mul_3ns_5ns_7_1_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mul_3ns_5ns_7_1_1 is
@@ -27955,8 +27893,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mul_5ns_5ns_8_1_1 is
     ic_mid2_reg_1428 : in STD_LOGIC_VECTOR ( 4 downto 0 );
     DI : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mul_5ns_5ns_8_1_1 : entity is "imu_cnn_mul_5ns_5ns_8_1_1";
 end design_1_imu_cnn_0_0_imu_cnn_mul_5ns_5ns_8_1_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mul_5ns_5ns_8_1_1 is
@@ -28300,8 +28236,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mul_5ns_7ns_11_1_1 is
     tmp_product : out STD_LOGIC_VECTOR ( 3 downto 0 );
     Q : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mul_5ns_7ns_11_1_1 : entity is "imu_cnn_mul_5ns_7ns_11_1_1";
 end design_1_imu_cnn_0_0_imu_cnn_mul_5ns_7ns_11_1_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mul_5ns_7ns_11_1_1 is
@@ -29065,8 +28999,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mul_64ns_66ns_129_5_1 is
     \buff1_reg__2_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     Q : in STD_LOGIC_VECTOR ( 3 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mul_64ns_66ns_129_5_1 : entity is "imu_cnn_mul_64ns_66ns_129_5_1";
 end design_1_imu_cnn_0_0_imu_cnn_mul_64ns_66ns_129_5_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mul_64ns_66ns_129_5_1 is
@@ -39309,8 +39241,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mul_6ns_8ns_13_1_1 is
     Q : in STD_LOGIC_VECTOR ( 4 downto 0 );
     tmp_22_reg_1548 : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mul_6ns_8ns_13_1_1 : entity is "imu_cnn_mul_6ns_8ns_13_1_1";
 end design_1_imu_cnn_0_0_imu_cnn_mul_6ns_8ns_13_1_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mul_6ns_8ns_13_1_1 is
@@ -40506,8 +40436,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_sparsemux_129_6_24_1_1 is
     p_reg_reg_i_146_7 : in STD_LOGIC_VECTOR ( 23 downto 0 );
     ADDRARDADDR : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_sparsemux_129_6_24_1_1 : entity is "imu_cnn_sparsemux_129_6_24_1_1";
 end design_1_imu_cnn_0_0_imu_cnn_sparsemux_129_6_24_1_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_sparsemux_129_6_24_1_1 is
@@ -65027,8 +64955,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1_divider is
     icmp_ln103_reg_1008 : in STD_LOGIC_VECTOR ( 0 to 0 );
     \select_ln102_2_reg_1028_reg[4]_0\ : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1_divider : entity is "imu_cnn_urem_5ns_3ns_2_9_1_divider";
 end design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1_divider;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1_divider is
@@ -66245,8 +66171,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1_divider is
     Q : in STD_LOGIC_VECTOR ( 5 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1_divider : entity is "imu_cnn_urem_6ns_3ns_2_10_1_divider";
 end design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1_divider;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1_divider is
@@ -66744,8 +66668,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1_divider is
     Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \add_ln32_reg_1912_reg[4]\ : in STD_LOGIC_VECTOR ( 3 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1_divider : entity is "imu_cnn_urem_6ns_4ns_3_10_1_divider";
 end design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1_divider;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1_divider is
@@ -67273,8 +67195,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1_divider is
     dividend : in STD_LOGIC_VECTOR ( 6 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1_divider : entity is "imu_cnn_urem_7ns_4ns_3_11_1_divider";
 end design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1_divider;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1_divider is
@@ -67919,8 +67839,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_control_s_axi is
     s_axi_control_BREADY : in STD_LOGIC;
     s_axi_control_WSTRB : in STD_LOGIC_VECTOR ( 3 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_control_s_axi : entity is "imu_cnn_control_s_axi";
 end design_1_imu_cnn_0_0_imu_cnn_control_s_axi;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_control_s_axi is
@@ -70776,8 +70694,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139
     shl_ln_fu_1616_p3 : in STD_LOGIC_VECTOR ( 14 downto 0 );
     ap_rst_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3 : entity is "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3 is
@@ -94056,8 +93972,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147
     reset : in STD_LOGIC;
     ap_rst_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4 : entity is "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4 is
@@ -117604,8 +117518,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182
     \v_reg_247_reg[15]_3\ : in STD_LOGIC_VECTOR ( 15 downto 0 );
     reset : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 : entity is "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9 is
@@ -118421,8 +118333,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_sequential is
     D : in STD_LOGIC_VECTOR ( 66 downto 0 );
     load_p2 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_sequential : entity is "imu_cnn_gmem_m_axi_burst_sequential";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_sequential;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_sequential is
@@ -123696,8 +123606,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_fifo is
     tmp_valid_reg_0 : in STD_LOGIC;
     \dout_reg[62]\ : in STD_LOGIC_VECTOR ( 62 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_fifo : entity is "imu_cnn_gmem_m_axi_fifo";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_fifo;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_fifo is
@@ -126492,8 +126400,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1 is
     A : in STD_LOGIC_VECTOR ( 14 downto 0 );
     C : in STD_LOGIC_VECTOR ( 23 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1 : entity is "imu_cnn_mac_muladd_15ns_9s_28s_28_4_1";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1 is
@@ -126752,8 +126658,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1 is
     p_reg_reg_7 : in STD_LOGIC_VECTOR ( 0 to 0 );
     p_reg_reg_8 : in STD_LOGIC_VECTOR ( 6 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1 : entity is "imu_cnn_mac_muladd_16s_8s_28s_28_4_1";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1 is
@@ -126840,8 +126744,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1 is
     ap_loop_init_int : in STD_LOGIC;
     \acc_fu_188_reg[8]\ : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1 : entity is "imu_cnn_mac_muladd_16s_9s_28s_28_4_1";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1 is
@@ -127021,8 +126923,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1 is
     ap_enable_reg_pp0_iter6 : in STD_LOGIC;
     first_iter_1_reg_9497_pp0_iter4_reg : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1 : entity is "imu_cnn_mac_muladd_24s_8s_32s_32_4_1";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1 is
@@ -127058,8 +126958,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1 is
     ap_clk : in STD_LOGIC;
     P : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1 : entity is "imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1";
 end design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1 is
@@ -127097,8 +126995,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1 is
     icmp_ln103_reg_1008 : in STD_LOGIC_VECTOR ( 0 to 0 );
     \select_ln102_2_reg_1028_reg[4]_0\ : in STD_LOGIC_VECTOR ( 4 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1 : entity is "imu_cnn_urem_5ns_3ns_2_9_1";
 end design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1 is
@@ -127633,8 +127529,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1 is
     Q : in STD_LOGIC_VECTOR ( 5 downto 0 );
     ap_clk : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1 : entity is "imu_cnn_urem_6ns_3ns_2_10_1";
 end design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1 is
@@ -127676,8 +127570,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1 is
     Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \add_ln32_reg_1912_reg[4]\ : in STD_LOGIC_VECTOR ( 3 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1 : entity is "imu_cnn_urem_6ns_4ns_3_10_1";
 end design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1 is
@@ -127736,8 +127628,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1 is
     \dividend0_reg[0]_1\ : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 6 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1 : entity is "imu_cnn_urem_7ns_4ns_3_11_1";
 end design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1 is
@@ -127916,8 +127806,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool is
     \imu_cnn_ap_fixed_const_int_ap_fixed_16_8_5_3_0_seq_4_load_1_reg_2116_reg[15]_0\ : in STD_LOGIC_VECTOR ( 15 downto 0 );
     ap_rst_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool : entity is "imu_cnn_conv1_relu_maxpool";
 end design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool is
@@ -136883,8 +136771,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool is
     p_reg_reg_1 : in STD_LOGIC_VECTOR ( 14 downto 0 );
     p_reg_reg_2 : in STD_LOGIC_VECTOR ( 14 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool : entity is "imu_cnn_conv2_relu_maxpool";
 end design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool is
@@ -143346,8 +143232,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_conv3_relu is
     grp_fu_309_p_dout0 : in STD_LOGIC_VECTOR ( 7 downto 0 );
     ap_rst_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_conv3_relu : entity is "imu_cnn_conv3_relu";
 end design_1_imu_cnn_0_0_imu_cnn_conv3_relu;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_conv3_relu is
@@ -147713,8 +147597,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156
     reset : in STD_LOGIC;
     ap_rst_n : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6 : entity is "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6 is
@@ -177082,8 +176964,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171
     q0_reg : in STD_LOGIC_VECTOR ( 2 downto 0 );
     grp_gap_fc_logits_argmax_fu_261_logits_out_address0 : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8 : entity is "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8 is
@@ -178129,8 +178009,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_converter is
     D : in STD_LOGIC_VECTOR ( 66 downto 0 );
     load_p2 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_converter : entity is "imu_cnn_gmem_m_axi_burst_converter";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_converter;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_converter is
@@ -178190,8 +178068,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_load is
     \dout_reg[62]\ : in STD_LOGIC_VECTOR ( 62 downto 0 );
     \indvar_flatten2_fu_96_reg[0]\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_load : entity is "imu_cnn_gmem_m_axi_load";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_load;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_load is
@@ -179439,8 +179315,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP
     \gmem_addr_read_reg_439_reg[15]_1\ : in STD_LOGIC_VECTOR ( 15 downto 0 );
     \indvar_flatten2_fu_96_reg[0]_0\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2 : entity is "imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2";
 end design_1_imu_cnn_0_0_imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2 is
@@ -180811,8 +180685,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax is
     reset : in STD_LOGIC;
     shl_ln_fu_1616_p3 : in STD_LOGIC_VECTOR ( 14 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax : entity is "imu_cnn_gap_fc_logits_argmax";
 end design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax is
@@ -204130,8 +204002,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_read is
     \data_p2_reg[32]\ : in STD_LOGIC_VECTOR ( 32 downto 0 );
     load_p2 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_read : entity is "imu_cnn_gmem_m_axi_read";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_read;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_read is
@@ -204245,8 +204115,6 @@ entity design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi is
     \indvar_flatten2_fu_96_reg[0]\ : in STD_LOGIC;
     \data_p2_reg[32]\ : in STD_LOGIC_VECTOR ( 32 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi : entity is "imu_cnn_gmem_m_axi";
 end design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi;
 
 architecture STRUCTURE of design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi is
@@ -204620,8 +204488,6 @@ entity design_1_imu_cnn_0_0_imu_cnn is
   attribute C_S_AXI_CONTROL_ADDR_WIDTH of design_1_imu_cnn_0_0_imu_cnn : entity is 6;
   attribute C_S_AXI_CONTROL_DATA_WIDTH : integer;
   attribute C_S_AXI_CONTROL_DATA_WIDTH of design_1_imu_cnn_0_0_imu_cnn : entity is 32;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_imu_cnn_0_0_imu_cnn : entity is "imu_cnn";
   attribute downgradeipidentifiedwarnings : string;
   attribute downgradeipidentifiedwarnings of design_1_imu_cnn_0_0_imu_cnn : entity is "yes";
 end design_1_imu_cnn_0_0_imu_cnn;

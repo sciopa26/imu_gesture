@@ -3924,7 +3924,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>25</bitwidth>
+					<bitwidth>26</bitwidth>
 				</Value>
 				<Asap>3</Asap>
 				<Alap>3</Alap>
@@ -3982,7 +3982,7 @@
 						<coreId>94</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>9</bitwidth>
+					<bitwidth>10</bitwidth>
 				</Value>
 				<Asap>2</Asap>
 				<Alap>2</Alap>
@@ -4040,7 +4040,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>25</bitwidth>
+					<bitwidth>26</bitwidth>
 				</Value>
 				<Asap>3</Asap>
 				<Alap>3</Alap>
@@ -4098,7 +4098,7 @@
 						<coreId>116</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>25</bitwidth>
+					<bitwidth>26</bitwidth>
 				</Value>
 				<Asap>3</Asap>
 				<Alap>3</Alap>

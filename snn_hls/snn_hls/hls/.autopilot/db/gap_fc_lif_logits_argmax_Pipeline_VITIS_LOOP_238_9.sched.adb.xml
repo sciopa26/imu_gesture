@@ -818,9 +818,9 @@ for.body96.split:3 %zext_ln240_2 = zext i8 %add_ln240_1
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="88" bw="8" op_0_bw="9" op_1_bw="64" op_2_bw="64">
+<Node id="88" bw="8" op_0_bw="10" op_1_bw="64" op_2_bw="64">
 <![CDATA[
-for.body96.split:4 %weights_FC2_W_addr = getelementptr i9 %weights_FC2_W, i64 0, i64 %zext_ln240_2
+for.body96.split:4 %weights_FC2_W_addr = getelementptr i10 %weights_FC2_W, i64 0, i64 %zext_ln240_2
 
 ]]></Node>
 <StgValue><ssdm name="weights_FC2_W_addr"/></StgValue>
@@ -833,7 +833,7 @@ for.body96.split:4 %weights_FC2_W_addr = getelementptr i9 %weights_FC2_W, i64 0,
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="95" bw="9" op_0_bw="8">
+<Node id="95" bw="10" op_0_bw="8">
 <![CDATA[
 for.body96.split:11 %weights_FC2_W_load = load i8 %weights_FC2_W_addr
 
@@ -851,7 +851,7 @@ for.body96.split:11 %weights_FC2_W_load = load i8 %weights_FC2_W_addr
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="94" bw="25" op_0_bw="16">
+<Node id="94" bw="26" op_0_bw="16">
 <![CDATA[
 for.body96.split:10 %sext_ln240 = sext i16 %tmp_4
 
@@ -866,7 +866,7 @@ for.body96.split:10 %sext_ln240 = sext i16 %tmp_4
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="95" bw="9" op_0_bw="8">
+<Node id="95" bw="10" op_0_bw="8">
 <![CDATA[
 for.body96.split:11 %weights_FC2_W_load = load i8 %weights_FC2_W_addr
 
@@ -881,9 +881,9 @@ for.body96.split:11 %weights_FC2_W_load = load i8 %weights_FC2_W_addr
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="96" bw="25" op_0_bw="9">
+<Node id="96" bw="26" op_0_bw="10">
 <![CDATA[
-for.body96.split:12 %sext_ln240_1 = sext i9 %weights_FC2_W_load
+for.body96.split:12 %sext_ln240_1 = sext i10 %weights_FC2_W_load
 
 ]]></Node>
 <StgValue><ssdm name="sext_ln240_1"/></StgValue>
@@ -896,9 +896,9 @@ for.body96.split:12 %sext_ln240_1 = sext i9 %weights_FC2_W_load
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="97" bw="25" op_0_bw="25" op_1_bw="25">
+<Node id="97" bw="26" op_0_bw="26" op_1_bw="26">
 <![CDATA[
-for.body96.split:13 %mul_ln240 = mul i25 %sext_ln240_1, i25 %sext_ln240
+for.body96.split:13 %mul_ln240 = mul i26 %sext_ln240_1, i26 %sext_ln240
 
 ]]></Node>
 <StgValue><ssdm name="mul_ln240"/></StgValue>
@@ -914,9 +914,9 @@ for.body96.split:13 %mul_ln240 = mul i25 %sext_ln240_1, i25 %sext_ln240
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="97" bw="25" op_0_bw="25" op_1_bw="25">
+<Node id="97" bw="26" op_0_bw="26" op_1_bw="26">
 <![CDATA[
-for.body96.split:13 %mul_ln240 = mul i25 %sext_ln240_1, i25 %sext_ln240
+for.body96.split:13 %mul_ln240 = mul i26 %sext_ln240_1, i26 %sext_ln240
 
 ]]></Node>
 <StgValue><ssdm name="mul_ln240"/></StgValue>
@@ -947,9 +947,9 @@ for.body96.split:0 %acc_load = load i24 %acc
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="97" bw="25" op_0_bw="25" op_1_bw="25">
+<Node id="97" bw="26" op_0_bw="26" op_1_bw="26">
 <![CDATA[
-for.body96.split:13 %mul_ln240 = mul i25 %sext_ln240_1, i25 %sext_ln240
+for.body96.split:13 %mul_ln240 = mul i26 %sext_ln240_1, i26 %sext_ln240
 
 ]]></Node>
 <StgValue><ssdm name="mul_ln240"/></StgValue>
@@ -977,9 +977,9 @@ for.body96.split:14 %shl_ln2 = bitconcatenate i28 @_ssdm_op_BitConcatenate.i28.i
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="99" bw="28" op_0_bw="25">
+<Node id="99" bw="28" op_0_bw="26">
 <![CDATA[
-for.body96.split:15 %sext_ln240_2 = sext i25 %mul_ln240
+for.body96.split:15 %sext_ln240_2 = sext i26 %mul_ln240
 
 ]]></Node>
 <StgValue><ssdm name="sext_ln240_2"/></StgValue>

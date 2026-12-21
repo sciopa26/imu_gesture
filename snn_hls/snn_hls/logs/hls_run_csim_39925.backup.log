@@ -1,0 +1,171 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_snn.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_snn_weights.h' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn_weights.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_snn_weights_data.h' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn_weights_data.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_snn_tb.cpp' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding test bench file '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_snn' from hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=125MHz' from hls_config.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=30%' from hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.4ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn' from hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/vitis-comp.json
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+make: 'csim.exe' is up to date.
+BASE_DIR: /home/daniele/Documents/embedded_systems/imu_gesture/SNN/train_log/test
+SEQ: 6x64 -> SNN spikes: 12x64
+Samples/class: ALL
+
+===== GT CLASS 0 (square) testing 25 files from /home/daniele/Documents/embedded_systems/imu_gesture/SNN/train_log/test/square =====
+File: square_01.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: square_02.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.11719, -4.38281, -2.35547, -2.06641, -5.13672]
+File: square_03.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: square_04.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.16016, -4.34766, -2.19922, -2.70312, -5.29297]
+File: square_05.csv | PRED: 0 (square) | GT: 0 (square) | logits: [3.36328, -4.24609, -2.87109, -0.816406, -3.86328]
+File: square_06.csv | PRED: 3 (straight_line) | GT: 0 (square) | logits: [1.53125, -2.35938, -4.52344, 2.12891, -2.04688]
+File: square_07.csv | PRED: 0 (square) | GT: 0 (square) | logits: [3.58984, -3.11328, -3.03516, -0.488281, -4.74609]
+File: square_08.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: square_09.csv | PRED: 0 (square) | GT: 0 (square) | logits: [3.96875, -4.12109, -1.53125, -2.65234, -5.36328]
+File: square_10.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.31641, -4.65625, -2.30859, -2.25781, -5.39062]
+File: square_11.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.33203, -4.75391, -2.27734, -2.36719, -5.34766]
+File: square_12.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: square_13.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: square_14.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.31641, -4.65625, -2.30859, -2.25781, -5.39062]
+File: square_15.csv | PRED: 0 (square) | GT: 0 (square) | logits: [3.72656, -3.66797, -0.90625, -3.03516, -5.39062]
+File: square_16.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.29688, -4.55859, -2.33984, -2.14844, -5.43359]
+File: square_17.csv | PRED: 0 (square) | GT: 0 (square) | logits: [3.96484, -4.23438, -1.35156, -2.89844, -5.32422]
+File: square_18.csv | PRED: 1 (circle) | GT: 0 (square) | logits: [0.964844, 2.20703, -2.6875, -3.21875, -3.70703]
+File: square_19.csv | PRED: 0 (square) | GT: 0 (square) | logits: [1.51562, 1.50391, -2.72266, -2.94531, -3.74219]
+File: square_20.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.31641, -4.65625, -2.30859, -2.25781, -5.39062]
+File: square_21.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: square_22.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.29688, -4.55859, -2.33984, -2.14844, -5.43359]
+File: square_23.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: square_24.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: square_25.csv | PRED: 0 (square) | GT: 0 (square) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+
+===== GT CLASS 1 (circle) testing 25 files from /home/daniele/Documents/embedded_systems/imu_gesture/SNN/train_log/test/circle =====
+File: circle_01.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.14453, 6.05859, -2.51953, -1.88672, -4.33594]
+File: circle_02.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.14453, 6.05859, -2.51953, -1.88672, -4.33594]
+File: circle_03.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-3.62109, 5.82031, -2.05469, -2.23828, -4.27734]
+File: circle_04.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.08203, 6.02344, -2.45703, -1.9375, -4.375]
+File: circle_05.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-1.58203, 3.89453, -3.51953, -0.492188, -4.16406]
+File: circle_06.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.01562, 5.99219, -2.39453, -1.98438, -4.41406]
+File: circle_07.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-3.85156, 4.46094, -0.554688, -2.19141, -1.88281]
+File: circle_08.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-2.65625, 5.21484, -2.71875, -1.92578, -4.44141]
+File: circle_09.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.14453, 6.05859, -2.51953, -1.88672, -4.33594]
+File: circle_10.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.16016, 4.15234, 0.644531, -2.12109, -1.76953]
+File: circle_11.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-3.17969, 4.5, -1.09375, -1.73047, -2.89844]
+File: circle_12.csv | PRED: 0 (square) | GT: 1 (circle) | logits: [1.30469, 0.179688, -1.14453, -1.89062, -2.24609]
+File: circle_13.csv | PRED: 0 (square) | GT: 1 (circle) | logits: [2.95312, -1.94141, -1.88672, -1.34766, -4.41016]
+File: circle_14.csv | PRED: 3 (straight_line) | GT: 1 (circle) | logits: [-0.015625, 0.761719, -4.27344, 1.92578, -4.56641]
+File: circle_15.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-3.75, 5.49219, -2.75781, -1.28516, -4.24609]
+File: circle_16.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.14453, 6.05859, -2.51953, -1.88672, -4.33594]
+File: circle_17.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-3.87109, 5.91406, -2.52734, -1.92969, -4.43359]
+File: circle_18.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-3.76953, 5.89453, -2.18359, -2.12891, -4.29688]
+File: circle_19.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-2.40625, 3.57031, 1.02734, -3.27344, -2.64062]
+File: circle_20.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-2.875, 5.28516, -2, -2.07812, -4.44922]
+File: circle_21.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.12109, 5.63672, -1.21875, -2.42969, -3.63672]
+File: circle_22.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.14453, 6.05859, -2.51953, -1.88672, -4.33594]
+File: circle_23.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-1.76172, 3.14062, -4.21484, 0.691406, -4.57031]
+File: circle_24.csv | PRED: 1 (circle) | GT: 1 (circle) | logits: [-4.08203, 6.02344, -2.45703, -1.9375, -4.375]
+File: circle_25.csv | PRED: 0 (square) | GT: 1 (circle) | logits: [1.94141, -0.453125, -3.85156, 0.203125, -3.93359]
+
+===== GT CLASS 2 (inf) testing 25 files from /home/daniele/Documents/embedded_systems/imu_gesture/SNN/train_log/test/inf =====
+File: inf_01.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [3.8125, -4.33203, -2.80859, -1.17578, -4.79688]
+File: inf_02.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [1.09375, -3.58594, 3.9375, -5.09766, -4.08594]
+File: inf_03.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [2.90234, -2.76172, -0.765625, -1.71094, -4.72266]
+File: inf_04.csv | PRED: 1 (circle) | GT: 2 (inf) | logits: [-0.414062, 1.625, -0.0507812, -1.96875, -2.11719]
+File: inf_05.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [0.574219, -3.60938, 4.44141, -5.44922, -4.25391]
+File: inf_06.csv | PRED: 1 (circle) | GT: 2 (inf) | logits: [-1.54297, 1.75781, 0.691406, -1.00391, -3.83203]
+File: inf_07.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [3.66797, -3.75781, -2.96094, -0.773438, -4.76172]
+File: inf_08.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [4.15234, -4.98828, -1.71484, -2.64844, -4.94922]
+File: inf_09.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-0.609375, -2.79297, 5.26953, -6.08203, -4.02734]
+File: inf_10.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [0.8125, -3.52734, 4.15625, -5.42578, -4.01953]
+File: inf_11.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [4.19531, -4.51562, -1.82812, -2.60938, -5.46094]
+File: inf_12.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [3.73438, -4.36328, -0.703125, -3.07031, -4.98047]
+File: inf_13.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [2.89844, -4.20703, 1.33984, -3.875, -4.52344]
+File: inf_14.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [2.28516, -4.27734, 2.63672, -4.41406, -4.22266]
+File: inf_15.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-0.183594, -1.88281, 4.13281, -4.33594, -3.59375]
+File: inf_16.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [2.60938, -3.87109, 1.76172, -3.84766, -4.68359]
+File: inf_17.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [2.61328, -3.19531, 0.457031, -2.54688, -4.04297]
+File: inf_18.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [4.35156, -4.84766, -2.24219, -2.47266, -5.30469]
+File: inf_19.csv | PRED: 0 (square) | GT: 2 (inf) | logits: [2.42578, -3.65234, 1.92578, -3.5625, -4.66406]
+File: inf_20.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-0.03125, -2.49609, 4.49609, -5.58984, -3.75391]
+File: inf_21.csv | PRED: 1 (circle) | GT: 2 (inf) | logits: [-0.546875, 1.93359, 0.0898438, -1.64844, -3.67578]
+File: inf_22.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-1.26953, -0.09375, 3.83203, -4.29297, -2.875]
+File: inf_23.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-0.753906, -2.62891, 5.34766, -5.99219, -4.05469]
+File: inf_24.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-0.574219, -3.15625, 4.56641, -4.78516, -3.37891]
+File: inf_25.csv | PRED: 2 (inf) | GT: 2 (inf) | logits: [-0.109375, -2.4375, 3.67578, -3.41016, -3.42188]
+
+===== GT CLASS 3 (straight_line) testing 15 files from /home/daniele/Documents/embedded_systems/imu_gesture/SNN/train_log/test/straight_line =====
+File: straight_line_01.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-1.63281, -2.30859, -6.625, 4.94141, -3.05078]
+File: straight_line_02.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-0.898438, -3, -5.96094, 4.28516, -2.32031]
+File: straight_line_03.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-0.753906, -2.69531, -6.53516, 4.46484, -2.92969]
+File: straight_line_04.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-1.55469, -2.57812, -6.50781, 5.03906, -3.3125]
+File: straight_line_05.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [0.730469, -4.41406, -3.74609, 2.09375, -1.3125]
+File: straight_line_06.csv | PRED: 1 (circle) | GT: 3 (straight_line) | logits: [-1.81641, 4.21875, -3.42578, -0.683594, -4.71094]
+File: straight_line_07.csv | PRED: 1 (circle) | GT: 3 (straight_line) | logits: [-2.19141, 2.58594, -4.89062, 1.48438, -3.78516]
+File: straight_line_08.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-0.707031, -2.55469, -6.29297, 4.48438, -3.11719]
+File: straight_line_09.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-1.25781, -2.75781, -6.80859, 4.75391, -3.03516]
+File: straight_line_10.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-0.527344, -3.08594, -6.3125, 4.26953, -2.51953]
+File: straight_line_11.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-1.55469, -2.57812, -6.50781, 5.03906, -3.3125]
+File: straight_line_12.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-2.01562, 0.628906, -5.3125, 3.08984, -3.16406]
+File: straight_line_13.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-1.55469, -2.57812, -6.50781, 5.03906, -3.3125]
+File: straight_line_14.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-0.015625, -1.12109, -5.35156, 3.46094, -4.11719]
+File: straight_line_15.csv | PRED: 3 (straight_line) | GT: 3 (straight_line) | logits: [-1.55469, -2.57812, -6.50781, 5.03906, -3.3125]
+
+===== GT CLASS 4 (none) testing 16 files from /home/daniele/Documents/embedded_systems/imu_gesture/SNN/train_log/test/none =====
+File: none_01.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_02.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_03.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_04.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_05.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_06.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_07.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_08.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_09.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_10.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_11.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_12.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_13.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_14.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_15.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+File: none_16.csv | PRED: 4 (none) | GT: 4 (none) | logits: [-4.16406, -4.02344, -3.92188, -2.51172, 5.36719]
+
+Finished testing IMU 1D-SNN.
+Total: 106  Correct: 84  Accuracy: 0.7925
+
+Confusion Matrix (rows=GT, cols=Pred) counts:
+
+       GT \ Pred          square          circle             inf   straight_line            none
+          square              23               1               0               1               0
+          circle               3              21               0               1               0
+             inf              11               3              11               0               0
+   straight_line               0               2               0              13               0
+            none               0               0               0               0              16
+
+Confusion Matrix (rows normalized):
+
+       GT \ Pred          square          circle             inf   straight_line            none
+          square           0.920           0.040           0.000           0.040           0.000
+          circle           0.120           0.840           0.000           0.040           0.000
+             inf           0.440           0.120           0.440           0.000           0.000
+   straight_line           0.000           0.133           0.000           0.867           0.000
+            none           0.000           0.000           0.000           0.000           1.000
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-112] Total CPU user time: 2.81 seconds. Total CPU system time: 0.38 seconds. Total elapsed time: 3.07 seconds; peak allocated memory: 249.000 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 7s

@@ -42,8 +42,8 @@
 <Resources>
 <BRAM_18K>33</BRAM_18K>
 <DSP>38</DSP>
-<FF>6296</FF>
-<LUT>9965</LUT>
+<FF>6294</FF>
+<LUT>9964</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>

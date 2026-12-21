@@ -125,7 +125,7 @@ attribute shreg_extract : string;
     signal ap_loop_exit_ready : STD_LOGIC;
     signal ap_ready_int : STD_LOGIC;
     signal weights_FC1_W_address0 : STD_LOGIC_VECTOR (10 downto 0);
-    signal weights_FC1_W_q0 : STD_LOGIC_VECTOR (7 downto 0);
+    signal weights_FC1_W_q0 : STD_LOGIC_VECTOR (8 downto 0);
     signal ap_block_pp0_stage0_11001 : BOOLEAN;
     signal ic_reg_1136 : STD_LOGIC_VECTOR (6 downto 0);
     signal icmp_ln214_reg_1141 : STD_LOGIC_VECTOR (0 downto 0);
@@ -437,7 +437,7 @@ attribute shreg_extract : string;
     end component;
 
 
-    component imu_snn_mac_muladd_16s_8s_28s_28_4_1 IS
+    component imu_snn_mac_muladd_16s_9s_28s_28_4_1 IS
     generic (
         ID : INTEGER;
         NUM_STAGE : INTEGER;
@@ -449,7 +449,7 @@ attribute shreg_extract : string;
         clk : IN STD_LOGIC;
         reset : IN STD_LOGIC;
         din0 : IN STD_LOGIC_VECTOR (15 downto 0);
-        din1 : IN STD_LOGIC_VECTOR (7 downto 0);
+        din1 : IN STD_LOGIC_VECTOR (8 downto 0);
         din2 : IN STD_LOGIC_VECTOR (27 downto 0);
         ce : IN STD_LOGIC;
         dout : OUT STD_LOGIC_VECTOR (27 downto 0) );
@@ -466,7 +466,7 @@ attribute shreg_extract : string;
         reset : IN STD_LOGIC;
         address0 : IN STD_LOGIC_VECTOR (10 downto 0);
         ce0 : IN STD_LOGIC;
-        q0 : OUT STD_LOGIC_VECTOR (7 downto 0) );
+        q0 : OUT STD_LOGIC_VECTOR (8 downto 0) );
     end component;
 
 
@@ -491,7 +491,7 @@ attribute shreg_extract : string;
 begin
     weights_FC1_W_U : component imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R
     generic map (
-        DataWidth => 8,
+        DataWidth => 9,
         AddressRange => 2048,
         AddressWidth => 11)
     port map (
@@ -705,12 +705,12 @@ begin
         sel => tmp_2_fu_778_p130,
         dout => tmp_2_fu_778_p131);
 
-    mac_muladd_16s_8s_28s_28_4_1_U365 : component imu_snn_mac_muladd_16s_8s_28s_28_4_1
+    mac_muladd_16s_9s_28s_28_4_1_U365 : component imu_snn_mac_muladd_16s_9s_28s_28_4_1
     generic map (
         ID => 1,
         NUM_STAGE => 4,
         din0_WIDTH => 16,
-        din1_WIDTH => 8,
+        din1_WIDTH => 9,
         din2_WIDTH => 28,
         dout_WIDTH => 28)
     port map (

@@ -4,22 +4,24 @@ INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/em
 INFO: [HLS 200-10] Creating and opening component '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls'.
 INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
 INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
-WARNING: [HLS 200-2001] file not found '../train/imu_cnn_weights_data.h' see [hls] from hls_config.cfg(8)
-INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(8)
+WARNING: [HLS 200-2001] file not found '../train/imu_cnn_weights_data.h' see [hls] from hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(11)
 WARNING: [HLS 200-40] Cannot find design file '../train/imu_cnn_weights_data.h'
-INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(12)
 INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(13)
 INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_weights.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../Combined/train_log/imu_cnn_weights_data.h' from hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/Combined/train_log/imu_cnn_weights_data.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(8)
 INFO: [HLS 200-10] Adding test bench file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_tb.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(9)
 INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
 INFO: [HLS 200-1465] Applying config ini 'clock=125MHz' from hls_config.cfg(6)
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
 INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=30%' from hls_config.cfg(7)
 INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.4ns.
-INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/archive' from hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/archive' from hls_config.cfg(10)
 INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
 INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
 INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
@@ -29,7 +31,7 @@ INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detect
   **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
   **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
   **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
-  **** Start of session at: Wed Dec 16 18:52:16 2026
+  **** Start of session at: Sun Dec 20 13:09:31 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 
@@ -39,7 +41,7 @@ INFO: Copied 1 ipmisc file(s) to /home/daniele/Documents/embedded_systems/imu_ge
 INFO: Copied 78 verilog file(s) to /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/hdl/verilog
 INFO: Copied 56 vhdl file(s) to /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/hdl/vhdl
 INFO: Copied 10 swdriver file(s) to /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/drivers
-ipx::create_core: Time (s): cpu = 00:00:26 ; elapsed = 00:00:06 . Memory (MB): peak = 1704.594 ; gain = 273.059 ; free physical = 164 ; free virtual = 13911
+ipx::create_core: Time (s): cpu = 00:00:28 ; elapsed = 00:00:12 . Memory (MB): peak = 1705.617 ; gain = 269.059 ; free physical = 325 ; free virtual = 21302
 INFO: Import ports from HDL: /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/hdl/vhdl/imu_cnn.vhd (imu_cnn)
 INFO: Add axi4lite interface s_axi_control
 INFO: Add clock interface ap_clk
@@ -54,7 +56,7 @@ INFO: Calling post_process_sysgen to specialize IP
 Generating sysgen info xml from json file
 INFO: Created IP /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/component.xml
 INFO: Created IP archive /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/impl/ip/xilinx_com_hls_imu_cnn_1_0.zip
-INFO: [Common 17-206] Exiting Vivado at Wed Dec 16 18:52:28 2026...
+INFO: [Common 17-206] Exiting Vivado at Sun Dec 20 13:09:53 2026...
 INFO: [HLS 200-802] Generated output file /home/daniele/Documents/embedded_systems/imu_gesture/archive.zip
-INFO: [HLS 200-112] Total CPU user time: 37.42 seconds. Total CPU system time: 3.61 seconds. Total elapsed time: 19.43 seconds; peak allocated memory: 315.309 MB.
-INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 24s
+INFO: [HLS 200-112] Total CPU user time: 47.54 seconds. Total CPU system time: 3.32 seconds. Total elapsed time: 34.53 seconds; peak allocated memory: 315.430 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 41s

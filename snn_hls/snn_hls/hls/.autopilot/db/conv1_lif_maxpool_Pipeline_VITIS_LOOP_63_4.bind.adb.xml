@@ -242,9 +242,9 @@ newFuncRoot:12 %mul_ln68_read = read i8 @_ssdm_op_Read.ap_auto.i8, i8 %mul_ln68
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="42" bw="13" op_0_bw="13" op_1_bw="13">
+<Node id="42" bw="12" op_0_bw="12" op_1_bw="12">
 <![CDATA[
-newFuncRoot:13 %sext_ln55_read = read i13 @_ssdm_op_Read.ap_auto.i13, i13 %sext_ln55
+newFuncRoot:13 %sext_ln55_read = read i12 @_ssdm_op_Read.ap_auto.i12, i12 %sext_ln55
 
 ]]></Node>
 <StgValue><ssdm name="sext_ln55_read"/></StgValue>
@@ -257,9 +257,9 @@ newFuncRoot:13 %sext_ln55_read = read i13 @_ssdm_op_Read.ap_auto.i13, i13 %sext_
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="43" bw="24" op_0_bw="13">
+<Node id="43" bw="24" op_0_bw="12">
 <![CDATA[
-newFuncRoot:14 %sext_ln55_cast = sext i13 %sext_ln55_read
+newFuncRoot:14 %sext_ln55_cast = sext i12 %sext_ln55_read
 
 ]]></Node>
 <StgValue><ssdm name="sext_ln55_cast"/></StgValue>
@@ -4357,7 +4357,7 @@ VITIS_LOOP_65_5.split_ifconv:172 %br_ln63 = br void %VITIS_LOOP_65_5
 </dataflow>
 <dataflow id="349" from="mul_ln68" to="mul_ln68_read" fromId="293" toId="21">
 </dataflow>
-<dataflow id="351" from="_ssdm_op_Read.ap_auto.i13" to="sext_ln55_read" fromId="350" toId="22">
+<dataflow id="351" from="_ssdm_op_Read.ap_auto.i12" to="sext_ln55_read" fromId="350" toId="22">
 </dataflow>
 <dataflow id="352" from="sext_ln55" to="sext_ln55_read" fromId="292" toId="22">
 </dataflow>

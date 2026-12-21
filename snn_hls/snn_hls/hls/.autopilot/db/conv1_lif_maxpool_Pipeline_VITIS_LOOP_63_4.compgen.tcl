@@ -264,7 +264,7 @@ eval "cg_default_interface_gen_dc { \
     sync_rst true \
     corename dc_sext_ln55 \
     op interface \
-    ports { sext_ln55 { I 13 vector } } \
+    ports { sext_ln55 { I 12 vector } } \
 } "
 }
 

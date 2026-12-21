@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6'
 ================================================================
-* Date:           Wed Dec 16 13:53:07 2026
+* Date:           Sun Dec 20 14:10:41 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        snn_hls
@@ -175,23 +175,23 @@ State 2 <SV = 1> <Delay = 4.89>
 ST_2 : Operation 90 [1/1] (0.00ns)   --->   "%zext_ln216_1 = zext i7 %ic" [imu_snn.cpp:216]   --->   Operation 90 'zext' 'zext_ln216_1' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 91 [1/1] (1.63ns)   --->   "%add_ln216_1 = add i11 %zext_ln216_read, i11 %zext_ln216_1" [imu_snn.cpp:216]   --->   Operation 91 'add' 'add_ln216_1' <Predicate = true> <Delay = 1.63> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.63> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
 ST_2 : Operation 92 [1/1] (0.00ns)   --->   "%zext_ln216_2 = zext i11 %add_ln216_1" [imu_snn.cpp:216]   --->   Operation 92 'zext' 'zext_ln216_2' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 93 [1/1] (0.00ns)   --->   "%weights_FC1_W_addr = getelementptr i8 %weights_FC1_W, i64 0, i64 %zext_ln216_2" [imu_snn.cpp:216]   --->   Operation 93 'getelementptr' 'weights_FC1_W_addr' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 94 [2/2] (3.25ns)   --->   "%weights_FC1_W_load = load i11 %weights_FC1_W_addr" [imu_snn.cpp:216]   --->   Operation 94 'load' 'weights_FC1_W_load' <Predicate = true> <Delay = 3.25> <CoreInst = "ROM">   --->   Core 94 'ROM' <Latency = 1> <II = 1> <Delay = 3.25> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 2048> <ROM>
+ST_2 : Operation 93 [1/1] (0.00ns)   --->   "%weights_FC1_W_addr = getelementptr i9 %weights_FC1_W, i64 0, i64 %zext_ln216_2" [imu_snn.cpp:216]   --->   Operation 93 'getelementptr' 'weights_FC1_W_addr' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 94 [2/2] (3.25ns)   --->   "%weights_FC1_W_load = load i11 %weights_FC1_W_addr" [imu_snn.cpp:216]   --->   Operation 94 'load' 'weights_FC1_W_load' <Predicate = true> <Delay = 3.25> <CoreInst = "ROM">   --->   Core 94 'ROM' <Latency = 1> <II = 1> <Delay = 3.25> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 9> <Depth = 2048> <ROM>
 
 State 3 <SV = 2> <Delay = 4.30>
 ST_3 : Operation 95 [1/1] (0.00ns)   --->   "%sext_ln216 = sext i16 %tmp_2" [imu_snn.cpp:216]   --->   Operation 95 'sext' 'sext_ln216' <Predicate = true> <Delay = 0.00>
-ST_3 : Operation 96 [1/2] ( I:3.25ns O:3.25ns )   --->   "%weights_FC1_W_load = load i11 %weights_FC1_W_addr" [imu_snn.cpp:216]   --->   Operation 96 'load' 'weights_FC1_W_load' <Predicate = true> <Delay = 3.25> <CoreInst = "ROM">   --->   Core 94 'ROM' <Latency = 1> <II = 1> <Delay = 3.25> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 8> <Depth = 2048> <ROM>
-ST_3 : Operation 97 [1/1] (0.00ns)   --->   "%sext_ln216_1 = sext i8 %weights_FC1_W_load" [imu_snn.cpp:216]   --->   Operation 97 'sext' 'sext_ln216_1' <Predicate = true> <Delay = 0.00>
-ST_3 : Operation 98 [3/3] (1.05ns) (grouped into DSP with root node add_ln216)   --->   "%mul_ln216 = mul i24 %sext_ln216_1, i24 %sext_ln216" [imu_snn.cpp:216]   --->   Operation 98 'mul' 'mul_ln216' <Predicate = true> <Delay = 1.05> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_3 : Operation 96 [1/2] ( I:3.25ns O:3.25ns )   --->   "%weights_FC1_W_load = load i11 %weights_FC1_W_addr" [imu_snn.cpp:216]   --->   Operation 96 'load' 'weights_FC1_W_load' <Predicate = true> <Delay = 3.25> <CoreInst = "ROM">   --->   Core 94 'ROM' <Latency = 1> <II = 1> <Delay = 3.25> <Storage> <Opcode : 'load'> <Ports = 0> <Width = 9> <Depth = 2048> <ROM>
+ST_3 : Operation 97 [1/1] (0.00ns)   --->   "%sext_ln216_1 = sext i9 %weights_FC1_W_load" [imu_snn.cpp:216]   --->   Operation 97 'sext' 'sext_ln216_1' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 98 [3/3] (1.05ns) (grouped into DSP with root node add_ln216)   --->   "%mul_ln216 = mul i25 %sext_ln216_1, i25 %sext_ln216" [imu_snn.cpp:216]   --->   Operation 98 'mul' 'mul_ln216' <Predicate = true> <Delay = 1.05> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
 
 State 4 <SV = 3> <Delay = 1.05>
-ST_4 : Operation 99 [2/3] (1.05ns) (grouped into DSP with root node add_ln216)   --->   "%mul_ln216 = mul i24 %sext_ln216_1, i24 %sext_ln216" [imu_snn.cpp:216]   --->   Operation 99 'mul' 'mul_ln216' <Predicate = true> <Delay = 1.05> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_4 : Operation 99 [2/3] (1.05ns) (grouped into DSP with root node add_ln216)   --->   "%mul_ln216 = mul i25 %sext_ln216_1, i25 %sext_ln216" [imu_snn.cpp:216]   --->   Operation 99 'mul' 'mul_ln216' <Predicate = true> <Delay = 1.05> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
 
 State 5 <SV = 4> <Delay = 2.10>
 ST_5 : Operation 100 [1/1] (0.00ns)   --->   "%current_load = load i24 %current" [imu_snn.cpp:216]   --->   Operation 100 'load' 'current_load' <Predicate = true> <Delay = 0.00>
-ST_5 : Operation 101 [1/3] (0.00ns) (grouped into DSP with root node add_ln216)   --->   "%mul_ln216 = mul i24 %sext_ln216_1, i24 %sext_ln216" [imu_snn.cpp:216]   --->   Operation 101 'mul' 'mul_ln216' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
+ST_5 : Operation 101 [1/3] (0.00ns) (grouped into DSP with root node add_ln216)   --->   "%mul_ln216 = mul i25 %sext_ln216_1, i25 %sext_ln216" [imu_snn.cpp:216]   --->   Operation 101 'mul' 'mul_ln216' <Predicate = true> <Delay = 0.00> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
 ST_5 : Operation 102 [1/1] (0.00ns)   --->   "%shl_ln1 = bitconcatenate i28 @_ssdm_op_BitConcatenate.i28.i24.i4, i24 %current_load, i4 0" [imu_snn.cpp:216]   --->   Operation 102 'bitconcatenate' 'shl_ln1' <Predicate = true> <Delay = 0.00>
-ST_5 : Operation 103 [1/1] (0.00ns) (grouped into DSP with root node add_ln216)   --->   "%sext_ln216_2 = sext i24 %mul_ln216" [imu_snn.cpp:216]   --->   Operation 103 'sext' 'sext_ln216_2' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 103 [1/1] (0.00ns) (grouped into DSP with root node add_ln216)   --->   "%sext_ln216_2 = sext i25 %mul_ln216" [imu_snn.cpp:216]   --->   Operation 103 'sext' 'sext_ln216_2' <Predicate = true> <Delay = 0.00>
 ST_5 : Operation 104 [2/2] (2.10ns) (root node of the DSP)   --->   "%add_ln216 = add i28 %shl_ln1, i28 %sext_ln216_2" [imu_snn.cpp:216]   --->   Operation 104 'add' 'add_ln216' <Predicate = true> <Delay = 2.10> <CoreInst = "DSP48">   --->   Core 116 'DSP48' <Latency = 3> <II = 1> <Delay = 2.15> <IPBlock> <Opcode : 'add' 'sub' 'mul' 'select'> <InPorts = 0> <OutPorts = 1> <Sync> <CReg>
 ST_5 : Operation 113 [1/1] (0.00ns)   --->   "%phi_ln216_load = load i24 %phi_ln216"   --->   Operation 113 'load' 'phi_ln216_load' <Predicate = (icmp_ln214)> <Delay = 0.00>
 ST_5 : Operation 114 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i24P0A, i24 %phi_ln216_out, i24 %phi_ln216_load"   --->   Operation 114 'write' 'write_ln0' <Predicate = (icmp_ln214)> <Delay = 0.00>
@@ -2646,7 +2646,7 @@ ret_ln0                 (ret              ) [ 0000000]
 
 <comp id="727" class="1004" name="weights_FC1_W_addr_gep_fu_727">
 <pin_list>
-<pin id="728" dir="0" index="0" bw="8" slack="0"/>
+<pin id="728" dir="0" index="0" bw="9" slack="0"/>
 <pin id="729" dir="0" index="1" bw="1" slack="0"/>
 <pin id="730" dir="0" index="2" bw="11" slack="0"/>
 <pin id="731" dir="1" index="3" bw="11" slack="0"/>
@@ -2660,9 +2660,9 @@ ret_ln0                 (ret              ) [ 0000000]
 <comp id="734" class="1004" name="grp_access_fu_734">
 <pin_list>
 <pin id="735" dir="0" index="0" bw="11" slack="0"/>
-<pin id="736" dir="0" index="1" bw="8" slack="2147483647"/>
+<pin id="736" dir="0" index="1" bw="9" slack="2147483647"/>
 <pin id="737" dir="0" index="2" bw="0" slack="2147483647"/>
-<pin id="738" dir="1" index="3" bw="8" slack="0"/>
+<pin id="738" dir="1" index="3" bw="9" slack="0"/>
 </pin_list>
 <bind>
 <opcode="load(27) " fcode="load"/>
@@ -2953,7 +2953,7 @@ ret_ln0                 (ret              ) [ 0000000]
 <comp id="1060" class="1004" name="sext_ln216_fu_1060">
 <pin_list>
 <pin id="1061" dir="0" index="0" bw="16" slack="2"/>
-<pin id="1062" dir="1" index="1" bw="24" slack="0"/>
+<pin id="1062" dir="1" index="1" bw="25" slack="0"/>
 </pin_list>
 <bind>
 <opcode="sext(35) " fcode="sext"/>
@@ -2963,8 +2963,8 @@ ret_ln0                 (ret              ) [ 0000000]
 
 <comp id="1063" class="1004" name="sext_ln216_1_fu_1063">
 <pin_list>
-<pin id="1064" dir="0" index="0" bw="8" slack="0"/>
-<pin id="1065" dir="1" index="1" bw="24" slack="0"/>
+<pin id="1064" dir="0" index="0" bw="9" slack="0"/>
+<pin id="1065" dir="1" index="1" bw="25" slack="0"/>
 </pin_list>
 <bind>
 <opcode="sext(35) " fcode="sext"/>
@@ -3048,7 +3048,7 @@ ret_ln0                 (ret              ) [ 0000000]
 <comp id="1101" class="1007" name="grp_fu_1101">
 <pin_list>
 <pin id="1102" dir="0" index="0" bw="16" slack="0"/>
-<pin id="1103" dir="0" index="1" bw="8" slack="0"/>
+<pin id="1103" dir="0" index="1" bw="9" slack="0"/>
 <pin id="1104" dir="0" index="2" bw="28" slack="0"/>
 <pin id="1105" dir="1" index="3" bw="28" slack="0"/>
 </pin_list>
@@ -3140,8 +3140,8 @@ ret_ln0                 (ret              ) [ 0000000]
 
 <comp id="1155" class="1005" name="sext_ln216_reg_1155">
 <pin_list>
-<pin id="1156" dir="0" index="0" bw="24" slack="1"/>
-<pin id="1157" dir="1" index="1" bw="24" slack="1"/>
+<pin id="1156" dir="0" index="0" bw="25" slack="1"/>
+<pin id="1157" dir="1" index="1" bw="25" slack="1"/>
 </pin_list>
 <bind>
 <opset="sext_ln216 "/>
@@ -3150,8 +3150,8 @@ ret_ln0                 (ret              ) [ 0000000]
 
 <comp id="1160" class="1005" name="sext_ln216_1_reg_1160">
 <pin_list>
-<pin id="1161" dir="0" index="0" bw="24" slack="1"/>
-<pin id="1162" dir="1" index="1" bw="24" slack="1"/>
+<pin id="1161" dir="0" index="0" bw="25" slack="1"/>
+<pin id="1162" dir="1" index="1" bw="25" slack="1"/>
 </pin_list>
 <bind>
 <opset="sext_ln216_1 "/>
@@ -4043,14 +4043,14 @@ N/A
 |        ic_reg_1136        |    7   |
 |    icmp_ln214_reg_1141    |    1   |
 |     phi_ln216_reg_1110    |   24   |
-|   sext_ln216_1_reg_1160   |   24   |
-|    sext_ln216_reg_1155    |   24   |
+|   sext_ln216_1_reg_1160   |   25   |
+|    sext_ln216_reg_1155    |   25   |
 |      shl_ln1_reg_1165     |   28   |
 |       tmp_2_reg_1145      |   16   |
 |weights_FC1_W_addr_reg_1150|   11   |
 |  zext_ln216_read_reg_1131 |   11   |
 +---------------------------+--------+
-|           Total           |   177  |
+|           Total           |   179  |
 +---------------------------+--------+
 
 * Multiplexer (MUX) list: 
@@ -4059,9 +4059,9 @@ N/A
 |-------------------|------|------|------|--------||---------||---------||---------|
 | grp_access_fu_734 |  p0  |   2  |  11  |   22   ||    0    ||    9    |
 |    grp_fu_1101    |  p0  |   3  |  16  |   48   ||    0    ||    14   |
-|    grp_fu_1101    |  p1  |   2  |   8  |   16   ||    0    ||    9    |
+|    grp_fu_1101    |  p1  |   2  |   9  |   18   ||    0    ||    9    |
 |-------------------|------|------|------|--------||---------||---------||---------|
-|       Total       |      |      |      |   86   ||  4.8833 ||    0    ||    32   |
+|       Total       |      |      |      |   88   ||  4.8833 ||    0    ||    32   |
 |-------------------|------|------|------|--------||---------||---------||---------|
 
 
@@ -4073,7 +4073,7 @@ N/A
 |  Function |    1   |    -   |    0   |   313  |
 |   Memory  |    -   |    -   |    -   |    -   |
 |Multiplexer|    -   |    4   |    0   |   32   |
-|  Register |    -   |    -   |   177  |    -   |
+|  Register |    -   |    -   |   179  |    -   |
 +-----------+--------+--------+--------+--------+
-|   Total   |    1   |    4   |   177  |   345  |
+|   Total   |    1   |    4   |   179  |   345  |
 +-----------+--------+--------+--------+--------+

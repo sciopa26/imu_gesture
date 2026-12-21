@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9'" level="0">
-<item name = "Date">Wed Dec 16 13:53:09 2026
+<item name = "Date">Sun Dec 20 14:10:45 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">snn_hls</item>
@@ -67,12 +67,12 @@
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
 <keys size="3">Instance, Module, Expression</keys>
-<column name="mac_muladd_16s_9s_28s_28_4_1_U441">mac_muladd_16s_9s_28s_28_4_1, i0 + i1 * i2</column>
+<column name="mac_muladd_16s_10s_28s_28_4_1_U441">mac_muladd_16s_10s_28s_28_4_1, i0 + i1 * i2</column>
 </table>
 </item>
 <item name = "Memory"><table name="" hasTotal="1">
 <keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
-<column name="weights_FC2_W_U">gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R, 1, 0, 0, 0, 160, 9, 1, 1440</column>
+<column name="weights_FC2_W_U">gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R, 1, 0, 0, 0, 160, 10, 1, 1600</column>
 </table>
 </item>
 <item name = "FIFO"><table name="" hasTotal="1">

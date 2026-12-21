@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'gap_fc_logits_argmax'
 ================================================================
-* Date:           Wed Dec 16 18:26:45 2026
+* Date:           Sun Dec 20 13:06:14 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        cnn_hls
@@ -496,7 +496,7 @@ The critical path consists of the following:
 
  <State 12>: 1.650ns
 The critical path consists of the following:
-	'store' operation ('store_ln166', imu_cnn.cpp:166) of variable 'trunc_ln6', imu_cnn.cpp:173 24 bit on local variable 'logits', imu_cnn.cpp:166 [309]  (0.000 ns)
+	'store' operation ('store_ln166', imu_cnn.cpp:166) of variable 'trunc_ln6', imu_cnn.cpp:173 24 bit on local variable 'logits', imu_cnn.cpp:166 [297]  (0.000 ns)
 	blocking operation 1.65 ns on control path)
 
  <State 13>: 0.000ns

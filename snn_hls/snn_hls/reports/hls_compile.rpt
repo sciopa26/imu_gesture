@@ -4,7 +4,7 @@
 == Synthesis Summary Report of 'imu_snn'
 ================================================================
 + General Information: 
-    * Date:           Wed Dec 16 13:53:10 2026
+    * Date:           Sun Dec 20 14:10:46 2026
     * Version:        2026.1 (Build 6493734 on Jun 16 2026)
     * Project:        snn_hls
     * Solution:       hls
@@ -17,14 +17,14 @@
 |                                 Modules                                 |  Issue |               | Iteration|         | Trip |          |       Latency       |       |          |          |            |            |     |
 |                                 & Loops                                 |  Type  | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack |   BRAM   |    DSP   |     FF     |     LUT    | URAM|
 +-------------------------------------------------------------------------+--------+---------------+----------+---------+------+----------+---------+-----------+-------+----------+----------+------------+------------+-----+
-|+ imu_snn                                                                |  Timing|              -|         -|   123058|     -|        no|   123057|  1.416e+06|  -5.91|  33 (11%)|  38 (17%)|   6296 (5%)|  9965 (18%)|    -|
+|+ imu_snn                                                                |  Timing|              -|         -|   123058|     -|        no|   123057|  1.416e+06|  -5.91|  33 (11%)|  38 (17%)|   6294 (5%)|  9964 (18%)|    -|
 | + imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2                    |       -|              -|         -|      387|     -|       yes|      387|  4.453e+03|   0.00|         -|         -|    55 (~0%)|   167 (~0%)|    -|
 |  o VITIS_LOOP_285_1_VITIS_LOOP_286_2                                    |       -|              -|         3|        1|   384|       yes|      385|  4.430e+03|   5.60|         -|         -|           -|           -|    -|
 | + delta_encode                                                          |  Timing|              -|         -|      475|     -|        no|      475|  5.466e+03|  -3.02|         -|         -|   348 (~0%)|    597 (1%)|    -|
 |  o VITIS_LOOP_16_1                                                      |       -|              -|        79|        -|     6|        no|      474|  5.454e+03|   5.60|         -|         -|           -|           -|    -|
 |   + delta_encode_Pipeline_VITIS_LOOP_21_2                               |  Timing|              -|         -|       75|     -|       yes|       75|    862.988|  -3.02|         -|         -|   306 (~0%)|   418 (~0%)|    -|
 |    o VITIS_LOOP_21_2                                                    |       -|              -|        12|        1|    63|       yes|       73|    839.975|   5.60|         -|         -|           -|           -|    -|
-| + conv1_lif_maxpool                                                     |  Timing|              -|         -|    33329|     -|        no|    33329|  3.835e+05|  -1.38|    5 (1%)|   17 (7%)|  1008 (~0%)|   1919 (3%)|    -|
+| + conv1_lif_maxpool                                                     |  Timing|              -|         -|    33329|     -|        no|    33329|  3.835e+05|  -1.38|    5 (1%)|   17 (7%)|  1006 (~0%)|   1918 (3%)|    -|
 |  o VITIS_LOOP_52_1                                                      |       -|              -|      2083|        -|    16|        no|    33328|  3.835e+05|   5.60|         -|         -|           -|           -|    -|
 |   o VITIS_LOOP_55_2                                                     |       -|              -|        65|        -|    32|        no|     2080|  2.393e+04|   5.60|         -|         -|           -|           -|    -|
 |    o VITIS_LOOP_59_3                                                    |       -|              -|        31|        -|     2|        no|       62|    713.403|   5.60|         -|         -|           -|           -|    -|
@@ -281,22 +281,22 @@
 |    icmp_ln98_fu_651_p2                                                  |     |        | icmp_ln98     | seteq     | auto                     | 0       |
 |    select_ln98_fu_657_p3                                                |     |        | select_ln98   | select    | auto_sel                 | 0       |
 |   + conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4                         | 0   |        |               |           |                          |         |
-|     icmp_ln108_fu_323_p2                                                |     |        | icmp_ln108    | seteq     | auto                     | 0       |
-|     add_ln108_fu_329_p2                                                 |     |        | add_ln108     | add       | fabric                   | 0       |
-|     add_ln113_fu_393_p2                                                 |     |        | add_ln113     | add       | fabric                   | 0       |
-|     add_ln112_3_fu_343_p2                                               |     |        | add_ln112_3   | add       | fabric                   | 0       |
-|     add_ln112_fu_349_p2                                                 |     |        | add_ln112     | add       | fabric                   | 0       |
-|     add_ln112_1_fu_361_p2                                               |     |        | add_ln112_1   | add       | fabric                   | 0       |
-|     add_ln112_2_fu_373_p2                                               |     |        | add_ln112_2   | add       | fabric                   | 0       |
+|     icmp_ln108_fu_325_p2                                                |     |        | icmp_ln108    | seteq     | auto                     | 0       |
+|     add_ln108_fu_331_p2                                                 |     |        | add_ln108     | add       | fabric                   | 0       |
+|     add_ln113_fu_395_p2                                                 |     |        | add_ln113     | add       | fabric                   | 0       |
+|     add_ln112_3_fu_345_p2                                               |     |        | add_ln112_3   | add       | fabric                   | 0       |
+|     add_ln112_fu_351_p2                                                 |     |        | add_ln112     | add       | fabric                   | 0       |
+|     add_ln112_1_fu_363_p2                                               |     |        | add_ln112_1   | add       | fabric                   | 0       |
+|     add_ln112_2_fu_375_p2                                               |     |        | add_ln112_2   | add       | fabric                   | 0       |
 |     sparsemux_7_2_1_1_1_U105                                            |     |        | tmp           | sparsemux | onehotencoding_realdef   | 0       |
-|     and_ln112_fu_474_p2                                                 |     |        | and_ln112     | and       | auto                     | 0       |
-|     empty_82_fu_478_p3                                                  |     |        | empty_82      | select    | auto_sel                 | 0       |
+|     and_ln112_fu_476_p2                                                 |     |        | and_ln112     | and       | auto                     | 0       |
+|     empty_82_fu_480_p3                                                  |     |        | empty_82      | select    | auto_sel                 | 0       |
 |     sparsemux_7_2_1_1_1_U106                                            |     |        | tmp_7         | sparsemux | onehotencoding_realdef   | 0       |
-|     empty_83_fu_498_p3                                                  |     |        | empty_83      | select    | auto_sel                 | 0       |
-|     acc_9_fu_505_p2                                                     |     |        | acc_9         | add       | fabric                   | 0       |
+|     empty_83_fu_500_p3                                                  |     |        | empty_83      | select    | auto_sel                 | 0       |
+|     acc_9_fu_507_p2                                                     |     |        | acc_9         | add       | fabric                   | 0       |
 |     sparsemux_7_2_1_1_1_U107                                            |     |        | tmp_8         | sparsemux | onehotencoding_realdef   | 0       |
-|     and_ln112_1_fu_523_p2                                               |     |        | and_ln112_1   | and       | auto                     | 0       |
-|     empty_84_fu_527_p3                                                  |     |        | empty_84      | select    | auto_sel                 | 0       |
+|     and_ln112_1_fu_525_p2                                               |     |        | and_ln112_1   | and       | auto                     | 0       |
+|     empty_84_fu_529_p3                                                  |     |        | empty_84      | select    | auto_sel                 | 0       |
 |  + conv3_lif                                                            | 1   |        |               |           |                          |         |
 |    icmp_ln142_fu_230_p2                                                 |     |        | icmp_ln142    | seteq     | auto                     | 0       |
 |    add_ln142_fu_236_p2                                                  |     |        | add_ln142     | add       | fabric                   | 0       |
@@ -358,9 +358,9 @@
 |     add_ln214_fu_768_p2                                                 |     |        | add_ln214     | add       | fabric                   | 0       |
 |     add_ln216_1_fu_1050_p2                                              |     |        | add_ln216_1   | add       | fabric                   | 0       |
 |     sparsemux_129_6_16_1_1_U364                                         |     |        | tmp_2         | sparsemux | compactencoding_dontcare | 0       |
-|     mac_muladd_16s_8s_28s_28_4_1_U365                                   | 1   |        | mul_ln216     | mul       | dsp_slice                | 3       |
-|     mac_muladd_16s_8s_28s_28_4_1_U365                                   | 1   |        | sext_ln216_2  | sext      | dsp_slice                | 3       |
-|     mac_muladd_16s_8s_28s_28_4_1_U365                                   | 1   |        | add_ln216     | add       | dsp_slice                | 3       |
+|     mac_muladd_16s_9s_28s_28_4_1_U365                                   | 1   |        | mul_ln216     | mul       | dsp_slice                | 3       |
+|     mac_muladd_16s_9s_28s_28_4_1_U365                                   | 1   |        | sext_ln216_2  | sext      | dsp_slice                | 3       |
+|     mac_muladd_16s_9s_28s_28_4_1_U365                                   | 1   |        | add_ln216     | add       | dsp_slice                | 3       |
 |   + gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7                  | 1   |        |               |           |                          |         |
 |     icmp_ln221_fu_97_p2                                                 |     |        | icmp_ln221    | seteq     | auto                     | 0       |
 |     s_2_fu_103_p2                                                       |     |        | s_2           | add       | fabric                   | 0       |
@@ -383,9 +383,9 @@
 |     add_ln238_fu_443_p2                                                 |     |        | add_ln238     | add       | fabric                   | 0       |
 |     add_ln240_1_fu_597_p2                                               |     |        | add_ln240_1   | add       | fabric                   | 0       |
 |     sparsemux_65_5_16_1_1_U440                                          |     |        | tmp_4         | sparsemux | compactencoding_dontcare | 0       |
-|     mac_muladd_16s_9s_28s_28_4_1_U441                                   | 1   |        | mul_ln240     | mul       | dsp_slice                | 3       |
-|     mac_muladd_16s_9s_28s_28_4_1_U441                                   | 1   |        | sext_ln240_2  | sext      | dsp_slice                | 3       |
-|     mac_muladd_16s_9s_28s_28_4_1_U441                                   | 1   |        | add_ln240     | add       | dsp_slice                | 3       |
+|     mac_muladd_16s_10s_28s_28_4_1_U441                                  | 1   |        | mul_ln240     | mul       | dsp_slice                | 3       |
+|     mac_muladd_16s_10s_28s_28_4_1_U441                                  | 1   |        | sext_ln240_2  | sext      | dsp_slice                | 3       |
+|     mac_muladd_16s_10s_28s_28_4_1_U441                                  | 1   |        | add_ln240     | add       | dsp_slice                | 3       |
 +-------------------------------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
 
 
@@ -418,7 +418,7 @@
 |   imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_U                                             | ram_2p    |           | 1    |      | N      | pragma | imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4                                             | bram | 1       | 1, 192, 1        |
 |   conv3_U                                                                                                         | ram_2p    |           | 1    |      | N      | pragma | conv3                                                                                                         | bram | 1       | 1, 1024, 1       |
 |  + conv1_lif_maxpool                                                                                              |           |           | 5    | 0    |        |        |                                                                                                               |      |         |                  |
-|    weights_CONV1_B_U                                                                                              | rom_1p    |           |      |      | N      |        | weights_CONV1_B                                                                                               | auto | 1       | 9, 16, 1         |
+|    weights_CONV1_B_U                                                                                              | rom_1p    |           |      |      | N      |        | weights_CONV1_B                                                                                               | auto | 1       | 8, 16, 1         |
 |   + conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4                                                                    |           |           | 5    | 0    |        |        |                                                                                                               |      |         |                  |
 |     p_ZN7weights7CONV1_WE_0_U                                                                                     | rom_1p    |           | 1    |      | N      |        | p_ZN7weights7CONV1_WE_0                                                                                       | auto | 1       | 9, 192, 1        |
 |     p_ZN7weights7CONV1_WE_1_U                                                                                     | rom_1p    |           | 1    |      | N      |        | p_ZN7weights7CONV1_WE_1                                                                                       | auto | 1       | 9, 192, 1        |
@@ -428,7 +428,7 @@
 |  + conv2_lif_maxpool                                                                                              |           |           | 3    | 0    |        |        |                                                                                                               |      |         |                  |
 |    weights_CONV2_B_U                                                                                              | rom_1p    |           |      |      | N      |        | weights_CONV2_B                                                                                               | auto | 1       | 10, 32, 1        |
 |   + conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4                                                                   |           |           | 3    | 0    |        |        |                                                                                                               |      |         |                  |
-|     p_ZN7weights7CONV2_WE_0_U                                                                                     | rom_1p    |           | 1    |      | N      |        | p_ZN7weights7CONV2_WE_0                                                                                       | auto | 1       | 9, 512, 1        |
+|     p_ZN7weights7CONV2_WE_0_U                                                                                     | rom_1p    |           | 1    |      | N      |        | p_ZN7weights7CONV2_WE_0                                                                                       | auto | 1       | 10, 512, 1       |
 |     p_ZN7weights7CONV2_WE_1_U                                                                                     | rom_1p    |           | 1    |      | N      |        | p_ZN7weights7CONV2_WE_1                                                                                       | auto | 1       | 9, 512, 1        |
 |     p_ZN7weights7CONV2_WE_2_U                                                                                     | rom_1p    |           | 1    |      | N      |        | p_ZN7weights7CONV2_WE_2                                                                                       | auto | 1       | 9, 512, 1        |
 |  + conv3_lif                                                                                                      |           |           | 3    | 0    |        |        |                                                                                                               |      |         |                  |
@@ -441,9 +441,9 @@
 |    weights_FC1_B_U                                                                                                | rom_1p    |           |      |      | N      |        | weights_FC1_B                                                                                                 | auto | 1       | 7, 32, 1         |
 |    weights_FC2_B_U                                                                                                | rom_1p    |           |      |      | N      |        | weights_FC2_B                                                                                                 | auto | 1       | 7, 5, 1          |
 |   + gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6                                                            |           |           | 1    | 0    |        |        |                                                                                                               |      |         |                  |
-|     weights_FC1_W_U                                                                                               | rom_1p    |           | 1    |      | N      |        | weights_FC1_W                                                                                                 | auto | 1       | 8, 2048, 1       |
+|     weights_FC1_W_U                                                                                               | rom_1p    |           | 1    |      | N      |        | weights_FC1_W                                                                                                 | auto | 1       | 9, 2048, 1       |
 |   + gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9                                                            |           |           | 1    | 0    |        |        |                                                                                                               |      |         |                  |
-|     weights_FC2_W_U                                                                                               | rom_1p    |           | 1    |      | N      |        | weights_FC2_W                                                                                                 | auto | 1       | 9, 160, 1        |
+|     weights_FC2_W_U                                                                                               | rom_1p    |           | 1    |      | N      |        | weights_FC2_W                                                                                                 | auto | 1       | 10, 160, 1       |
 +-------------------------------------------------------------------------------------------------------------------+-----------+-----------+------+------+--------+--------+---------------------------------------------------------------------------------------------------------------+------+---------+------------------+
 
 

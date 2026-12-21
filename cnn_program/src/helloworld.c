@@ -5,7 +5,6 @@
 #include "xil_io.h"
 #include "xil_cache.h"
 #include "xparameters.h"
-#include "xiltimer.h"
 #include "xuartps.h"
 
 extern char inbyte(void);
@@ -21,6 +20,23 @@ extern void outbyte(char c);
 #endif
 
 #define UART_BAUD       921600u
+
+// ============================================================
+// ARM CORTEX-A9 GLOBAL TIMER (Zynq-7000 fixed MPCore map)
+// ============================================================
+#define GTIMER_BASEADDR     0xF8F00200u
+#define GTIMER_CNT_LO       (GTIMER_BASEADDR + 0x00u)
+#define GTIMER_CNT_HI       (GTIMER_BASEADDR + 0x04u)
+#define GTIMER_CTRL         (GTIMER_BASEADDR + 0x08u)
+
+// Global Timer runs on PERIPHCLK = CPU_CLK / 2 (325 MHz on Pynq-Z2)
+#if defined(XPAR_CPU_CORE_CLOCK_FREQ_HZ)
+#define GTIMER_BASE_CLK_HZ  ((uint64_t)XPAR_CPU_CORE_CLOCK_FREQ_HZ / 2ULL)
+#elif defined(XPAR_PS7_CORTEXA9_0_CPU_CLK_FREQ_HZ)
+#define GTIMER_BASE_CLK_HZ  ((uint64_t)XPAR_PS7_CORTEXA9_0_CPU_CLK_FREQ_HZ / 2ULL)
+#else
+#define GTIMER_BASE_CLK_HZ  325000000ULL
+#endif
 
 // ============================================================
 // IMU 1D-CNN DIMENSIONS (6 channels x 64 timesteps -> 5 classes)
@@ -56,15 +72,39 @@ extern void outbyte(char c);
 // ============================================================
 // Z-SCORE NORMALIZATION PARAMETERS (update from imu_cnn_weights_data.h)
 // ============================================================
-static const float NORM_MEAN[6]    = {-0.09195447f, -0.05270302f, 0.42620793f, -0.00212977f, 0.00995317f, 0.02284689f};
-static const float NORM_INV_STD[6] = {0.45036247f, 0.40373045f, 0.90451622f, 1.85300970f, 1.31518018f, 2.78789401f};
-
+static const float NORM_MEAN[6]    = {-0.00464506f, -0.27238461f, 0.80904216f, 0.02364087f, 0.00986291f, -0.04357329f};
+static const float NORM_INV_STD[6] = {0.30258271f, 0.29953983f, 0.48153996f, 1.07556653f, 0.87367737f, 1.40905833f};
 
 // ============================================================
 // BUFFERS (64-byte aligned for AXI HP burst transfers)
 // ============================================================
 static uint8_t rx_buf[RX_BYTES];
 static int16_t ddr_input[N_INPUTS] __attribute__((aligned(64)));
+
+// ============================================================
+// GLOBAL TIMER HELPERS
+// ============================================================
+static uint64_t gtimer_enable_and_get_hz(void)
+{
+    uint32_t ctrl = Xil_In32(GTIMER_CTRL);
+    if ((ctrl & 0x1u) == 0u) {
+        Xil_Out32(GTIMER_CTRL, ctrl | 0x1u);
+        ctrl = Xil_In32(GTIMER_CTRL);
+    }
+    uint32_t prescaler = (ctrl >> 8) & 0xFFu;
+    return GTIMER_BASE_CLK_HZ / (uint64_t)(prescaler + 1u);
+}
+
+static inline uint64_t gtimer_read64(void)
+{
+    uint32_t hi1, lo, hi2;
+    do {
+        hi1 = Xil_In32(GTIMER_CNT_HI);
+        lo  = Xil_In32(GTIMER_CNT_LO);
+        hi2 = Xil_In32(GTIMER_CNT_HI);
+    } while (hi1 != hi2);
+    return ((uint64_t)hi1 << 32) | (uint64_t)lo;
+}
 
 // ============================================================
 // AXI-LITE & QUANTIZATION HELPERS
@@ -145,8 +185,8 @@ static void wait_for_frame_header(void)
 }
 
 // Reply frame expected by sender_2.py:
-//   0xA5 <pred u8 (0..4)> <time_us u32 LE> 0x5A (7 bytes total)
-static void uart_send_reply(uint8_t pred, uint32_t time_us)
+//   0xA5 <pred u8> <time_us u32 LE> <logit0..4 i16 LE (Q8.8)> 0x5A (17 bytes total)
+static void uart_send_reply(uint8_t pred, uint32_t time_us, const int16_t logits[N_CLASSES])
 {
     outbyte((char)REPLY_START);
     outbyte((char)pred);
@@ -155,6 +195,12 @@ static void uart_send_reply(uint8_t pred, uint32_t time_us)
     outbyte((char)((time_us >> 8)  & 0xFFu));
     outbyte((char)((time_us >> 16) & 0xFFu));
     outbyte((char)((time_us >> 24) & 0xFFu));
+
+    for (int c = 0; c < N_CLASSES; c++) {
+        uint16_t raw = (uint16_t)logits[c];
+        outbyte((char)(raw & 0xFFu));
+        outbyte((char)((raw >> 8) & 0xFFu));
+    }
 
     outbyte((char)REPLY_END);
 }
@@ -168,8 +214,13 @@ int main(void)
     Xil_DCacheEnable();
     uart_set_baudrate(UART_BAUD);
 
-    xil_printf("\r\nIMU 1D-CNN PS-PL Accelerator Ready (classes=%d, baud=%lu)\r\n",
-               N_CLASSES, (unsigned long)UART_BAUD);
+    uint64_t gtimer_hz = gtimer_enable_and_get_hz();
+
+    xil_printf("\r\nIMU 1D-CNN Ready (classes=%d, baud=%lu, GTimer=%lu Hz, CTRL=0x%lx)\r\n",
+               N_CLASSES,
+               (unsigned long)UART_BAUD,
+               (unsigned long)gtimer_hz,
+               (unsigned long)Xil_In32(GTIMER_CTRL));
 
     int16_t logits[N_CLASSES];
 
@@ -213,24 +264,24 @@ int main(void)
         ip_write(REG_INPUT_SEQ_L, (uint32_t)(buf_addr & 0xFFFFFFFFu));
         ip_write(REG_INPUT_SEQ_H, 0u);
 
+        // Clear any stale COR ap_done bit before starting latency measurement
+        (void)ip_read(REG_AP_CTRL);
+
         // Measure pure hardware CNN inference latency
-        XTime t0, t1;
-        XTime_GetTime(&t0);
+        uint64_t t0 = gtimer_read64();
 
         ip_write(REG_AP_CTRL, 0x01u); // Assert ap_start
         while (((ip_read(REG_AP_CTRL) >> AP_DONE_BIT) & 0x1u) == 0u) {
             // Poll ap_done
         }
 
-        XTime_GetTime(&t1);
+        uint64_t t1 = gtimer_read64();
 
-        uint64_t dt_ticks = (uint64_t)(t1 - t0);
-        uint32_t time_us = (uint32_t)((dt_ticks * 1000000ULL) / (uint64_t)COUNTS_PER_SECOND);
+        uint64_t dt_ticks = t1 - t0;
+        uint32_t time_us = (uint32_t)((dt_ticks * 1000000ULL + (gtimer_hz / 2ULL)) / gtimer_hz);
 
         uint8_t pred = read_cnn_results(logits);
-        (void)logits; // Available for confidence margin checks on PS
-
-        uart_send_reply(pred, time_us);
+        uart_send_reply(pred, time_us, logits);
     }
 
     Xil_DCacheDisable();

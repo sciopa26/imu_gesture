@@ -1,0 +1,16 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Dec 20 14:17:12 2026
+| Host         : daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS
+| Command      : upgrade_ip
+| Device       : xc7z020clg400-1
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Upgrade Log for IP 'design_1_imu_snn_0_0'
+
+1. Summary
+----------
+
+SUCCESS in the upgrade of design_1_imu_snn_0_0 (xilinx.com:hls:imu_snn:1.0) from (Rev. 2114919594) to (Rev. 2114925374)
+

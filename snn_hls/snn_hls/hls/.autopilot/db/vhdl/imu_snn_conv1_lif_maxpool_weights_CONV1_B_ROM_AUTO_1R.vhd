@@ -9,7 +9,7 @@ use ieee.std_logic_unsigned.all;
 
 entity imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R is 
     generic(
-             DataWidth     : integer := 9; 
+             DataWidth     : integer := 8; 
              AddressWidth     : integer := 4; 
              AddressRange    : integer := 16
     ); 
@@ -34,10 +34,10 @@ signal address0_tmp : std_logic_vector(AddressWidth-1 downto 0);
 type mem_array is array (0 to AddressRange-1) of std_logic_vector (DataWidth-1 downto 0); 
 
 signal mem0 : mem_array := (
-    0 => "110110010", 1 => "010101100", 2 => "010010010", 3 => "110101010", 
-    4 => "001001010", 5 => "000101000", 6 => "001010011", 7 => "000011011", 
-    8 => "111111110", 9 => "111111101", 10 => "001000001", 11 => "000110110", 
-    12 => "001111110", 13 => "000011010", 14 => "111000100", 15 => "111000001");
+    0 => "00101101", 1 => "00111001", 2 => "01110111", 3 => "00001010", 
+    4 => "01101011", 5 => "00100000", 6 => "11110111", 7 => "00000100", 
+    8 => "11011001", 9 => "00010001", 10 => "01101100", 11 => "01110101", 
+    12 => "10100011", 13 => "00011111", 14 => "10111101", 15 => "10011010");
 
 
 

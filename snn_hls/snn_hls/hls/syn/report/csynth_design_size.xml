@@ -33,10 +33,10 @@
             <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
             <rows>
                 <row id="0" col0="imu_snn" col1="imu_snn.cpp:262" col2="7934" col3="717" col4="1439" col5="1618" col6="1721">
-                    <row id="5" col0="delta_encode" col1="imu_snn.cpp:8" col2="955" col3="35" col4="35" col5="79" col6="88"/>
-                    <row id="1" col0="conv1_lif_maxpool" col1="imu_snn.cpp:42" col2="1267" col3="147" col4="150" col5="278" col6="293"/>
-                    <row id="3" col0="conv2_lif_maxpool" col1="imu_snn.cpp:88" col2="1267" col3="108" col4="111" col5="145" col6="160"/>
-                    <row id="4" col0="conv3_lif" col1="imu_snn.cpp:133" col2="1218" col3="97" col4="98" col5="116" col6="128"/>
+                    <row id="1" col0="delta_encode" col1="imu_snn.cpp:8" col2="955" col3="35" col4="35" col5="79" col6="88"/>
+                    <row id="5" col0="conv1_lif_maxpool" col1="imu_snn.cpp:42" col2="1267" col3="147" col4="150" col5="278" col6="293"/>
+                    <row id="4" col0="conv2_lif_maxpool" col1="imu_snn.cpp:88" col2="1267" col3="108" col4="111" col5="145" col6="160"/>
+                    <row id="3" col0="conv3_lif" col1="imu_snn.cpp:133" col2="1218" col3="97" col4="98" col5="116" col6="128"/>
                     <row id="2" col0="gap_fc_lif_logits_argmax" col1="imu_snn.cpp:171" col2="3182" col3="297" col4="1008" col5="898" col6="938"/>
                 </row>
             </rows>

@@ -1,0 +1,629 @@
+  **** HLS Build v2026.1 6493734
+INFO: [HLS 200-2005] Using work_dir /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls 
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/vitis-comp.json
+INFO: [HLS 200-10] Creating and opening component '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls'.
+INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_snn.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_snn_weights.h' from hls_config.cfg(10)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn_weights.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_snn_weights_data.h' from hls_config.cfg(11)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn_weights_data.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_snn_tb.cpp' from hls_config.cfg(8)
+INFO: [HLS 200-10] Adding test bench file '/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn_tb.cpp' to the project
+INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_snn' from hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying config ini 'clock=125MHz' from hls_config.cfg(6)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
+INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=30%' from hls_config.cfg(7)
+INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.4ns.
+INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn' from hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
+INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/vitis-comp.json
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 6.2 seconds. CPU system time: 0.92 seconds. Elapsed time: 7.24 seconds; current allocated memory: 249.117 MB.
+INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
+INFO: [HLS 200-10] Analyzing design file 'imu_snn.cpp' ... 
+WARNING: [HLS 207-7023] missing argument for 'variable' (imu_snn.cpp:176:1)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 14.98 seconds. CPU system time: 1.14 seconds. Elapsed time: 16.23 seconds; current allocated memory: 251.590 MB.
+INFO: [HLS 200-1995] There were 7,934 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_150_4' is marked as complete unroll implied by the pipeline pragma (imu_snn.cpp:150:35)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_110_5' is marked as complete unroll implied by the pipeline pragma (imu_snn.cpp:110:39)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_65_5' is marked as complete unroll implied by the pipeline pragma (imu_snn.cpp:65:38)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_186_1' (imu_snn.cpp:186:23) in function 'gap_fc_lif_logits_argmax' completely with a factor of 64 (imu_snn.cpp:174:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_150_4' (imu_snn.cpp:150:35) in function 'conv3_lif' completely with a factor of 3 (imu_snn.cpp:136:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_110_5' (imu_snn.cpp:110:39) in function 'conv2_lif_maxpool' completely with a factor of 3 (imu_snn.cpp:91:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_65_5' (imu_snn.cpp:65:38) in function 'conv1_lif_maxpool' completely with a factor of 5 (imu_snn.cpp:45:0)
+INFO: [HLS 200-1995] There were 1,564 instructions in the design after the 'Unroll/Inline' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 769 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 717 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 717 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-248] Applying array_partition to 'spk_sum': Complete partitioning on dimension 1. (imu_snn.cpp:183:16)
+INFO: [HLS 214-248] Applying array_partition to 'gap': Complete partitioning on dimension 1. (imu_snn.cpp:200:12)
+INFO: [HLS 214-248] Applying array_partition to 'dense1': Complete partitioning on dimension 1. (imu_snn.cpp:209:12)
+INFO: [HLS 214-248] Applying array_partition to 'logits': Complete partitioning on dimension 1. (imu_snn.cpp:233:11)
+INFO: [HLS 200-1995] There were 1,727 instructions in the design after the 'Array/Struct' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,320 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,320 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,320 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,439 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,438 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,321 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,788 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,618 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,625 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 214-376] Pipelining loop< VITIS_LOOP_249_10> at imu_snn.cpp:249:24 due to pipeline_loops threshold
+INFO: [HLS 214-437] Disabling loop flattening for loop 'VITIS_LOOP_16_1'. (imu_snn.cpp:16:22)
+INFO: [HLS 214-437] Disabling loop flattening for loop 'VITIS_LOOP_59_3'. (imu_snn.cpp:59:30)
+INFO: [HLS 214-437] Disabling loop flattening for loop 'VITIS_LOOP_104_3'. (imu_snn.cpp:104:31)
+INFO: [HLS 214-437] Disabling loop flattening for loop 'VITIS_LOOP_145_2'. (imu_snn.cpp:145:27)
+INFO: [HLS 214-449] Partitioning array 'weights::CONV1_W' dimension 3 due to constant index. (./imu_snn_weights_data.h:21:0)
+INFO: [HLS 214-449] Partitioning array 'weights::CONV2_W' dimension 3 due to constant index. (./imu_snn_weights_data.h:25:0)
+INFO: [HLS 214-449] Partitioning array 'weights::CONV3_W' dimension 3 due to constant index. (./imu_snn_weights_data.h:29:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'imu_snn(ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0> const*, int*, ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*)::pool1' due to pipeline pragma (imu_snn.cpp:109:1)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'imu_snn(ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0> const*, int*, ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*)::pool2' due to pipeline pragma (imu_snn.cpp:149:1)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=2 dim=1' for array 'imu_snn(ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0> const*, int*, ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*)::spikes_in' due to pipeline pragma (imu_snn.cpp:22:1)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=5 dim=2' for array 'imu_snn(ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0> const*, int*, ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0>*)::spikes_in' due to pipeline pragma (imu_snn.cpp:22:1)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ7imu_snnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E9spikes_in': Cyclic partitioning with factor 2 on dimension 1. Cyclic partitioning with factor 5 on dimension 2. (imu_snn.cpp:274:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ7imu_snnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5pool2': Cyclic partitioning with factor 3 on dimension 2. (imu_snn.cpp:276:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ7imu_snnPK8ap_fixedILi16ELi8EL9ap_q_mode5EL9ap_o_mode3ELi0EEPiPS2_E5pool1': Cyclic partitioning with factor 3 on dimension 2. (imu_snn.cpp:275:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZN7weights7CONV3_WE': Complete partitioning on dimension 3. (./imu_snn_weights_data.h:29:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZN7weights7CONV2_WE': Complete partitioning on dimension 3. (./imu_snn_weights_data.h:25:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZN7weights7CONV1_WE': Complete partitioning on dimension 3. (./imu_snn_weights_data.h:21:0)
+INFO: [HLS 214-115] Multiple burst reads of length 384 and bit width 16 in loop 'VITIS_LOOP_285_1'(imu_snn.cpp:285:23) has been inferred on bundle 'gmem'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (imu_snn.cpp:285:23)
+INFO: [HLS 200-1995] There were 1,721 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 11.95 seconds. CPU system time: 0.99 seconds. Elapsed time: 16.48 seconds; current allocated memory: 254.480 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 254.480 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.18 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.19 seconds; current allocated memory: 259.062 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.2 seconds. CPU system time: 0 seconds. Elapsed time: 0.2 seconds; current allocated memory: 260.043 MB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (imu_snn.cpp:222:1) to (imu_snn.cpp:221:27) in function 'gap_fc_lif_logits_argmax'... converting 3 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (imu_snn.cpp:149:1) to (imu_snn.cpp:148:31) in function 'conv3_lif'... converting 9 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (imu_snn.cpp:109:1) to (imu_snn.cpp:108:35) in function 'conv2_lif_maxpool'... converting 9 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (imu_snn.cpp:64:1) to (imu_snn.cpp:63:34) in function 'conv1_lif_maxpool'... converting 15 basic blocks.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.98 seconds. CPU system time: 0.02 seconds. Elapsed time: 1.01 seconds; current allocated memory: 286.895 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_285_1'(imu_snn.cpp:285:23) and 'VITIS_LOOP_286_2'(imu_snn.cpp:286:27) in function 'imu_snn' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_191_2'(imu_snn.cpp:191:23) and 'VITIS_LOOP_192_3'(imu_snn.cpp:192:27) in function 'gap_fc_lif_logits_argmax' into perfectly nested loops.
+INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_286_2' (imu_snn.cpp:286:27) and outer loop 'VITIS_LOOP_285_1' (imu_snn.cpp:285:23) in function 'imu_snn' successfully.
+INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_192_3' (imu_snn.cpp:192:27) and outer loop 'VITIS_LOOP_191_2' (imu_snn.cpp:191:23) in function 'gap_fc_lif_logits_argmax' successfully.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1.05 seconds. CPU system time: 0.07 seconds. Elapsed time: 1.14 seconds; current allocated memory: 440.570 MB.
+INFO: [HLS 200-2255] Checking Wire Delay Status: Wire Delay Mode is ON
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'imu_snn' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_285_1_VITIS_LOOP_286_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_285_1_VITIS_LOOP_286_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.21 seconds. CPU system time: 0.06 seconds. Elapsed time: 0.28 seconds; current allocated memory: 442.293 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 442.293 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'delta_encode_Pipeline_VITIS_LOOP_21_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_21_2'.
+WARNING: [HLS 200-887] Cannot meet target clock period from 'sub' operation 16 bit ('diff', imu_snn.cpp:23) to 'select' operation 16 bit ('ref', imu_snn.cpp:30) (combination delay: 7.036 ns) to honor II or Latency constraint in region 'VITIS_LOOP_21_2'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'sub' operation 16 bit ('diff', imu_snn.cpp:23) to 'store' operation ('ref_1_write_ln17', imu_snn.cpp:17) of variable 'ref', imu_snn.cpp:30 16 bit on local variable 'ref', imu_snn.cpp:17 (combination delay: 8.624 ns) to honor II or Latency constraint in region 'VITIS_LOOP_21_2'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 12, loop 'VITIS_LOOP_21_2'
+WARNING: [HLS 200-871] Estimated clock period (8.624 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'delta_encode_Pipeline_VITIS_LOOP_21_2' consists of the following:
+	'load' operation 16 bit ('ref_1_load_1', imu_snn.cpp:23) on local variable 'ref', imu_snn.cpp:17 [39]  (0.000 ns)
+	'sub' operation 16 bit ('diff', imu_snn.cpp:23) [67]  (2.077 ns)
+	'icmp' operation 1 bit ('off_spk', imu_snn.cpp:25) [69]  (2.077 ns)
+	'select' operation 16 bit ('empty', imu_snn.cpp:25) [94]  (0.000 ns)
+	'add' operation 16 bit ('add_ln33', imu_snn.cpp:33) [95]  (2.077 ns)
+	'select' operation 16 bit ('ref', imu_snn.cpp:30) [96]  (0.805 ns)
+	'store' operation ('ref_1_write_ln17', imu_snn.cpp:17) of variable 'ref', imu_snn.cpp:30 16 bit on local variable 'ref', imu_snn.cpp:17 [99]  (1.588 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 443.172 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 443.172 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'delta_encode' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 443.336 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 443.336 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_63_4'.
+WARNING: [HLS 200-887] Cannot meet target clock period from 'add' operation 24 bit ('acc', imu_snn.cpp:68) to 'store' operation ('acc_03_write_ln61', imu_snn.cpp:61) of variable 'acc', imu_snn.cpp:68 24 bit on local variable 'acc', imu_snn.cpp:61 (combination delay: 5.725 ns) to honor II or Latency constraint in region 'VITIS_LOOP_63_4'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'VITIS_LOOP_63_4'
+WARNING: [HLS 200-871] Estimated clock period (5.725 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4' consists of the following:
+	'load' operation 24 bit ('acc_03_load', imu_snn.cpp:68) on local variable 'acc', imu_snn.cpp:61 [66]  (0.000 ns)
+	'add' operation 24 bit ('acc', imu_snn.cpp:68) [235]  (4.137 ns)
+	'store' operation ('acc_03_write_ln61', imu_snn.cpp:61) of variable 'acc', imu_snn.cpp:68 24 bit on local variable 'acc', imu_snn.cpp:61 [237]  (1.588 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 445.660 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 445.660 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv1_lif_maxpool' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln73) to 3 in order to utilize available DSP registers.
+WARNING: [HLS 200-871] Estimated clock period (6.978 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv1_lif_maxpool' consists of the following:
+	'mul' operation 129 bit ('mul_ln67', imu_snn.cpp:67) [93]  (6.978 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.13 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.13 seconds; current allocated memory: 446.691 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 446.691 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_108_4'.
+WARNING: [HLS 200-887] Cannot meet target clock period from 'add' operation 24 bit ('acc', imu_snn.cpp:113) to 'store' operation ('acc_03_write_ln106', imu_snn.cpp:106) of variable 'acc', imu_snn.cpp:113 24 bit on local variable 'acc', imu_snn.cpp:106 (combination delay: 5.725 ns) to honor II or Latency constraint in region 'VITIS_LOOP_108_4'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'VITIS_LOOP_108_4'
+WARNING: [HLS 200-871] Estimated clock period (5.725 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4' consists of the following:
+	'load' operation 24 bit ('acc_03_load', imu_snn.cpp:113) on local variable 'acc', imu_snn.cpp:106 [44]  (0.000 ns)
+	'add' operation 24 bit ('acc', imu_snn.cpp:113) [98]  (4.137 ns)
+	'store' operation ('acc_03_write_ln106', imu_snn.cpp:106) of variable 'acc', imu_snn.cpp:113 24 bit on local variable 'acc', imu_snn.cpp:106 [100]  (1.588 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 447.195 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 447.195 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv2_lif_maxpool' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln118) to 3 in order to utilize available DSP registers.
+WARNING: [HLS 200-871] Estimated clock period (6.978 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv2_lif_maxpool' consists of the following:
+	'mul' operation 129 bit ('mul_ln112', imu_snn.cpp:112) [74]  (6.978 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 448.078 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 448.078 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3_lif_Pipeline_VITIS_LOOP_148_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_148_3'.
+WARNING: [HLS 200-887] Cannot meet target clock period from 'add' operation 24 bit ('acc', imu_snn.cpp:153) to 'store' operation ('acc_write_ln146', imu_snn.cpp:146) of variable 'acc', imu_snn.cpp:153 24 bit on local variable 'acc', imu_snn.cpp:146 (combination delay: 5.725 ns) to honor II or Latency constraint in region 'VITIS_LOOP_148_3'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'VITIS_LOOP_148_3'
+WARNING: [HLS 200-871] Estimated clock period (5.725 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv3_lif_Pipeline_VITIS_LOOP_148_3' consists of the following:
+	'load' operation 24 bit ('acc_load_1', imu_snn.cpp:153) on local variable 'acc', imu_snn.cpp:146 [41]  (0.000 ns)
+	'add' operation 24 bit ('acc', imu_snn.cpp:153) [99]  (4.137 ns)
+	'store' operation ('acc_write_ln146', imu_snn.cpp:146) of variable 'acc', imu_snn.cpp:153 24 bit on local variable 'acc', imu_snn.cpp:146 [101]  (1.588 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 448.871 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 448.871 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv3_lif' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln158) to 3 in order to utilize available DSP registers.
+WARNING: [HLS 200-871] Estimated clock period (6.978 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'conv3_lif' consists of the following:
+	'mul' operation 129 bit ('mul_ln152', imu_snn.cpp:152) [55]  (6.978 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 449.434 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 449.434 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_191_2_VITIS_LOOP_192_3'.
+WARNING: [HLS 200-887] Cannot meet target clock period from 'icmp' operation 1 bit ('icmp_ln192', imu_snn.cpp:192) to 'store' operation ('ic_1_write_ln192', imu_snn.cpp:192) of variable 'add_ln192', imu_snn.cpp:192 7 bit on local variable 'ic', imu_snn.cpp:192 (combination delay: 6.321 ns) to honor II or Latency constraint in region 'VITIS_LOOP_191_2_VITIS_LOOP_192_3'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, loop 'VITIS_LOOP_191_2_VITIS_LOOP_192_3'
+WARNING: [HLS 200-871] Estimated clock period (6.321 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3' consists of the following:
+	'load' operation 7 bit ('ic_1_load', imu_snn.cpp:192) on local variable 'ic', imu_snn.cpp:192 [208]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln192', imu_snn.cpp:192) [212]  (1.870 ns)
+	'select' operation 7 bit ('select_ln191', imu_snn.cpp:191) [213]  (0.993 ns)
+	'add' operation 7 bit ('add_ln192', imu_snn.cpp:192) [488]  (1.870 ns)
+	'store' operation ('ic_1_write_ln192', imu_snn.cpp:192) of variable 'add_ln192', imu_snn.cpp:192 7 bit on local variable 'ic', imu_snn.cpp:192 [491]  (1.588 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.25 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.25 seconds; current allocated memory: 456.172 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.11 seconds. CPU system time: 0 seconds. Elapsed time: 0.12 seconds; current allocated memory: 456.172 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_203_4'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 1, loop 'VITIS_LOOP_203_4'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.26 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.26 seconds; current allocated memory: 457.492 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 457.492 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln216) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_214_6'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'VITIS_LOOP_214_6'
+WARNING: [HLS 200-871] Estimated clock period (5.788 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6' consists of the following:
+	'add' operation 28 bit of DSP[165] ('add_ln216', imu_snn.cpp:216) [165]  (2.100 ns)
+	'store' operation ('current_write_ln213', imu_snn.cpp:213) of variable 'current', imu_snn.cpp:216 24 bit on local variable 'current', imu_snn.cpp:213 [168]  (1.588 ns)
+	'load' operation 24 bit ('current_load', imu_snn.cpp:216) on local variable 'current', imu_snn.cpp:213 [149]  (0.000 ns)
+	'add' operation 28 bit of DSP[165] ('add_ln216', imu_snn.cpp:216) [165]  (2.100 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 457.492 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 457.492 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln223) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_221_7'.
+WARNING: [HLS 200-887] Cannot meet target clock period from 'add' operation 24 bit ('mem', imu_snn.cpp:225) to 'mul' operation 36 bit of DSP[24] ('mul_ln223', imu_snn.cpp:223) (combination delay: 8.4865 ns) to honor II or Latency constraint in region 'VITIS_LOOP_221_7'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+WARNING: [HLS 200-887] Cannot meet target clock period from 'add' operation 36 bit of DSP[24] ('add_ln223', imu_snn.cpp:223) to 'mul' operation 36 bit of DSP[24] ('mul_ln223', imu_snn.cpp:223) (combination delay: 11.5065 ns) to honor II or Latency constraint in region 'VITIS_LOOP_221_7'.
+Resolution: For help on HLS 200-887 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-887.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'VITIS_LOOP_221_7'
+WARNING: [HLS 200-871] Estimated clock period (11.507 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7' consists of the following:
+	'mul' operation 36 bit of DSP[24] ('mul_ln223', imu_snn.cpp:223) [23]  (0.000 ns)
+	'add' operation 36 bit of DSP[24] ('add_ln223', imu_snn.cpp:223) [24]  (3.020 ns)
+	'add' operation 24 bit ('mem', imu_snn.cpp:225) [28]  (2.314 ns)
+	'select' operation 24 bit ('mem', imu_snn.cpp:224) [29]  (0.694 ns)
+	'store' operation ('mem_write_ln219', imu_snn.cpp:219) of variable 'mem', imu_snn.cpp:224 24 bit on local variable 'mem', imu_snn.cpp:219 [34]  (1.588 ns)
+	'load' operation 24 bit ('mem_load', imu_snn.cpp:223) on local variable 'mem', imu_snn.cpp:219 [17]  (0.000 ns)
+	'mul' operation 36 bit of DSP[24] ('mul_ln223', imu_snn.cpp:223) [23]  (3.890 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 457.492 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 457.492 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln240) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_238_9'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 6, loop 'VITIS_LOOP_238_9'
+WARNING: [HLS 200-871] Estimated clock period (5.788 ns) exceeds the target (target clock period: 8.000 ns, clock uncertainty: 2.400 ns, effective delay budget: 5.600 ns).
+Resolution: For help on HLS 200-871 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-871.html
+WARNING: [HLS 200-1016] The critical path in module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9' consists of the following:
+	'add' operation 28 bit of DSP[100] ('add_ln240', imu_snn.cpp:240) [100]  (2.100 ns)
+	'store' operation ('acc_write_ln237', imu_snn.cpp:237) of variable 'acc', imu_snn.cpp:240 24 bit on local variable 'acc', imu_snn.cpp:237 [103]  (1.588 ns)
+	'load' operation 24 bit ('acc_load', imu_snn.cpp:240) on local variable 'acc', imu_snn.cpp:237 [84]  (0.000 ns)
+	'add' operation 28 bit of DSP[100] ('add_ln240', imu_snn.cpp:240) [100]  (2.100 ns)
+
+Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 457.535 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 457.535 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_249_10'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_249_10'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 457.934 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 457.934 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'gap_fc_lif_logits_argmax' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 462.051 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 462.051 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'imu_snn' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.08 seconds; current allocated memory: 462.051 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 462.051 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2' pipeline 'VITIS_LOOP_285_1_VITIS_LOOP_286_2' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2/m_axi_gmem_0_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.08 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 462.051 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'delta_encode_Pipeline_VITIS_LOOP_21_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'delta_encode_Pipeline_VITIS_LOOP_21_2' pipeline 'VITIS_LOOP_21_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_6ns_8ns_13_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_7ns_4ns_3_11_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'delta_encode_Pipeline_VITIS_LOOP_21_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 462.715 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'delta_encode' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'delta_encode'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 464.852 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4' pipeline 'VITIS_LOOP_63_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mul_3ns_5ns_7_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_11_3_1_1_1': 10 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.16 seconds; current allocated memory: 467.633 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv1_lif_maxpool' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_24s_12ns_36s_36_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_5_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_6ns_8ns_13_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_6ns_4ns_3_10_seq_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv1_lif_maxpool'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.24 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.27 seconds; current allocated memory: 472.988 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4' pipeline 'VITIS_LOOP_108_4' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_1_1_1': 3 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_0_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.18 seconds; current allocated memory: 476.047 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv2_lif_maxpool' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_24s_12ns_36s_36_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_4ns_6ns_9_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_6ns_8ns_13_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_5ns_3ns_2_9_seq_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv2_lif_maxpool'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.14 seconds; current allocated memory: 478.703 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3_lif_Pipeline_VITIS_LOOP_148_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv3_lif_Pipeline_VITIS_LOOP_148_3' pipeline 'VITIS_LOOP_148_3' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_1_1_1': 3 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3_lif_Pipeline_VITIS_LOOP_148_3'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.16 seconds; current allocated memory: 481.746 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv3_lif' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_24s_12ns_36s_36_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_4ns_6ns_9_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv3_lif'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.13 seconds; current allocated memory: 483.898 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3' pipeline 'VITIS_LOOP_191_2_VITIS_LOOP_192_3' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_129_6_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.27 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.29 seconds; current allocated memory: 488.332 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_129_6_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.39 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.42 seconds; current allocated memory: 500.195 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6' pipeline 'VITIS_LOOP_214_6' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_16s_9s_28s_28_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_129_6_16_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.29 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.31 seconds; current allocated memory: 508.711 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7' pipeline 'VITIS_LOOP_221_7' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_24s_12ns_36s_36_2_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 509.875 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9' pipeline 'VITIS_LOOP_238_9' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_16s_10s_28s_28_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_65_5_16_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.1 seconds; current allocated memory: 510.883 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10' pipeline 'VITIS_LOOP_249_10' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_3_20_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.11 seconds; current allocated memory: 513.145 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_lif_logits_argmax' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_lif_logits_argmax'.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_gap_fc_lif_logits_argmax_weights_FC1_B_ROM_AUTO_1R' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'imu_snn_gap_fc_lif_logits_argmax_weights_FC2_B_ROM_AUTO_1R' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.14 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.15 seconds; current allocated memory: 516.574 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'imu_snn' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'imu_snn/gmem' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'imu_snn/input_seq' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'imu_snn/pred_out' to 's_axilite & ap_vld'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'imu_snn/logits_out' to 's_axilite & ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'imu_snn' to 's_axilite & ap_ctrl_hs'.
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_bkb' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_cud' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_dEe' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_eOg' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_fYi' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_g8j' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_hbi' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_ibs' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_jbC' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_kbM' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_RAM_2P_BRAM_1lbW' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1_RAM_2P_BRAMmb6' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2_RAM_2P_BRAMncg' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_RAM_2P_BRAM_1ocq' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3_RAM_2P_BRAMpcA' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_RAM_2P_BRAM_1R1W' to 'imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4_RAM_2P_BRAMqcK' due to the length limit 80
+INFO: [RTGEN 206-100] Bundling port 'input_seq', 'pred_out', 'logits_out' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_5_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'imu_snn'.
+INFO: [RTMG 210-278] Implementing memory 'imu_snn_seq_RAM_2P_BRAM_1R1W' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'imu_snn_imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_bkb' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_RAM_2P_BRAM_1lbW' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_RAM_2P_BRAM_1ocq' using block RAMs.
+INFO: [RTMG 210-278] Implementing memory 'imu_snn_conv3_RAM_2P_BRAM_1R1W' using block RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.35 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.38 seconds; current allocated memory: 526.445 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.73 seconds. CPU system time: 0.09 seconds. Elapsed time: 0.83 seconds; current allocated memory: 529.918 MB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-2225] Wrote inferred directives to file /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/snn_hls/hls/syn/inferred_directives.ini
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 2.12 seconds. CPU system time: 0.1 seconds. Elapsed time: 2.23 seconds; current allocated memory: 543.109 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for imu_snn.
+INFO: [VLOG 209-307] Generating Verilog RTL for imu_snn.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 86.91 MHz
+INFO: [HLS 200-112] Total CPU user time: 44.05 seconds. Total CPU system time: 3.85 seconds. Total elapsed time: 51.74 seconds; peak allocated memory: 543.109 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 0m 57s

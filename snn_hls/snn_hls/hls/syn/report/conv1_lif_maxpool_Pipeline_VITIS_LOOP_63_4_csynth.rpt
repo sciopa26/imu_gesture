@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4'
 ================================================================
-* Date:           Wed Dec 16 13:53:08 2026
+* Date:           Sun Dec 20 14:10:42 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        snn_hls
@@ -230,7 +230,7 @@
 |ap_done                                                                                                                 |  out|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
 |ap_idle                                                                                                                 |  out|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
 |ap_ready                                                                                                                |  out|    1|  ap_ctrl_hs|                                                                     conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4|  return value|
-|sext_ln55                                                                                                               |   in|   13|     ap_none|                                                                                                      sext_ln55|        scalar|
+|sext_ln55                                                                                                               |   in|   12|     ap_none|                                                                                                      sext_ln55|        scalar|
 |mul_ln68                                                                                                                |   in|    8|     ap_none|                                                                                                       mul_ln68|        scalar|
 |udiv_ln2                                                                                                                |   in|    7|     ap_none|                                                                                                       udiv_ln2|        scalar|
 |udiv_ln67_1                                                                                                             |   in|    7|     ap_none|                                                                                                    udiv_ln67_1|        scalar|

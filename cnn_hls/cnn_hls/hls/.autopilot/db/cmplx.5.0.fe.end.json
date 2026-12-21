@@ -1,40 +1,5 @@
 {
-    "0": {
-        "name": "imu_cnn",
-        "file": "imu_cnn.cpp",
-        "fileloc": "195",
-        "instructions": "37",
-        "total_instructions": "3333",
-        "calls": "2 6 5 1 4",
-        "basicblocks": "1",
-        "memory_accesses": "0",
-        "control_depth": "0",
-        "def_use_depth": "2"
-    },
     "1": {
-        "name": "conv3_relu",
-        "file": "imu_cnn.cpp",
-        "fileloc": "95",
-        "instructions": "155",
-        "total_instructions": "155",
-        "calls": "",
-        "basicblocks": "6",
-        "memory_accesses": "26",
-        "control_depth": "2",
-        "def_use_depth": "2",
-        "loads": {
-            "G": "13",
-            "L": "6"
-        },
-        "stores": {
-            "G": "1",
-            "L": "11"
-        },
-        "loops": {
-            "L": "1"
-        }
-    },
-    "2": {
         "name": "imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2",
         "file": "imu_cnn.cpp",
         "fileloc": "216",
@@ -56,20 +21,19 @@
             "L": "1"
         }
     },
-    "3": {
-        "name": "gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3",
+    "2": {
+        "name": "gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9",
         "file": "imu_cnn.cpp",
-        "fileloc": "139",
-        "instructions": "365",
-        "total_instructions": "365",
+        "fileloc": "180",
+        "instructions": "34",
+        "total_instructions": "34",
         "calls": "",
-        "basicblocks": "136",
-        "memory_accesses": "199",
-        "control_depth": "3",
+        "basicblocks": "4",
+        "memory_accesses": "6",
+        "control_depth": "1",
         "def_use_depth": "1",
         "loads": {
-            "G": "1",
-            "L": "3"
+            "L": "4"
         },
         "stores": {
             "L": "6"
@@ -78,53 +42,40 @@
             "L": "1"
         }
     },
-    "4": {
-        "name": "gap_fc_logits_argmax",
+    "3": {
+        "name": "gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4",
         "file": "imu_cnn.cpp",
-        "fileloc": "124",
-        "instructions": "315",
-        "total_instructions": "2561",
-        "calls": "3 9 7 8 10",
-        "basicblocks": "10",
+        "fileloc": "147",
+        "instructions": "342",
+        "total_instructions": "342",
+        "calls": "",
+        "basicblocks": "136",
+        "memory_accesses": "194",
+        "control_depth": "3",
+        "def_use_depth": "1",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "0": {
+        "name": "imu_cnn",
+        "file": "imu_cnn.cpp",
+        "fileloc": "195",
+        "instructions": "37",
+        "total_instructions": "3333",
+        "calls": "1 4 8 6 5",
+        "basicblocks": "1",
         "memory_accesses": "0",
         "control_depth": "0",
-        "def_use_depth": "2",
-        "loads": {
-            "G": "1",
-            "L": "104"
-        },
-        "stores": {
-            "L": "71",
-            "T": "1"
-        },
-        "loops": {
-            "L": "1"
-        }
+        "def_use_depth": "2"
     },
-    "5": {
-        "name": "conv2_relu_maxpool",
-        "file": "imu_cnn.cpp",
-        "fileloc": "57",
-        "instructions": "223",
-        "total_instructions": "223",
-        "calls": "",
-        "basicblocks": "14",
-        "memory_accesses": "38",
-        "control_depth": "4",
-        "def_use_depth": "2",
-        "loads": {
-            "G": "13",
-            "L": "11"
-        },
-        "stores": {
-            "G": "3",
-            "L": "19"
-        },
-        "loops": {
-            "L": "1"
-        }
-    },
-    "6": {
+    "4": {
         "name": "conv1_relu_maxpool",
         "file": "imu_cnn.cpp",
         "fileloc": "19",
@@ -142,6 +93,52 @@
         "stores": {
             "G": "3",
             "L": "19"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "5": {
+        "name": "gap_fc_logits_argmax",
+        "file": "imu_cnn.cpp",
+        "fileloc": "124",
+        "instructions": "315",
+        "total_instructions": "2561",
+        "calls": "9 3 7 10 2",
+        "basicblocks": "10",
+        "memory_accesses": "0",
+        "control_depth": "0",
+        "def_use_depth": "2",
+        "loads": {
+            "G": "1",
+            "L": "104"
+        },
+        "stores": {
+            "L": "71",
+            "T": "1"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "6": {
+        "name": "conv3_relu",
+        "file": "imu_cnn.cpp",
+        "fileloc": "95",
+        "instructions": "155",
+        "total_instructions": "155",
+        "calls": "",
+        "basicblocks": "6",
+        "memory_accesses": "26",
+        "control_depth": "2",
+        "def_use_depth": "2",
+        "loads": {
+            "G": "13",
+            "L": "6"
+        },
+        "stores": {
+            "G": "1",
+            "L": "11"
         },
         "loops": {
             "L": "1"
@@ -170,6 +167,51 @@
         }
     },
     "8": {
+        "name": "conv2_relu_maxpool",
+        "file": "imu_cnn.cpp",
+        "fileloc": "57",
+        "instructions": "223",
+        "total_instructions": "223",
+        "calls": "",
+        "basicblocks": "14",
+        "memory_accesses": "38",
+        "control_depth": "4",
+        "def_use_depth": "2",
+        "loads": {
+            "G": "13",
+            "L": "11"
+        },
+        "stores": {
+            "G": "3",
+            "L": "19"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "9": {
+        "name": "gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3",
+        "file": "imu_cnn.cpp",
+        "fileloc": "139",
+        "instructions": "365",
+        "total_instructions": "365",
+        "calls": "",
+        "basicblocks": "136",
+        "memory_accesses": "199",
+        "control_depth": "3",
+        "def_use_depth": "1",
+        "loads": {
+            "G": "1",
+            "L": "3"
+        },
+        "stores": {
+            "L": "6"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "10": {
         "name": "gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8",
         "file": "imu_cnn.cpp",
         "fileloc": "170",
@@ -186,48 +228,6 @@
         },
         "stores": {
             "L": "5"
-        },
-        "loops": {
-            "L": "1"
-        }
-    },
-    "9": {
-        "name": "gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4",
-        "file": "imu_cnn.cpp",
-        "fileloc": "147",
-        "instructions": "342",
-        "total_instructions": "342",
-        "calls": "",
-        "basicblocks": "136",
-        "memory_accesses": "194",
-        "control_depth": "3",
-        "def_use_depth": "1",
-        "loads": {
-            "L": "1"
-        },
-        "stores": {
-            "L": "2"
-        },
-        "loops": {
-            "L": "1"
-        }
-    },
-    "10": {
-        "name": "gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9",
-        "file": "imu_cnn.cpp",
-        "fileloc": "180",
-        "instructions": "34",
-        "total_instructions": "34",
-        "calls": "",
-        "basicblocks": "4",
-        "memory_accesses": "6",
-        "control_depth": "1",
-        "def_use_depth": "1",
-        "loads": {
-            "L": "4"
-        },
-        "stores": {
-            "L": "6"
         },
         "loops": {
             "L": "1"

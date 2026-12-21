@@ -2,7 +2,7 @@
 --Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
---Date        : Tue Dec 15 13:32:01 2026
+--Date        : Sun Dec 20 14:17:30 2026
 --Host        : daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS
 --Command     : generate_target design_1.bd
 --Design      : design_1
@@ -470,70 +470,6 @@ architecture STRUCTURE of design_1 is
     PS_PORB : inout STD_LOGIC
   );
   end component design_1_processing_system7_0_0;
-  component design_1_imu_cnn_0_0 is
-  port (
-    s_axi_control_ARADDR : in STD_LOGIC_VECTOR ( 5 downto 0 );
-    s_axi_control_ARREADY : out STD_LOGIC;
-    s_axi_control_ARVALID : in STD_LOGIC;
-    s_axi_control_AWADDR : in STD_LOGIC_VECTOR ( 5 downto 0 );
-    s_axi_control_AWREADY : out STD_LOGIC;
-    s_axi_control_AWVALID : in STD_LOGIC;
-    s_axi_control_BREADY : in STD_LOGIC;
-    s_axi_control_BRESP : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    s_axi_control_BVALID : out STD_LOGIC;
-    s_axi_control_RDATA : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    s_axi_control_RREADY : in STD_LOGIC;
-    s_axi_control_RRESP : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    s_axi_control_RVALID : out STD_LOGIC;
-    s_axi_control_WDATA : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    s_axi_control_WREADY : out STD_LOGIC;
-    s_axi_control_WSTRB : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    s_axi_control_WVALID : in STD_LOGIC;
-    ap_clk : in STD_LOGIC;
-    ap_rst_n : in STD_LOGIC;
-    interrupt : out STD_LOGIC;
-    m_axi_gmem_ARADDR : out STD_LOGIC_VECTOR ( 63 downto 0 );
-    m_axi_gmem_ARBURST : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    m_axi_gmem_ARCACHE : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    m_axi_gmem_ARID : out STD_LOGIC_VECTOR ( 0 to 0 );
-    m_axi_gmem_ARLEN : out STD_LOGIC_VECTOR ( 7 downto 0 );
-    m_axi_gmem_ARLOCK : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    m_axi_gmem_ARPROT : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    m_axi_gmem_ARQOS : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    m_axi_gmem_ARREADY : in STD_LOGIC;
-    m_axi_gmem_ARREGION : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    m_axi_gmem_ARSIZE : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    m_axi_gmem_ARVALID : out STD_LOGIC;
-    m_axi_gmem_AWADDR : out STD_LOGIC_VECTOR ( 63 downto 0 );
-    m_axi_gmem_AWBURST : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    m_axi_gmem_AWCACHE : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    m_axi_gmem_AWID : out STD_LOGIC_VECTOR ( 0 to 0 );
-    m_axi_gmem_AWLEN : out STD_LOGIC_VECTOR ( 7 downto 0 );
-    m_axi_gmem_AWLOCK : out STD_LOGIC_VECTOR ( 1 downto 0 );
-    m_axi_gmem_AWPROT : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    m_axi_gmem_AWQOS : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    m_axi_gmem_AWREADY : in STD_LOGIC;
-    m_axi_gmem_AWREGION : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    m_axi_gmem_AWSIZE : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    m_axi_gmem_AWVALID : out STD_LOGIC;
-    m_axi_gmem_BID : in STD_LOGIC_VECTOR ( 0 to 0 );
-    m_axi_gmem_BREADY : out STD_LOGIC;
-    m_axi_gmem_BRESP : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    m_axi_gmem_BVALID : in STD_LOGIC;
-    m_axi_gmem_RDATA : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    m_axi_gmem_RID : in STD_LOGIC_VECTOR ( 0 to 0 );
-    m_axi_gmem_RLAST : in STD_LOGIC;
-    m_axi_gmem_RREADY : out STD_LOGIC;
-    m_axi_gmem_RRESP : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    m_axi_gmem_RVALID : in STD_LOGIC;
-    m_axi_gmem_WDATA : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    m_axi_gmem_WID : out STD_LOGIC_VECTOR ( 0 to 0 );
-    m_axi_gmem_WLAST : out STD_LOGIC;
-    m_axi_gmem_WREADY : in STD_LOGIC;
-    m_axi_gmem_WSTRB : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    m_axi_gmem_WVALID : out STD_LOGIC
-  );
-  end component design_1_imu_cnn_0_0;
   component design_1_smartconnect_0_0 is
   port (
     aclk : in STD_LOGIC;
@@ -656,6 +592,70 @@ architecture STRUCTURE of design_1 is
     peripheral_aresetn : out STD_LOGIC_VECTOR ( 0 to 0 )
   );
   end component design_1_proc_sys_reset_0_0;
+  component design_1_imu_snn_0_0 is
+  port (
+    s_axi_control_ARADDR : in STD_LOGIC_VECTOR ( 5 downto 0 );
+    s_axi_control_ARREADY : out STD_LOGIC;
+    s_axi_control_ARVALID : in STD_LOGIC;
+    s_axi_control_AWADDR : in STD_LOGIC_VECTOR ( 5 downto 0 );
+    s_axi_control_AWREADY : out STD_LOGIC;
+    s_axi_control_AWVALID : in STD_LOGIC;
+    s_axi_control_BREADY : in STD_LOGIC;
+    s_axi_control_BRESP : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_control_BVALID : out STD_LOGIC;
+    s_axi_control_RDATA : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_control_RREADY : in STD_LOGIC;
+    s_axi_control_RRESP : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    s_axi_control_RVALID : out STD_LOGIC;
+    s_axi_control_WDATA : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    s_axi_control_WREADY : out STD_LOGIC;
+    s_axi_control_WSTRB : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s_axi_control_WVALID : in STD_LOGIC;
+    ap_clk : in STD_LOGIC;
+    ap_rst_n : in STD_LOGIC;
+    interrupt : out STD_LOGIC;
+    m_axi_gmem_ARADDR : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    m_axi_gmem_ARBURST : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_gmem_ARCACHE : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_gmem_ARID : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_gmem_ARLEN : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    m_axi_gmem_ARLOCK : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_gmem_ARPROT : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_gmem_ARQOS : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_gmem_ARREADY : in STD_LOGIC;
+    m_axi_gmem_ARREGION : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_gmem_ARSIZE : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_gmem_ARVALID : out STD_LOGIC;
+    m_axi_gmem_AWADDR : out STD_LOGIC_VECTOR ( 63 downto 0 );
+    m_axi_gmem_AWBURST : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_gmem_AWCACHE : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_gmem_AWID : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_gmem_AWLEN : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    m_axi_gmem_AWLOCK : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_gmem_AWPROT : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_gmem_AWQOS : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_gmem_AWREADY : in STD_LOGIC;
+    m_axi_gmem_AWREGION : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_gmem_AWSIZE : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    m_axi_gmem_AWVALID : out STD_LOGIC;
+    m_axi_gmem_BID : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_gmem_BREADY : out STD_LOGIC;
+    m_axi_gmem_BRESP : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_gmem_BVALID : in STD_LOGIC;
+    m_axi_gmem_RDATA : in STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_gmem_RID : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_gmem_RLAST : in STD_LOGIC;
+    m_axi_gmem_RREADY : out STD_LOGIC;
+    m_axi_gmem_RRESP : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    m_axi_gmem_RVALID : in STD_LOGIC;
+    m_axi_gmem_WDATA : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    m_axi_gmem_WID : out STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_gmem_WLAST : out STD_LOGIC;
+    m_axi_gmem_WREADY : in STD_LOGIC;
+    m_axi_gmem_WSTRB : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    m_axi_gmem_WVALID : out STD_LOGIC
+  );
+  end component design_1_imu_snn_0_0;
   signal axi_mem_intercon_M00_AXI_ARADDR : STD_LOGIC_VECTOR ( 63 downto 0 );
   signal axi_mem_intercon_M00_AXI_ARBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal axi_mem_intercon_M00_AXI_ARCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
@@ -671,24 +671,24 @@ architecture STRUCTURE of design_1 is
   signal axi_mem_intercon_M00_AXI_RREADY : STD_LOGIC;
   signal axi_mem_intercon_M00_AXI_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal axi_mem_intercon_M00_AXI_RVALID : STD_LOGIC;
-  signal imu_cnn_0_m_axi_gmem_ARADDR : STD_LOGIC_VECTOR ( 63 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARID : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal imu_cnn_0_m_axi_gmem_ARLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARLOCK : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARREADY : STD_LOGIC;
-  signal imu_cnn_0_m_axi_gmem_ARREGION : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_ARVALID : STD_LOGIC;
-  signal imu_cnn_0_m_axi_gmem_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_RID : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal imu_cnn_0_m_axi_gmem_RLAST : STD_LOGIC;
-  signal imu_cnn_0_m_axi_gmem_RREADY : STD_LOGIC;
-  signal imu_cnn_0_m_axi_gmem_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal imu_cnn_0_m_axi_gmem_RVALID : STD_LOGIC;
+  signal imu_snn_0_m_axi_gmem_ARADDR : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARBURST : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARCACHE : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal imu_snn_0_m_axi_gmem_ARLEN : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARLOCK : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARPROT : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARQOS : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARREADY : STD_LOGIC;
+  signal imu_snn_0_m_axi_gmem_ARREGION : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARSIZE : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal imu_snn_0_m_axi_gmem_ARVALID : STD_LOGIC;
+  signal imu_snn_0_m_axi_gmem_RDATA : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal imu_snn_0_m_axi_gmem_RID : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal imu_snn_0_m_axi_gmem_RLAST : STD_LOGIC;
+  signal imu_snn_0_m_axi_gmem_RREADY : STD_LOGIC;
+  signal imu_snn_0_m_axi_gmem_RRESP : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal imu_snn_0_m_axi_gmem_RVALID : STD_LOGIC;
   signal proc_sys_reset_0_peripheral_aresetn : STD_LOGIC_VECTOR ( 0 to 0 );
   signal processing_system7_0_FCLK_CLK0 : STD_LOGIC;
   signal processing_system7_0_FCLK_RESET0_N : STD_LOGIC;
@@ -747,24 +747,24 @@ architecture STRUCTURE of design_1 is
   signal smartconnect_0_M00_AXI_WREADY : STD_LOGIC;
   signal smartconnect_0_M00_AXI_WSTRB : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal smartconnect_0_M00_AXI_WVALID : STD_LOGIC;
-  signal NLW_imu_cnn_0_interrupt_UNCONNECTED : STD_LOGIC;
-  signal NLW_imu_cnn_0_m_axi_gmem_AWVALID_UNCONNECTED : STD_LOGIC;
-  signal NLW_imu_cnn_0_m_axi_gmem_BREADY_UNCONNECTED : STD_LOGIC;
-  signal NLW_imu_cnn_0_m_axi_gmem_WLAST_UNCONNECTED : STD_LOGIC;
-  signal NLW_imu_cnn_0_m_axi_gmem_WVALID_UNCONNECTED : STD_LOGIC;
-  signal NLW_imu_cnn_0_m_axi_gmem_AWADDR_UNCONNECTED : STD_LOGIC_VECTOR ( 63 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWBURST_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWCACHE_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWID_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWLEN_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWLOCK_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWPROT_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWQOS_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWREGION_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_AWSIZE_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_WDATA_UNCONNECTED : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_WID_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal NLW_imu_cnn_0_m_axi_gmem_WSTRB_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal NLW_imu_snn_0_interrupt_UNCONNECTED : STD_LOGIC;
+  signal NLW_imu_snn_0_m_axi_gmem_AWVALID_UNCONNECTED : STD_LOGIC;
+  signal NLW_imu_snn_0_m_axi_gmem_BREADY_UNCONNECTED : STD_LOGIC;
+  signal NLW_imu_snn_0_m_axi_gmem_WLAST_UNCONNECTED : STD_LOGIC;
+  signal NLW_imu_snn_0_m_axi_gmem_WVALID_UNCONNECTED : STD_LOGIC;
+  signal NLW_imu_snn_0_m_axi_gmem_AWADDR_UNCONNECTED : STD_LOGIC_VECTOR ( 63 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWBURST_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWCACHE_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWID_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWLEN_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWLOCK_UNCONNECTED : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWPROT_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWQOS_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWREGION_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_AWSIZE_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_WDATA_UNCONNECTED : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_WID_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal NLW_imu_snn_0_m_axi_gmem_WSTRB_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal NLW_proc_sys_reset_0_mb_reset_UNCONNECTED : STD_LOGIC;
   signal NLW_proc_sys_reset_0_bus_struct_reset_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
   signal NLW_proc_sys_reset_0_interconnect_aresetn_UNCONNECTED : STD_LOGIC_VECTOR ( 0 to 0 );
@@ -848,70 +848,70 @@ axi_mem_intercon: entity work.design_1_axi_mem_intercon_0
       M00_AXI_rvalid => axi_mem_intercon_M00_AXI_RVALID,
       S00_ACLK => processing_system7_0_FCLK_CLK0,
       S00_ARESETN => proc_sys_reset_0_peripheral_aresetn(0),
-      S00_AXI_araddr(63 downto 0) => imu_cnn_0_m_axi_gmem_ARADDR(63 downto 0),
-      S00_AXI_arburst(1 downto 0) => imu_cnn_0_m_axi_gmem_ARBURST(1 downto 0),
-      S00_AXI_arcache(3 downto 0) => imu_cnn_0_m_axi_gmem_ARCACHE(3 downto 0),
-      S00_AXI_arid(0) => imu_cnn_0_m_axi_gmem_ARID(0),
-      S00_AXI_arlen(7 downto 0) => imu_cnn_0_m_axi_gmem_ARLEN(7 downto 0),
-      S00_AXI_arlock(1 downto 0) => imu_cnn_0_m_axi_gmem_ARLOCK(1 downto 0),
-      S00_AXI_arprot(2 downto 0) => imu_cnn_0_m_axi_gmem_ARPROT(2 downto 0),
-      S00_AXI_arqos(3 downto 0) => imu_cnn_0_m_axi_gmem_ARQOS(3 downto 0),
-      S00_AXI_arready => imu_cnn_0_m_axi_gmem_ARREADY,
-      S00_AXI_arregion(3 downto 0) => imu_cnn_0_m_axi_gmem_ARREGION(3 downto 0),
-      S00_AXI_arsize(2 downto 0) => imu_cnn_0_m_axi_gmem_ARSIZE(2 downto 0),
-      S00_AXI_arvalid => imu_cnn_0_m_axi_gmem_ARVALID,
-      S00_AXI_rdata(31 downto 0) => imu_cnn_0_m_axi_gmem_RDATA(31 downto 0),
-      S00_AXI_rid(0) => imu_cnn_0_m_axi_gmem_RID(0),
-      S00_AXI_rlast => imu_cnn_0_m_axi_gmem_RLAST,
-      S00_AXI_rready => imu_cnn_0_m_axi_gmem_RREADY,
-      S00_AXI_rresp(1 downto 0) => imu_cnn_0_m_axi_gmem_RRESP(1 downto 0),
-      S00_AXI_rvalid => imu_cnn_0_m_axi_gmem_RVALID
+      S00_AXI_araddr(63 downto 0) => imu_snn_0_m_axi_gmem_ARADDR(63 downto 0),
+      S00_AXI_arburst(1 downto 0) => imu_snn_0_m_axi_gmem_ARBURST(1 downto 0),
+      S00_AXI_arcache(3 downto 0) => imu_snn_0_m_axi_gmem_ARCACHE(3 downto 0),
+      S00_AXI_arid(0) => imu_snn_0_m_axi_gmem_ARID(0),
+      S00_AXI_arlen(7 downto 0) => imu_snn_0_m_axi_gmem_ARLEN(7 downto 0),
+      S00_AXI_arlock(1 downto 0) => imu_snn_0_m_axi_gmem_ARLOCK(1 downto 0),
+      S00_AXI_arprot(2 downto 0) => imu_snn_0_m_axi_gmem_ARPROT(2 downto 0),
+      S00_AXI_arqos(3 downto 0) => imu_snn_0_m_axi_gmem_ARQOS(3 downto 0),
+      S00_AXI_arready => imu_snn_0_m_axi_gmem_ARREADY,
+      S00_AXI_arregion(3 downto 0) => imu_snn_0_m_axi_gmem_ARREGION(3 downto 0),
+      S00_AXI_arsize(2 downto 0) => imu_snn_0_m_axi_gmem_ARSIZE(2 downto 0),
+      S00_AXI_arvalid => imu_snn_0_m_axi_gmem_ARVALID,
+      S00_AXI_rdata(31 downto 0) => imu_snn_0_m_axi_gmem_RDATA(31 downto 0),
+      S00_AXI_rid(0) => imu_snn_0_m_axi_gmem_RID(0),
+      S00_AXI_rlast => imu_snn_0_m_axi_gmem_RLAST,
+      S00_AXI_rready => imu_snn_0_m_axi_gmem_RREADY,
+      S00_AXI_rresp(1 downto 0) => imu_snn_0_m_axi_gmem_RRESP(1 downto 0),
+      S00_AXI_rvalid => imu_snn_0_m_axi_gmem_RVALID
     );
-imu_cnn_0: component design_1_imu_cnn_0_0
+imu_snn_0: component design_1_imu_snn_0_0
      port map (
       ap_clk => processing_system7_0_FCLK_CLK0,
       ap_rst_n => proc_sys_reset_0_peripheral_aresetn(0),
-      interrupt => NLW_imu_cnn_0_interrupt_UNCONNECTED,
-      m_axi_gmem_ARADDR(63 downto 0) => imu_cnn_0_m_axi_gmem_ARADDR(63 downto 0),
-      m_axi_gmem_ARBURST(1 downto 0) => imu_cnn_0_m_axi_gmem_ARBURST(1 downto 0),
-      m_axi_gmem_ARCACHE(3 downto 0) => imu_cnn_0_m_axi_gmem_ARCACHE(3 downto 0),
-      m_axi_gmem_ARID(0) => imu_cnn_0_m_axi_gmem_ARID(0),
-      m_axi_gmem_ARLEN(7 downto 0) => imu_cnn_0_m_axi_gmem_ARLEN(7 downto 0),
-      m_axi_gmem_ARLOCK(1 downto 0) => imu_cnn_0_m_axi_gmem_ARLOCK(1 downto 0),
-      m_axi_gmem_ARPROT(2 downto 0) => imu_cnn_0_m_axi_gmem_ARPROT(2 downto 0),
-      m_axi_gmem_ARQOS(3 downto 0) => imu_cnn_0_m_axi_gmem_ARQOS(3 downto 0),
-      m_axi_gmem_ARREADY => imu_cnn_0_m_axi_gmem_ARREADY,
-      m_axi_gmem_ARREGION(3 downto 0) => imu_cnn_0_m_axi_gmem_ARREGION(3 downto 0),
-      m_axi_gmem_ARSIZE(2 downto 0) => imu_cnn_0_m_axi_gmem_ARSIZE(2 downto 0),
-      m_axi_gmem_ARVALID => imu_cnn_0_m_axi_gmem_ARVALID,
-      m_axi_gmem_AWADDR(63 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWADDR_UNCONNECTED(63 downto 0),
-      m_axi_gmem_AWBURST(1 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWBURST_UNCONNECTED(1 downto 0),
-      m_axi_gmem_AWCACHE(3 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWCACHE_UNCONNECTED(3 downto 0),
-      m_axi_gmem_AWID(0) => NLW_imu_cnn_0_m_axi_gmem_AWID_UNCONNECTED(0),
-      m_axi_gmem_AWLEN(7 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWLEN_UNCONNECTED(7 downto 0),
-      m_axi_gmem_AWLOCK(1 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWLOCK_UNCONNECTED(1 downto 0),
-      m_axi_gmem_AWPROT(2 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWPROT_UNCONNECTED(2 downto 0),
-      m_axi_gmem_AWQOS(3 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWQOS_UNCONNECTED(3 downto 0),
+      interrupt => NLW_imu_snn_0_interrupt_UNCONNECTED,
+      m_axi_gmem_ARADDR(63 downto 0) => imu_snn_0_m_axi_gmem_ARADDR(63 downto 0),
+      m_axi_gmem_ARBURST(1 downto 0) => imu_snn_0_m_axi_gmem_ARBURST(1 downto 0),
+      m_axi_gmem_ARCACHE(3 downto 0) => imu_snn_0_m_axi_gmem_ARCACHE(3 downto 0),
+      m_axi_gmem_ARID(0) => imu_snn_0_m_axi_gmem_ARID(0),
+      m_axi_gmem_ARLEN(7 downto 0) => imu_snn_0_m_axi_gmem_ARLEN(7 downto 0),
+      m_axi_gmem_ARLOCK(1 downto 0) => imu_snn_0_m_axi_gmem_ARLOCK(1 downto 0),
+      m_axi_gmem_ARPROT(2 downto 0) => imu_snn_0_m_axi_gmem_ARPROT(2 downto 0),
+      m_axi_gmem_ARQOS(3 downto 0) => imu_snn_0_m_axi_gmem_ARQOS(3 downto 0),
+      m_axi_gmem_ARREADY => imu_snn_0_m_axi_gmem_ARREADY,
+      m_axi_gmem_ARREGION(3 downto 0) => imu_snn_0_m_axi_gmem_ARREGION(3 downto 0),
+      m_axi_gmem_ARSIZE(2 downto 0) => imu_snn_0_m_axi_gmem_ARSIZE(2 downto 0),
+      m_axi_gmem_ARVALID => imu_snn_0_m_axi_gmem_ARVALID,
+      m_axi_gmem_AWADDR(63 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWADDR_UNCONNECTED(63 downto 0),
+      m_axi_gmem_AWBURST(1 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWBURST_UNCONNECTED(1 downto 0),
+      m_axi_gmem_AWCACHE(3 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWCACHE_UNCONNECTED(3 downto 0),
+      m_axi_gmem_AWID(0) => NLW_imu_snn_0_m_axi_gmem_AWID_UNCONNECTED(0),
+      m_axi_gmem_AWLEN(7 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWLEN_UNCONNECTED(7 downto 0),
+      m_axi_gmem_AWLOCK(1 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWLOCK_UNCONNECTED(1 downto 0),
+      m_axi_gmem_AWPROT(2 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWPROT_UNCONNECTED(2 downto 0),
+      m_axi_gmem_AWQOS(3 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWQOS_UNCONNECTED(3 downto 0),
       m_axi_gmem_AWREADY => '0',
-      m_axi_gmem_AWREGION(3 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWREGION_UNCONNECTED(3 downto 0),
-      m_axi_gmem_AWSIZE(2 downto 0) => NLW_imu_cnn_0_m_axi_gmem_AWSIZE_UNCONNECTED(2 downto 0),
-      m_axi_gmem_AWVALID => NLW_imu_cnn_0_m_axi_gmem_AWVALID_UNCONNECTED,
+      m_axi_gmem_AWREGION(3 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWREGION_UNCONNECTED(3 downto 0),
+      m_axi_gmem_AWSIZE(2 downto 0) => NLW_imu_snn_0_m_axi_gmem_AWSIZE_UNCONNECTED(2 downto 0),
+      m_axi_gmem_AWVALID => NLW_imu_snn_0_m_axi_gmem_AWVALID_UNCONNECTED,
       m_axi_gmem_BID(0) => '0',
-      m_axi_gmem_BREADY => NLW_imu_cnn_0_m_axi_gmem_BREADY_UNCONNECTED,
+      m_axi_gmem_BREADY => NLW_imu_snn_0_m_axi_gmem_BREADY_UNCONNECTED,
       m_axi_gmem_BRESP(1 downto 0) => B"00",
       m_axi_gmem_BVALID => '0',
-      m_axi_gmem_RDATA(31 downto 0) => imu_cnn_0_m_axi_gmem_RDATA(31 downto 0),
-      m_axi_gmem_RID(0) => imu_cnn_0_m_axi_gmem_RID(0),
-      m_axi_gmem_RLAST => imu_cnn_0_m_axi_gmem_RLAST,
-      m_axi_gmem_RREADY => imu_cnn_0_m_axi_gmem_RREADY,
-      m_axi_gmem_RRESP(1 downto 0) => imu_cnn_0_m_axi_gmem_RRESP(1 downto 0),
-      m_axi_gmem_RVALID => imu_cnn_0_m_axi_gmem_RVALID,
-      m_axi_gmem_WDATA(31 downto 0) => NLW_imu_cnn_0_m_axi_gmem_WDATA_UNCONNECTED(31 downto 0),
-      m_axi_gmem_WID(0) => NLW_imu_cnn_0_m_axi_gmem_WID_UNCONNECTED(0),
-      m_axi_gmem_WLAST => NLW_imu_cnn_0_m_axi_gmem_WLAST_UNCONNECTED,
+      m_axi_gmem_RDATA(31 downto 0) => imu_snn_0_m_axi_gmem_RDATA(31 downto 0),
+      m_axi_gmem_RID(0) => imu_snn_0_m_axi_gmem_RID(0),
+      m_axi_gmem_RLAST => imu_snn_0_m_axi_gmem_RLAST,
+      m_axi_gmem_RREADY => imu_snn_0_m_axi_gmem_RREADY,
+      m_axi_gmem_RRESP(1 downto 0) => imu_snn_0_m_axi_gmem_RRESP(1 downto 0),
+      m_axi_gmem_RVALID => imu_snn_0_m_axi_gmem_RVALID,
+      m_axi_gmem_WDATA(31 downto 0) => NLW_imu_snn_0_m_axi_gmem_WDATA_UNCONNECTED(31 downto 0),
+      m_axi_gmem_WID(0) => NLW_imu_snn_0_m_axi_gmem_WID_UNCONNECTED(0),
+      m_axi_gmem_WLAST => NLW_imu_snn_0_m_axi_gmem_WLAST_UNCONNECTED,
       m_axi_gmem_WREADY => '0',
-      m_axi_gmem_WSTRB(3 downto 0) => NLW_imu_cnn_0_m_axi_gmem_WSTRB_UNCONNECTED(3 downto 0),
-      m_axi_gmem_WVALID => NLW_imu_cnn_0_m_axi_gmem_WVALID_UNCONNECTED,
+      m_axi_gmem_WSTRB(3 downto 0) => NLW_imu_snn_0_m_axi_gmem_WSTRB_UNCONNECTED(3 downto 0),
+      m_axi_gmem_WVALID => NLW_imu_snn_0_m_axi_gmem_WVALID_UNCONNECTED,
       s_axi_control_ARADDR(5 downto 0) => smartconnect_0_M00_AXI_ARADDR(5 downto 0),
       s_axi_control_ARREADY => smartconnect_0_M00_AXI_ARREADY,
       s_axi_control_ARVALID => smartconnect_0_M00_AXI_ARVALID,

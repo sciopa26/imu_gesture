@@ -192,7 +192,7 @@
 						"RVALID": { "actual": "s_axi_rvalid"}
 					}
 				},
-				"/imu_cnn_0/m_axi_gmem": {
+				"/imu_snn_0/m_axi_gmem": {
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "ap_clk"},
@@ -239,7 +239,7 @@
 						"WVALID": { "actual": "m_axi_gmem_WVALID"}
 					}
 				},
-				"/imu_cnn_0/s_axi_control": {
+				"/imu_snn_0/s_axi_control": {
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
 						"ACLK": { "actual": "ap_clk"},

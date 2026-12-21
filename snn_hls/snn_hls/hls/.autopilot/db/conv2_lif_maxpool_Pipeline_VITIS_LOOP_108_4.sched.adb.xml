@@ -906,9 +906,9 @@ VITIS_LOOP_110_5.split_ifconv:4 %zext_ln113_2 = zext i9 %add_ln113
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="48" bw="9" op_0_bw="9" op_1_bw="64" op_2_bw="64">
+<Node id="48" bw="9" op_0_bw="10" op_1_bw="64" op_2_bw="64">
 <![CDATA[
-VITIS_LOOP_110_5.split_ifconv:5 %p_ZN7weights7CONV2_WE_0_addr = getelementptr i9 %p_ZN7weights7CONV2_WE_0, i64 0, i64 %zext_ln113_2
+VITIS_LOOP_110_5.split_ifconv:5 %p_ZN7weights7CONV2_WE_0_addr = getelementptr i10 %p_ZN7weights7CONV2_WE_0, i64 0, i64 %zext_ln113_2
 
 ]]></Node>
 <StgValue><ssdm name="p_ZN7weights7CONV2_WE_0_addr"/></StgValue>
@@ -1014,7 +1014,7 @@ VITIS_LOOP_110_5.split_ifconv:30 %tmp = sparsemux i1 @_ssdm_op_SparseMux.ap_auto
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="74" bw="9" op_0_bw="9">
+<Node id="74" bw="10" op_0_bw="9">
 <![CDATA[
 VITIS_LOOP_110_5.split_ifconv:31 %p_ZN7weights7CONV2_WE_0_load = load i9 %p_ZN7weights7CONV2_WE_0_addr
 
@@ -1188,7 +1188,7 @@ VITIS_LOOP_110_5.split_ifconv:49 %p_ZN7weights7CONV2_WE_2_load = load i9 %p_ZN7w
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="74" bw="9" op_0_bw="9">
+<Node id="74" bw="10" op_0_bw="9">
 <![CDATA[
 VITIS_LOOP_110_5.split_ifconv:31 %p_ZN7weights7CONV2_WE_0_load = load i9 %p_ZN7weights7CONV2_WE_0_addr
 
@@ -1203,9 +1203,9 @@ VITIS_LOOP_110_5.split_ifconv:31 %p_ZN7weights7CONV2_WE_0_load = load i9 %p_ZN7w
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="75" bw="13" op_0_bw="13" op_1_bw="9" op_2_bw="4">
+<Node id="75" bw="14" op_0_bw="14" op_1_bw="10" op_2_bw="4">
 <![CDATA[
-VITIS_LOOP_110_5.split_ifconv:32 %shl_ln5 = bitconcatenate i13 @_ssdm_op_BitConcatenate.i13.i9.i4, i9 %p_ZN7weights7CONV2_WE_0_load, i4 0
+VITIS_LOOP_110_5.split_ifconv:32 %shl_ln5 = bitconcatenate i14 @_ssdm_op_BitConcatenate.i14.i10.i4, i10 %p_ZN7weights7CONV2_WE_0_load, i4 0
 
 ]]></Node>
 <StgValue><ssdm name="shl_ln5"/></StgValue>
@@ -1218,9 +1218,9 @@ VITIS_LOOP_110_5.split_ifconv:32 %shl_ln5 = bitconcatenate i13 @_ssdm_op_BitConc
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 
-<Node id="76" bw="24" op_0_bw="13">
+<Node id="76" bw="24" op_0_bw="14">
 <![CDATA[
-VITIS_LOOP_110_5.split_ifconv:33 %sext_ln113 = sext i13 %shl_ln5
+VITIS_LOOP_110_5.split_ifconv:33 %sext_ln113 = sext i14 %shl_ln5
 
 ]]></Node>
 <StgValue><ssdm name="sext_ln113"/></StgValue>

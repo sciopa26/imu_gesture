@@ -3,34 +3,36 @@ INFO: [HLS 200-2005] Using work_dir /home/daniele/Documents/embedded_systems/imu
 INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
 INFO: [HLS 200-10] Creating and opening component '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls'.
 INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
-WARNING: [HLS 200-2001] file not found '../train/imu_cnn_weights_data.h' see [hls] from hls_config.cfg(8)
-INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(8)
+WARNING: [HLS 200-2001] file not found '../train/imu_cnn_weights_data.h' see [hls] from hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(11)
 WARNING: [HLS 200-40] Cannot find design file '../train/imu_cnn_weights_data.h'
-INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(12)
 INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(13)
 INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_weights.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../Combined/train_log/imu_cnn_weights_data.h' from hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/Combined/train_log/imu_cnn_weights_data.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(8)
 INFO: [HLS 200-10] Adding test bench file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_tb.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(9)
 INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
 INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
 INFO: [HLS 200-1465] Applying config ini 'clock=125MHz' from hls_config.cfg(6)
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
 INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=30%' from hls_config.cfg(7)
 INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.4ns.
-INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/archive' from hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/archive' from hls_config.cfg(10)
 INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
 INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
 WARNING: [HLS 200-40] Cannot find source file ../train/imu_cnn_weights_data.h; skipping it.
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 4.41 seconds. CPU system time: 0.68 seconds. Elapsed time: 5.52 seconds; current allocated memory: 249.000 MB.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 6.3 seconds. CPU system time: 0.92 seconds. Elapsed time: 7.48 seconds; current allocated memory: 248.996 MB.
 INFO: [HLS 200-2191] C-Synthesis will use clang-16 as the compiler
 INFO: [HLS 200-10] Analyzing design file 'imu_cnn.cpp' ... 
 WARNING: [HLS 207-7023] missing argument for 'variable' (imu_cnn.cpp:24:1)
 WARNING: [HLS 207-7023] missing argument for 'variable' (imu_cnn.cpp:62:1)
 WARNING: [HLS 207-7023] missing argument for 'variable' (imu_cnn.cpp:100:1)
 WARNING: [HLS 207-7023] missing argument for 'variable' (imu_cnn.cpp:129:1)
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 11.6 seconds. CPU system time: 1.24 seconds. Elapsed time: 13.39 seconds; current allocated memory: 251.578 MB.
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 19.46 seconds. CPU system time: 1.55 seconds. Elapsed time: 21.5 seconds; current allocated memory: 251.535 MB.
 INFO: [HLS 200-1995] There were 4,619 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/syn/report/csynth_design_size.rpt:2)
 INFO: [HLS 214-131] Inlining function 'relu_dt(ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'conv1_relu_maxpool(ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0> (*) [64], ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0> (*) [32])' (imu_cnn.cpp:46:28)
 INFO: [HLS 214-131] Inlining function 'relu_dt(ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0>)' into 'conv2_relu_maxpool(ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0> (*) [32], ap_fixed<16, 8, (ap_q_mode)5, (ap_o_mode)3, 0> (*) [16])' (imu_cnn.cpp:84:28)
@@ -73,18 +75,18 @@ INFO: [HLS 214-248] Applying array_partition to '_ZN7weights7CONV1_WE': Complete
 INFO: [HLS 200-1995] There were 1,804 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/syn/report/csynth_design_size.rpt:2)
 INFO: [HLS 200-1995] There were 1,734 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/syn/report/csynth_design_size.rpt:2)
 INFO: [HLS 214-115] Multiple burst reads of length 384 and bit width 16 in loop 'VITIS_LOOP_216_1'(imu_cnn.cpp:216:23) has been inferred on bundle 'gmem'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (imu_cnn.cpp:216:23)
-INFO: [HLS 200-1995] There were 1,741 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/syn/report/csynth_design_size.rpt:2)
+INFO: [HLS 200-1995] There were 1,741 instructions in the design after the 'HW Transforms' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/syn/report/csynth_design_size.rpt:2)
 INFO: [HLS 200-1995] There were 1,822 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details (/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/syn/report/csynth_design_size.rpt:2)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 9.71 seconds. CPU system time: 0.89 seconds. Elapsed time: 10.5 seconds; current allocated memory: 254.441 MB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 254.441 MB.
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 15.4 seconds. CPU system time: 1.12 seconds. Elapsed time: 18.28 seconds; current allocated memory: 254.402 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 254.402 MB.
 INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.24 seconds. CPU system time: 0 seconds. Elapsed time: 0.24 seconds; current allocated memory: 259.414 MB.
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.32 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.34 seconds; current allocated memory: 259.410 MB.
 INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.19 seconds. CPU system time: 0 seconds. Elapsed time: 0.2 seconds; current allocated memory: 260.160 MB.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.3 seconds. CPU system time: 0 seconds. Elapsed time: 0.31 seconds; current allocated memory: 260.391 MB.
 INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (imu_cnn.cpp:107:1) to (imu_cnn.cpp:106:31) in function 'conv3_relu'... converting 5 basic blocks.
 INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (imu_cnn.cpp:74:1) to (imu_cnn.cpp:73:34) in function 'conv2_relu_maxpool'... converting 5 basic blocks.
 INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (imu_cnn.cpp:36:1) to (imu_cnn.cpp:35:34) in function 'conv1_relu_maxpool'... converting 9 basic blocks.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1.03 seconds. CPU system time: 0.02 seconds. Elapsed time: 1.05 seconds; current allocated memory: 286.367 MB.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1.72 seconds. CPU system time: 0.04 seconds. Elapsed time: 1.77 seconds; current allocated memory: 286.359 MB.
 INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_216_1'(imu_cnn.cpp:216:23) and 'VITIS_LOOP_217_2'(imu_cnn.cpp:217:27) in function 'imu_cnn' into perfectly nested loops.
 INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_139_2'(imu_cnn.cpp:139:23) and 'VITIS_LOOP_140_3'(imu_cnn.cpp:140:27) in function 'gap_fc_logits_argmax' into perfectly nested loops.
 INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_156_5'(imu_cnn.cpp:156:23) and 'VITIS_LOOP_158_6'(imu_cnn.cpp:158:27) in function 'gap_fc_logits_argmax' into perfectly nested loops.
@@ -107,7 +109,7 @@ INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_65_2_VIT
 INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_35_4' (imu_cnn.cpp:35:34) and outer loop 'VITIS_LOOP_31_3' (imu_cnn.cpp:31:30) in function 'conv1_relu_maxpool' successfully.
 INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_31_3_VITIS_LOOP_35_4'  and outer loop 'VITIS_LOOP_27_2' (imu_cnn.cpp:27:26) in function 'conv1_relu_maxpool' successfully.
 INFO: [HLS 200-2259] Flattening a loop nest with inner loop 'VITIS_LOOP_27_2_VITIS_LOOP_31_3_VITIS_LOOP_35_4'  and outer loop 'VITIS_LOOP_26_1' (imu_cnn.cpp:26:22) in function 'conv1_relu_maxpool' successfully.
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 1.44 seconds. CPU system time: 0.06 seconds. Elapsed time: 1.5 seconds; current allocated memory: 396.820 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 2.23 seconds. CPU system time: 0.08 seconds. Elapsed time: 2.31 seconds; current allocated memory: 396.801 MB.
 INFO: [HLS 200-2255] Checking Wire Delay Status: Wire Delay Mode is ON
 INFO: [HLS 200-10] Starting hardware synthesis ...
 INFO: [HLS 200-10] Synthesizing 'imu_cnn' ...
@@ -119,13 +121,13 @@ INFO: [HLS 200-486] Changing DSP latency (root=add_ln219) to 3 in order to utili
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_216_1_VITIS_LOOP_217_2'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 13, loop 'VITIS_LOOP_216_1_VITIS_LOOP_217_2'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.57 seconds. CPU system time: 0.05 seconds. Elapsed time: 0.63 seconds; current allocated memory: 399.434 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.75 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.79 seconds; current allocated memory: 399.430 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 399.434 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 399.430 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'conv1_relu_maxpool' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -157,13 +159,13 @@ WARNING: [HLS 200-1016] The critical path in module 'conv1_relu_maxpool' consist
 
 Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.28 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.29 seconds; current allocated memory: 403.207 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.44 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.47 seconds; current allocated memory: 403.238 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 403.207 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 403.238 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'conv2_relu_maxpool' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -191,13 +193,13 @@ WARNING: [HLS 200-1016] The critical path in module 'conv2_relu_maxpool' consist
 
 Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 404.891 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.26 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.29 seconds; current allocated memory: 404.816 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 404.891 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 404.816 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'conv3_relu' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -218,13 +220,13 @@ WARNING: [HLS 200-1016] The critical path in module 'conv3_relu' consists of the
 
 Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 405.676 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.16 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.18 seconds; current allocated memory: 405.672 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 405.676 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 405.672 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -244,13 +246,13 @@ WARNING: [HLS 200-1016] The critical path in module 'gap_fc_logits_argmax_Pipeli
 
 Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.17 seconds; current allocated memory: 413.922 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.94 seconds. CPU system time: 0.06 seconds. Elapsed time: 2.02 seconds; current allocated memory: 413.797 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 413.922 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.13 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.15 seconds; current allocated memory: 413.797 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -258,13 +260,13 @@ INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_147_4'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_147_4'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.21 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.22 seconds; current allocated memory: 416.832 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2.29 seconds. CPU system time: 0.08 seconds. Elapsed time: 2.45 seconds; current allocated memory: 416.973 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 416.832 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.1 seconds. CPU system time: 0 seconds. Elapsed time: 0.1 seconds; current allocated memory: 416.973 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -285,13 +287,13 @@ WARNING: [HLS 200-1016] The critical path in module 'gap_fc_logits_argmax_Pipeli
 
 Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2.96 seconds. CPU system time: 0.07 seconds. Elapsed time: 3.03 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 6.62 seconds. CPU system time: 0.18 seconds. Elapsed time: 7.06 seconds; current allocated memory: 495.062 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.96 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.98 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1.87 seconds. CPU system time: 0.02 seconds. Elapsed time: 1.91 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -309,13 +311,13 @@ WARNING: [HLS 200-1016] The critical path in module 'gap_fc_logits_argmax_Pipeli
 
 Resolution: For help on HLS 200-1016 see docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=200-1016.html
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.25 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.27 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.42 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.45 seconds; current allocated memory: 495.062 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.02 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.05 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -323,37 +325,37 @@ INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_182_9'.
 INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 2, loop 'VITIS_LOOP_182_9'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 495.062 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0.01 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'gap_fc_logits_argmax' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.09 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 495.062 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.05 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'imu_cnn' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 495.062 MB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.07 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -374,7 +376,7 @@ INFO: [RTGEN 206-100] Generating core module 'mac_muladd_4ns_3ns_5ns_7_4_1': 1 i
 INFO: [RTGEN 206-100] Generating core module 'mul_7ns_9ns_15_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'urem_7ns_4ns_3_11_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.09 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'conv1_relu_maxpool' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -396,7 +398,7 @@ INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv1_relu_maxpool_p_ZN7weight
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R' using auto ROMs.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R' using auto ROMs.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_1R' using auto ROMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.17 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.18 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.25 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.27 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'conv2_relu_maxpool' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -413,7 +415,7 @@ INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv2_relu_maxpool_p_ZN7weight
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R' using auto ROMs.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R' using auto ROMs.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_1R' using auto ROMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.25 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.27 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.38 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.42 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'conv3_relu' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -428,21 +430,21 @@ INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv3_relu_weights_CONV3_B_ROM
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R' using auto ROMs.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R' using auto ROMs.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R' using auto ROMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.19 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.21 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.28 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.3 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3' pipeline 'VITIS_LOOP_139_2_VITIS_LOOP_140_3' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'sparsemux_129_6_24_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.2 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.21 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.28 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.3 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4' pipeline 'VITIS_LOOP_147_4' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'sparsemux_129_6_24_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.33 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.36 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.45 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.49 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -454,7 +456,7 @@ INFO: [RTGEN 206-100] Generating core module 'sparsemux_129_6_24_1_1': 1 instanc
 INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6'.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Bbkb' using auto ROMs.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Wcud' using auto ROMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.68 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.72 seconds; current allocated memory: 495.070 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1.04 seconds. CPU system time: 0.05 seconds. Elapsed time: 1.1 seconds; current allocated memory: 495.062 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -463,20 +465,20 @@ INFO: [RTGEN 206-100] Generating core module 'mac_muladd_16s_9s_28s_28_4_1': 1 i
 INFO: [RTGEN 206-100] Generating core module 'sparsemux_65_5_16_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8'.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R' using auto ROMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.65 seconds. CPU system time: 0.05 seconds. Elapsed time: 0.71 seconds; current allocated memory: 506.293 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1.07 seconds. CPU system time: 0.09 seconds. Elapsed time: 1.19 seconds; current allocated memory: 506.301 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9' pipeline 'VITIS_LOOP_182_9' pipeline type 'loop pipeline'
 INFO: [RTGEN 206-100] Generating core module 'sparsemux_9_3_20_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.1 seconds; current allocated memory: 506.293 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.16 seconds; current allocated memory: 506.301 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'gap_fc_logits_argmax' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Finished creating RTL model for 'gap_fc_logits_argmax'.
 INFO: [RTMG 210-279] Implementing memory 'imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R' using auto ROMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.1 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 506.293 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.19 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 506.301 MB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'imu_cnn' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -503,14 +505,14 @@ INFO: [RTMG 210-278] Implementing memory 'imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_co
 INFO: [RTMG 210-278] Implementing memory 'imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi' using block RAMs.
 INFO: [RTMG 210-278] Implementing memory 'imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM' using block RAMs.
 INFO: [RTMG 210-278] Implementing memory 'imu_cnn_conv3_RAM_2P_BRAM_1R1W' using block RAMs.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.24 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.27 seconds; current allocated memory: 506.293 MB.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.56 seconds. CPU system time: 0.06 seconds. Elapsed time: 0.63 seconds; current allocated memory: 509.133 MB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.36 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.42 seconds; current allocated memory: 506.301 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.91 seconds. CPU system time: 0.1 seconds. Elapsed time: 1.05 seconds; current allocated memory: 509.117 MB.
 INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
 INFO: [HLS 200-2225] Wrote inferred directives to file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/syn/inferred_directives.ini
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1.75 seconds. CPU system time: 0.11 seconds. Elapsed time: 1.88 seconds; current allocated memory: 522.840 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 2.4 seconds. CPU system time: 0.16 seconds. Elapsed time: 2.79 seconds; current allocated memory: 522.887 MB.
 INFO: [VHDL 208-304] Generating VHDL RTL for imu_cnn.
 INFO: [VLOG 209-307] Generating Verilog RTL for imu_cnn.
 INFO: [HLS 200-790] **** Loop Constraint Status: Not all loop constraints were satisfied.
 INFO: [HLS 200-789] **** Estimated Fmax: 140.63 MHz
-INFO: [HLS 200-112] Total CPU user time: 42.19 seconds. Total CPU system time: 3.49 seconds. Total elapsed time: 46.68 seconds; peak allocated memory: 522.840 MB.
-INFO: [v++ 60-791] Total elapsed time: 0h 0m 52s
+INFO: [HLS 200-112] Total CPU user time: 69.63 seconds. Total CPU system time: 4.85 seconds. Total elapsed time: 77.84 seconds; peak allocated memory: 522.887 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 1m 28s

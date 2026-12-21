@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'conv2_relu_maxpool'" level="0">
-<item name = "Date">Wed Dec 16 18:26:38 2026
+<item name = "Date">Sun Dec 20 13:05:59 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>

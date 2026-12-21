@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'imu_snn'" level="0">
-<item name = "Date">Wed Dec 16 13:53:10 2026
+<item name = "Date">Sun Dec 20 14:10:46 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">snn_hls</item>
@@ -55,7 +55,7 @@
 <column name="DSP">-, -, -, -, -</column>
 <column name="Expression">-, -, -, -, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">15, 38, 6206, 9056, -</column>
+<column name="Instance">15, 38, 6204, 9055, -</column>
 <column name="Memory">18, -, 0, 0, -</column>
 <column name="Multiplexer">-, -, 0, 909, -</column>
 <column name="Register">-, -, 90, -, -</column>
@@ -68,7 +68,7 @@
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="control_s_axi_U">control_s_axi, 0, 0, 256, 304, 0</column>
-<column name="grp_conv1_lif_maxpool_fu_217">conv1_lif_maxpool, 5, 17, 1008, 1919, 0</column>
+<column name="grp_conv1_lif_maxpool_fu_217">conv1_lif_maxpool, 5, 17, 1006, 1918, 0</column>
 <column name="grp_conv2_lif_maxpool_fu_259">conv2_lif_maxpool, 3, 1, 422, 978, 0</column>
 <column name="grp_conv3_lif_fu_283">conv3_lif, 3, 1, 343, 777, 0</column>
 <column name="grp_delta_encode_fu_191">delta_encode, 0, 0, 348, 597, 0</column>

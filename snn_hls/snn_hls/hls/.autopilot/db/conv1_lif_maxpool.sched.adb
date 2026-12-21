@@ -1599,7 +1599,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>9</bitwidth>
+					<bitwidth>8</bitwidth>
 				</Value>
 				<Asap>1</Asap>
 				<Alap>1</Alap>
@@ -1657,7 +1657,7 @@
 						<coreId>4294967295</coreId>
 						<rtlModuleName></rtlModuleName>
 					</Obj>
-					<bitwidth>13</bitwidth>
+					<bitwidth>12</bitwidth>
 				</Value>
 				<Asap>2</Asap>
 				<Alap>2</Alap>

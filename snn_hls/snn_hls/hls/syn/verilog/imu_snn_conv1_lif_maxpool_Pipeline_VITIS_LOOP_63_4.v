@@ -98,7 +98,7 @@ input   ap_start;
 output   ap_done;
 output   ap_idle;
 output   ap_ready;
-input  [12:0] sext_ln55;
+input  [11:0] sext_ln55;
 input  [7:0] mul_ln68;
 input  [6:0] udiv_ln2;
 input  [6:0] udiv_ln67_1;

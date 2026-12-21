@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'imu_snn'
 ================================================================
-* Date:           Wed Dec 16 13:53:10 2026
+* Date:           Sun Dec 20 14:10:46 2026
 
 * Version:        2026.1 (Build 6493734 on Jun 16 2026)
 * Project:        snn_hls
@@ -61,12 +61,12 @@
 |DSP              |        -|    -|       -|      -|    -|
 |Expression       |        -|    -|       -|      -|    -|
 |FIFO             |        -|    -|       -|      -|    -|
-|Instance         |       15|   38|    6206|   9056|    -|
+|Instance         |       15|   38|    6204|   9055|    -|
 |Memory           |       18|    -|       0|      0|    -|
 |Multiplexer      |        -|    -|       0|    909|    -|
 |Register         |        -|    -|      90|      -|    -|
 +-----------------+---------+-----+--------+-------+-----+
-|Total            |       33|   38|    6296|   9965|    0|
+|Total            |       33|   38|    6294|   9964|    0|
 +-----------------+---------+-----+--------+-------+-----+
 |Available        |      280|  220|  106400|  53200|    0|
 +-----------------+---------+-----+--------+-------+-----+
@@ -79,7 +79,7 @@
     |                            Instance                           |                       Module                       | BRAM_18K| DSP|  FF  |  LUT | URAM|
     +---------------------------------------------------------------+----------------------------------------------------+---------+----+------+------+-----+
     |control_s_axi_U                                                |control_s_axi                                       |        0|   0|   256|   304|    0|
-    |grp_conv1_lif_maxpool_fu_217                                   |conv1_lif_maxpool                                   |        5|  17|  1008|  1919|    0|
+    |grp_conv1_lif_maxpool_fu_217                                   |conv1_lif_maxpool                                   |        5|  17|  1006|  1918|    0|
     |grp_conv2_lif_maxpool_fu_259                                   |conv2_lif_maxpool                                   |        3|   1|   422|   978|    0|
     |grp_conv3_lif_fu_283                                           |conv3_lif                                           |        3|   1|   343|   777|    0|
     |grp_delta_encode_fu_191                                        |delta_encode                                        |        0|   0|   348|   597|    0|
@@ -88,7 +88,7 @@
     |grp_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2_fu_182  |imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2  |        0|   0|    55|   167|    0|
     |mul_64ns_66ns_129_5_1_U492                                     |mul_64ns_66ns_129_5_1                               |        0|  16|   441|   256|    0|
     +---------------------------------------------------------------+----------------------------------------------------+---------+----+------+------+-----+
-    |Total                                                          |                                                    |       15|  38|  6206|  9056|    0|
+    |Total                                                          |                                                    |       15|  38|  6204|  9055|    0|
     +---------------------------------------------------------------+----------------------------------------------------+---------+----+------+------+-----+
 
     * DSP: 
@@ -397,16 +397,16 @@ State 13 <SV = 12> <Delay = 1.65>
 ST_13 : Operation 37 [1/2] (1.65ns)   --->   "%call_ln292 = call void @delta_encode, i16 %seq, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8" [imu_snn.cpp:292]   --->   Operation 37 'call' 'call_ln292' <Predicate = true> <Delay = 1.65> <CoreType = "Generic">   --->   Generic Core
 
 State 14 <SV = 13> <Delay = 0.00>
-ST_14 : Operation 38 [2/2] (0.00ns)   --->   "%call_ln293 = call void @conv1_lif_maxpool, i9 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2" [imu_snn.cpp:293]   --->   Operation 38 'call' 'call_ln293' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_14 : Operation 38 [2/2] (0.00ns)   --->   "%call_ln293 = call void @conv1_lif_maxpool, i8 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2" [imu_snn.cpp:293]   --->   Operation 38 'call' 'call_ln293' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 15 <SV = 14> <Delay = 1.78>
-ST_15 : Operation 39 [1/2] (1.78ns)   --->   "%call_ln293 = call void @conv1_lif_maxpool, i9 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2" [imu_snn.cpp:293]   --->   Operation 39 'call' 'call_ln293' <Predicate = true> <Delay = 1.78> <CoreType = "Generic">   --->   Generic Core
+ST_15 : Operation 39 [1/2] (1.78ns)   --->   "%call_ln293 = call void @conv1_lif_maxpool, i8 %weights_CONV1_B, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_0, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_1, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_2, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_3, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_4, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_5, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_6, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_7, i1 %imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_spikes_in_8, i9 %p_ZN7weights7CONV1_WE_0, i9 %p_ZN7weights7CONV1_WE_1, i9 %p_ZN7weights7CONV1_WE_2, i9 %p_ZN7weights7CONV1_WE_3, i9 %p_ZN7weights7CONV1_WE_4, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2" [imu_snn.cpp:293]   --->   Operation 39 'call' 'call_ln293' <Predicate = true> <Delay = 1.78> <CoreType = "Generic">   --->   Generic Core
 
 State 16 <SV = 15> <Delay = 0.00>
-ST_16 : Operation 40 [2/2] (0.00ns)   --->   "%call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i9 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4" [imu_snn.cpp:294]   --->   Operation 40 'call' 'call_ln294' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_16 : Operation 40 [2/2] (0.00ns)   --->   "%call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i10 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4" [imu_snn.cpp:294]   --->   Operation 40 'call' 'call_ln294' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 17 <SV = 16> <Delay = 1.82>
-ST_17 : Operation 41 [1/2] (1.82ns)   --->   "%call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i9 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4" [imu_snn.cpp:294]   --->   Operation 41 'call' 'call_ln294' <Predicate = true> <Delay = 1.82> <CoreType = "Generic">   --->   Generic Core
+ST_17 : Operation 41 [1/2] (1.82ns)   --->   "%call_ln294 = call void @conv2_lif_maxpool, i10 %weights_CONV2_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_1, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_2, i10 %p_ZN7weights7CONV2_WE_0, i9 %p_ZN7weights7CONV2_WE_1, i9 %p_ZN7weights7CONV2_WE_2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4" [imu_snn.cpp:294]   --->   Operation 41 'call' 'call_ln294' <Predicate = true> <Delay = 1.82> <CoreType = "Generic">   --->   Generic Core
 
 State 18 <SV = 17> <Delay = 0.00>
 ST_18 : Operation 42 [2/2] (0.00ns)   --->   "%call_ln295 = call void @conv3_lif, i10 %weights_CONV3_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4, i9 %p_ZN7weights7CONV3_WE_0, i9 %p_ZN7weights7CONV3_WE_1, i9 %p_ZN7weights7CONV3_WE_2, i1 %conv3" [imu_snn.cpp:295]   --->   Operation 42 'call' 'call_ln295' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
@@ -415,7 +415,7 @@ State 19 <SV = 18> <Delay = 1.87>
 ST_19 : Operation 43 [1/2] (1.87ns)   --->   "%call_ln295 = call void @conv3_lif, i10 %weights_CONV3_B, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_4, i9 %p_ZN7weights7CONV3_WE_0, i9 %p_ZN7weights7CONV3_WE_1, i9 %p_ZN7weights7CONV3_WE_2, i1 %conv3" [imu_snn.cpp:295]   --->   Operation 43 'call' 'call_ln295' <Predicate = true> <Delay = 1.87> <CoreType = "Generic">   --->   Generic Core
 
 State 20 <SV = 19> <Delay = 0.00>
-ST_20 : Operation 44 [2/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i7 %weights_FC2_B, i9 %weights_FC2_W" [imu_snn.cpp:297]   --->   Operation 44 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_20 : Operation 44 [2/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i9 %weights_FC1_W, i7 %weights_FC2_B, i10 %weights_FC2_W" [imu_snn.cpp:297]   --->   Operation 44 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
 State 21 <SV = 20> <Delay = 1.00>
 ST_21 : Operation 45 [1/1] (0.00ns)   --->   "%spectopmodule_ln262 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_14" [imu_snn.cpp:262]   --->   Operation 45 'spectopmodule' 'spectopmodule_ln262' <Predicate = true> <Delay = 0.00>
@@ -449,7 +449,7 @@ ST_21 : Operation 72 [1/1] (0.00ns)   --->   "%specmemcore_ln282 = specmemcore v
 ST_21 : Operation 73 [1/1] (0.00ns)   --->   "%specmemcore_ln282 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_3, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:282]   --->   Operation 73 'specmemcore' 'specmemcore_ln282' <Predicate = true> <Delay = 0.00>
 ST_21 : Operation 74 [1/1] (0.00ns)   --->   "%specmemcore_ln282 = specmemcore void @_ssdm_op_SpecMemCore, i1 %imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:282]   --->   Operation 74 'specmemcore' 'specmemcore_ln282' <Predicate = true> <Delay = 0.00>
 ST_21 : Operation 75 [1/1] (0.00ns)   --->   "%specmemcore_ln283 = specmemcore void @_ssdm_op_SpecMemCore, i1 %conv3, i64 666, i64 22, i64 18446744073709551615, i1 0" [imu_snn.cpp:283]   --->   Operation 75 'specmemcore' 'specmemcore_ln283' <Predicate = true> <Delay = 0.00>
-ST_21 : Operation 76 [1/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i8 %weights_FC1_W, i7 %weights_FC2_B, i9 %weights_FC2_W" [imu_snn.cpp:297]   --->   Operation 76 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_21 : Operation 76 [1/2] (0.00ns)   --->   "%tmp = call i32 @gap_fc_lif_logits_argmax, i16 %logits_out, i1 %conv3, i7 %weights_FC1_B, i9 %weights_FC1_W, i7 %weights_FC2_B, i10 %weights_FC2_W" [imu_snn.cpp:297]   --->   Operation 76 'call' 'tmp' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 ST_21 : Operation 77 [1/1] (1.00ns)   --->   "%write_ln297 = write void @_ssdm_op_Write.s_axilite.i32P0A, i32 %pred_out, i32 %tmp" [imu_snn.cpp:297]   --->   Operation 77 'write' 'write_ln297' <Predicate = true> <Delay = 1.00> <CoreInst = "s_axilite">   --->   Core 112 's_axilite' <Latency = 0> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write'>
 ST_21 : Operation 78 [1/1] (0.00ns)   --->   "%ret_ln298 = ret" [imu_snn.cpp:298]   --->   Operation 78 'ret' 'ret_ln298' <Predicate = true> <Delay = 0.00>
 
@@ -1404,7 +1404,7 @@ ret_ln298           (ret          ) [ 0000000000000000000000]
 <comp id="217" class="1004" name="grp_conv1_lif_maxpool_fu_217">
 <pin_list>
 <pin id="218" dir="0" index="0" bw="0" slack="0"/>
-<pin id="219" dir="0" index="1" bw="9" slack="0"/>
+<pin id="219" dir="0" index="1" bw="8" slack="0"/>
 <pin id="220" dir="0" index="2" bw="1" slack="0"/>
 <pin id="221" dir="0" index="3" bw="1" slack="0"/>
 <pin id="222" dir="0" index="4" bw="1" slack="0"/>
@@ -1438,7 +1438,7 @@ ret_ln298           (ret          ) [ 0000000000000000000000]
 <pin id="262" dir="0" index="2" bw="1" slack="0"/>
 <pin id="263" dir="0" index="3" bw="1" slack="0"/>
 <pin id="264" dir="0" index="4" bw="1" slack="0"/>
-<pin id="265" dir="0" index="5" bw="9" slack="0"/>
+<pin id="265" dir="0" index="5" bw="10" slack="0"/>
 <pin id="266" dir="0" index="6" bw="9" slack="0"/>
 <pin id="267" dir="0" index="7" bw="9" slack="0"/>
 <pin id="268" dir="0" index="8" bw="1" slack="0"/>
@@ -1477,9 +1477,9 @@ ret_ln298           (ret          ) [ 0000000000000000000000]
 <pin id="305" dir="0" index="1" bw="16" slack="0"/>
 <pin id="306" dir="0" index="2" bw="1" slack="0"/>
 <pin id="307" dir="0" index="3" bw="7" slack="0"/>
-<pin id="308" dir="0" index="4" bw="8" slack="0"/>
+<pin id="308" dir="0" index="4" bw="9" slack="0"/>
 <pin id="309" dir="0" index="5" bw="7" slack="0"/>
-<pin id="310" dir="0" index="6" bw="9" slack="0"/>
+<pin id="310" dir="0" index="6" bw="10" slack="0"/>
 <pin id="311" dir="1" index="7" bw="32" slack="0"/>
 </pin_list>
 <bind>
@@ -1825,10 +1825,10 @@ ret_ln298           (ret          ) [ 0000000000000000000000]
 |----------|---------------------------------------------------------------|---------|---------|---------|---------|
 |          | grp_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2_fu_182 |    0    |    0    |   111   |    91   |
 |          |                    grp_delta_encode_fu_191                    |    0    |  4.764  |   292   |   409   |
-|   call   |                  grp_conv1_lif_maxpool_fu_217                 |    33   | 66.0333 |   2170  |   2300  |
-|          |                  grp_conv2_lif_maxpool_fu_259                 |    17   | 28.5469 |   1162  |   1121  |
+|   call   |                  grp_conv1_lif_maxpool_fu_217                 |    33   | 66.0333 |   2169  |   2300  |
+|          |                  grp_conv2_lif_maxpool_fu_259                 |    17   | 28.5469 |   1162  |   1125  |
 |          |                      grp_conv3_lif_fu_283                     |    17   | 20.6069 |   1071  |   931   |
-|          |              grp_gap_fc_lif_logits_argmax_fu_303              |    3    | 35.2939 |   4677  |   1669  |
+|          |              grp_gap_fc_lif_logits_argmax_fu_303              |    3    | 35.2939 |   4681  |   1669  |
 |----------|---------------------------------------------------------------|---------|---------|---------|---------|
 |    mul   |                           grp_fu_351                          |    16   |    0    |   441   |   256   |
 |----------|---------------------------------------------------------------|---------|---------|---------|---------|
@@ -1842,7 +1842,7 @@ ret_ln298           (ret          ) [ 0000000000000000000000]
 |----------|---------------------------------------------------------------|---------|---------|---------|---------|
 |   sext   |                       sext_ln285_fu_330                       |    0    |    0    |    0    |    0    |
 |----------|---------------------------------------------------------------|---------|---------|---------|---------|
-|   Total  |                                                               |    86   | 155.245 |   9924  |   6777  |
+|   Total  |                                                               |    86   | 155.245 |   9927  |   6781  |
 |----------|---------------------------------------------------------------|---------|---------|---------|---------|
 
 Memories:
@@ -1878,7 +1878,7 @@ Memories:
 |                                           p_ZN7weights7CONV3_WE_1                                           |    1   |    0   |    0   |
 |                                           p_ZN7weights7CONV3_WE_2                                           |    1   |    0   |    0   |
 |                                                     seq                                                     |    1   |    0   |    0   |
-|                                               weights_CONV1_B                                               |    0   |    9   |    3   |
+|                                               weights_CONV1_B                                               |    0   |    8   |    2   |
 |                                               weights_CONV2_B                                               |    0   |   10   |    5   |
 |                                               weights_CONV3_B                                               |    0   |   10   |   10   |
 |                                                weights_FC1_B                                                |    0   |    7   |    4   |
@@ -1886,7 +1886,7 @@ Memories:
 |                                                weights_FC2_B                                                |    0   |    7   |    1   |
 |                                                weights_FC2_W                                                |    1   |    0   |    0   |
 +-------------------------------------------------------------------------------------------------------------+--------+--------+--------+
-|                                                    Total                                                    |   31   |   43   |   23   |
+|                                                    Total                                                    |   31   |   42   |   22   |
 +-------------------------------------------------------------------------------------------------------------+--------+--------+--------+
 
 * Register list:
@@ -1914,10 +1914,10 @@ Memories:
 +-----------+--------+--------+--------+--------+--------+
 |           |  BRAM  |   DSP  |  Delay |   FF   |   LUT  |
 +-----------+--------+--------+--------+--------+--------+
-|  Function |    -   |   86   |   155  |  9924  |  6777  |
-|   Memory  |   31   |    -   |    -   |   43   |   23   |
+|  Function |    -   |   86   |   155  |  9927  |  6781  |
+|   Memory  |   31   |    -   |    -   |   42   |   22   |
 |Multiplexer|    -   |    -   |    1   |    0   |    9   |
 |  Register |    -   |    -   |    -   |   79   |    -   |
 +-----------+--------+--------+--------+--------+--------+
-|   Total   |   31   |   86   |   156  |  10046 |  6809  |
+|   Total   |   31   |   86   |   156  |  10048 |  6812  |
 +-----------+--------+--------+--------+--------+--------+

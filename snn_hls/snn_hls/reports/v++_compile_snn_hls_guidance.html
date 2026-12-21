@@ -3407,7 +3407,7 @@ window.onload = function () { addSorting(); }
 <center><h1>Design Guidance Report</h1></center><center><table class="header" border="0">
 <tr><td><b>Copyright</b></td><td>Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.</td></tr>
 <tr><td><b>Tool Version</b></td><td>xcd v.2026.1 (lin64) Build 0 </td></tr>
-<tr><td><b>Date</b></td><td>Wed Dec 16 13:53:12 2026</td></tr>
+<tr><td><b>Date</b></td><td>Sun Dec 20 14:10:50 2026</td></tr>
 <tr><td><b>Host</b></td><td>daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS</td></tr>
 <tr><td><b>Command</b></td><td>/home/daniele/vivado/2026.1/Vitis/bin/unwrapped/lnx64.o/v++  -c --mode hls --config /home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/hls_config.cfg --work_dir snn_hls </td></tr>
 </table></center><br>
@@ -3432,6 +3432,137 @@ window.onload = function () { addSorting(); }
 <th align="left">Categories</th>
 <th align="left" width="350">Details</th>
 <th align="left" width="380">Resolution</th>
+</tr>
+<tr>
+<td align="left">14</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">Cannot meet target clock period from 'add' operation 24 bit ('acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=113">imu_snn.cpp</a>) to 'store' operation ('acc_03_write_ln106', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=106">imu_snn.cpp</a>) of variable 'acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=113">imu_snn.cpp</a> 24 bit on local variable 'acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=106">imu_snn.cpp</a> (combination delay: 5.725 ns) to honor II or Latency constraint in region 'VITIS_LOOP_108_4'.
+</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">20</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">Cannot meet target clock period from 'add' operation 24 bit ('acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=153">imu_snn.cpp</a>) to 'store' operation ('acc_write_ln146', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=146">imu_snn.cpp</a>) of variable 'acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=153">imu_snn.cpp</a> 24 bit on local variable 'acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=146">imu_snn.cpp</a> (combination delay: 5.725 ns) to honor II or Latency constraint in region 'VITIS_LOOP_148_3'.
+</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">37</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">%s</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">26</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">Cannot meet target clock period from 'icmp' operation 1 bit ('icmp_ln192', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=192">imu_snn.cpp</a>) to 'store' operation ('ic_1_write_ln192', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=192">imu_snn.cpp</a>) of variable 'add_ln192', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=192">imu_snn.cpp</a> 7 bit on local variable 'ic', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=192">imu_snn.cpp</a> (combination delay: 6.321 ns) to honor II or Latency constraint in region 'VITIS_LOOP_191_2_VITIS_LOOP_192_3'.
+</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">43</td>
+<td align="left">Interface</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Interface Related</td>
+<td align="left">Accelerator.imu_snn.Interface</td>
+<td align="left">%s</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">7</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">The critical path in module 'delta_encode_Pipeline_VITIS_LOOP_21_2' consists of the following:
+	'load' operation 16 bit ('ref_1_load_1', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=23">imu_snn.cpp</a>) on local variable 'ref', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=17">imu_snn.cpp</a> [39]  (0.000 ns)
+	'sub' operation 16 bit ('diff', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=23">imu_snn.cpp</a>) [67]  (2.077 ns)
+	'icmp' operation 1 bit ('off_spk', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=25">imu_snn.cpp</a>) [69]  (2.077 ns)
+	'select' operation 16 bit ('empty', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=25">imu_snn.cpp</a>) [94]  (0.000 ns)
+	'add' operation 16 bit ('add_ln33', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=33">imu_snn.cpp</a>) [95]  (2.077 ns)
+	'select' operation 16 bit ('ref', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=30">imu_snn.cpp</a>) [96]  (0.805 ns)
+	'store' operation ('ref_1_write_ln17', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=17">imu_snn.cpp</a>) of variable 'ref', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=30">imu_snn.cpp</a> 16 bit on local variable 'ref', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=17">imu_snn.cpp</a> [99]  (1.588 ns)
+
+</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">13</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">The critical path in module 'conv1_lif_maxpool' consists of the following:
+	'mul' operation 129 bit ('mul_ln67', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=67">imu_snn.cpp</a>) [93]  (6.978 ns)
+
+</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">19</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">The critical path in module 'conv2_lif_maxpool' consists of the following:
+	'mul' operation 129 bit ('mul_ln112', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=112">imu_snn.cpp</a>) [74]  (6.978 ns)
+
+</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">36</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.imu_snn.Throughput</td>
+<td align="left">%s</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">25</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">The critical path in module 'conv3_lif' consists of the following:
+	'mul' operation 129 bit ('mul_ln152', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=152">imu_snn.cpp</a>) [55]  (6.978 ns)
+
+</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">42</td>
+<td align="left">Throughput</td>
+<td align="left">ADVISORY</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Throughput Related</td>
+<td align="left">Accelerator.imu_snn.Throughput</td>
+<td align="left">%s</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
 <td align="left">6</td>
@@ -3464,16 +3595,6 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">24</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">%s</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
 <td align="left">35</td>
 <td align="left">Kernel</td>
 <td align="left">WARNING</td>
@@ -3482,6 +3603,16 @@ window.onload = function () { addSorting(); }
 <td align="left">Accelerator.imu_snn.Kernel</td>
 <td align="left">Cannot meet target clock period from 'add' operation 36 bit of DSP[24] ('add_ln223', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=223">imu_snn.cpp</a>) to 'mul' operation 36 bit of DSP[24] ('mul_ln223', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=223">imu_snn.cpp</a>) (combination delay: 11.5065 ns) to honor II or Latency constraint in region 'VITIS_LOOP_221_7'.
 </td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">24</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
+<td align="left">%s</td>
 <td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
@@ -3734,22 +3865,22 @@ window.onload = function () { addSorting(); }
 <td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
 <tr>
-<td align="left">28</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">%s</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
 <td align="left">39</td>
 <td align="left">Throughput</td>
 <td align="left">ADVISORY</td>
 <td align="left"><undefined></td>
 <td align="left">HLS Throughput Related</td>
 <td align="left">Accelerator.imu_snn.Throughput</td>
+<td align="left">%s</td>
+<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
+</tr>
+<tr>
+<td align="left">28</td>
+<td align="left">Kernel</td>
+<td align="left">WARNING</td>
+<td align="left"><undefined></td>
+<td align="left">HLS Kernel Related</td>
+<td align="left">Accelerator.imu_snn.Kernel</td>
 <td align="left">%s</td>
 <td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>
@@ -3819,137 +3950,6 @@ window.onload = function () { addSorting(); }
 <td align="left"><undefined></td>
 <td align="left">HLS Kernel Related</td>
 <td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">%s</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">14</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">Cannot meet target clock period from 'add' operation 24 bit ('acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=113">imu_snn.cpp</a>) to 'store' operation ('acc_03_write_ln106', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=106">imu_snn.cpp</a>) of variable 'acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=113">imu_snn.cpp</a> 24 bit on local variable 'acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=106">imu_snn.cpp</a> (combination delay: 5.725 ns) to honor II or Latency constraint in region 'VITIS_LOOP_108_4'.
-</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">20</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">Cannot meet target clock period from 'add' operation 24 bit ('acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=153">imu_snn.cpp</a>) to 'store' operation ('acc_write_ln146', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=146">imu_snn.cpp</a>) of variable 'acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=153">imu_snn.cpp</a> 24 bit on local variable 'acc', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=146">imu_snn.cpp</a> (combination delay: 5.725 ns) to honor II or Latency constraint in region 'VITIS_LOOP_148_3'.
-</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">26</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">Cannot meet target clock period from 'icmp' operation 1 bit ('icmp_ln192', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=192">imu_snn.cpp</a>) to 'store' operation ('ic_1_write_ln192', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=192">imu_snn.cpp</a>) of variable 'add_ln192', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=192">imu_snn.cpp</a> 7 bit on local variable 'ic', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=192">imu_snn.cpp</a> (combination delay: 6.321 ns) to honor II or Latency constraint in region 'VITIS_LOOP_191_2_VITIS_LOOP_192_3'.
-</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">37</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">%s</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">43</td>
-<td align="left">Interface</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Interface Related</td>
-<td align="left">Accelerator.imu_snn.Interface</td>
-<td align="left">%s</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">7</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">The critical path in module 'delta_encode_Pipeline_VITIS_LOOP_21_2' consists of the following:
-	'load' operation 16 bit ('ref_1_load_1', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=23">imu_snn.cpp</a>) on local variable 'ref', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=17">imu_snn.cpp</a> [39]  (0.000 ns)
-	'sub' operation 16 bit ('diff', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=23">imu_snn.cpp</a>) [67]  (2.077 ns)
-	'icmp' operation 1 bit ('off_spk', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=25">imu_snn.cpp</a>) [69]  (2.077 ns)
-	'select' operation 16 bit ('empty', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=25">imu_snn.cpp</a>) [94]  (0.000 ns)
-	'add' operation 16 bit ('add_ln33', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=33">imu_snn.cpp</a>) [95]  (2.077 ns)
-	'select' operation 16 bit ('ref', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=30">imu_snn.cpp</a>) [96]  (0.805 ns)
-	'store' operation ('ref_1_write_ln17', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=17">imu_snn.cpp</a>) of variable 'ref', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=30">imu_snn.cpp</a> 16 bit on local variable 'ref', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=17">imu_snn.cpp</a> [99]  (1.588 ns)
-
-</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">13</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">The critical path in module 'conv1_lif_maxpool' consists of the following:
-	'mul' operation 129 bit ('mul_ln67', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=67">imu_snn.cpp</a>) [93]  (6.978 ns)
-
-</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">19</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">The critical path in module 'conv2_lif_maxpool' consists of the following:
-	'mul' operation 129 bit ('mul_ln112', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=112">imu_snn.cpp</a>) [74]  (6.978 ns)
-
-</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">36</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.imu_snn.Throughput</td>
-<td align="left">%s</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">25</td>
-<td align="left">Kernel</td>
-<td align="left">WARNING</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Kernel Related</td>
-<td align="left">Accelerator.imu_snn.Kernel</td>
-<td align="left">The critical path in module 'conv3_lif' consists of the following:
-	'mul' operation 129 bit ('mul_ln152', <a href="file:///home/daniele/Documents/embedded_systems/imu_gesture/snn_hls/imu_snn.cpp#line=152">imu_snn.cpp</a>) [55]  (6.978 ns)
-
-</td>
-<td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
-</tr>
-<tr>
-<td align="left">42</td>
-<td align="left">Throughput</td>
-<td align="left">ADVISORY</td>
-<td align="left"><undefined></td>
-<td align="left">HLS Throughput Related</td>
-<td align="left">Accelerator.imu_snn.Throughput</td>
 <td align="left">%s</td>
 <td align="left"><a href="http:///docs.amd.com/access/sources/dita/map?Doc_Version=2026.1%20English&url=ug1399-vitis-hls">Vitis HLS User Guide (UG1399)</a></td>
 </tr>

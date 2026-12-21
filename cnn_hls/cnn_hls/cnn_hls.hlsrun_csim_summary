@@ -9,10 +9,10 @@
 <ENTRY>
 {
  "type": "ET_CmdStep",
- "dateTimestamp": "Wed Dec 16 18:29:04 2026",
- "timestampMillis": "1797442144874",
+ "dateTimestamp": "Sun Dec 20 13:06:42 2026",
+ "timestampMillis": "1797768402930",
  "buildStep": {
-  "cmdId": "214829bd-8b44-4bd2-9cd1-ec6b3c6766cf",
+  "cmdId": "28d566f4-6e97-4f39-819c-3735838675ab",
   "name": "vitis-run",
   "logFile": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/logs/cnn_hls.steps.log",
   "commandLine": "/home/daniele/vivado/2026.1/Vitis/bin/unwrapped/lnx64.o/vitis-run  --mode hls --csim --config /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/hls_config.cfg --work_dir cnn_hls ",
@@ -33,10 +33,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 18:29:04 2026",
- "timestampMillis": "1797442144874",
+ "dateTimestamp": "Sun Dec 20 13:06:42 2026",
+ "timestampMillis": "1797768402931",
  "status": {
-  "cmdId": "214829bd-8b44-4bd2-9cd1-ec6b3c6766cf",
+  "cmdId": "28d566f4-6e97-4f39-819c-3735838675ab",
   "state": "CS_RUNNING"
  }
 }
@@ -44,8 +44,8 @@
 <ENTRY>
 {
  "type": "ET_FlowMetaData",
- "dateTimestamp": "Wed Dec 16 18:29:09 2026",
- "timestampMillis": "1797442149888",
+ "dateTimestamp": "Sun Dec 20 13:06:49 2026",
+ "timestampMillis": "1797768409736",
  "buildSummary": {
   "hardwarePlatform": "",
   "hardwareDsa": "",
@@ -66,7 +66,8 @@
     "sources": [
      "/home/daniele/Documents/embedded_systems/imu_gesture/train/imu_cnn_weights_data.h",
      "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp",
-     "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_weights.h"
+     "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_weights.h",
+     "/home/daniele/Documents/embedded_systems/imu_gesture/Combined/train_log/imu_cnn_weights_data.h"
     ],
     "psSources": [],
     "cuNames": [],
@@ -82,10 +83,10 @@
 <ENTRY>
 {
  "type": "ET_SubCmdStep",
- "dateTimestamp": "Wed Dec 16 18:29:09 2026",
- "timestampMillis": "1797442149889",
+ "dateTimestamp": "Sun Dec 20 13:06:49 2026",
+ "timestampMillis": "1797768409737",
  "buildStep": {
-  "cmdId": "1fad9c5b-6355-4579-a7bf-d99a586aecc5",
+  "cmdId": "311c7eba-4ea7-4886-9a01-140a65841839",
   "name": "",
   "logFile": "/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/hls/hls.log",
   "commandLine": "",
@@ -98,10 +99,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 18:29:09 2026",
- "timestampMillis": "1797442149889",
+ "dateTimestamp": "Sun Dec 20 13:06:49 2026",
+ "timestampMillis": "1797768409738",
  "status": {
-  "cmdId": "1fad9c5b-6355-4579-a7bf-d99a586aecc5",
+  "cmdId": "311c7eba-4ea7-4886-9a01-140a65841839",
   "state": "CS_RUNNING"
  }
 }
@@ -109,10 +110,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 18:29:20 2026",
- "timestampMillis": "1797442160558",
+ "dateTimestamp": "Sun Dec 20 13:07:01 2026",
+ "timestampMillis": "1797768421879",
  "status": {
-  "cmdId": "1fad9c5b-6355-4579-a7bf-d99a586aecc5",
+  "cmdId": "311c7eba-4ea7-4886-9a01-140a65841839",
   "state": "CS_PASSED"
  }
 }
@@ -120,10 +121,10 @@
 <ENTRY>
 {
  "type": "ET_Status",
- "dateTimestamp": "Wed Dec 16 18:29:20 2026",
- "timestampMillis": "1797442160646",
+ "dateTimestamp": "Sun Dec 20 13:07:02 2026",
+ "timestampMillis": "1797768422067",
  "status": {
-  "cmdId": "214829bd-8b44-4bd2-9cd1-ec6b3c6766cf",
+  "cmdId": "28d566f4-6e97-4f39-819c-3735838675ab",
   "state": "CS_PASSED"
  }
 }
@@ -131,8 +132,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Wed Dec 16 18:29:20 2026",
- "timestampMillis": "1797442160646",
+ "dateTimestamp": "Sun Dec 20 13:07:02 2026",
+ "timestampMillis": "1797768422068",
  "report": {
   "path": "",
   "name": "",
@@ -145,8 +146,8 @@
 <ENTRY>
 {
  "type": "ET_Report",
- "dateTimestamp": "Wed Dec 16 18:29:20 2026",
- "timestampMillis": "1797442160647",
+ "dateTimestamp": "Sun Dec 20 13:07:02 2026",
+ "timestampMillis": "1797768422068",
  "report": {
   "path": "",
   "name": "",

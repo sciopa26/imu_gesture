@@ -176,7 +176,7 @@ attribute shreg_extract : string;
     signal ap_CS_fsm_state1 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state1 : signal is "none";
     signal weights_CONV1_B_address0 : STD_LOGIC_VECTOR (3 downto 0);
-    signal weights_CONV1_B_q0 : STD_LOGIC_VECTOR (8 downto 0);
+    signal weights_CONV1_B_q0 : STD_LOGIC_VECTOR (7 downto 0);
     signal phi_mul_load_reg_831 : STD_LOGIC_VECTOR (7 downto 0);
     signal ap_CS_fsm_state2 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state2 : signal is "none";
@@ -188,8 +188,8 @@ attribute shreg_extract : string;
     signal sub_ln68_reg_857 : STD_LOGIC_VECTOR (7 downto 0);
     signal ap_CS_fsm_state3 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state3 : signal is "none";
-    signal acc_fu_441_p3 : STD_LOGIC_VECTOR (12 downto 0);
-    signal acc_reg_862 : STD_LOGIC_VECTOR (12 downto 0);
+    signal acc_fu_441_p3 : STD_LOGIC_VECTOR (11 downto 0);
+    signal acc_reg_862 : STD_LOGIC_VECTOR (11 downto 0);
     signal add_ln55_fu_455_p2 : STD_LOGIC_VECTOR (5 downto 0);
     signal add_ln55_reg_870 : STD_LOGIC_VECTOR (5 downto 0);
     signal ap_CS_fsm_state4 : STD_LOGIC;
@@ -396,7 +396,7 @@ attribute shreg_extract : string;
         ap_done : OUT STD_LOGIC;
         ap_idle : OUT STD_LOGIC;
         ap_ready : OUT STD_LOGIC;
-        sext_ln55 : IN STD_LOGIC_VECTOR (12 downto 0);
+        sext_ln55 : IN STD_LOGIC_VECTOR (11 downto 0);
         mul_ln68 : IN STD_LOGIC_VECTOR (7 downto 0);
         udiv_ln2 : IN STD_LOGIC_VECTOR (6 downto 0);
         udiv_ln67_1 : IN STD_LOGIC_VECTOR (6 downto 0);
@@ -580,7 +580,7 @@ attribute shreg_extract : string;
         reset : IN STD_LOGIC;
         address0 : IN STD_LOGIC_VECTOR (3 downto 0);
         ce0 : IN STD_LOGIC;
-        q0 : OUT STD_LOGIC_VECTOR (8 downto 0) );
+        q0 : OUT STD_LOGIC_VECTOR (7 downto 0) );
     end component;
 
 
@@ -588,7 +588,7 @@ attribute shreg_extract : string;
 begin
     weights_CONV1_B_U : component imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R
     generic map (
-        DataWidth => 9,
+        DataWidth => 8,
         AddressRange => 16,
         AddressWidth => 4)
     port map (
@@ -901,7 +901,7 @@ begin
     begin
         if (ap_clk'event and ap_clk = '1') then
             if ((ap_const_logic_1 = ap_CS_fsm_state3)) then
-                    acc_reg_862(12 downto 4) <= acc_fu_441_p3(12 downto 4);
+                    acc_reg_862(11 downto 4) <= acc_fu_441_p3(11 downto 4);
                     sub_ln68_reg_857(7 downto 2) <= sub_ln68_fu_435_p2(7 downto 2);
             end if;
         end if;

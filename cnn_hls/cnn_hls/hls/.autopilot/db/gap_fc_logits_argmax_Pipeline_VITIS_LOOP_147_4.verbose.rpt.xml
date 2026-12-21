@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4'" level="0">
-<item name = "Date">Wed Dec 16 18:26:47 2026
+<item name = "Date">Sun Dec 20 13:06:16 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">cnn_hls</item>

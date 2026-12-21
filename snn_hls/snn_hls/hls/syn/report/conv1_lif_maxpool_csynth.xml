@@ -97,8 +97,8 @@
 <Resources>
 <BRAM_18K>5</BRAM_18K>
 <DSP>17</DSP>
-<FF>1008</FF>
-<LUT>1919</LUT>
+<FF>1006</FF>
+<LUT>1918</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>

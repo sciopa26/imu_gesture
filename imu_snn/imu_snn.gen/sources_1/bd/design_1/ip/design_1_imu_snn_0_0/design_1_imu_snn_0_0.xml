@@ -1608,7 +1608,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:c0377a78</spirit:value>
+            <spirit:value>9:2dee77a4</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1622,11 +1622,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Dec 16 13:11:37 UTC 2026</spirit:value>
+            <spirit:value>Sun Dec 20 13:19:49 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:c0377a78</spirit:value>
+            <spirit:value>9:2dee77a4</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1640,11 +1640,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Dec 16 13:07:27 UTC 2026</spirit:value>
+            <spirit:value>Sun Dec 20 13:17:33 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:c0377a78</spirit:value>
+            <spirit:value>9:2dee77a4</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1655,7 +1655,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:c0377a78</spirit:value>
+            <spirit:value>9:2dee77a4</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1671,11 +1671,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Dec 16 13:07:27 UTC 2026</spirit:value>
+            <spirit:value>Sun Dec 20 13:17:33 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:b6116ca4</spirit:value>
+            <spirit:value>9:5bc86178</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1691,11 +1691,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Dec 16 13:07:27 UTC 2026</spirit:value>
+            <spirit:value>Sun Dec 20 13:17:33 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:b6116ca4</spirit:value>
+            <spirit:value>9:5bc86178</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1711,11 +1711,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Dec 16 13:07:27 UTC 2026</spirit:value>
+            <spirit:value>Sun Dec 20 13:17:33 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:c0377a78</spirit:value>
+            <spirit:value>9:2dee77a4</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1731,11 +1731,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Dec 16 13:07:27 UTC 2026</spirit:value>
+            <spirit:value>Sun Dec 20 13:17:33 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:c0377a78</spirit:value>
+            <spirit:value>9:2dee77a4</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3021,312 +3021,312 @@
     <spirit:fileSet>
       <spirit:name>xilinx_vhdlbehavioralsimulation_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_control_s_axi.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_control_s_axi.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_0_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_0_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_RAM_2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_RAM_2P_BRAM_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_delta_encode.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_delta_encode.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_delta_encode_Pipeline_VITIS_LOOP_21_2.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_delta_encode_Pipeline_VITIS_LOOP_21_2.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_flow_control_loop_pipe_sequential_init.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_flow_control_loop_pipe_sequential_init.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_weights_FC1_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_weights_FC1_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_weights_FC2_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_weights_FC2_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gmem_m_axi.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gmem_m_axi.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_RAM_2P_BRAM_1lbW.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_RAM_2P_BRAM_1lbW.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_RAM_2P_BRAM_1ocq.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_RAM_2P_BRAM_1ocq.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_bkb.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_bkb.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mac_muladd_16s_8s_28s_28_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mac_muladd_16s_9s_28s_28_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mac_muladd_16s_9s_28s_28_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mac_muladd_16s_10s_28s_28_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mac_muladd_24s_12ns_36s_36_2_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mac_muladd_24s_12ns_36s_36_2_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mac_muladd_24s_12ns_36s_36_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mac_muladd_24s_12ns_36s_36_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_3ns_5ns_7_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_3ns_5ns_7_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_4ns_6ns_9_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_4ns_6ns_9_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_5ns_7ns_11_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_5ns_7ns_11_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_6ns_8ns_13_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_6ns_8ns_13_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_7ns_9ns_15_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_7ns_9ns_15_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_64ns_66ns_129_5_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_64ns_66ns_129_5_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_seq_RAM_2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_seq_RAM_2P_BRAM_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_7_2_1_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_7_2_1_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_9_3_20_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_9_3_20_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_11_3_1_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_11_3_1_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_65_5_16_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_65_5_16_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_129_6_8_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_129_6_8_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_129_6_16_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_129_6_16_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_urem_5ns_3ns_2_9_seq_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_urem_5ns_3ns_2_9_seq_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_urem_6ns_4ns_3_10_seq_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_urem_6ns_4ns_3_10_seq_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_urem_7ns_4ns_3_11_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_urem_7ns_4ns_3_11_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -3347,251 +3347,251 @@
         <spirit:userFileType>USED_IN_out_of_context</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_control_s_axi.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_control_s_axi.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_0_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_Pipeline_VITIS_LOOP_63_4_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv1_lif_maxpool_weights_CONV1_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_0_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_0_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_Pipeline_VITIS_LOOP_108_4_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv2_lif_maxpool_weights_CONV2_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_Pipeline_VITIS_LOOP_148_3_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_lif_weights_CONV3_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_conv3_RAM_2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_conv3_RAM_2P_BRAM_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_delta_encode.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_delta_encode.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_delta_encode_Pipeline_VITIS_LOOP_21_2.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_delta_encode_Pipeline_VITIS_LOOP_21_2.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_flow_control_loop_pipe_sequential_init.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_flow_control_loop_pipe_sequential_init.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_191_2_VITIS_LOOP_192_3.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_203_4.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_214_6_weights_FC1_W_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_221_7.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_238_9_weights_FC2_W_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_Pipeline_VITIS_LOOP_249_10.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_weights_FC1_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_weights_FC1_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_weights_FC2_B_ROM_AUTO_1R.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gap_fc_lif_logits_argmax_weights_FC2_B_ROM_AUTO_1R.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_gmem_m_axi.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_gmem_m_axi.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_RAM_2P_BRAM_1lbW.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_RAM_2P_BRAM_1lbW.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_RAM_2P_BRAM_1ocq.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_RAM_2P_BRAM_1ocq.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_bkb.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_imu_snn_ap_fixed_16_8_ap_q_mode_5_ap_o_mode_3_0_const_int_ap_fixed_16_8_ap_q_bkb.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_imu_snn_Pipeline_VITIS_LOOP_285_1_VITIS_LOOP_286_2.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mac_muladd_16s_8s_28s_28_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mac_muladd_16s_9s_28s_28_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mac_muladd_16s_9s_28s_28_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mac_muladd_16s_10s_28s_28_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mac_muladd_24s_12ns_36s_36_2_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mac_muladd_24s_12ns_36s_36_2_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mac_muladd_24s_12ns_36s_36_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mac_muladd_24s_12ns_36s_36_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_3ns_5ns_7_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_3ns_5ns_7_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_4ns_6ns_9_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_4ns_6ns_9_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_5ns_7ns_11_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_5ns_7ns_11_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_6ns_8ns_13_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_6ns_8ns_13_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_7ns_9ns_15_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_7ns_9ns_15_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_mul_64ns_66ns_129_5_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_mul_64ns_66ns_129_5_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_seq_RAM_2P_BRAM_1R1W.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_seq_RAM_2P_BRAM_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_7_2_1_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_7_2_1_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_9_3_20_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_9_3_20_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_11_3_1_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_11_3_1_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_65_5_16_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_65_5_16_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_129_6_8_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_129_6_8_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_sparsemux_129_6_16_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_sparsemux_129_6_16_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_urem_5ns_3ns_2_9_seq_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_urem_5ns_3ns_2_9_seq_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_urem_6ns_4ns_3_10_seq_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_urem_6ns_4ns_3_10_seq_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn_urem_7ns_4ns_3_11_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn_urem_7ns_4ns_3_11_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/8d5e/hdl/vhdl/imu_snn.vhd</spirit:name>
+        <spirit:name>../../ipshared/96dd/hdl/vhdl/imu_snn.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
     </spirit:fileSet>
@@ -3779,7 +3779,7 @@
     <xilinx:coreExtensions>
       <xilinx:displayName>Imu_snn</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114919594</xilinx:coreRevision>
+      <xilinx:coreRevision>2114925374</xilinx:coreRevision>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -3866,7 +3866,7 @@
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="285b2d12"/>
       <xilinx:checksum xilinx:scope="addressSpaces" xilinx:value="2c1df7e3"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="10df8af1"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="2b61817b"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="57376728"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="69ed19cd"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="0b33322c"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="15d04622"/>

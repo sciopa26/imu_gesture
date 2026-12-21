@@ -2,10 +2,10 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
-// Date        : Wed Dec 16 18:56:32 2026
+// Date        : Wed Dec 16 18:56:29 2026
 // Host        : daniele-Inspiron-5406-2n1 running 64-bit Ubuntu 24.04.5 LTS
-// Command     : write_verilog -force -mode funcsim
-//               /home/daniele/Documents/embedded_systems/imu_gesture/imu_cnn/imu_cnn.gen/sources_1/bd/design_1/ip/design_1_imu_cnn_0_0/design_1_imu_cnn_0_0_sim_netlist.v
+// Command     : write_verilog -force -mode funcsim -rename_top design_1_imu_cnn_0_0 -prefix
+//               design_1_imu_cnn_0_0_ design_1_imu_cnn_0_0_sim_netlist.v
 // Design      : design_1_imu_cnn_0_0
 // Purpose     : This verilog netlist is a functional simulation representation of the design and should not be modified
 //               or synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -463,7 +463,7 @@ endmodule
 (* C_M_AXI_GMEM_BUSER_WIDTH = "1" *) (* C_M_AXI_GMEM_CACHE_VALUE = "3" *) (* C_M_AXI_GMEM_DATA_WIDTH = "32" *) 
 (* C_M_AXI_GMEM_ID_WIDTH = "1" *) (* C_M_AXI_GMEM_PROT_VALUE = "0" *) (* C_M_AXI_GMEM_RUSER_WIDTH = "1" *) 
 (* C_M_AXI_GMEM_USER_VALUE = "0" *) (* C_M_AXI_GMEM_WUSER_WIDTH = "1" *) (* C_S_AXI_CONTROL_ADDR_WIDTH = "6" *) 
-(* C_S_AXI_CONTROL_DATA_WIDTH = "32" *) (* ORIG_REF_NAME = "imu_cnn" *) (* downgradeipidentifiedwarnings = "yes" *) 
+(* C_S_AXI_CONTROL_DATA_WIDTH = "32" *) (* downgradeipidentifiedwarnings = "yes" *) 
 module design_1_imu_cnn_0_0_imu_cnn
    (ap_clk,
     ap_rst_n,
@@ -1913,7 +1913,6 @@ module design_1_imu_cnn_0_0_imu_cnn
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_control_s_axi" *) 
 module design_1_imu_cnn_0_0_imu_cnn_control_s_axi
    (\int_pred_out_reg[2]_0 ,
     \int_pred_out_reg[1]_0 ,
@@ -3966,7 +3965,6 @@ module design_1_imu_cnn_0_0_imu_cnn_control_s_axi
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_control_s_axi_ram" *) 
 module design_1_imu_cnn_0_0_imu_cnn_control_s_axi_ram
    (D,
     ce1,
@@ -5509,7 +5507,6 @@ module design_1_imu_cnn_0_0_imu_cnn_control_s_axi_ram
         .WE(p_0_in0_out[0]));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv1_relu_maxpool" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool
    (Q,
     D,
@@ -12182,7 +12179,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_ROM_AUTO_1R
    (q0,
     Q,
@@ -12493,7 +12489,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_1_R
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_ROM_AUTO_1R
    (q0,
     Q,
@@ -12775,7 +12770,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_2_R
         .S(Q[6]));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_ROM_AUTO_1R
    (q0,
     Q,
@@ -13086,7 +13080,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_3_R
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_ROM_AUTO_1R
    (E,
     q0,
@@ -13409,7 +13402,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_p_ZN7weights7CONV1_WE_4_R
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_1R
    (q0,
     Q,
@@ -13538,7 +13530,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv1_relu_maxpool_weights_CONV1_B_ROM_AUTO_
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv2_relu_maxpool" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool
    (Q,
     \ap_CS_fsm_reg[2]_0 ,
@@ -18351,7 +18342,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_ROM_AUTO_1R
    (DOADO,
     ap_clk,
@@ -18498,7 +18488,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_1_R
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_ROM_AUTO_1R
    (DOADO,
     ap_clk,
@@ -18645,7 +18634,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_p_ZN7weights7CONV2_WE_2_R
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_1R
    (E,
     \q0_reg[9]_0 ,
@@ -18845,7 +18833,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv2_relu_maxpool_weights_CONV2_B_ROM_AUTO_
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv3_RAM_2P_BRAM_1R1W" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv3_RAM_2P_BRAM_1R1W
    (conv3_q0,
     ap_clk,
@@ -19005,7 +18992,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv3_RAM_2P_BRAM_1R1W
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv3_relu" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv3_relu
    (ap_enable_reg_pp0_iter2_reg_0,
     D,
@@ -22196,7 +22182,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv3_relu
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_1R
    (B,
     ap_clk,
@@ -22343,7 +22328,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_0_ROM_AUTO_
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_1R
    (B,
     ce01_out,
@@ -22539,7 +22523,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_1_ROM_AUTO_
         .O(ce01_out));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_1R
    (B,
     ap_clk,
@@ -22696,7 +22679,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv3_relu_p_ZN7weights7CONV3_WE_2_ROM_AUTO_
         .O(ce0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_conv3_relu_weights_CONV3_B_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_conv3_relu_weights_CONV3_B_ROM_AUTO_1R
    (\q0_reg[9]_0 ,
     ap_enable_reg_pp0_iter3,
@@ -22894,7 +22876,6 @@ module design_1_imu_cnn_0_0_imu_cnn_conv3_relu_weights_CONV3_B_ROM_AUTO_1R
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_flow_control_loop_pipe_sequential_init" *) 
 module design_1_imu_cnn_0_0_imu_cnn_flow_control_loop_pipe_sequential_init
    (\icmp_ln216_reg_400_pp0_iter1_reg_reg[0] ,
     ap_ready,
@@ -25638,7 +25619,6 @@ module design_1_imu_cnn_0_0_imu_cnn_flow_control_loop_pipe_sequential_init_9
         .O(\i_fu_192_reg[4] [3]));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax
    (\argmax_fu_60_reg[0] ,
     \argmax_fu_60_reg[1] ,
@@ -42278,7 +42258,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139_2_VITIS_LOOP_140_3
    (\ap_CS_fsm_reg[18] ,
     D,
@@ -60069,7 +60048,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_139
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147_4
    (E,
     \ap_CS_fsm_reg[2] ,
@@ -78913,7 +78891,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_147
         .R(flow_control_loop_pipe_sequential_init_U_n_20));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6
    (dout_tmp,
     D,
@@ -101132,7 +101109,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156
         .select_ln156_reg_9470({select_ln156_reg_9470[6:3],select_ln156_reg_9470[1:0]}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Bbkb" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Bbkb
    (\q0_reg[6]_0 ,
     first_iter_1_reg_9497_pp0_iter4_reg,
@@ -101461,7 +101437,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Wcud" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156_5_VITIS_LOOP_158_6_weights_FC1_Wcud
    (DOADO,
     ap_clk,
@@ -101645,7 +101620,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_156
         .O(q0_reg_i_3__0_n_2));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8
    (grp_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_fu_788_ap_start_reg_reg,
     \i_fu_192_reg[4]_0 ,
@@ -102416,7 +102390,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171
         .O(p_1_in[7]));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171_8_weights_FC2_W_ROM_AUTO_1R
    (DOADO,
     ap_clk,
@@ -102563,7 +102536,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_171
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182_9
    (\argmax_fu_60_reg[0]_0 ,
     \argmax_fu_60_reg[1]_0 ,
@@ -103212,7 +103184,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_Pipeline_VITIS_LOOP_182
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_1R
    (Q,
     \q0_reg[4]_0 ,
@@ -103289,7 +103260,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gap_fc_logits_argmax_weights_FC2_B_ROM_AUTO_
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi
    (reset,
     gmem_0_RVALID,
@@ -103499,7 +103469,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi
         .we(\buff_rdata/we ));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi_burst_converter" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_converter
    (SR,
     s_ready_t_reg,
@@ -103582,7 +103551,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_converter
         .\state_reg[1] (\state_reg[1] ));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi_burst_sequential" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_sequential
    (SR,
     s_ready_t_reg,
@@ -107489,7 +107457,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_burst_sequential
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi_fifo" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_fifo
    (if_read15_out,
     \dout_reg[72] ,
@@ -110037,7 +110004,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_fifo__parameterized5_48
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi_load" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_load
    (local_CHN_RREADY,
     if_full_n,
@@ -110992,7 +110958,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_load
         .R(SR));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi_mem" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_mem
    (D,
     ready_for_outstanding,
@@ -111109,7 +111074,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_mem
         .O(ready_for_outstanding));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi_read" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_read
    (SR,
     local_AXI_ARREADY,
@@ -111252,7 +111216,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_read
         .we(we));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi_reg_slice" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_reg_slice
    (local_AXI_RREADY,
     \bus_wide_gen.first_split_pred_reg ,
@@ -115709,7 +115672,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_reg_slice__parameterized3
         .S(SR));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_gmem_m_axi_srl" *) 
 module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_srl
    (\dout_reg[72]_0 ,
     Q,
@@ -117784,7 +117746,6 @@ module design_1_imu_cnn_0_0_imu_cnn_gmem_m_axi_srl__parameterized3
         .O(DIPADIP));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2" *) 
 module design_1_imu_cnn_0_0_imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP_217_2
    (ap_enable_reg_pp0_iter11,
     imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_1_address1,
@@ -118886,7 +118847,6 @@ module design_1_imu_cnn_0_0_imu_cnn_imu_cnn_Pipeline_VITIS_LOOP_216_1_VITIS_LOOP
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi" *) 
 module design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool1_5_RAM_2P_BRAMhbi
    (ram_reg_0,
     ram_reg_1,
@@ -119384,7 +119344,6 @@ module design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fix
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM" *) 
 module design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_pool2_7_RAM_2P_BRAMkbM
    (ram_reg_0,
     ram_reg_1,
@@ -119882,7 +119841,6 @@ module design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fix
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W" *) 
 module design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fixed_16_8_5_3_0_seq_RAM_2P_BRAM_1R1W
    (ram_reg_0,
     ram_reg_1,
@@ -120687,7 +120645,6 @@ module design_1_imu_cnn_0_0_imu_cnn_imu_cnn_ap_fixed_16_8_5_3_0_const_int_ap_fix
         .WEBWE({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_15ns_9s_28s_28_4_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1
    (P,
     Q,
@@ -121013,7 +120970,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_24
         .tmp_22_reg_1548(tmp_22_reg_1548));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0
    (P,
     \ap_CS_fsm_reg[1] ,
@@ -123010,7 +122966,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_15ns_9s_28s_28_4_1_DSP48_0_34
         .O(\weights_CONV2_B_load_reg_1652_reg[9] ));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_16s_8s_28s_28_4_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1
    (P,
     \icmp_ln35_mid226_reg_1876_pp0_iter2_reg_reg[0] ,
@@ -123156,7 +123111,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1_36
         .p_reg_reg_7(p_reg_reg_6));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0
    (P,
     Q,
@@ -124352,7 +124306,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_8s_28s_28_4_1_DSP48_0_47
         .O(din0[15]));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_16s_9s_28s_28_4_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1
    (P,
     D,
@@ -124608,7 +124561,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1_39
         .tmp_30_reg_2268(tmp_30_reg_2268));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0
    (P,
     D,
@@ -126900,7 +126852,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_16s_9s_28s_28_4_1_DSP48_0_46
         .O(p_reg_reg_i_9__5_n_2));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_24s_8s_32s_32_4_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1
    (P,
     \dense1_32_reg_9536_reg[14]_i_2 ,
@@ -126943,7 +126894,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1
         .p_reg_reg_0(p_reg_reg));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0
    (P,
     \dense1_32_reg_9536_reg[14]_i_2_0 ,
@@ -127247,7 +127197,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_24s_8s_32s_32_4_1_DSP48_0
         .O(C[8]));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1
    (D,
     \icmp_ln216_reg_400_pp0_iter1_reg_reg[0] ,
@@ -127298,7 +127247,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1
         .\p_reg_reg[6]_0 (\p_reg_reg[6] ));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1_DSP48_0" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1_DSP48_0
    (D,
     \icmp_ln216_reg_400_pp0_iter1_reg_reg[0] ,
@@ -127615,7 +127563,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mac_muladd_4ns_3ns_5ns_7_4_1_DSP48_0
         .S({1'b0,m_reg[6:5],\p_reg[6]_i_2_n_2 }));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mul_3ns_5ns_7_1_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mul_3ns_5ns_7_1_1
    (D,
     Q);
@@ -127633,7 +127580,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mul_3ns_5ns_7_1_1
         .O(D));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mul_5ns_5ns_8_1_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mul_5ns_5ns_8_1_1
    (tmp_product,
     ic_mid2_reg_1428,
@@ -127871,7 +127817,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mul_5ns_5ns_8_1_1_40
         .S({\mul_ln33_1_reg_2368[7]_i_5_n_2 ,\mul_ln33_1_reg_2368[7]_i_6_n_2 ,\mul_ln33_1_reg_2368[7]_i_7_n_2 ,\mul_ln33_1_reg_2368[7]_i_8_n_2 }));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mul_5ns_7ns_11_1_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mul_5ns_7ns_11_1_1
    (tmp_product,
     Q);
@@ -128403,7 +128348,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mul_5ns_7ns_11_1_1_26
         .S({1'b0,1'b0,1'b0,1'b0}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mul_64ns_66ns_129_5_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mul_64ns_66ns_129_5_1
    (B,
     \ap_CS_fsm_reg[15] ,
@@ -134716,7 +134660,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mul_64ns_66ns_129_5_1_41
         .O(tmp_product__2_i_1_n_2));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_mul_6ns_8ns_13_1_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_mul_6ns_8ns_13_1_1
    (D,
     Q,
@@ -135482,7 +135425,6 @@ module design_1_imu_cnn_0_0_imu_cnn_mul_6ns_8ns_13_1_1_43
         .S({1'b0,1'b0,1'b0,1'b1}));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_sparsemux_129_6_24_1_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_sparsemux_129_6_24_1_1
    (A,
     select_ln156_reg_9470,
@@ -155101,7 +155043,6 @@ module design_1_imu_cnn_0_0_imu_cnn_sparsemux_7_2_15_1_1__parameterized1_27
         .O(A[6]));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_urem_5ns_3ns_2_9_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1
    (D,
     A,
@@ -155564,7 +155505,6 @@ module design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1_29
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_urem_5ns_3ns_2_9_1_divider" *) 
 module design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1_divider
    (D,
     Q,
@@ -156529,7 +156469,6 @@ module design_1_imu_cnn_0_0_imu_cnn_urem_5ns_3ns_2_9_1_divider_31
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_urem_6ns_3ns_2_10_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1
    (D,
     Q,
@@ -156561,7 +156500,6 @@ module design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_urem_6ns_3ns_2_10_1_divider" *) 
 module design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1_divider
    (\run_proc[5].remd_tmp_reg[6]_6 ,
     Q,
@@ -156948,7 +156886,6 @@ module design_1_imu_cnn_0_0_imu_cnn_urem_6ns_3ns_2_10_1_divider
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_urem_6ns_4ns_3_10_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1
    (zext_ln33_reg_1918,
     D,
@@ -156998,7 +156935,6 @@ module design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_urem_6ns_4ns_3_10_1_divider" *) 
 module design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1_divider
    (zext_ln33_reg_1918,
     \run_proc[5].remd_tmp_reg[6]_10 ,
@@ -157415,7 +157351,6 @@ module design_1_imu_cnn_0_0_imu_cnn_urem_6ns_4ns_3_10_1_divider
         .R(1'b0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_urem_7ns_4ns_3_11_1" *) 
 module design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1
    (ap_clk_0,
     ap_clk_1,
@@ -157554,7 +157489,6 @@ module design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1
         .Q(ap_clk_0));
 endmodule
 
-(* ORIG_REF_NAME = "imu_cnn_urem_7ns_4ns_3_11_1_divider" *) 
 module design_1_imu_cnn_0_0_imu_cnn_urem_7ns_4ns_3_11_1_divider
    (\run_proc[5].dividend_tmp_reg[6][6]__0_0 ,
     \run_proc[5].remd_tmp_reg[6][1]_0 ,

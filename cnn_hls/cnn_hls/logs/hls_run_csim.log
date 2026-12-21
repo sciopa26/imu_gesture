@@ -3,30 +3,31 @@ INFO: [HLS 200-2005] Using work_dir /home/daniele/Documents/embedded_systems/imu
 INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
 INFO: [HLS 200-10] Creating and opening component '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls'.
 INFO: [HLS 200-2174] Applying component config ini file hls_config.cfg
-WARNING: [HLS 200-2001] file not found '../train/imu_cnn_weights_data.h' see [hls] from hls_config.cfg(8)
-INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(8)
+WARNING: [HLS 200-2001] file not found '../train/imu_cnn_weights_data.h' see [hls] from hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../train/imu_cnn_weights_data.h' from hls_config.cfg(11)
 WARNING: [HLS 200-40] Cannot find design file '../train/imu_cnn_weights_data.h'
-INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(9)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn.cpp' from hls_config.cfg(12)
 INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(10)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=imu_cnn_weights.h' from hls_config.cfg(13)
 INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_weights.h' to the project
-INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(11)
+INFO: [HLS 200-1465] Applying config ini 'syn.file=../Combined/train_log/imu_cnn_weights_data.h' from hls_config.cfg(14)
+INFO: [HLS 200-10] Adding design file '/home/daniele/Documents/embedded_systems/imu_gesture/Combined/train_log/imu_cnn_weights_data.h' to the project
+INFO: [HLS 200-1465] Applying config ini 'tb.file=imu_cnn_tb.cpp' from hls_config.cfg(8)
 INFO: [HLS 200-10] Adding test bench file '/home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/imu_cnn_tb.cpp' to the project
-INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(12)
+INFO: [HLS 200-1465] Applying config ini 'syn.top=imu_cnn' from hls_config.cfg(9)
 INFO: [HLS 200-1465] Applying config ini 'part=xc7z020clg400-1' from hls_config.cfg(1)
 INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
 INFO: [HLS 200-1465] Applying config ini 'clock=125MHz' from hls_config.cfg(6)
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 8ns.
 INFO: [HLS 200-1465] Applying config ini 'clock_uncertainty=30%' from hls_config.cfg(7)
 INFO: [SYN 201-201] Setting up clock 'default' with an uncertainty of 2.4ns.
-INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/archive' from hls_config.cfg(13)
+INFO: [HLS 200-1465] Applying config ini 'package.output.file=/home/daniele/Documents/embedded_systems/imu_gesture/archive' from hls_config.cfg(10)
 INFO: [HLS 200-1465] Applying config ini 'package.output.format=ip_catalog' from hls_config.cfg(4)
 INFO: [HLS 200-2176] Writing Vitis IDE component file /home/daniele/Documents/embedded_systems/imu_gesture/cnn_hls/cnn_hls/vitis-comp.json
 INFO: [SIM 211-2] *************** CSIM start ***************
 INFO: [HLS 200-2191] C-Simulation will use clang-16 as the compiler
 INFO: [HLS 200-2036] Building debug C Simulation binaries
-   Compiling ../../../../imu_cnn_tb.cpp in debug mode
-   Generating csim.exe
+make: 'csim.exe' is up to date.
 BASE_DIR: /home/daniele/Documents/embedded_systems/imu_gesture/CNN/train_log/test
 SEQ: 6x64 (flat 384)
 Samples/class: ALL
@@ -169,5 +170,5 @@ Confusion Matrix (rows normalized):
             none           0.000           0.000           0.000           0.000           1.000
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-112] Total CPU user time: 11.91 seconds. Total CPU system time: 0.77 seconds. Total elapsed time: 13.46 seconds; peak allocated memory: 249.000 MB.
-INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 23s
+INFO: [HLS 200-112] Total CPU user time: 14.56 seconds. Total CPU system time: 0.91 seconds. Total elapsed time: 15.84 seconds; peak allocated memory: 248.965 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 26s

@@ -34,8 +34,8 @@ signal address0_tmp : std_logic_vector(AddressWidth-1 downto 0);
 type mem_array is array (0 to AddressRange-1) of std_logic_vector (DataWidth-1 downto 0); 
 
 signal mem0 : mem_array := (
-    0 => "1011100", 1 => "0011101", 2 => "0001000", 3 => "0001101", 
-    4 => "0101110");
+    0 => "1001010", 1 => "0011011", 2 => "1110111", 3 => "0110111", 
+    4 => "0101001");
 
 
 

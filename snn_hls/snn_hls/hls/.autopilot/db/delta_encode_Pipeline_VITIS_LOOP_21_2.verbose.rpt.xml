@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'delta_encode_Pipeline_VITIS_LOOP_21_2'" level="0">
-<item name = "Date">Wed Dec 16 13:53:08 2026
+<item name = "Date">Sun Dec 20 14:10:42 2026
 </item>
 <item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
 <item name = "Project">snn_hls</item>

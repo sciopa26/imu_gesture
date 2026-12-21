@@ -1091,7 +1091,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>6d192bae</spirit:value>
+            <spirit:value>c5a49b4e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1107,7 +1107,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>36f4014e</spirit:value>
+            <spirit:value>a159ac82</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1123,7 +1123,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>2360ccd7</spirit:value>
+            <spirit:value>7ad511a9</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1139,7 +1139,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>1f89033a</spirit:value>
+            <spirit:value>10a23d8a</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -2667,11 +2667,11 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/imu_snn_mac_muladd_16s_8s_28s_28_4_1.v</spirit:name>
+        <spirit:name>hdl/verilog/imu_snn_mac_muladd_16s_9s_28s_28_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/imu_snn_mac_muladd_16s_9s_28s_28_4_1.v</spirit:name>
+        <spirit:name>hdl/verilog/imu_snn_mac_muladd_16s_10s_28s_28_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3051,12 +3051,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/imu_snn_mac_muladd_16s_8s_28s_28_4_1.v</spirit:name>
+        <spirit:name>hdl/verilog/imu_snn_mac_muladd_16s_9s_28s_28_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/verilog/imu_snn_mac_muladd_16s_9s_28s_28_4_1.v</spirit:name>
+        <spirit:name>hdl/verilog/imu_snn_mac_muladd_16s_10s_28s_28_4_1.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -3332,11 +3332,11 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/imu_snn_mac_muladd_16s_8s_28s_28_4_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/imu_snn_mac_muladd_16s_9s_28s_28_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/imu_snn_mac_muladd_16s_9s_28s_28_4_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/imu_snn_mac_muladd_16s_10s_28s_28_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
@@ -3414,7 +3414,7 @@
       <spirit:file>
         <spirit:name>hdl/vhdl/imu_snn.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_0535a1f7</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_e4f5328e</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -3625,12 +3625,12 @@
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/imu_snn_mac_muladd_16s_8s_28s_28_4_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/imu_snn_mac_muladd_16s_9s_28s_28_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>hdl/vhdl/imu_snn_mac_muladd_16s_9s_28s_28_4_1.vhd</spirit:name>
+        <spirit:name>hdl/vhdl/imu_snn_mac_muladd_16s_10s_28s_28_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -3951,8 +3951,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Imu_snn</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114919594</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-12-16T12:54:31Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114925374</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-12-20T13:14:49Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -3963,7 +3963,7 @@
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="285b2d12"/>
       <xilinx:checksum xilinx:scope="addressSpaces" xilinx:value="2c1df7e3"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="10df8af1"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="2b61817b"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="57376728"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="69ed19cd"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="0b33322c"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="15d04622"/>
