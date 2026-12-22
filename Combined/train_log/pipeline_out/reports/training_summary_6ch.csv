@@ -1,7 +1,7 @@
 model,feature_mode,category,best_epoch,train_acc_pct,val_acc_pct,val_macro_f1_pct,score,delta_thresh,train_spike_pct,params,dense_macs,est_active_sops,train_time_s,weight_file
-CNN,6ch,FIR,19,98.88,100.0,100.0,98.88,,,10741,180384,,23.95,weight_cnn_FIR
-SNN,6ch,FIR,20,96.87,96.92,96.76,96.87,0.25,17.66,11221,211104,37280.0,111.85,weight_snn_FIR
-CNN,6ch,IIR,16,99.04,100.0,100.0,99.04,,,10741,180384,,25.0,weight_cnn_IIR
-SNN,6ch,IIR,17,96.93,97.69,97.63,96.93,0.25,18.06,11221,211104,38128.0,161.07,weight_snn_IIR
-CNN,6ch,unfilt,19,99.36,99.23,99.09,99.17,,,10741,180384,,20.28,weight_cnn_unfilt
-SNN,6ch,unfilt,20,96.29,96.92,96.93,96.29,0.25,19.4,11221,211104,40947.0,114.05,weight_snn_unfilt
+CNN,6ch,FIR,19,98.88,100.0,100.0,98.88,,,10741,180384,,12.02,weight_cnn_FIR
+SNN,6ch,FIR,20,96.87,96.92,96.76,96.87,0.25,17.66,11221,211104,37280.0,74.13,weight_snn_FIR
+CNN,6ch,IIR,16,99.04,100.0,100.0,99.04,,,10741,180384,,13.85,weight_cnn_IIR
+SNN,6ch,IIR,17,96.93,97.69,97.63,96.93,0.25,18.06,11221,211104,38128.0,79.46,weight_snn_IIR
+CNN,6ch,unfilt,19,99.36,99.23,99.09,99.17,,,10741,180384,,18.34,weight_cnn_unfilt
+SNN,6ch,unfilt,20,96.29,96.92,96.93,96.29,0.25,19.4,11221,211104,40947.0,110.09,weight_snn_unfilt

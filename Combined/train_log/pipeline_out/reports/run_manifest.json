@@ -3,7 +3,7 @@
   "resample_uniform": true,
   "seq_len": 64,
   "window_duration_s": 1.28,
-  "features": "6ch",
+  "features": "both",
   "lf_hz": [
     0.2,
     0.2,

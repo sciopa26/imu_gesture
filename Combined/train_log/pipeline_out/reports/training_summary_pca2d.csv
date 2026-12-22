@@ -1,0 +1,7 @@
+model,feature_mode,category,best_epoch,train_acc_pct,val_acc_pct,val_macro_f1_pct,score,delta_thresh,train_spike_pct,params,dense_macs,est_active_sops,train_time_s,weight_file
+CNN,pca2d,FIR,11,97.75,97.69,97.63,97.67,,,10421,159904,,13.36,weight_cnn_FIR
+SNN,pca2d,FIR,19,94.46,95.38,95.37,94.46,0.25,18.3,10581,170144,31133.0,81.06,weight_snn_FIR
+CNN,pca2d,IIR,4,95.57,96.15,95.87,95.57,,,10421,159904,,9.1,weight_cnn_IIR
+SNN,pca2d,IIR,20,93.91,94.62,94.19,93.91,0.25,18.4,10581,170144,31302.0,82.97,weight_snn_IIR
+CNN,pca2d,unfilt,11,98.07,97.69,97.63,97.51,,,10421,159904,,13.55,weight_cnn_unfilt
+SNN,pca2d,unfilt,19,92.17,92.31,92.12,92.17,0.25,20.25,10581,170144,34450.0,93.01,weight_snn_unfilt
