@@ -67,8 +67,8 @@ DROPOUT_RATE = 0.3
 BATCH_SIZE = 32
 LEARNING_RATE = 1e-3
 
-MAX_EPOCHS = 30                 # Upper bound; best train/eval checkpoint is exported
-EARLY_STOP_PATIENCE = 8         # Stop early if score does not improve (0 disables)
+MAX_EPOCHS = 20                 # Upper bound; best train/eval checkpoint is exported
+EARLY_STOP_PATIENCE = 10         # Stop early if score does not improve (0 disables)
 OVERFIT_PENALTY = 0.5           # Penalty weight on max(0, train_acc - eval_acc)
 
 LIF_BETA = 0.85                 # Membrane potential decay factor per timestep
@@ -77,10 +77,11 @@ SURROGATE_SLOPE = 10.0          # Fast-sigmoid surrogate gradient slope
 DENSE_LIF_STEPS = 8             # Integration ticks for the dense LIF layer
 DELTA_THRESH = DEFAULT_DELTA_THRESH
 
-# Shared augmentation parameters for both CNN and SNN (matched with all_combined.py)
+# Shared augmentation parameters for both CNN and SNN
 SHARED_AUG_CONFIG = {
-    "augmentations_per_segment": 30,
+    "augmentations_per_segment": 20,
     "acc_noise_std": 0.2,
+    "gyro_noise_std": 0.1,
     "scale_range": (0.8, 1.5),
 }
 
@@ -90,7 +91,7 @@ CNN_CONFIG = {
 }
 
 SNN_CONFIG = {
-    "trim_idle_edges": True,
+    "trim_idle_edges": False,
     **SHARED_AUG_CONFIG,
 }
 
