@@ -1,0 +1,33 @@
+{
+  "nominal_fs_hz": 50.0,
+  "resample_uniform": true,
+  "seq_len": 64,
+  "window_duration_s": 1.28,
+  "features": "6ch",
+  "lf_hz": [
+    0.2,
+    0.2,
+    0.2,
+    null,
+    null,
+    null
+  ],
+  "hf_hz": [
+    3.0,
+    3.0,
+    3.0,
+    null,
+    null,
+    null
+  ],
+  "fir_taps": 21,
+  "iir_order": 4,
+  "filter_mode": "fxp",
+  "trim_idle_edges": false,
+  "train_ratio": 0.7,
+  "seed": 42,
+  "delta_thresh": 0.25,
+  "lif_beta": 0.85,
+  "lif_v_th": 1.0,
+  "dense_lif_steps": 8
+}
